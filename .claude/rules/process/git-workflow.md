@@ -80,15 +80,15 @@ test(schemas): cover invalid order transitions
 
 ## Pre-commit checks
 
-The `.husky/pre-commit` hook already runs `lint-staged` (Prettier on staged files), `pnpm lint`, `pnpm typecheck` and `pnpm build` on every commit and blocks it on failure. That covers formatting, linting, type safety and the build — it does not run tests. Before committing:
+The `.husky/pre-commit` hook runs only `lint-staged` (Prettier on staged files) and blocks the commit on failure. Lint and typecheck run in `.husky/pre-push`; the production build and the tests are not run by any hook, only by CI. Before committing:
 
 1. `git status --short` — scope is correct, no stray files.
 2. `git diff --check` — no whitespace errors/conflict markers.
-3. Run the focused test for the changed behavior (the hook does not do this).
+3. Run the focused test for the changed behavior (no hook does this). Remember that `pnpm build` runs only in CI: run it by hand when you change `next.config.ts`, a dependency or a route.
 4. Review `git diff` for debug code, secrets, vague TODOs, generated noise, and out-of-scope changes.
 5. Stage specific paths; re-review `git diff --cached`.
 
-Do not treat a hook failure as something to bypass; fix the underlying lint/type/build error. Never claim a commit is "fully checked" while a gate was skipped; state clearly which gate was skipped and why.
+Do not treat a hook failure as something to bypass; fix the underlying lint/type error. Never claim a commit is "fully checked" while a gate was skipped; state clearly which gate was skipped and why.
 
 ## Rebase and merge
 
