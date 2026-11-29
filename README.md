@@ -4,7 +4,7 @@ Storefront thời trang bằng Next.js App Router, hỗ trợ tiếng Việt và
 
 ## Chạy local
 
-Dùng Node.js 24 và pnpm được pin trong `package.json`. Khởi động `be-demo` có dữ liệu catalog trước khi duyệt sản phẩm.
+Dùng Node.js 24 (pin trong `.nvmrc`, ràng buộc `engines` trong `package.json`) và pnpm được pin bởi `packageManager` trong `package.json`. Khởi động `be-demo` có dữ liệu catalog trước khi duyệt sản phẩm.
 
 ```bash
 corepack pnpm install --frozen-lockfile
