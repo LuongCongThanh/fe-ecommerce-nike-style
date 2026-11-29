@@ -37,7 +37,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 28  | [Security header cơ bản và thu hẹp host ảnh trong `next.config.ts`](tasks/todo/28-next-config-hardening/spec.md) | `ready-for-agent` | [22](tasks/todo/22-env-contract/spec.md)        |
 | 29  | [Cấu hình pnpm ở một chỗ và pin phiên bản dependency](tasks/todo/29-pnpm-settings-and-pinning/spec.md)           | `ready-for-agent` | —                                               |
 | 30  | [Một phạm vi Prettier cho script, hook và CI](tasks/todo/30-format-scope/spec.md)                                | `ready-for-agent` | —                                               |
-| 31  | [Ghi commit nguồn cho các skill bên ngoài trong `skills-lock.json`](tasks/todo/31-skills-lock-integrity/spec.md) | `todo`            | —                                               |
+| 31  | [Ghi commit nguồn cho các skill bên ngoài trong `skills-lock.json`](tasks/todo/31-skills-lock-integrity/spec.md) | `in-progress`     | —                                               |
 | 33  | [Gỡ nhánh chặn `/admin` khỏi proxy](tasks/todo/33-remove-admin-route-guard/spec.md)                              | `todo`            | [32](tasks/done/32-middleware-to-proxy/spec.md) |
 
 ## done — Đã hoàn tất
