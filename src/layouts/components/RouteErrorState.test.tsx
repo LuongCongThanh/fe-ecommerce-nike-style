@@ -5,7 +5,7 @@ import { RouteErrorState } from '@/layouts/components/RouteErrorState';
 
 const { captureError } = vi.hoisted(() => ({ captureError: vi.fn() }));
 
-vi.mock('@/shared/monitoring/sentry', () => ({ captureError }));
+vi.mock('@/shared/monitoring/capture-error', () => ({ captureError }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 
 beforeEach(() => {

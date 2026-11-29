@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 
 import { ErrorState } from '@/shared/components/ErrorState';
-import { captureError } from '@/shared/monitoring/sentry';
+import { captureError } from '@/shared/monitoring/capture-error';
 
 interface RouteErrorStateProps {
   readonly error: Error & { digest?: string };
