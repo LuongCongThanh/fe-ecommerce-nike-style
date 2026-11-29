@@ -1,8 +1,7 @@
 ### Ft4 · Dense typographic
-
 One large block of text — credits, references, licence, address — in a small monospace font, fully justified or ragged-right. Editorial colophon energy.
-_Use when:_ the brand is editorial and a colophon-style sign-off fits.
-_Don't confuse with:_ Ft3 Index (which navigates).
+*Use when:* the brand is editorial and a colophon-style sign-off fits.
+*Don't confuse with:* Ft3 Index (which navigates).
 
 ```html
 <footer class="foot-dense mono">
