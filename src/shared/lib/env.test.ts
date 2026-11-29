@@ -58,4 +58,11 @@ describe('parseEnv', () => {
       expect(message).toMatch(/NEXT_PUBLIC_API_MOCKING/);
     }
   });
+
+  it('accepts an optional IMAGE_STORAGE_HOST hostname and rejects a URL or wildcard', () => {
+    expect(parseEnv({ ...validDev, IMAGE_STORAGE_HOST: 'bucket.s3.amazonaws.com' }).IMAGE_STORAGE_HOST).toBe('bucket.s3.amazonaws.com');
+    expect(parseEnv(validDev).IMAGE_STORAGE_HOST).toBeUndefined();
+    expect(() => parseEnv({ ...validDev, IMAGE_STORAGE_HOST: 'https://bucket.example.com' })).toThrow(/IMAGE_STORAGE_HOST/);
+    expect(() => parseEnv({ ...validDev, IMAGE_STORAGE_HOST: '**.amazonaws.com' })).toThrow(/IMAGE_STORAGE_HOST/);
+  });
 });

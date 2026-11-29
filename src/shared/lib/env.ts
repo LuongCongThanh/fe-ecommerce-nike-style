@@ -20,6 +20,13 @@ const envSchema = z.object({
   // is required depends on NODE_ENV, which `parseEnv` enforces.
   API_ORIGIN: z.url().optional(),
 
+  // Optional hostname (no scheme, no wildcard) of the Backend's image storage, e.g. an S3 bucket. Added to
+  // `images.remotePatterns` over https; unset means no storage host is allowed.
+  IMAGE_STORAGE_HOST: z
+    .string()
+    .regex(/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i, 'must be a bare hostname such as bucket.s3.amazonaws.com')
+    .optional(),
+
   NEXT_PUBLIC_API_MOCKING: z.enum(['true', 'false']).optional(),
   NEXT_PUBLIC_APP_NAME: z.string().min(1).optional(),
   NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),
