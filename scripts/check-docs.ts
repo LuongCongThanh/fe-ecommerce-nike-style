@@ -63,13 +63,14 @@ function githubSlug(value: string): string {
     .toLowerCase()
     .replace(/<[^>]+>/g, '')
     .replace(/[^\p{L}\p{N}\s_-]/gu, '')
-    .replace(/\s+/g, '-');
+    .replace(/\s/g, '-');
 }
 
 function anchors(text: string): Set<string> {
   const found = new Set<string>();
   const counts = new Map<string, number>();
-  for (const line of withoutCode(text).split(/\r?\n/)) {
+  // Heading keeps inline-code text (GitHub only drops the backticks), so strip fences only.
+  for (const line of withoutFencedCode(text).split(/\r?\n/)) {
     const heading = /^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$/.exec(line)?.[1];
     if (!heading) continue;
     const base = githubSlug(heading);
