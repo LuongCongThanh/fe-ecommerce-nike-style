@@ -4,7 +4,7 @@ import { buildMetadata } from '@/shared/lib/seo';
 
 beforeEach(() => {
   vi.stubEnv('NEXT_PUBLIC_APP_NAME', 'TestShop');
-  vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://testshop.com');
+  vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://testshop.com');
 });
 
 describe('buildMetadata', () => {
@@ -47,7 +47,7 @@ describe('buildMetadata', () => {
 
   it('uses the default site name and base URL when environment values are absent', () => {
     delete process.env.NEXT_PUBLIC_APP_NAME;
-    delete process.env.NEXT_PUBLIC_APP_URL;
+    delete process.env.NEXT_PUBLIC_SITE_URL;
 
     const meta = buildMetadata({ title: 'Catalog', url: '/catalog' });
 

@@ -106,8 +106,6 @@ jobs:
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: '1'
-      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
-      NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api
       NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
       NEXT_PUBLIC_API_MOCKING: 'false'
       API_ORIGIN: http://127.0.0.1:8080
@@ -127,8 +125,6 @@ jobs:
     timeout-minutes: 30
     env:
       API_ORIGIN: http://127.0.0.1:4011
-      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3101
-      NEXT_PUBLIC_API_URL: http://127.0.0.1:3101/api
       NEXT_PUBLIC_API_MOCKING: 'false'
       NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3101
     steps:

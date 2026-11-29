@@ -28,7 +28,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | --- | ---------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------- |
 | 04  | [Nhãn trạng thái đơn hàng theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md)                              | `ready-for-agent` | —                                               |
 | 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)                                       | `todo`            | —                                               |
-| 22  | [Hợp đồng biến môi trường khớp với code và kiểm tra khi khởi động](tasks/todo/22-env-contract/spec.md)           | `ready-for-agent` | —                                               |
+| 22  | [Hợp đồng biến môi trường khớp với code và kiểm tra khi khởi động](tasks/todo/22-env-contract/spec.md)           | `in-progress`     | —                                               |
 | 23  | [Gỡ Sentry chưa được cấu hình](tasks/todo/23-remove-sentry/spec.md)                                              | `todo`            | —                                               |
 | 24  | [Xoá `tailwind.config.ts` không được Tailwind v4 đọc](tasks/todo/24-remove-tailwind-config/spec.md)              | `todo`            | —                                               |
 | 25  | [Git hook nhẹ, để build cho CI](tasks/todo/25-git-hook-scope/spec.md)                                            | `ready-for-agent` | —                                               |
