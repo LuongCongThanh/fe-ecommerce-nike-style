@@ -33,6 +33,12 @@ describe('checkDocs local links and anchors', () => {
     expect(await checkDocs(root, { format: false })).toEqual([]);
   });
 
+  it('builds anchors the way GitHub does for inline code and removed punctuation in headings', async () => {
+    write('docs/guide.md', '## Chat & Messaging\n\n### T.3. DTO không đi ra khỏi `api/`\n');
+    write('README.md', '[a](docs/guide.md#chat--messaging) [b](docs/guide.md#t3-dto-không-đi-ra-khỏi-api)\n');
+    expect(await checkDocs(root, { format: false })).toEqual([]);
+  });
+
   it('reports missing files and anchors but ignores examples in fences and inline code', async () => {
     write('README.md', '[bad](docs/missing.md) [anchor](#missing)\n\n`[inline](x.md)`\n\n```md\n[fenced](y.md)\n```\n');
     const problems = await checkDocs(root, { format: false });
