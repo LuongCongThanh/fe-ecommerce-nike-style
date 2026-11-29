@@ -44,7 +44,6 @@
     "@radix-ui/react-tooltip": "^1.4.1",
     "@react-three/drei": "10.7.8",
     "@react-three/fiber": "9.7.0",
-    "@sentry/nextjs": "^10.78.0",
     "@serwist/next": "^9.6.0",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-query-devtools": "^5.108.4",

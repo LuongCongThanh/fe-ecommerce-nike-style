@@ -19,8 +19,6 @@ const envSchema = z.object({
 
   NEXT_PUBLIC_CLOUDINARY_API_KEY: z.string().optional(),
   CLOUDINARY_API_SECRET: z.string().optional(),
-
-  NEXT_PUBLIC_SENTRY_DSN: z.string().optional(),
 });
 
 export const env = envSchema.parse(process.env);
