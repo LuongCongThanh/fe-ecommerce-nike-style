@@ -1,6 +1,7 @@
 // Formatting only — real linting runs via `pnpm lint` in CI and on demand (eslint needs the
 // whole-project type information, so it is not run per staged file).
+// Same scope as `pnpm format` / `pnpm format:check` (`prettier .`): every file Prettier supports,
+// minus what `.prettierignore` excludes.
 export default {
-  '{src,e2e}/**/*.{ts,tsx,js,mjs,cjs,json,css,md,mdx,yaml,yml}': ['prettier --write'],
-  '*.{ts,mjs,json}': ['prettier --write'],
+  '*': ['prettier --write --ignore-unknown'],
 };
