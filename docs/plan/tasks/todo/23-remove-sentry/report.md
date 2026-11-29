@@ -13,7 +13,7 @@
 
 - Spec nhắc `src/app/[locale]/error.tsx`; file đó đã thành `RouteErrorState.tsx`.
 - Prefix log đổi từ `[Dev Error]` sang `[Error]` vì nay áp dụng cả production.
-- Giao nhau với task 22 ở `.env.example` và `env.ts`: khi merge, nếu 22 đã xoá dòng này thì bỏ qua.
+- Task 22 viết lại `env.ts` và `.env.example`; sau merge chỉ xoá dòng Sentry còn sót (kèm comment chờ task 23). `package.json` lấy bản tích hợp rồi `pnpm remove @sentry/nextjs`; lockfile do pnpm sinh, `pnpm why` trống.
 
 ## Test cũ đã chạm
 
@@ -23,9 +23,9 @@ Không có (`RouteErrorState.test.tsx` giữ nguyên).
 
 - `pnpm lint`: pass (eslint + module boundaries, 0 exception).
 - `pnpm typecheck`: pass.
-- `pnpm test`: 123 files, 1312 tests pass.
+- `pnpm test`: 1327 tests pass (after merging the integration tip with tasks 22, 24-28, 30, 31).
 - `pnpm format:check`: pass (sau khi prettier sửa `env.ts`).
-- `pnpm build`: pass.
+- `pnpm build`: pass (NEXT_PUBLIC_SITE_URL and API_ORIGIN set).
 
 ## Acceptance criteria: chạy tay
 

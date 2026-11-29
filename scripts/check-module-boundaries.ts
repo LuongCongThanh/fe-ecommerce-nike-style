@@ -183,6 +183,7 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   'src/shared/hooks/useMediaQuery.ts': null,
   'src/shared/hooks/usePagination.ts': null,
   'src/shared/lib/cloudinary.ts': null,
+  'src/shared/lib/next-policy.ts': null,
   'src/shared/lib/seo.ts': null,
   'src/shared/pagination/pagination.ts': null,
   'src/shared/persistence/createPersistedListStore.ts': null,

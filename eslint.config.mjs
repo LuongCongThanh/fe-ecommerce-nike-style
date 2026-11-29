@@ -1,25 +1,94 @@
 import path from 'node:path';
 import js from '@eslint/js';
-import typescript from '@typescript-eslint/eslint-plugin';
-import typescriptParser from '@typescript-eslint/parser';
+import vitest from '@vitest/eslint-plugin';
 import prettier from 'eslint-config-prettier';
-import vitestPlugin from 'eslint-plugin-vitest';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
+import importX from 'eslint-plugin-import-x';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tailwindcss from 'eslint-plugin-tailwindcss';
 import unusedImports from 'eslint-plugin-unused-imports';
 import boundaries from 'eslint-plugin-boundaries';
 import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths';
 import sonarjs from 'eslint-plugin-sonarjs';
-import createNextConfig from './eslint.base.mjs';
+import tseslint from 'typescript-eslint';
 import { boundaryElements, restrictedPathZones } from './eslint.boundaries.mjs';
 
 const tailwindEntryCss = path.join(import.meta.dirname, 'src/styles/globals.css');
-const disableTypeChecked = typescript.configs['flat/disable-type-checked'];
-const sharedNextConfig = createNextConfig({ tsconfigRootDir: import.meta.dirname });
+const disableTypeChecked = tseslint.configs.disableTypeChecked;
 
-const eslintConfig = [
+const eslintConfig = tseslint.config(
   js.configs.recommended,
-  ...sharedNextConfig,
+
+  { ignores: ['dist/**', '.next/**', 'coverage/**', 'test-results/**'] },
+  ...tseslint.configs.strictTypeChecked,
+  ...tseslint.configs.stylisticTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    plugins: { 'import-x': importX },
+    rules: {
+      'import-x/no-cycle': ['error', { ignoreExternal: true, maxDepth: 3 }],
+      'import-x/no-duplicates': 'error',
+      // The TypeScript resolver below resolves `@/*` to `./src/*`, which this rule would then report as a parent import.
+      // Ignoring the alias keeps the rule on literal `../` imports only, as before the resolver existed for it.
+      'import-x/no-relative-parent-imports': ['error', { ignore: ['^@/'] }],
+      'no-alert': 'error',
+      'no-console': ['error', { allow: ['warn', 'error'] }],
+      'no-debugger': 'error',
+    },
+  },
+  {
+    // Tests remain linted, but do not require TypeScript program analysis.
+    ...disableTypeChecked,
+    files: ['**/*.{test,spec}.{js,jsx,ts,tsx}', 'src/testing/**'],
+    rules: {
+      ...disableTypeChecked.rules,
+      '@typescript-eslint/consistent-type-imports': 'off',
+    },
+  },
+  {
+    // Tooling files intentionally live outside the tsconfig.json program.
+    ...disableTypeChecked,
+    files: [
+      '**/*.{js,jsx,mjs,cjs}',
+      '**/*.config.{ts,tsx,mts,cts}',
+      'eslint.config.*',
+      'playwright.config.*',
+      'postcss.config.*',
+      'tailwind.config.*',
+      'vitest.config.*',
+    ],
+    rules: {
+      ...disableTypeChecked.rules,
+      '@typescript-eslint/consistent-type-imports': 'off',
+    },
+  },
+
+  // `nextVitals` already registers react/react-hooks/jsx-a11y/import; only layer overrides on top.
+  ...nextVitals,
+  {
+    rules: {
+      'react/button-has-type': 'error',
+      'react/iframe-missing-sandbox': 'error',
+      'react/jsx-boolean-value': ['error', 'never'],
+      'react/jsx-no-useless-fragment': ['error', { allowExpressions: true }],
+      'react/no-array-index-key': 'error',
+      'react/no-danger-with-children': 'error',
+      'react/no-unstable-nested-components': 'error',
+      'react/self-closing-comp': 'error',
+      'react-hooks/exhaustive-deps': 'error',
+      'react/react-in-jsx-scope': 'off',
+      'react/prop-types': 'off',
+    },
+    settings: {
+      react: { version: 'detect' },
+    },
+  },
 
   {
     ignores: [
@@ -58,35 +127,17 @@ const eslintConfig = [
   {
     files: ['**/*.{ts,tsx,mts,cts}'],
     languageOptions: {
-      parser: typescriptParser,
+      parser: tseslint.parser,
       parserOptions: {
-        project: './tsconfig.json',
+        // Re-enable type information after the `disableTypeChecked` blocks above for TS files they also match.
+        projectService: true,
         tsconfigRootDir: import.meta.dirname,
         ecmaVersion: 'latest',
         sourceType: 'module',
         ecmaFeatures: { jsx: true },
       },
-      globals: {
-        window: 'readonly',
-        document: 'readonly',
-        navigator: 'readonly',
-        console: 'readonly',
-        localStorage: 'readonly',
-        sessionStorage: 'readonly',
-        fetch: 'readonly',
-        setTimeout: 'readonly',
-        clearTimeout: 'readonly',
-        setInterval: 'readonly',
-        clearInterval: 'readonly',
-        process: 'readonly',
-        global: 'readonly',
-        __dirname: 'readonly',
-        __filename: 'readonly',
-        React: 'readonly',
-      },
     },
     plugins: {
-      '@typescript-eslint': typescript,
       'simple-import-sort': simpleImportSort,
       tailwindcss,
       'unused-imports': unusedImports,
@@ -158,16 +209,11 @@ const eslintConfig = [
       'tailwindcss/enforces-shorthand': 'error',
       'tailwindcss/no-unnecessary-arbitrary-value': 'error',
 
-      'import/no-duplicates': 'error',
-      'import/no-unresolved': 'off',
-      'import/named': 'off',
-      'import/default': 'off',
-      'import/no-absolute-path': 'error',
-      'import/no-self-import': 'error',
-      'import/no-useless-path-segments': 'error',
-      'import/no-relative-packages': 'error',
-      'import/no-cycle': ['error', { ignoreExternal: true, maxDepth: 3 }],
-      'import/no-restricted-paths': ['error', { zones: restrictedPathZones }],
+      'import-x/no-absolute-path': 'error',
+      'import-x/no-self-import': 'error',
+      'import-x/no-useless-path-segments': 'error',
+      'import-x/no-relative-packages': 'error',
+      'import-x/no-restricted-paths': ['error', { zones: restrictedPathZones }],
       'no-restricted-imports': [
         'error',
         {
@@ -302,12 +348,11 @@ const eslintConfig = [
     },
     settings: {
       react: { version: 'detect' },
-      'import/resolver': {
-        typescript: { alwaysTryTypes: true, project: './tsconfig.json' },
-        node: { extensions: ['.js', '.jsx', '.ts', '.tsx', '.mts', '.cts'] },
-      },
-      'import/extensions': ['.js', '.jsx', '.ts', '.tsx', '.mts', '.cts'],
-      'import/parsers': { '@typescript-eslint/parser': ['.ts', '.tsx', '.mts', '.cts'] },
+      // import-x only follows imports into files whose extension it knows (default: .js/.mjs/.cjs); without this,
+      // import-x/no-cycle never enters a .ts/.tsx file and silently reports nothing.
+      'import-x/extensions': ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'],
+      'import-x/external-module-folders': ['node_modules', 'node_modules/@types'],
+      'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true, project: './tsconfig.json' })],
       tailwindcss: {
         // eslint-plugin-tailwindcss v4 stable: cssConfigPath thay `config`; `cn`/`clsx`/`cva` đã nằm trong defaults của `functions`
         cssConfigPath: tailwindEntryCss,
@@ -320,52 +365,33 @@ const eslintConfig = [
   {
     files: ['src/integrations/backend/mocks/**/*.ts'],
     rules: {
-      'import/no-cycle': 'off',
       'import-x/no-cycle': 'off',
       'import-x/no-relative-parent-imports': 'off',
-      'import-x/order': 'off',
       '@typescript-eslint/strict-boolean-expressions': 'off',
     },
   },
 
   {
     files: ['**/*.{test,spec}.{ts,tsx,js,jsx}', 'src/testing/**'],
-    plugins: { vitest: vitestPlugin },
+    plugins: { vitest },
     languageOptions: {
       ...disableTypeChecked.languageOptions,
-      parser: typescriptParser,
+      parser: tseslint.parser,
       parserOptions: {
         ...disableTypeChecked.languageOptions.parserOptions,
         ecmaVersion: 'latest',
         sourceType: 'module',
         ecmaFeatures: { jsx: true },
       },
-      globals: {
-        ...vitestPlugin.environments.env.globals,
-        require: 'readonly',
-        window: 'readonly',
-        document: 'readonly',
-        Element: 'readonly',
-        HTMLElement: 'readonly',
-        HTMLFormElement: 'readonly',
-        HTMLInputElement: 'readonly',
-        HTMLButtonElement: 'readonly',
-        HTMLDivElement: 'readonly',
-        FormData: 'readonly',
-        Headers: 'readonly',
-        Request: 'readonly',
-        Response: 'readonly',
-        URL: 'readonly',
-        URLSearchParams: 'readonly',
-        AbortController: 'readonly',
-        File: 'readonly',
-        Blob: 'readonly',
-      },
+      globals: vitest.environments.env.globals,
     },
     rules: {
-      ...vitestPlugin.configs.recommended.rules,
+      ...vitest.configs.recommended.rules,
       ...disableTypeChecked.rules,
 
+      // Not in the recommended set of eslint-plugin-vitest 0.5.x; @vitest/eslint-plugin added it and 4 existing tests trip it.
+      // Kept off so the effective rules stay unchanged and no test source is touched (spec 27).
+      'vitest/no-conditional-expect': 'off',
       'no-undef': 'off',
       'no-console': 'off',
       '@next/next/no-img-element': 'off',
@@ -379,7 +405,7 @@ const eslintConfig = [
       'no-restricted-imports': 'off',
       'simple-import-sort/imports': 'off',
       'import/no-anonymous-default-export': 'off',
-      'import/no-restricted-paths': 'off',
+      'import-x/no-restricted-paths': 'off',
       'react/no-unstable-nested-components': 'off',
       'react/no-array-index-key': 'off',
       'react/destructuring-assignment': 'off',
@@ -408,18 +434,9 @@ const eslintConfig = [
     ],
     languageOptions: {
       ...disableTypeChecked.languageOptions,
-      parser: typescriptParser,
+      parser: tseslint.parser,
       parserOptions: {
         ...disableTypeChecked.languageOptions.parserOptions,
-      },
-      globals: {
-        process: 'readonly',
-        __dirname: 'readonly',
-        __filename: 'readonly',
-        module: 'readonly',
-        require: 'readonly',
-        exports: 'readonly',
-        console: 'readonly',
       },
     },
     rules: {
@@ -434,12 +451,11 @@ const eslintConfig = [
       'unused-imports/no-unused-vars': 'off',
       'no-restricted-imports': 'off',
       'import/no-anonymous-default-export': 'off',
-      'import/no-commonjs': 'off',
-      'import/no-cycle': 'off',
+      'import-x/no-cycle': 'off',
     },
   },
 
   prettier,
-];
+);
 
 export default eslintConfig;

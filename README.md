@@ -4,7 +4,7 @@ Storefront thời trang bằng Next.js App Router, hỗ trợ tiếng Việt và
 
 ## Chạy local
 
-Dùng Node.js 24 và pnpm được pin trong `package.json`. Khởi động `be-demo` có dữ liệu catalog trước khi duyệt sản phẩm.
+Dùng Node.js 24 (pin trong `.nvmrc`, ràng buộc `engines` trong `package.json`) và pnpm được pin bởi `packageManager` trong `package.json`. Khởi động `be-demo` có dữ liệu catalog trước khi duyệt sản phẩm.
 
 ```bash
 corepack pnpm install --frozen-lockfile
@@ -12,7 +12,7 @@ cp .env.example .env.local
 corepack pnpm dev
 ```
 
-Mở `http://127.0.0.1:3000`. `.env.example` mô tả URL local và mock flag; `API_ORIGIN` là origin backend phía server. Không có backend thì catalog không tự chuyển sang fixture. Không commit secret hoặc `.env.local`.
+Mở `http://127.0.0.1:3000`. `.env.example` mô tả URL local và mock flag; `API_ORIGIN` là origin backend phía server; `next.config.ts` kiểm tra biến môi trường khi khởi động (schema ở `src/shared/lib/env.ts`). Không có backend thì catalog không tự chuyển sang fixture. Không commit secret hoặc `.env.local`.
 
 ## Đọc tiếp
 
@@ -37,4 +37,4 @@ pnpm test
 pnpm build
 ```
 
-Chạy focused checks trước. `pnpm test:e2e` dùng Playwright với HTTP catalog fixture riêng, không cần Backend. Production check dùng Chromium và Serwist thật: build với `API_ORIGIN=http://127.0.0.1:4011`, `NEXT_PUBLIC_APP_URL=http://127.0.0.1:3101`, `NEXT_PUBLIC_API_URL=http://127.0.0.1:3101/api`, `NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3101`, `NEXT_PUBLIC_API_MOCKING=false`, sau đó chạy `pnpm test:e2e:production`; Playwright tự chạy fixture và `next start` riêng. CI cũng chạy coverage threshold qua `pnpm test:coverage`. `pnpm gen:api` sinh type từ contract pin và cần nguồn OpenAPI. `pnpm docs:check` chạy offline để kiểm formatting, local links/anchors, consumer tài liệu đã xóa và graph task; xem phạm vi trong [runner](docs/agents/runner.md).
+Chạy focused checks trước. `pnpm test:e2e` dùng Playwright với HTTP catalog fixture riêng, không cần Backend. Production check dùng Chromium và Serwist thật: build với `API_ORIGIN=http://127.0.0.1:4011`, `NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3101`, `NEXT_PUBLIC_API_MOCKING=false`, sau đó chạy `pnpm test:e2e:production`; Playwright tự chạy fixture và `next start` riêng. CI cũng chạy coverage threshold qua `pnpm test:coverage`. `pnpm gen:api` sinh type từ contract pin và cần nguồn OpenAPI. `pnpm docs:check` chạy offline để kiểm formatting, local links/anchors, consumer tài liệu đã xóa và graph task; xem phạm vi trong [runner](docs/agents/runner.md).
