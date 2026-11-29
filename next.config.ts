@@ -6,6 +6,10 @@ import withSerwistInit from '@serwist/next';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+// The `@/` alias is not resolved while Next.js loads this file, so the import must be relative.
+// eslint-disable-next-line no-relative-import-paths/no-relative-import-paths
+import { parseEnv } from './src/shared/lib/env';
+
 // `/~offline` is precached as a rendered document, so its revision must change whenever anything it
 // renders changes (page, layout, styles), not only its own source file. Revision per commit, or per
 // build when git is unavailable, as Serwist's precaching guide recommends.
@@ -31,8 +35,10 @@ const withSerwist = withSerwistInit({
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 // The browser calls the API same-origin through this proxy, so be-demo needs no CORS entry for the
-// storefront and its cookies stay first-party. Server-only setting; see .env.example.
-const API_ORIGIN = process.env.API_ORIGIN ?? 'http://localhost:8080';
+// storefront and its cookies stay first-party. Server-only setting; see .env.example. Validating here
+// makes `next dev`, `next build` and `next start` stop on a missing or malformed variable; only the
+// validated `API_ORIGIN` is used below, so no server-only value reaches the client bundle.
+const { API_ORIGIN } = parseEnv();
 
 const nextConfig: NextConfig = {
   turbopack: {},
