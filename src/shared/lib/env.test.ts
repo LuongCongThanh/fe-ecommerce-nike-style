@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+
+import { EnvValidationError, parseEnv } from '@/shared/lib/env';
+
+const validDev = { NODE_ENV: 'development', NEXT_PUBLIC_SITE_URL: 'http://127.0.0.1:3000' };
+
+describe('parseEnv', () => {
+  it('accepts the minimal development environment and defaults API_ORIGIN', () => {
+    const env = parseEnv(validDev);
+    expect(env.API_ORIGIN).toBe('http://localhost:8080');
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe('http://127.0.0.1:3000');
+  });
+
+  it('defaults API_ORIGIN in test as well', () => {
+    expect(parseEnv({ ...validDev, NODE_ENV: 'test' }).API_ORIGIN).toBe('http://localhost:8080');
+  });
+
+  it('requires API_ORIGIN in production and names it', () => {
+    expect(() => parseEnv({ ...validDev, NODE_ENV: 'production' })).toThrow(/API_ORIGIN/);
+  });
+
+  it('accepts a production environment with API_ORIGIN', () => {
+    const env = parseEnv({ ...validDev, NODE_ENV: 'production', API_ORIGIN: 'http://127.0.0.1:8080' });
+    expect(env.API_ORIGIN).toBe('http://127.0.0.1:8080');
+  });
+
+  it('requires NEXT_PUBLIC_SITE_URL and names it', () => {
+    expect(() => parseEnv({ NODE_ENV: 'development' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
+  });
+
+  it('rejects a malformed URL and names the variable', () => {
+    expect(() => parseEnv({ ...validDev, API_ORIGIN: 'not a url' })).toThrow(/API_ORIGIN/);
+  });
+
+  it('rejects an API_MOCKING value other than true or false', () => {
+    expect(() => parseEnv({ ...validDev, NEXT_PUBLIC_API_MOCKING: 'yes' })).toThrow(/NEXT_PUBLIC_API_MOCKING/);
+  });
+
+  it('accepts the optional variables', () => {
+    const env = parseEnv({
+      ...validDev,
+      NEXT_PUBLIC_API_MOCKING: 'true',
+      NEXT_PUBLIC_APP_NAME: 'Shop',
+      NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: 'demo',
+    });
+    expect(env.NEXT_PUBLIC_API_MOCKING).toBe('true');
+  });
+
+  it('throws an EnvValidationError listing every problem', () => {
+    try {
+      parseEnv({ NODE_ENV: 'production', NEXT_PUBLIC_API_MOCKING: 'x' });
+      expect.unreachable();
+    } catch (error) {
+      expect(error).toBeInstanceOf(EnvValidationError);
+      const message = (error as Error).message;
+      expect(message).toMatch(/NEXT_PUBLIC_SITE_URL/);
+      expect(message).toMatch(/API_ORIGIN/);
+      expect(message).toMatch(/NEXT_PUBLIC_API_MOCKING/);
+    }
+  });
+});

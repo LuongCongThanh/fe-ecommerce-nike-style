@@ -163,14 +163,14 @@ nhưng không nên quảng bá là cây FSD nguyên bản. Không đổi riêng 
 Phương pháp: `git ls-files src e2e`, chỉ giữ `.ts/.tsx`; bỏ extension rồi suffix `.test/.spec` để phân nhóm basename.
 Không đếm file untracked, docs, config root hoặc script. Bao gồm generated contract và test; không coi nhóm casing là danh sách lỗi.
 
-| Nhóm basename        | Số đường dẫn | Ví dụ                                                   |
-| -------------------- | -----------: | ------------------------------------------------------- |
-| PascalCase           |          103 | `ProductCard.tsx`, `AppProviders.test.tsx`              |
-| camelCase có chữ hoa |           70 | `catalogUrlState.ts`, `useProducts.ts`                  |
-| lowercase một từ     |          106 | `page.tsx`, `catalog.ts`, `auth.spec.ts`                |
-| kebab-case           |           35 | `payment-config.ts`, `home-content.ts`, `not-found.tsx` |
-| Dotted/khác          |            4 | `auth.store.ts`, `instrumentation.node.ts`              |
-| Tổng                 |          318 | 58 `.test` và 9 `.spec`                                 |
+| Nhóm basename        | Số đường dẫn | Ví dụ                                                |
+| -------------------- | -----------: | ---------------------------------------------------- |
+| PascalCase           |          103 | `ProductCard.tsx`, `AppProviders.test.tsx`           |
+| camelCase có chữ hoa |           70 | `catalogUrlState.ts`, `useProducts.ts`               |
+| lowercase một từ     |          106 | `page.tsx`, `catalog.ts`, `auth.spec.ts`             |
+| kebab-case           |           35 | `error-codes.ts`, `home-content.ts`, `not-found.tsx` |
+| Dotted/khác          |            4 | `auth.store.ts`, `instrumentation.node.ts`           |
+| Tổng                 |          318 | 58 `.test` và 9 `.spec`                              |
 
 Có 103 đường dẫn `.tsx` thuộc nhóm PascalCase trên; số này gồm test, không phải 103 production components.
 Không có `index.ts(x)` tracked trong phạm vi khảo sát.
@@ -179,7 +179,7 @@ Folder thường đều lowercase/kebab; các ngoại lệ route đã liệt kê
 Các điểm cụ thể:
 
 - [auth.store.test.ts](../../src/modules/auth/stores/auth.store.test.ts) kiểm [auth.store.ts](../../src/modules/auth/stores/auth.store.ts): stem test đã đồng dạng sau task 40.
-- [payment-config.ts](../../src/modules/checkout/constants/payment-config.ts), [home-content.ts](../../src/modules/home/home-content.ts) là legacy kebab utility; file mới tương đương theo owner nên là `paymentConfig.ts`, `homeContent.ts`.
+- [home-content.ts](../../src/modules/home/home-content.ts) là legacy kebab utility; file mới tương đương theo owner nên là `homeContent.ts`.
 - [checkout-flow.test.tsx](../../src/modules/checkout/components/checkout-flow.test.tsx) đặt theo flow: được testing rule cho phép; không tự kết luận sai chỉ vì thiếu component cùng tên.
 - [catalogUrlState.ts](../../src/modules/catalog/catalogUrlState.ts) và [useProducts.ts](../../src/modules/catalog/queries/useProducts.ts) đã đúng hướng camelCase/hook hiện hành.
 

@@ -41,6 +41,7 @@ Không có (`allow-test-changes: false`).
    ```
 
    Push bị chặn. Bỏ commit lỗi rồi push lại thì thành công (`[new branch] HEAD -> scratch/25-ok`, 1:48, không có `next build`).
+
 3. `git grep "pnpm build" CONTRIBUTING.md .claude/rules/process/git-workflow.md`: chỉ còn dòng 49 của CONTRIBUTING (checklist PR, không phải hook) và dòng 87 của git-workflow (nhắc build chỉ ở CI). Không còn mô tả build trong hook.
 4. `pnpm docs:check` và `pnpm format:check` xanh (xem trên).
 

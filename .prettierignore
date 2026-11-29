@@ -11,3 +11,10 @@ pnpm-lock.yaml
 package-lock.json
 yarn.lock
 .markdownlint.json
+
+# Externally sourced skills and their mirrors: keep identical to upstream
+.agents/
+.claude/skills/
+.github/skills/
+.codex/
+skills-lock.json

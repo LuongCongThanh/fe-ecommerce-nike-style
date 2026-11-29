@@ -10,7 +10,7 @@ interface BuildMetadataOptions {
 
 export function buildMetadata({ title, description, image, url, noIndex }: BuildMetadataOptions): Metadata {
   const siteName = process.env.NEXT_PUBLIC_APP_NAME ?? 'Shop';
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? '';
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? '';
   const fullTitle = `${title} | ${siteName}`;
   const canonicalUrl = url != null ? `${siteUrl}${url}` : undefined;
 

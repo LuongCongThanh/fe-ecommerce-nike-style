@@ -10,7 +10,7 @@ Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữ
 | Node catalog client | `API_BASE_URL` từ `NEXT_PUBLIC_SITE_URL`, mặc định `http://localhost:3000` |
 | Public SSR reader   | Gọi thẳng `API_ORIGIN` + `/api/v1`                                         |
 
-`API_ORIGIN` mặc định `http://localhost:8080`. Khai báo local theo `.env.example`, giữ origin nhất quán. `NEXT_PUBLIC_APP_URL`/`NEXT_PUBLIC_API_URL` còn được app/client sử dụng; không bỏ chỉ vì catalog có đường riêng. Same-origin proxy không chứng minh cookie auth thật đã hoạt động; không đặt secret trong biến `NEXT_PUBLIC_*`.
+`API_ORIGIN` mặc định `http://localhost:8080`. Khai báo local theo `.env.example`, giữ origin nhất quán. `NEXT_PUBLIC_SITE_URL` là origin Storefront duy nhất. Schema `src/shared/lib/env.ts` được `next.config.ts` gọi khi khởi động: thiếu `NEXT_PUBLIC_SITE_URL`, hoặc thiếu `API_ORIGIN` khi `NODE_ENV=production`, thì `next dev/build/start` dừng và nêu tên biến. Same-origin proxy không chứng minh cookie auth thật đã hoạt động; không đặt secret trong biến `NEXT_PUBLIC_*`.
 
 ## Contract pin và mapper
 

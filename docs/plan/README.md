@@ -28,7 +28,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | --- | ---------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------- |
 | 04  | [Nhãn trạng thái đơn hàng theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md)                              | `ready-for-agent` | —                                               |
 | 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)                                       | `todo`            | —                                               |
-| 22  | [Hợp đồng biến môi trường khớp với code và kiểm tra khi khởi động](tasks/todo/22-env-contract/spec.md)           | `ready-for-agent` | —                                               |
+| 22  | [Hợp đồng biến môi trường khớp với code và kiểm tra khi khởi động](tasks/todo/22-env-contract/spec.md)           | `in-progress`     | —                                               |
 | 23  | [Gỡ Sentry chưa được cấu hình](tasks/todo/23-remove-sentry/spec.md)                                              | `todo`            | —                                               |
 | 24  | [Xoá `tailwind.config.ts` không được Tailwind v4 đọc](tasks/todo/24-remove-tailwind-config/spec.md)              | `todo`            | —                                               |
 | 25  | [Git hook nhẹ, để build cho CI](tasks/todo/25-git-hook-scope/spec.md)                                            | `ready-for-agent` | —                                               |
@@ -37,7 +37,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 28  | [Security header cơ bản và thu hẹp host ảnh trong `next.config.ts`](tasks/todo/28-next-config-hardening/spec.md) | `ready-for-agent` | [22](tasks/todo/22-env-contract/spec.md)        |
 | 29  | [Cấu hình pnpm ở một chỗ và pin phiên bản dependency](tasks/todo/29-pnpm-settings-and-pinning/spec.md)           | `ready-for-agent` | —                                               |
 | 30  | [Một phạm vi Prettier cho script, hook và CI](tasks/todo/30-format-scope/spec.md)                                | `ready-for-agent` | —                                               |
-| 31  | [Ghi commit nguồn cho các skill bên ngoài trong `skills-lock.json`](tasks/todo/31-skills-lock-integrity/spec.md) | `todo`            | —                                               |
+| 31  | [Ghi commit nguồn cho các skill bên ngoài trong `skills-lock.json`](tasks/todo/31-skills-lock-integrity/spec.md) | `in-progress`     | —                                               |
 | 33  | [Gỡ nhánh chặn `/admin` khỏi proxy](tasks/todo/33-remove-admin-route-guard/spec.md)                              | `todo`            | [32](tasks/done/32-middleware-to-proxy/spec.md) |
 
 ## done — Đã hoàn tất
