@@ -1,8 +1,8 @@
 ---
-status: review
+status: done
 blocked-by:
   - 22-env-contract
-pr:
+pr: 156
 kind: logic
 approved:
   files: []
