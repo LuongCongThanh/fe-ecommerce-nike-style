@@ -18,7 +18,10 @@ const envSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.url(),
   // Backend origin the `/api/v1/*` rewrite proxies to. Server-only. Optional in the schema: whether it
   // is required depends on NODE_ENV, which `parseEnv` enforces.
-  API_ORIGIN: z.url().optional(),
+  API_ORIGIN: z
+    .url()
+    .refine((value) => !value.endsWith('/'), 'must not end with a slash (the rewrite appends /api/v1)')
+    .optional(),
 
   // Optional hostname (no scheme, no wildcard) of the Backend's image storage, e.g. an S3 bucket. Added to
   // `images.remotePatterns` over https; unset means no storage host is allowed.
@@ -42,7 +45,9 @@ export class EnvValidationError extends Error {
   }
 }
 
-export function parseEnv(source: Record<string, string | undefined> = process.env): Env {
+export function parseEnv(input: Record<string, string | undefined> = process.env): Env {
+  // An empty value (`API_ORIGIN=` in a shell or compose file) counts as unset.
+  const source = Object.fromEntries(Object.entries(input).filter(([, value]) => value !== ''));
   const result = envSchema.safeParse(source);
   const issues = result.success
     ? []
@@ -51,7 +56,7 @@ export function parseEnv(source: Record<string, string | undefined> = process.en
         return name.length > 0 ? name + ': ' + issue.message : issue.message;
       });
   const nodeEnv = result.success ? result.data.NODE_ENV : source.NODE_ENV;
-  if (nodeEnv === 'production' && (source.API_ORIGIN === undefined || source.API_ORIGIN === '')) {
+  if (nodeEnv === 'production' && source.API_ORIGIN === undefined) {
     issues.push('API_ORIGIN: is required when NODE_ENV=production (the Backend origin the /api/v1 proxy targets)');
   }
   if (!result.success || issues.length > 0) throw new EnvValidationError(issues);

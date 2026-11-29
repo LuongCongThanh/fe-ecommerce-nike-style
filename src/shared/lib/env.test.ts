@@ -65,4 +65,24 @@ describe('parseEnv', () => {
     expect(() => parseEnv({ ...validDev, IMAGE_STORAGE_HOST: 'https://bucket.example.com' })).toThrow(/IMAGE_STORAGE_HOST/);
     expect(() => parseEnv({ ...validDev, IMAGE_STORAGE_HOST: '**.amazonaws.com' })).toThrow(/IMAGE_STORAGE_HOST/);
   });
+
+  it('treats empty values as unset', () => {
+    expect(parseEnv({ ...validDev, API_ORIGIN: '', IMAGE_STORAGE_HOST: '' }).API_ORIGIN).toBe('http://localhost:8080');
+    expect(() => parseEnv({ NODE_ENV: 'development', NEXT_PUBLIC_SITE_URL: '' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
+  });
+
+  it('reports an empty API_ORIGIN in production once, as required', () => {
+    try {
+      parseEnv({ ...validDev, NODE_ENV: 'production', API_ORIGIN: '' });
+      expect.unreachable();
+    } catch (error) {
+      const lines = (error as Error).message.split('\n').filter((line) => line.includes('API_ORIGIN'));
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toMatch(/required/);
+    }
+  });
+
+  it('rejects an API_ORIGIN with a trailing slash', () => {
+    expect(() => parseEnv({ ...validDev, API_ORIGIN: 'http://127.0.0.1:8080/' })).toThrow(/API_ORIGIN.*must not end with a slash/);
+  });
 });
