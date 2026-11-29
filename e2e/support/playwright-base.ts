@@ -48,8 +48,6 @@ export function appServerEnv(appOrigin: string, catalogOrigin: string, apiMockin
   return {
     API_ORIGIN: catalogOrigin,
     NEXT_PUBLIC_API_MOCKING: String(apiMocking),
-    NEXT_PUBLIC_API_URL: `${appOrigin}/api`,
-    NEXT_PUBLIC_APP_URL: appOrigin,
     NEXT_PUBLIC_SITE_URL: appOrigin,
   };
 }

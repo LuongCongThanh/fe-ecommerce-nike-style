@@ -16,7 +16,7 @@ export function RouteErrorState({ error, reset }: RouteErrorStateProps): React.J
   const t = useTranslations('common');
 
   useEffect(() => {
-    // Log the error to Sentry
+    // Log the error
     captureError(error, { digest: error.digest });
   }, [error]);
 

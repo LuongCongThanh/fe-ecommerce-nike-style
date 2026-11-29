@@ -6,6 +6,12 @@ import withSerwistInit from '@serwist/next';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+// The `@/` alias is not resolved while Next.js loads this file, so the import must be relative.
+// eslint-disable-next-line no-relative-import-paths/no-relative-import-paths
+import { parseEnv } from './src/shared/lib/env';
+// eslint-disable-next-line no-relative-import-paths/no-relative-import-paths
+import { imageRemotePatterns, securityHeaders } from './src/shared/lib/next-policy';
+
 // `/~offline` is precached as a rendered document, so its revision must change whenever anything it
 // renders changes (page, layout, styles), not only its own source file. Revision per commit, or per
 // build when git is unavailable, as Serwist's precaching guide recommends.
@@ -31,8 +37,11 @@ const withSerwist = withSerwistInit({
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 // The browser calls the API same-origin through this proxy, so be-demo needs no CORS entry for the
-// storefront and its cookies stay first-party. Server-only setting; see .env.example.
-const API_ORIGIN = process.env.API_ORIGIN ?? 'http://localhost:8080';
+// storefront and its cookies stay first-party. Server-only setting; see .env.example. Validating here
+// makes `next dev`, `next build` and `next start` stop on a missing or malformed variable; only the
+// validated `API_ORIGIN` is used below, so no server-only value reaches the client bundle.
+const { API_ORIGIN, IMAGE_STORAGE_HOST, NODE_ENV } = parseEnv();
+const isProduction = NODE_ENV === 'production';
 
 const nextConfig: NextConfig = {
   turbopack: {},
@@ -41,20 +50,14 @@ const nextConfig: NextConfig = {
   // blocks dev-only asset/HMR requests from that origin and no client component ever hydrates.
   allowedDevOrigins: ['127.0.0.1'],
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: '**.amazonaws.com' },
-      { protocol: 'http', hostname: 'localhost' },
-      { protocol: 'https', hostname: 'i.pravatar.cc' },
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: 'placehold.co' },
-      { protocol: 'https', hostname: 'res.cloudinary.com' },
-    ],
+    remotePatterns: imageRemotePatterns({ isProduction, storageHost: IMAGE_STORAGE_HOST }),
   },
   async rewrites() {
     return [{ source: '/api/v1/:path*', destination: `${API_ORIGIN}/api/v1/:path*` }];
   },
   async headers() {
     return [
+      { source: '/:path*', headers: securityHeaders(isProduction) },
       {
         source: '/sw.js',
         headers: [

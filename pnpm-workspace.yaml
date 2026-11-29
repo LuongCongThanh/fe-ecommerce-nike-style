@@ -1,9 +1,9 @@
-# Standalone Next.js app at the repo root (slice 0 of the three-repo restructure).
-# pnpm project settings for the single root package.
+# pnpm project settings for the single root package (pnpm 11 reads them here, not from .npmrc).
+
+saveExact: true
 
 allowBuilds:
   '@parcel/watcher': false
-  '@sentry/cli': false
   '@swc/core': false
   esbuild: false
   msw: false

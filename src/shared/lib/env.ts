@@ -1,26 +1,64 @@
 import { z } from 'zod';
 
+/**
+ * The one declaration of the environment variables the Storefront reads. `next.config.ts` calls
+ * `parseEnv` when Next.js loads it (`next dev`, `next build`, `next start`), so a missing or malformed
+ * variable stops the app with the variable's name instead of failing later at runtime.
+ *
+ * App code must not import this module: it validates the *full* `process.env`, which holds only the
+ * `NEXT_PUBLIC_*` values in a client bundle. Components read their own inlined `process.env.NEXT_PUBLIC_*`.
+ * Add a new variable here, to `.env.example` and to the CI env blocks together.
+ */
+const DEFAULT_API_ORIGIN = 'http://localhost:8080';
+
 const envSchema = z.object({
-  NEXT_PUBLIC_APP_URL: z.url(),
-  NEXT_PUBLIC_API_URL: z.url(),
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 
-  VNPAY_TMN_CODE: z.string().optional(),
-  VNPAY_HASH_SECRET: z.string().optional(),
-  VNPAY_URL: z.url().optional(),
+  // Storefront origin (metadataBase, canonical URLs, Node-side catalog client base).
+  NEXT_PUBLIC_SITE_URL: z.url(),
+  // Backend origin the `/api/v1/*` rewrite proxies to. Server-only. Optional in the schema: whether it
+  // is required depends on NODE_ENV, which `parseEnv` enforces.
+  API_ORIGIN: z
+    .url()
+    .refine((value) => !value.endsWith('/'), 'must not end with a slash (the rewrite appends /api/v1)')
+    .optional(),
 
-  MOMO_PARTNER_CODE: z.string().optional(),
-  MOMO_ACCESS_KEY: z.string().optional(),
-  MOMO_SECRET_KEY: z.string().optional(),
+  // Optional hostname (no scheme, no wildcard) of the Backend's image storage, e.g. an S3 bucket. Added to
+  // `images.remotePatterns` over https; unset means no storage host is allowed.
+  IMAGE_STORAGE_HOST: z
+    .string()
+    .regex(/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i, 'must be a bare hostname such as bucket.s3.amazonaws.com')
+    .optional(),
 
-  ZALOPAY_APP_ID: z.string().optional(),
-  ZALOPAY_KEY1: z.string().optional(),
-  ZALOPAY_KEY2: z.string().optional(),
-
-  NEXT_PUBLIC_CLOUDINARY_API_KEY: z.string().optional(),
-  CLOUDINARY_API_SECRET: z.string().optional(),
-
-  NEXT_PUBLIC_SENTRY_DSN: z.string().optional(),
+  NEXT_PUBLIC_API_MOCKING: z.enum(['true', 'false']).optional(),
+  NEXT_PUBLIC_APP_NAME: z.string().min(1).optional(),
+  NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),
 });
 
-export const env = envSchema.parse(process.env);
+export type Env = Omit<z.output<typeof envSchema>, 'API_ORIGIN'> & { API_ORIGIN: string };
+
+export class EnvValidationError extends Error {
+  constructor(issues: readonly string[]) {
+    const lines = issues.map((issue) => '  - ' + issue).join('\n');
+    super(`Invalid environment variables:\n${lines}`);
+    this.name = 'EnvValidationError';
+  }
+}
+
+export function parseEnv(input: Record<string, string | undefined> = process.env): Env {
+  // An empty value (`API_ORIGIN=` in a shell or compose file) counts as unset.
+  const source = Object.fromEntries(Object.entries(input).filter(([, value]) => value !== ''));
+  const result = envSchema.safeParse(source);
+  const issues = result.success
+    ? []
+    : result.error.issues.map((issue) => {
+        const name = issue.path.join('.');
+        return name.length > 0 ? name + ': ' + issue.message : issue.message;
+      });
+  const nodeEnv = result.success ? result.data.NODE_ENV : source.NODE_ENV;
+  if (nodeEnv === 'production' && source.API_ORIGIN === undefined) {
+    issues.push('API_ORIGIN: is required when NODE_ENV=production (the Backend origin the /api/v1 proxy targets)');
+  }
+  if (!result.success || issues.length > 0) throw new EnvValidationError(issues);
+  return { ...result.data, API_ORIGIN: result.data.API_ORIGIN ?? DEFAULT_API_ORIGIN };
+}
