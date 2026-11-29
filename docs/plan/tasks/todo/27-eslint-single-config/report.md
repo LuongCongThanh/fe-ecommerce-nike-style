@@ -67,6 +67,7 @@ Thời gian xem `metric.md` (104 s -> 20,6 s; không còn `import/no-cycle`).
 Các dòng `"x": "readonly"` -> `"x": false` là globals (mục 6).
 
 ### PasswordInput.tsx
+
 ```diff
 603d602
 <    "React": "readonly",
@@ -239,6 +240,7 @@ Các dòng `"x": "readonly"` -> `"x": false` là globals (mục 6).
 ```
 
 ### PasswordInput.test.tsx
+
 ```diff
 9c9
 <    "AbortController": "readonly",
@@ -552,6 +554,7 @@ Các dòng `"x": "readonly"` -> `"x": false` là globals (mục 6).
 ```
 
 ### auth-fixtures.ts
+
 ```diff
 603d602
 <    "React": "readonly",
@@ -722,6 +725,7 @@ Các dòng `"x": "readonly"` -> `"x": false` là globals (mục 6).
 ```
 
 ### next.config.ts
+
 ```diff
 603d602
 <    "React": "readonly",

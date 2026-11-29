@@ -2,16 +2,17 @@
 
 ## Thời gian lint (`TIMING=20 pnpm exec eslint .`, máy cục bộ, cache ấm)
 
-| | Trước | Sau |
-| --- | ---: | ---: |
-| Tổng (wall) | 1:44.23 | 20.56 s |
-| CPU user | 126.45 s | 31.52 s |
-| `import/no-cycle` | 76 398 ms (82,8%) | không còn |
-| `import-x/no-cycle` | 405 ms (0,4%) | 990 ms (8,9%) |
+|                     |             Trước |           Sau |
+| ------------------- | ----------------: | ------------: |
+| Tổng (wall)         |           1:44.23 |       20.56 s |
+| CPU user            |          126.45 s |       31.52 s |
+| `import/no-cycle`   | 76 398 ms (82,8%) |     không còn |
+| `import-x/no-cycle` |     405 ms (0,4%) | 990 ms (8,9%) |
 
 Sau khi sửa, `import-x/no-cycle` đi vào cả file TS (trước đó không đi vào vì thiếu `import-x/extensions`), nên nó chậm hơn con số 405 ms cũ nhưng vẫn rẻ hơn `import/no-cycle` gần 80 lần.
 
 ## Đầu ra thô: trước
+
 ```
 Rule                                    | Time (ms) | Relative
 :---------------------------------------|----------:|--------:
@@ -39,6 +40,7 @@ TIMING=20 pnpm exec eslint .  126.45s user 10.05s system 130% cpu 1:44.23 total
 ```
 
 ## Đầu ra thô: sau
+
 ```
 Rule                                       | Time (ms) | Relative
 :------------------------------------------|----------:|--------:
