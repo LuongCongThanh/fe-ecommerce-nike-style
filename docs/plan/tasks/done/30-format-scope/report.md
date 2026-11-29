@@ -1,7 +1,7 @@
 # Report 30
 
-- **PR:**
-- **Ngày merge:**
+- **PR:** #156
+- **Ngày merge:** 30/11/2026 (squash, CI xanh)
 
 ## Đã làm
 

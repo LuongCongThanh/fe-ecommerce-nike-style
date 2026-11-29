@@ -14,8 +14,8 @@ docs/plan/
 
 | Thư mục                   | Số ticket | Ý nghĩa                                                                 |
 | ------------------------- | --------- | ----------------------------------------------------------------------- |
-| [todo/](tasks/todo)       | 13        | Chưa hoàn tất, gồm 7 ticket `ready-for-agent` và 6 ticket `todo`.       |
-| [done/](tasks/done)       | 35        | 20 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
+| [todo/](tasks/todo)       | 3         | Chưa hoàn tất, gồm 1 ticket `ready-for-agent` và 2 ticket `todo`.       |
+| [done/](tasks/done)       | 45        | 30 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
 | [wontfix/](tasks/wontfix) | 0         | Chưa có ticket được quyết định bỏ.                                      |
 
 [Kế hoạch cấu trúc Storefront](tasks/done/16-storefront-refactor-map/design.md) mô tả hướng kiến trúc và lộ trình đã duyệt; các đợt migration và SSR tương ứng đã hoàn tất tại ticket 34–48. Quyết định nền nằm ở [ADR 0001](../adr/0001-domain-modules-and-readable-names.md).
@@ -24,21 +24,11 @@ docs/plan/
 
 Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực hiện. Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfinder và có tất cả `blocked-by` đã `done`. Chỉ người dùng chuyển ticket từ `todo` sang `ready-for-agent`.
 
-| #   | Ticket                                                                                                           | Trạng thái        | Phụ thuộc                                       |
-| --- | ---------------------------------------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------- |
-| 04  | [Nhãn trạng thái đơn hàng theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md)                              | `ready-for-agent` | —                                               |
-| 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)                                       | `todo`            | —                                               |
-| 22  | [Hợp đồng biến môi trường khớp với code và kiểm tra khi khởi động](tasks/todo/22-env-contract/spec.md)           | `review`          | —                                               |
-| 23  | [Gỡ Sentry chưa được cấu hình](tasks/todo/23-remove-sentry/spec.md)                                              | `review`          | —                                               |
-| 24  | [Xoá `tailwind.config.ts` không được Tailwind v4 đọc](tasks/todo/24-remove-tailwind-config/spec.md)              | `review`          | —                                               |
-| 25  | [Git hook nhẹ, để build cho CI](tasks/todo/25-git-hook-scope/spec.md)                                            | `review`          | —                                               |
-| 26  | [Pin phiên bản Node bằng `.nvmrc`](tasks/todo/26-pin-node-version/spec.md)                                       | `review`          | —                                               |
-| 27  | [Gộp ESLint về một file và bỏ rule chạy trùng](tasks/todo/27-eslint-single-config/spec.md)                       | `review`          | —                                               |
-| 28  | [Security header cơ bản và thu hẹp host ảnh trong `next.config.ts`](tasks/todo/28-next-config-hardening/spec.md) | `review`          | [22](tasks/todo/22-env-contract/spec.md)        |
-| 29  | [Cấu hình pnpm ở một chỗ và pin phiên bản dependency](tasks/todo/29-pnpm-settings-and-pinning/spec.md)           | `review`          | —                                               |
-| 30  | [Một phạm vi Prettier cho script, hook và CI](tasks/todo/30-format-scope/spec.md)                                | `review`          | —                                               |
-| 31  | [Ghi commit nguồn cho các skill bên ngoài trong `skills-lock.json`](tasks/todo/31-skills-lock-integrity/spec.md) | `review`          | —                                               |
-| 33  | [Gỡ nhánh chặn `/admin` khỏi proxy](tasks/todo/33-remove-admin-route-guard/spec.md)                              | `todo`            | [32](tasks/done/32-middleware-to-proxy/spec.md) |
+| #   | Ticket                                                                              | Trạng thái        | Phụ thuộc                                       |
+| --- | ----------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------- |
+| 04  | [Nhãn trạng thái đơn hàng theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md) | `ready-for-agent` | —                                               |
+| 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)          | `todo`            | —                                               |
+| 33  | [Gỡ nhánh chặn `/admin` khỏi proxy](tasks/todo/33-remove-admin-route-guard/spec.md) | `todo`            | [32](tasks/done/32-middleware-to-proxy/spec.md) |
 
 ## done — Đã hoàn tất
 
@@ -52,6 +42,16 @@ Các ticket dưới đây có trạng thái `done`. Với ticket triển khai, `
 | 02  | [Định dạng ngày đơn hàng theo locale](tasks/done/02-order-date-locale/spec.md)                                     |
 | 03  | [Phân trang rút gọn có dấu "..." và `aria-current`](tasks/done/03-pagination-window/spec.md)                       |
 | 05  | [Xóa hằng số chết trong `app-config.ts`](tasks/done/05-remove-dead-app-config/spec.md)                             |
+| 22  | [Hợp đồng biến môi trường khớp với code và kiểm tra khi khởi động](tasks/done/22-env-contract/spec.md)             |
+| 23  | [Gỡ Sentry chưa được cấu hình](tasks/done/23-remove-sentry/spec.md)                                                |
+| 24  | [Xoá `tailwind.config.ts` không được Tailwind v4 đọc](tasks/done/24-remove-tailwind-config/spec.md)                |
+| 25  | [Git hook nhẹ, để build cho CI](tasks/done/25-git-hook-scope/spec.md)                                              |
+| 26  | [Pin phiên bản Node bằng `.nvmrc`](tasks/done/26-pin-node-version/spec.md)                                         |
+| 27  | [Gộp ESLint về một file và bỏ rule chạy trùng](tasks/done/27-eslint-single-config/spec.md)                         |
+| 28  | [Security header cơ bản và thu hẹp host ảnh trong `next.config.ts`](tasks/done/28-next-config-hardening/spec.md)   |
+| 29  | [Cấu hình pnpm ở một chỗ và pin phiên bản dependency](tasks/done/29-pnpm-settings-and-pinning/spec.md)             |
+| 30  | [Một phạm vi Prettier cho script, hook và CI](tasks/done/30-format-scope/spec.md)                                  |
+| 31  | [Ghi commit nguồn cho các skill bên ngoài trong `skills-lock.json`](tasks/done/31-skills-lock-integrity/spec.md)   |
 | 32  | [Đổi `middleware.ts` sang quy ước `proxy.ts` của Next 16](tasks/done/32-middleware-to-proxy/spec.md)               |
 | 34  | [Nền kiểm chứng và baseline có thể tái lập](tasks/done/34-storefront-verification-foundation/spec.md)              |
 | 35  | [Rule và convention hỗ trợ migration có giới hạn](tasks/done/35-storefront-migration-rules/spec.md)                |
