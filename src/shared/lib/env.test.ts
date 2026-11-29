@@ -4,6 +4,16 @@ import { EnvValidationError, parseEnv } from '@/shared/lib/env';
 
 const validDev = { NODE_ENV: 'development', NEXT_PUBLIC_SITE_URL: 'http://127.0.0.1:3000' };
 
+function captureEnvError(source: Record<string, string | undefined>): EnvValidationError {
+  try {
+    parseEnv(source);
+  } catch (error) {
+    if (error instanceof EnvValidationError) return error;
+    throw error;
+  }
+  throw new Error('expected parseEnv to throw an EnvValidationError');
+}
+
 describe('parseEnv', () => {
   it('accepts the minimal development environment and defaults API_ORIGIN', () => {
     const env = parseEnv(validDev);
@@ -47,16 +57,11 @@ describe('parseEnv', () => {
   });
 
   it('throws an EnvValidationError listing every problem', () => {
-    try {
-      parseEnv({ NODE_ENV: 'production', NEXT_PUBLIC_API_MOCKING: 'x' });
-      expect.unreachable();
-    } catch (error) {
-      expect(error).toBeInstanceOf(EnvValidationError);
-      const message = (error as Error).message;
-      expect(message).toMatch(/NEXT_PUBLIC_SITE_URL/);
-      expect(message).toMatch(/API_ORIGIN/);
-      expect(message).toMatch(/NEXT_PUBLIC_API_MOCKING/);
-    }
+    const { message } = captureEnvError({ NODE_ENV: 'production', NEXT_PUBLIC_API_MOCKING: 'x' });
+
+    expect(message).toMatch(/NEXT_PUBLIC_SITE_URL/);
+    expect(message).toMatch(/API_ORIGIN/);
+    expect(message).toMatch(/NEXT_PUBLIC_API_MOCKING/);
   });
 
   it('accepts an optional IMAGE_STORAGE_HOST hostname and rejects a URL or wildcard', () => {
@@ -72,14 +77,11 @@ describe('parseEnv', () => {
   });
 
   it('reports an empty API_ORIGIN in production once, as required', () => {
-    try {
-      parseEnv({ ...validDev, NODE_ENV: 'production', API_ORIGIN: '' });
-      expect.unreachable();
-    } catch (error) {
-      const lines = (error as Error).message.split('\n').filter((line) => line.includes('API_ORIGIN'));
-      expect(lines).toHaveLength(1);
-      expect(lines[0]).toMatch(/required/);
-    }
+    const { message } = captureEnvError({ ...validDev, NODE_ENV: 'production', API_ORIGIN: '' });
+    const lines = message.split('\n').filter((line) => line.includes('API_ORIGIN'));
+
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/required/);
   });
 
   it('rejects an API_ORIGIN with a trailing slash', () => {

@@ -389,9 +389,6 @@ const eslintConfig = tseslint.config(
       ...vitest.configs.recommended.rules,
       ...disableTypeChecked.rules,
 
-      // Not in the recommended set of eslint-plugin-vitest 0.5.x; @vitest/eslint-plugin added it and 4 existing tests trip it.
-      // Kept off so the effective rules stay unchanged and no test source is touched (spec 27).
-      'vitest/no-conditional-expect': 'off',
       'no-undef': 'off',
       'no-console': 'off',
       '@next/next/no-img-element': 'off',
