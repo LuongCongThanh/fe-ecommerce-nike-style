@@ -59,10 +59,9 @@ describe('rotateRefreshToken', () => {
     const result = rotateRefreshToken(refresh);
 
     expect(result.status).toBe('ok');
-    if (result.status === 'ok') {
-      expect(result.refresh).not.toBe(refresh);
-      expect(findUserByAccessToken(`Bearer ${result.access}`)?.id).toBe(1);
-    }
+    if (result.status !== 'ok') throw new Error('expected the rotation to succeed');
+    expect(result.refresh).not.toBe(refresh);
+    expect(findUserByAccessToken(`Bearer ${result.access}`)?.id).toBe(1);
   });
 
   it('detects reuse of an already-rotated-out token and revokes the whole family', () => {
@@ -75,9 +74,8 @@ describe('rotateRefreshToken', () => {
     expect(reuse.status).toBe('reuse');
 
     // Family revoked — even the token issued by the first (legitimate) rotation no longer works.
-    if (first.status === 'ok') {
-      expect(rotateRefreshToken(first.refresh).status).toBe('expired');
-    }
+    if (first.status !== 'ok') throw new Error('expected the first rotation to succeed');
+    expect(rotateRefreshToken(first.refresh).status).toBe('expired');
   });
 
   it('expires once the idle TTL elapses since the token was issued', () => {

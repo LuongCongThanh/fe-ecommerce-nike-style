@@ -43,8 +43,7 @@ describe('getPageItems', () => {
     expect(pages).toContain(current);
     expect(items.length).toBeLessThanOrEqual(7);
     expect(pages).toEqual([...pages].sort((a, b) => a - b));
-    items.forEach((item, index) => {
-      if (item === 'ellipsis') expect(items[index + 1]).not.toBe('ellipsis');
-    });
+    const hasAdjacentEllipses = items.some((item, index) => item === 'ellipsis' && items[index + 1] === 'ellipsis');
+    expect(hasAdjacentEllipses).toBe(false);
   });
 });
