@@ -19,12 +19,12 @@ Không tự chuyển `todo` thành `ready-for-agent`. Quyết định đang ch�
 
 API phải có contract và endpoint dùng được trước khi consumer cutover. Các tier dưới đây là thứ tự dependency, không khẳng định Backend đã sẵn sàng.
 
-| Tier                           | Việc Storefront cần nối                                                                                     |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| 1 — bán COD                    | Cart server, Guest/Customer merge, quote, Voucher, đặt đơn idempotent, tra cứu và lịch sử đơn               |
-| 2 — account/operations         | Profile, địa chỉ, ngôn ngữ và bestseller từ dữ liệu Orders thật                                             |
-| 3 — tích hợp                   | Shipping GHN/fallback, VNPay/MoMo, trạng thái thanh toán, email theo locale và Google login khi có contract |
-| 4 — hậu mãi và dữ liệu cá nhân | Return/refund, sự cố giao hàng, consent/data requests và verified reviews                                   |
+| Tier                           | Việc Storefront cần nối                                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| 1 — bán COD                    | Cart server, Guest/Customer merge, quote, Voucher, đặt đơn idempotent, tra cứu và lịch sử đơn (ticket 50–53) |
+| 2 — account/operations         | Profile, địa chỉ, ngôn ngữ và bestseller từ dữ liệu Orders thật                                              |
+| 3 — tích hợp                   | Shipping GHN/fallback, VNPay/MoMo, trạng thái thanh toán, email theo locale và Google login khi có contract  |
+| 4 — hậu mãi và dữ liệu cá nhân | Return/refund, sự cố giao hàng, consent/data requests và verified reviews                                    |
 
 SalePrice/Voucher UI và section khuyến mãi còn cần contract/data tương ứng. Không tự bật flash sale, countdown, rating hoặc bestseller bằng số liệu giả.
 
