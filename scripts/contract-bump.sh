@@ -58,7 +58,8 @@ if [[ "$cur_major" != "$new_major" || "$cur_minor" != "$new_minor" ]]; then
   kind="breaking change"
 fi
 
-branch="${BRANCH_PREFIX}$tag"
+# Dots are not allowed in branch names (docs/agents/git-flow.md): openapi-v0.7.1 -> openapi-v0-7-1.
+branch="${BRANCH_PREFIX}${tag//./-}"
 echo "Moving openapi-v$current -> $tag ($kind)"
 git switch --quiet -C "$branch"
 sed -i "s|releases/download/openapi-v$current/|releases/download/$tag/|" "$PIN_FILE"
@@ -81,64 +82,51 @@ fi
 body=$(mktemp)
 trap 'rm -f "$body"' EXIT
 cat >"$body" <<EOF
-# 🏷️ Type
+# Pull Request
 
-- [ ] ✨ Feature
-- [ ] 🐛 Bug
-- [ ] ♻️ Refactor
-- [ ] ⚡ Perf
-- [ ] 🧪 Test
-- [x] 🧹 Chore
-- [ ] 📚 Docs
+## 1. Type
 
-## 📌 Summary
+- [x] chore
 
-**Làm gì:** Nâng API contract từ \`openapi-v$current\` lên \`$tag\` và sinh lại \`$GENERATED\`.
+## 2. Summary
 
-**Vì sao:** Backend vừa phát hành \`$tag\`. Workflow \`contract-bump.yml\` mở PR này tự động.
+- **Thay đổi:** Nâng API Contract từ \`openapi-v$current\` lên \`$tag\` và sinh lại type từ hợp đồng.
+- **Lý do:** Backend vừa phát hành \`$tag\`. Workflow \`contract-bump.yml\` mở PR này tự động (workspace ADR 0002).
+- **Kết quả:** $result
 
-**Giải pháp:** Đổi \`PINNED\` trong \`$PIN_FILE\` (và pin ghi trong \`docs/architecture/api-integration.md\`) rồi chạy \`pnpm gen:api\`.
+## 3. Input / Output
 
-**Kết quả:** $result
+### Input
 
-**Module:** api-sdk
+- Hợp đồng OpenAPI \`$tag\` của Backend ([so sánh tag]($compare)).
 
-**📋 Task:** Không
+### Output
 
-## 📋 Changes
+- Type sinh lại trong \`src/integrations/backend/generated/openapi.ts\`; caller dùng type mới.
 
-- \`$PIN_FILE\`, \`docs/architecture/api-integration.md\` → pin trỏ tới \`$tag\`.
-- \`$GENERATED\` → sinh lại bằng \`pnpm gen:api\` ([so sánh tag]($compare)).
+## 4. Changes
 
-## 🔌 API / Migration / Cấu hình
+- **Configuration:** \`PINNED\` trong \`$PIN_FILE\` và pin ghi trong \`docs/architecture/api-integration.md\` trỏ tới \`$tag\`.
+- **API:** Type sinh lại bằng \`pnpm gen:api\` theo [so sánh tag]($compare).
 
-- **Endpoint:** Theo [so sánh tag]($compare); đã chạy \`pnpm gen:api\`.
-- **Migration:** Không
-- **Biến môi trường, npm script:** Không
+## 5. Verification
 
-## 🧪 Cách kiểm
+- [ ] Lint: CI
+- [ ] Typecheck: CI
+- [ ] Unit tests: CI
+- [x] Code review: diff chỉ gồm pin và file sinh tự động; CI là bước kiểm duy nhất.
 
-- **Tự động:** Các job CI của PR (docs, lint, OpenAPI contract, typecheck, unit tests, build).
-- **Kiểm tay:** Không
+**CI Status:** Pending
 
-## ⚠️ Gap và lưu ý
+## 6. Reviewer Notes
 
-- **Chưa làm:** $gap
-- **Gap / rủi ro:** Không
-- **Quyết định tạm:** Không
-- **Ticket mới:** Không
-- **Reviewer cần chú ý:** $attention
-- **Sau khi merge:** Không
+- **Breaking Changes:** $gap
+- **Reviewer Attention:** $attention
 
-## ✅ Checklist
+## 7. References
 
-- [ ] Đã cập nhật tài liệu và kiểm thử liên quan.
-- [ ] CI xanh trước khi merge.
-- [ ] Kiểm tra trình duyệt với backend thật nếu cần cho lần phát hành.
-
-## 💬 Notes
-
-Mở bởi \`scripts/contract-bump.sh\`. Diff chỉ gồm pin và file sinh tự động; CI là bước kiểm duy nhất.
+- **ADR / Documentation:** [fashion-store ADR 0002](https://github.com/LuongCongThanh/fashion-store/blob/main/docs/adr/0002-automatic-contract-versioning.md)
+- **Related PR:** Tạo bởi \`scripts/contract-bump.sh\`; các check bắt buộc: Lint & format, OpenAPI contract, Typecheck, Unit tests, Production build.
 EOF
 BODY=$(cat "$body") bash scripts/check-pr-body.sh
 

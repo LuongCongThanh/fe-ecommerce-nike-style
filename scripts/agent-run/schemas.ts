@@ -167,7 +167,7 @@ export interface RetroNeedResult {
 /** PR body writer: the body only; the title is the commit subject. */
 export const prBodySchema = {
   type: 'object',
-  properties: { body: { type: 'string', description: 'Complete PR body following .github/PULL_REQUEST_TEMPLATE.md' } },
+  properties: { body: { type: 'string', description: 'Complete PR body following .github/pull_request_template.md' } },
   required: ['body'],
   additionalProperties: false,
 } as const;

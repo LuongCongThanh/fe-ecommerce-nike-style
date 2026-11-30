@@ -33,12 +33,12 @@ describe('happy path (D39: script commits once, pushes, opens PR into dev, never
     const wt = w.wt('01-demo');
     const c = w.runner.calls;
     const at = (p: string) => c.findIndex((x) => x.startsWith(p));
-    expect(at('git switch --no-overwrite-ignore -c feat/01-demo')).toBeGreaterThan(-1);
+    expect(at('git switch --no-overwrite-ignore -c feature/01-demo')).toBeGreaterThan(-1);
     expect(at(`pnpm tokens all --project-dir ${wt} --out ${wt}/docs/plan/tasks/todo/01-demo/metric.md`)).toBeGreaterThan(-1);
     expect(c.filter((x) => x.startsWith('git commit'))).toEqual(['git commit -m feat(demo): add the thing']);
     expect(at('git commit')).toBeGreaterThan(at('pnpm tokens'));
-    expect(at('git push -u origin feat/01-demo')).toBeGreaterThan(at('git commit'));
-    expect(at('gh pr create --base dev --head feat/01-demo')).toBeGreaterThan(at('git push'));
+    expect(at('git push -u origin feature/01-demo')).toBeGreaterThan(at('git commit'));
+    expect(at('gh pr create --base dev --head feature/01-demo')).toBeGreaterThan(at('git push'));
     expect(c.some((x) => /\bmerge\b/.test(x) && !x.includes('merge-base'))).toBe(false);
     expect(spec(w)).toMatch(/status: review/);
     expect(readFileSync(join(w.repo, '.agent-run/prs/01-demo'), 'utf8')).toContain(PR_URL);
@@ -57,7 +57,7 @@ describe('happy path (D39: script commits once, pushes, opens PR into dev, never
 
     const calls = w.runner.calls;
     expect(calls.some((call) => call.startsWith('git worktree'))).toBe(false);
-    expect(calls.indexOf('git switch --no-overwrite-ignore -c feat/02-next origin/dev')).toBeGreaterThan(
+    expect(calls.indexOf('git switch --no-overwrite-ignore -c feature/02-next origin/dev')).toBeGreaterThan(
       calls.findIndex((call) => call.startsWith('gh pr create')),
     );
     expect(w.claudeCalls.filter(({ role }) => role === 'planner').map(({ req }) => req.cwd)).toEqual([w.wt('01-demo'), w.wt('01-demo')]);

@@ -12,7 +12,7 @@ allow-test-changes:
 
 # Spec 06: Vòng đời trả hàng toàn đơn
 
-Branch: `feat/06-order-return-lifecycle`
+Branch: `feature/06-order-return-lifecycle`
 
 ## Problem Statement
 

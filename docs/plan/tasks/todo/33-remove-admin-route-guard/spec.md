@@ -13,7 +13,7 @@ allow-test-changes: true
 
 # Spec 33: Gỡ nhánh chặn `/admin` khỏi proxy
 
-Branch: `refactor/33-remove-admin-route-guard`
+Branch: `chore/33-remove-admin-route-guard`
 
 ## Problem Statement
 

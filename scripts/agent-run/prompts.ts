@@ -47,7 +47,7 @@ export const prBodyPrompt = (args: {
 }): string =>
   [
     `Write the pull request body for branch ${args.branch} (title: "${args.commitSubject}") into the dev branch.`,
-    `Use the mattpocock-skills:pr skill for ideas, but .github/PULL_REQUEST_TEMPLATE.md wins: keep every heading of the template exactly, tick exactly one "Type" box, fill every field or write "Không", write in Vietnamese like the template, keep the "## 💬 Notes" section.`,
+    `Use the mattpocock-skills:pr skill for ideas, but .github/pull_request_template.md wins: keep every heading of the template exactly, tick exactly one "## 1. Type" box, fill every field, write in Vietnamese like the template, and record the review result as "- [x] Code review: <result>" under "## 5. Verification".`,
     `Facts: task spec ${args.taskDir}/spec.md, report ${args.taskDir}/report.md, diff via git diff dev...HEAD.`,
     args.minorFindings.length
       ? `Review left these non-blocking findings (mention under "Gap và lưu ý"):\n${args.minorFindings.map((f) => `- [${f.severity}] ${f.file ?? ''} ${f.message}`).join('\n')}`

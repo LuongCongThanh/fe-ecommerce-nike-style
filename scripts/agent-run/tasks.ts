@@ -86,9 +86,10 @@ export function selectTask(tasks: Task[], only?: string): Selection {
 
 export const slugOf = (name: string): string => name.replace(/^\d+-/, '');
 
-const TYPE_BY_KIND: Record<TaskKind, string> = { ui: 'feat', logic: 'feat', refactor: 'refactor', docs: 'docs' };
+// Branch prefixes of the shared Git flow (docs/agents/git-flow.md): feature, fix, chore, docs, hotfix.
+const TYPE_BY_KIND: Record<TaskKind, string> = { ui: 'feature', logic: 'feature', refactor: 'chore', docs: 'docs' };
 
 /** `<type>/<NN>-<slug>` (D32) with type derived from `kind`. */
 export function branchFor(task: Task): string {
-  return `${task.kind ? TYPE_BY_KIND[task.kind] : 'feat'}/${task.name}`;
+  return `${task.kind ? TYPE_BY_KIND[task.kind] : 'feature'}/${task.name}`;
 }

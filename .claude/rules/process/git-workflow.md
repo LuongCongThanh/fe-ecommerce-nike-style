@@ -33,7 +33,7 @@ dev   <- integration/default branch
 ```
 
 - Regular branches are created from `dev`, not from `main`.
-- Branch names use lowercase kebab-case `<type>/<NN>-<slug>` (or `<type>/<slug>` without a task number); the slug must say clearly what the feature is: `feat/42-product-filter`, `fix/57-cart-quantity`, `docs/agent-task-workflow`.
+- Branch names follow `docs/agents/git-flow.md`: `<feature|fix|chore|docs|hotfix>/<NN>-<slug>` (or without a task number), lowercase kebab-case; the slug must say clearly what the work is: `feature/42-product-filter`, `fix/57-cart-quantity`, `docs/agent-task-workflow`.
 - `<type>` must match the main intent and a Conventional Commit type: `feat`, `fix`, `chore`, `refactor`, `docs`, `test`, `ci`, `perf`, `style`, `build`, `revert`.
 - One branch addresses one focused task/slice. Do not bundle in unrelated refactoring or cleanup.
 - Never push directly to `main` or `dev` unless the user explicitly says so and repository policy allows it.
@@ -103,7 +103,7 @@ Do not treat a hook failure as something to bypass; fix the underlying lint/type
 
 - Feature/fix PRs target `dev`; only a release PR from `dev` targets `main`.
 - The PR title follows Conventional Commits and reflects the main change.
-- Use `.github/PULL_REQUEST_TEMPLATE.md`; fill in every template section.
+- Use `.github/pull_request_template.md`; fill in every template section (`docs/agents/git-flow.md` section 6).
 - Name the task folder (`docs/plan/tasks/todo/<NN>-<name>`) in the PR body; set the task's `pr` frontmatter once the PR exists. There are no GitHub Issues to link or close.
 - The PR description states the behavior, key decisions/constraints, how it was tested, screenshots for UI changes, and risks/migration if any.
 - The PR title/body must never contain the name of an AI tool, model, agent or assistant, and must never carry AI attribution in any form; CI checks against a list of common names.

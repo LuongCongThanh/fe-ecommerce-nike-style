@@ -12,7 +12,7 @@ allow-test-changes:
 
 # Spec 04: Nhãn trạng thái đơn hàng theo i18n
 
-Branch: `feat/04-order-status-badge-i18n`
+Branch: `feature/04-order-status-badge-i18n`
 
 ## Mục tiêu
 

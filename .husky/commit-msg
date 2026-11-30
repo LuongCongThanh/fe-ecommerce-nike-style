@@ -1,6 +1,2 @@
-if grep -iE "claude|anthropic|codex|openai|chatgpt|copilot|gemini|cursor|windsurf|perplexity|deepseek|qwen|grok|llama|mistral|co-authored-by:.*(ai|bot|agent|assistant)" "$1" > /dev/null; then
-  echo "Commit message must not reference an AI tool, model, agent, assistant, or AI co-author. See CONTRIBUTING.md." >&2
-  exit 1
-fi
-
-pnpm commitlint --edit "$1"
+# Synced from the fashion-store workspace (shared/git/husky/). Edit it there, not here.
+npx --no -- commitlint --edit "$1"

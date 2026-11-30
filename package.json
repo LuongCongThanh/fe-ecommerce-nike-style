@@ -30,7 +30,8 @@
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:debug": "playwright test --debug",
     "analyze": "ANALYZE=true next build --webpack",
-    "prepare": "husky"
+    "prepare": "husky",
+    "git-policy:test": "node --test scripts/git-policy.test.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "5.9.2",
