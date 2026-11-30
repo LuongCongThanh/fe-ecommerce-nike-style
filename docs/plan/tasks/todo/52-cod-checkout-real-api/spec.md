@@ -12,7 +12,7 @@ allow-test-changes: false
 
 # Spec 52: Tính thử và đặt đơn COD qua API thật
 
-Branch: `feat/52-cod-checkout-real-api`
+Branch: `feature/52-cod-checkout-real-api`
 
 Cross-repo blocked by: openapi-v0.7.1
 

@@ -42,7 +42,7 @@
     "vitest.config.ts",
     "playwright.config.ts",
     ".github/workflows/**",
-    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/pull_request_template.md",
     "docs/adr/**",
     "apps/**"
   ],

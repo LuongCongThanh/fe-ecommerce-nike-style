@@ -12,7 +12,7 @@ allow-test-changes: false
 
 # Spec 53: Lịch sử đơn và tra cứu đơn Khách vãng lai
 
-Branch: `feat/53-order-history-guest-lookup`
+Branch: `feature/53-order-history-guest-lookup`
 
 Cross-repo blocked by: be-demo#30
 

@@ -12,7 +12,7 @@ allow-test-changes: false
 
 # Spec 50: Auth và session qua API thật
 
-Branch: `feat/50-auth-session-real-api`
+Branch: `feature/50-auth-session-real-api`
 
 Cross-repo blocked by: openapi-v0.7.1
 

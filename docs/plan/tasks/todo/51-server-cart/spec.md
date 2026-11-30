@@ -12,7 +12,7 @@ allow-test-changes: false
 
 # Spec 51: Giỏ hàng server và Add to Cart
 
-Branch: `feat/51-server-cart`
+Branch: `feature/51-server-cart`
 
 Cross-repo blocked by: openapi-v0.7.1
 

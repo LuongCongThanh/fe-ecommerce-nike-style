@@ -12,7 +12,7 @@ allow-test-changes: false
 
 # Spec 49: Nghiệm thu catalog SSR trên API thật
 
-Branch: `test/49-catalog-real-api-acceptance`
+Branch: `docs/49-catalog-real-api-acceptance`
 
 Cross-repo blocked by: —
 

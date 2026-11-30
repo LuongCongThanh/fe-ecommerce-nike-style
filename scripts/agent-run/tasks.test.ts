@@ -110,11 +110,11 @@ describe('branch naming (D9, D32)', () => {
     specPath: '',
   });
   it('derives type from kind', () => {
-    expect(branchFor(t('03-product-card', 'ui'))).toBe('feat/03-product-card');
-    expect(branchFor(t('03-x', 'logic'))).toBe('feat/03-x');
-    expect(branchFor(t('04-y', 'refactor'))).toBe('refactor/04-y');
+    expect(branchFor(t('03-product-card', 'ui'))).toBe('feature/03-product-card');
+    expect(branchFor(t('03-x', 'logic'))).toBe('feature/03-x');
+    expect(branchFor(t('04-y', 'refactor'))).toBe('chore/04-y');
     expect(branchFor(t('05-z', 'docs'))).toBe('docs/05-z');
-    expect(branchFor(t('06-w', null))).toBe('feat/06-w');
+    expect(branchFor(t('06-w', null))).toBe('feature/06-w');
   });
   it('slugOf drops the number prefix', () => expect(slugOf('03-product-card')).toBe('product-card'));
 });

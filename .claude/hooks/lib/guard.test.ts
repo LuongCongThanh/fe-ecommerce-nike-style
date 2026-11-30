@@ -83,7 +83,7 @@ const rows: Row[] = [
   ['vitest config', file('Edit', `${ROOT}/vitest.config.ts`), ctx(), 'deny-path'],
   ['playwright config', file('Edit', `${ROOT}/playwright.config.ts`), ctx(), 'deny-path'],
   ['workflows', file('Edit', `${ROOT}/.github/workflows/ci.yml`), ctx(), 'deny-path'],
-  ['PR template', file('Edit', `${ROOT}/.github/PULL_REQUEST_TEMPLATE.md`), ctx(), 'deny-path'],
+  ['PR template', file('Edit', `${ROOT}/.github/pull_request_template.md`), ctx(), 'deny-path'],
   ['adr', file('Write', `${ROOT}/docs/adr/0001-x.md`), ctx(), 'deny-path'],
   ['AGENTS.md is open to agents', file('Edit', `${ROOT}/AGENTS.md`), ctx(), 'allow'],
   ['CLAUDE.md is open to agents', file('Edit', `${ROOT}/CLAUDE.md`), ctx(), 'allow'],
@@ -274,7 +274,7 @@ const rows: Row[] = [
   ['planner: no filters either', bash('pnpm test | tail'), ctx({ phase: 'plan' }), 'command'],
   // --- read-only commands ---
   ['cat spec and plan', bash('cat docs/plan/tasks/todo/03-x/spec.md docs/plan/tasks/todo/03-x/plan.md'), ctx(), 'allow'],
-  ['cat template; echo; cat', bash('cat .github/PULL_REQUEST_TEMPLATE.md; echo ----; cat docs/plan/tasks/todo/03-x/report.md'), ctx(), 'allow'],
+  ['cat template; echo; cat', bash('cat .github/pull_request_template.md; echo ----; cat docs/plan/tasks/todo/03-x/report.md'), ctx(), 'allow'],
   ['cd task dir && cat', bash('cd docs/plan/tasks/todo/03-x && cat spec.md plan.md'), ctx(), 'allow'],
   ['cd with absolute path inside worktree', bash(`cd ${ROOT}/docs && cat a.md`), ctx(), 'allow'],
   ['ls', bash('ls -la src/components'), ctx(), 'allow'],
