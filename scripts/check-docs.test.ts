@@ -39,6 +39,16 @@ describe('checkDocs local links and anchors', () => {
     expect(await checkDocs(root, { format: false })).toEqual([]);
   });
 
+  it('checks Markdown formatting except files listed in .prettierignore', async () => {
+    const unformatted = '#   Heading\n\n*  item\n';
+    write('docs/own.md', unformatted);
+    write('docs/agents/synced.md', unformatted);
+    write('.prettierignore', 'docs/agents/synced.md\n');
+    const problems = await checkDocs(root);
+    expect(problems).toEqual(expect.arrayContaining([expect.stringContaining('docs/own.md: not formatted by Prettier')]));
+    expect(problems.join('\n')).not.toContain('synced.md');
+  });
+
   it('reports missing files and anchors but ignores examples in fences and inline code', async () => {
     write('README.md', '[bad](docs/missing.md) [anchor](#missing)\n\n`[inline](x.md)`\n\n```md\n[fenced](y.md)\n```\n');
     const problems = await checkDocs(root, { format: false });
