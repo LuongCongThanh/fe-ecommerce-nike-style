@@ -51,10 +51,47 @@ describe('catalog mappers', () => {
         { id: 'i1', url: null, colorId: 'c1', isPrimary: true, altText: null },
         { id: 'i2', url: 'https://x/y.png', colorId: 'c1', isPrimary: false, altText: 'alt' },
       ],
-    } as unknown as Schemas['ProductDetailResponseDto']);
+    } as unknown as Schemas['StorefrontProductDetailResponseDto']);
 
     expect(detail.description).toBe('');
     expect(detail.images.map((image) => image.id)).toEqual(['i2']);
+  });
+
+  it('a Variant costs its effective price (Sale Price when one runs) and keeps the regular price (BR-PRC-03)', () => {
+    const detail = toDetail({
+      id: 'p',
+      slug: 's',
+      name: 'N',
+      description: 'd',
+      categoryId: 'c',
+      gender: 'UNISEX',
+      images: [],
+      variants: [
+        {
+          id: 'v1',
+          sku: 'SKU-1',
+          price: 1_700_000,
+          effectivePrice: 1_200_000,
+          salePrice: { price: 1_200_000, endsAt: '2026-12-31T00:00:00.000Z' },
+          size: { id: 's1', code: '40', name: '40' },
+          color: { id: 'c1', code: 'W', name: 'White', hex: '#fff' },
+        },
+        {
+          id: 'v2',
+          sku: 'SKU-2',
+          price: 1_500_000,
+          effectivePrice: 1_500_000,
+          salePrice: null,
+          size: { id: 's1', code: '40', name: '40' },
+          color: { id: 'c2', code: 'B', name: 'Black', hex: '#000' },
+        },
+      ],
+    } as unknown as Schemas['StorefrontProductDetailResponseDto']);
+
+    expect(detail.variants.map(({ price, regularPrice }) => ({ price, regularPrice }))).toEqual([
+      { price: 1_200_000, regularPrice: 1_700_000 },
+      { price: 1_500_000, regularPrice: 1_500_000 },
+    ]);
   });
 
   it('builds list params from a ProductQuery', () => {
