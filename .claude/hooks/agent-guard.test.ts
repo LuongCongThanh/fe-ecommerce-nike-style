@@ -2,7 +2,7 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
@@ -33,7 +33,7 @@ beforeAll(() => {
   main = realpathSync(mkdtempSync(join(tmpdir(), 'guard-main-')));
   git(main, 'init', '-q', '-b', 'dev');
   git(main, '-c', 'user.email=a@b.c', '-c', 'user.name=t', 'commit', '-q', '--allow-empty', '-m', 'init');
-  wt = join(main, '..', `${main.split('/').pop()}-wt`);
+  wt = join(main, '..', `${basename(main)}-wt`);
   git(main, 'worktree', 'add', '-q', wt, '-b', 'feat/x');
   wt = realpathSync(wt);
   mkdirSync(join(wt, '.claude'), { recursive: true });

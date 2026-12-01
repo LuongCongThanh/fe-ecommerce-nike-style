@@ -26,7 +26,8 @@ describe('realRunner timeouts and decoding', () => {
     }
   };
 
-  it('kills the whole process group on timeout, not just the direct child', async () => {
+  // POSIX only: Windows has no process groups or SIGTERM/SIGKILL to a negative pid.
+  it.skipIf(process.platform === 'win32')('kills the whole process group on timeout, not just the direct child', async () => {
     const r = await realRunner('sh', ['-c', 'sleep 30 & echo $!; wait'], { cwd: process.cwd(), timeoutMs: 400 });
     expect(r.code).toBe(124);
     const grandchild = Number(r.stdout.trim());
@@ -42,7 +43,8 @@ describe('realRunner timeouts and decoding', () => {
   });
 });
 
-describe('tracking live process groups (Ctrl-C must not orphan children)', () => {
+// POSIX only: the tracker signals process groups (`kill(-pid)`), which Windows does not have.
+describe.skipIf(process.platform === 'win32')('tracking live process groups (Ctrl-C must not orphan children)', () => {
   it('tracks a running command and forgets it when it ends', async () => {
     const running = realRunner('sleep', ['30'], { cwd: process.cwd() });
     await sleep(100);

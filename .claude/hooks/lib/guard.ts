@@ -220,19 +220,23 @@ function isOutputFilter(words: readonly string[], names: readonly string[]): boo
   return false;
 }
 
+const toSlashes = (path: string): string => path.replaceAll('\\', '/');
+
 /** Check raw components before resolving "..", which could otherwise hide an alias in a prefix. */
 function isSafeShellPath(root: string, cwd: string, operand: string): boolean {
   const base = resolve(root, cwd);
   if (toRelative(root, base, operand) === null) return false;
   let path = base;
-  let components = operand;
+  // Shell operands use `/` even on Windows, where `root` uses `\`: compare and split with either.
+  let components = toSlashes(operand);
   if (isAbsolute(operand)) {
     path = root;
-    if (operand === root) return true;
-    if (!operand.startsWith(root + sep)) return false;
-    components = operand.slice(root.length + 1);
+    const slashRoot = toSlashes(root);
+    if (components === slashRoot) return true;
+    if (!components.startsWith(`${slashRoot}/`)) return false;
+    components = components.slice(slashRoot.length + 1);
   }
-  for (const part of components.split(sep)) {
+  for (const part of components.split('/')) {
     path = resolve(path, part);
     if (toRelative(root, root, path) === null) return false;
     try {
