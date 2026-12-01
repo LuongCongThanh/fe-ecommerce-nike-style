@@ -34,7 +34,7 @@ Storefront có hai đường HTTP và không đường nào đủ cho các flow 
 - `client/fetcher.ts` (axios) giữ state ở cấp module: `inFlightRefresh` và adapter trong `client/runtime.ts`. Trên server, mọi request dùng chung state này, nên không có session theo request. Các endpoint gọi qua nó (auth, profile, address, cart, wishlist, checkout, orders) dùng path cũ `/api/auth/*/`, `/api/orders/`, `/api/cart/merge`, chỉ MSW trả lời.
 - `server/http.ts` chỉ phục vụ đọc catalog ẩn danh. Browser catalog (`endpoints/catalog.ts`) lại đi qua axios, với `API_BASE_URL` khi chạy trên Node. Hai bản cùng gọi một path và cùng mapper.
 - `ApiError.fromPayload` chỉ hiểu envelope MSW `{ error: { code, message } }`. Backend trả `ErrorResponseDto` `{ statusCode, message: string | string[], requestId }`, nên mọi lỗi thật thành `UNKNOWN_ERROR`.
-- `scripts/gen-api.mjs` pin `openapi-v0.7.0`. Backend đã phát hành `openapi-v0.7.1` (release asset `openapi.json`, 2026-11-30) với auth, `/me`, địa chỉ, cart và COD.
+- `scripts/gen-api.mjs` pin `openapi-v0.7.0`. Backend đã phát hành `openapi-v0.7.1` (release asset `openapi.json`, 2026-11-30) với auth, `/me`, địa chỉ, cart và COD, rồi `openapi-v0.8.0` (2026-12-01) không thêm hay bỏ operation nào. Quyết định 2026-12-01 (workspace, map `phase-0-decisions`, ticket 01): pin thẳng Contract Version mới nhất lúc bắt đầu Ticket (kiểm bằng `gh release list --repo LuongCongThanh/be-demo`), không ghi cứng một số.
 
 Session theo Backend (`be-demo` tag `openapi-v0.7.1`, `src/modules/identity/auth/presentation/refresh-token-cookie.ts`):
 
@@ -50,9 +50,9 @@ Một client `/api/v1` dùng chung cho browser và server, chỉ lo transport: b
 
 ### 1. Pin contract
 
-- `scripts/gen-api.mjs`: `PINNED` trỏ `.../releases/download/openapi-v0.7.1/openapi.json`; chạy `pnpm gen:api`.
+- `scripts/gen-api.mjs`: `PINNED` trỏ `.../releases/download/<Contract Version mới nhất>/openapi.json`; chạy `pnpm gen:api`.
 - Contract mới thêm field bắt buộc `nameVi`, `nameEn`, `thumbnailUrl`, `bannerUrl` vào `CategoryTreeNodeDto`. Mapper catalog không đọc field mới (hiển thị tên tiếng Anh là ticket khác); chỉ sửa fixture có kiểu `CategoryTreeNodeDto` (`catalog.mapper.test.ts`, `e2e/support/catalog-fixtures.ts` và nơi `typecheck` báo).
-- `docs/architecture/api-integration.md` ghi pin mới (dòng `be-demo/openapi-v0.7.1/openapi.json`, khớp `scripts/contract-bump.sh`).
+- `docs/architecture/api-integration.md` ghi pin mới (dòng `be-demo/<Contract Version mới nhất>/openapi.json`, khớp `scripts/contract-bump.sh`).
 
 ### 2. Typed path bằng `openapi-fetch`
 
@@ -147,7 +147,7 @@ Ngoài phạm vi: `client/fetcher.ts`, `client/runtime.ts`, `AuthRuntimeProvider
 
 ## Acceptance criteria
 
-- [ ] `scripts/gen-api.mjs` pin `openapi-v0.7.1`; `pnpm gen:api` rồi `git diff --exit-code src/integrations/backend/generated` sạch (job `openapi-contract` của CI xanh).
+- [ ] `scripts/gen-api.mjs` pin Contract Version mới nhất lúc bắt đầu Ticket; `pnpm gen:api` rồi `git diff --exit-code src/integrations/backend/generated` sạch (job `openapi-contract` của CI xanh).
 - [ ] Endpoint catalog gọi qua `BackendClient` với path có kiểu từ `paths`; `grep -rn "apiClient\|API_BASE_URL\|serverGet" src/integrations/backend/endpoints/catalog*.ts src/integrations/backend/server` rỗng; không còn `server/http.ts`.
 - [ ] Một cài đặt catalog (`createCatalogApi`) dùng cho cả browser và server; tên export mà module đang import không đổi, `pnpm lint:boundaries` xanh, không file nào trong `src/modules` phải sửa.
 - [ ] Test `client/backend-client.test.ts` (Vitest + MSW server, theo testing rule): gắn Bearer khi có token, không gắn khi không có; 401 → đúng một refresh → thử lại một lần thành công; ba request 401 đồng thời → đúng một `POST /api/v1/auth/refresh`, cả ba thử lại; retry vẫn 401 → `UNAUTHENTICATED`, không refresh lần hai; refresh 401 → session `null` và `onSessionExpired` được gọi một lần; refresh 429 → session giữ nguyên; path `/api/v1/auth/*` không kích hoạt refresh; refresh request không body và dùng `credentials: 'same-origin'`; POST có body gửi lại đúng body khi retry.
