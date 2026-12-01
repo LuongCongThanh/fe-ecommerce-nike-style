@@ -4,14 +4,14 @@ Chỉ theo dõi việc chưa hoàn tất. Hiện trạng ở [overview](../busin
 
 ## Backlog hiện tại
 
-| Nhóm                | Ticket hoặc điều kiện tiếp tục                                                                                            |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| UI đơn hàng         | [04 — nhãn trạng thái theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md)                                           |
-| Trả hàng            | [06 — vòng đời trả toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md), cần thống nhất với API owner                  |
-| Cấu hình repository | Ticket 22–31 trong [todo](README.md): env, Sentry, Tailwind, hooks, Node, ESLint, Next config, pnpm, format và skill lock |
-| Proxy               | [33 — gỡ guard admin](tasks/todo/33-remove-admin-route-guard/spec.md), phụ thuộc ticket 32 đã hoàn tất                    |
-| Bằng chứng SSR      | Có unit/HTTP-level; chưa có production browser assertion riêng cho các slice SSR. Chỉ bổ sung khi có phạm vi được duyệt   |
-| Retro runner        | Đề xuất cho mở PR khi code qua gate nhưng retro hết lượt chưa thực thi; runtime vẫn dừng xin `retro-turns`                |
+| Nhóm                 | Ticket hoặc điều kiện tiếp tục                                                                                                                                                                                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UI đơn hàng          | [04 — nhãn trạng thái theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md)                                                                                                                                                                                                  |
+| Trả hàng             | [06 — vòng đời trả toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md), cần thống nhất với API owner                                                                                                                                                                         |
+| Cấu hình repository  | Ticket 22–31 trong [todo](README.md): env, Sentry, Tailwind, hooks, Node, ESLint, Next config, pnpm, format và skill lock                                                                                                                                                        |
+| Foundation (Phase 0) | [54 — client `/api/v1`](tasks/todo/54-api-client-foundation/spec.md) → [55 — ranh giới MSW, Playwright Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md); [33 — gỡ guard admin](tasks/todo/33-remove-admin-route-guard/spec.md). Làm xong trước ticket Feature |
+| Bằng chứng SSR       | Có unit/HTTP-level; chưa có production browser assertion riêng cho các slice SSR. Chỉ bổ sung khi có phạm vi được duyệt                                                                                                                                                          |
+| Retro runner         | Đề xuất cho mở PR khi code qua gate nhưng retro hết lượt chưa thực thi; runtime vẫn dừng xin `retro-turns`                                                                                                                                                                       |
 
 Không tự chuyển `todo` thành `ready-for-agent`. Quyết định đang chờ không phải `wontfix`.
 
