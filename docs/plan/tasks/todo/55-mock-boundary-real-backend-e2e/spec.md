@@ -1,5 +1,5 @@
 ---
-status: todo
+status: ready-for-agent
 blocked-by: [54-api-client-foundation]
 pr:
 kind: refactor
