@@ -105,6 +105,21 @@ Tài liệu bàn giao migration: [Backlog đã chốt](tasks/done/21-storefront-
 
 Hiện chưa có ticket. Chỉ chuyển ticket vào đây khi đã ghi rõ quyết định không thực hiện và lý do trong hồ sơ; chưa làm rõ hoặc đang bị chặn vẫn thuộc `todo/`.
 
+## Thứ tự thực hiện
+
+Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) và điểm chờ repo khác nằm ở mục "Execution plan" của `docs/business-implementation/roadmap.md` trong workspace. Trạng thái chỉ ghi trong `spec.md`. Agent chạy song song tối đa năm worktree.
+
+**Phase 0 (Foundation): xong 54, 55, 56, 33 rồi mới làm ticket Feature.**
+
+1. **Đợt 1 (làm ngay, song song):** [54 Nền client `/api/v1`](tasks/todo/54-api-client-foundation/spec.md) (pin Contract Version mới nhất); [33 Gỡ nhánh chặn `/admin`](tasks/todo/33-remove-admin-route-guard/spec.md); [56 Test tooling trên Windows](tasks/todo/56-windows-tooling-tests/spec.md) (còn `todo`, người dùng chuyển sang `ready-for-agent`).
+2. **Đợt 2:** [55 Ranh giới MSW và Playwright trên Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) sau 54.
+
+**Phase 1:** [49 Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md).
+
+**Phase 2 (lần lượt):** [50 Auth và session](tasks/todo/50-auth-session-real-api/spec.md) → [51 Giỏ hàng server](tasks/todo/51-server-cart/spec.md) (chờ be-demo task 66 phát hành contract) → [52 Đặt đơn COD](tasks/todo/52-cod-checkout-real-api/spec.md) → [53 Lịch sử đơn](tasks/todo/53-order-history-guest-lookup/spec.md) (chờ be-demo task 30).
+
+**Phase 3–5:** [04 Nhãn trạng thái đơn](tasks/todo/04-order-status-badge-i18n/spec.md) ở Phase 3, [06 Vòng đời trả hàng](tasks/todo/06-order-return-lifecycle/spec.md) ở Phase 4; ticket mới viết trước khi Phase bắt đầu.
+
 ## Quy tắc cập nhật
 
 - Ticket mới đặt tại `todo/<NN>-<name>/spec.md`, với trạng thái ban đầu là `todo`.
