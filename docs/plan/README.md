@@ -36,7 +36,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 53  | [Lịch sử đơn và tra cứu đơn Khách vãng lai](tasks/todo/53-order-history-guest-lookup/spec.md)         | `todo`            | [52](tasks/todo/52-cod-checkout-real-api/spec.md), be-demo task 30                                            |
 | 54  | [Nền client `/api/v1` cho browser và server](tasks/todo/54-api-client-foundation/spec.md)             | `ready-for-agent` | —                                                                                                             |
 | 55  | [Ranh giới MSW và Playwright trên Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) | `ready-for-agent` | [54](tasks/todo/54-api-client-foundation/spec.md)                                                             |
-| 56  | [Test tooling chạy được trên Windows](tasks/todo/56-windows-tooling-tests/spec.md)                    | `todo`            | —                                                                                                             |
+| 56  | [Test tooling chạy được trên Windows](tasks/todo/56-windows-tooling-tests/spec.md)                    | `ready-for-agent` | —                                                                                                             |
 
 ## done — Đã hoàn tất
 
@@ -111,7 +111,7 @@ Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) 
 
 **Phase 0 (Foundation): xong 54, 55, 56, 33 rồi mới làm ticket Feature.**
 
-1. **Đợt 1 (làm ngay, song song):** [54 Nền client `/api/v1`](tasks/todo/54-api-client-foundation/spec.md) (pin Contract Version mới nhất); [33 Gỡ nhánh chặn `/admin`](tasks/todo/33-remove-admin-route-guard/spec.md); [56 Test tooling trên Windows](tasks/todo/56-windows-tooling-tests/spec.md) (còn `todo`, người dùng chuyển sang `ready-for-agent`).
+1. **Đợt 1 (làm ngay, song song):** [54 Nền client `/api/v1`](tasks/todo/54-api-client-foundation/spec.md) (pin Contract Version mới nhất); [33 Gỡ nhánh chặn `/admin`](tasks/todo/33-remove-admin-route-guard/spec.md); [56 Test tooling trên Windows](tasks/todo/56-windows-tooling-tests/spec.md).
 2. **Đợt 2:** [55 Ranh giới MSW và Playwright trên Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) sau 54.
 
 **Phase 1:** [49 Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md).
