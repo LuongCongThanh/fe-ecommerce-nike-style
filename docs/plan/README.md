@@ -28,7 +28,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | --- | ----------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
 | 04  | [Nhãn trạng thái đơn hàng theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md)                   | `ready-for-agent` | —                                                                                                             |
 | 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)                            | `todo`            | —                                                                                                             |
-| 33  | [Gỡ nhánh chặn `/admin` khỏi proxy](tasks/todo/33-remove-admin-route-guard/spec.md)                   | `ready-for-agent` | [32](tasks/done/32-middleware-to-proxy/spec.md)                                                               |
+| 33  | [Gỡ nhánh chặn `/admin` khỏi proxy](tasks/done/33-remove-admin-route-guard/spec.md)                   | `done`            | [32](tasks/done/32-middleware-to-proxy/spec.md)                                                               |
 | 49  | [Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md)             | `todo`            | —                                                                                                             |
 | 50  | [Auth và session qua API thật](tasks/todo/50-auth-session-real-api/spec.md)                           | `todo`            | [54](tasks/todo/54-api-client-foundation/spec.md), [55](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) |
 | 51  | [Giỏ hàng server và Add to Cart](tasks/todo/51-server-cart/spec.md)                                   | `todo`            | [50](tasks/todo/50-auth-session-real-api/spec.md)                                                             |
@@ -111,7 +111,7 @@ Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) 
 
 **Phase 0 (Foundation): xong 54, 55, 56, 33 rồi mới làm ticket Feature.**
 
-1. **Đợt 1 (làm ngay, song song):** [54 Nền client `/api/v1`](tasks/todo/54-api-client-foundation/spec.md) (pin Contract Version mới nhất); [33 Gỡ nhánh chặn `/admin`](tasks/todo/33-remove-admin-route-guard/spec.md); [56 Test tooling trên Windows](tasks/todo/56-windows-tooling-tests/spec.md).
+1. **Đợt 1 (làm ngay, song song):** [54 Nền client `/api/v1`](tasks/todo/54-api-client-foundation/spec.md) (pin Contract Version mới nhất); [33 Gỡ nhánh chặn `/admin`](tasks/done/33-remove-admin-route-guard/spec.md); [56 Test tooling trên Windows](tasks/todo/56-windows-tooling-tests/spec.md).
 2. **Đợt 2:** [55 Ranh giới MSW và Playwright trên Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) sau 54.
 
 **Phase 1:** [49 Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md).
