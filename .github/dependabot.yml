@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm # also reads pnpm-lock.yaml
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      prefix-development: chore
+      include: scope
+    groups:
+      next-react:
+        patterns: ['next', 'react', 'react-dom', '@next/*', 'eslint-config-next']
+      eslint:
+        patterns: ['eslint', 'eslint-*', 'typescript-eslint', '@typescript-eslint/*']
+      vitest-playwright:
+        patterns: ['vitest', '@vitest/*', '@playwright/test', 'playwright', '@testing-library/*']
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

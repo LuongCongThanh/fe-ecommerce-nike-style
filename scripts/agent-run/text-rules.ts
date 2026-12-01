@@ -1,10 +1,10 @@
 /**
  * Commit message and PR text rules the script must satisfy itself, because the repo hooks/CI reject
- * violations: `.husky/commit-msg` word list, commitlint `config-conventional`, `pr-title-lint.yml`.
+ * violations: the AI-name list in `scripts/git-policy.mjs` (commit-msg hook, PR title/body checks) and commitlint `config-conventional`.
  */
 import type { TaskKind } from './spec';
 
-// Keep identical to .husky/commit-msg (and the PR title/body lint).
+// A fast pre-check before commitlint; `scripts/git-policy.mjs` (synced from the workspace) stays the authority.
 const FORBIDDEN =
   /claude|anthropic|codex|openai|chatgpt|copilot|gemini|cursor|windsurf|perplexity|deepseek|qwen|grok|llama|mistral|co-authored-by:.*(ai|bot|agent|assistant)/i;
 
