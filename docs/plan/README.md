@@ -14,7 +14,7 @@ docs/plan/
 
 | Thư mục                   | Số ticket | Ý nghĩa                                                                 |
 | ------------------------- | --------- | ----------------------------------------------------------------------- |
-| [todo/](tasks/todo)       | 10        | Chưa hoàn tất, gồm 1 ticket `ready-for-agent` và 9 ticket `todo`.       |
+| [todo/](tasks/todo)       | 11        | Chưa hoàn tất, gồm 4 ticket `ready-for-agent` và 7 ticket `todo`.       |
 | [done/](tasks/done)       | 45        | 30 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
 | [wontfix/](tasks/wontfix) | 0         | Chưa có ticket được quyết định bỏ.                                      |
 
@@ -22,7 +22,7 @@ docs/plan/
 
 ## todo — Chưa hoàn tất
 
-Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực hiện. Phase 0 (Foundation) của Storefront gồm 54, 55 và 33; theo quyết định ngày 2026-12-01 của workspace, Storefront làm xong ba ticket này trước khi bắt đầu ticket Feature. Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfinder và có tất cả `blocked-by` đã `done`. Chỉ người dùng chuyển ticket từ `todo` sang `ready-for-agent`.
+Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực hiện. Phase 0 (Foundation) của Storefront gồm 54, 55, 56 và 33; theo quyết định ngày 2026-12-01 của workspace, Storefront làm xong ba ticket này trước khi bắt đầu ticket Feature. Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfinder và có tất cả `blocked-by` đã `done`. Chỉ người dùng chuyển ticket từ `todo` sang `ready-for-agent`.
 
 | #   | Ticket                                                                                                | Trạng thái        | Phụ thuộc                                                                                                     |
 | --- | ----------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -36,6 +36,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 53  | [Lịch sử đơn và tra cứu đơn Khách vãng lai](tasks/todo/53-order-history-guest-lookup/spec.md)         | `todo`            | [52](tasks/todo/52-cod-checkout-real-api/spec.md), be-demo task 30                                            |
 | 54  | [Nền client `/api/v1` cho browser và server](tasks/todo/54-api-client-foundation/spec.md)             | `ready-for-agent` | —                                                                                                             |
 | 55  | [Ranh giới MSW và Playwright trên Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) | `ready-for-agent` | [54](tasks/todo/54-api-client-foundation/spec.md)                                                             |
+| 56  | [Test tooling chạy được trên Windows](tasks/todo/56-windows-tooling-tests/spec.md)                    | `todo`            | —                                                                                                             |
 
 ## done — Đã hoàn tất
 
