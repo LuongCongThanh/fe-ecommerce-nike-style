@@ -1,7 +1,7 @@
 ---
-status: ready-for-agent
+status: done
 blocked-by: []
-pr:
+pr: 186
 kind: refactor
 approved:
   files:
@@ -46,7 +46,7 @@ Cookie đi qua rewrite `/api/v1/*` của `next.config.ts`, nên là cookie first
 
 ## Solution
 
-Một client `/api/v1` dùng chung cho browser và server, chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau interface được inject. Endpoint nhận client qua tham số, không tự chọn môi trường. Catalog chuyển sang client này. Không chuyển màn hình auth, cart, checkout, orders (thuộc [50](../50-auth-session-real-api/spec.md)–[53](../53-order-history-guest-lookup/spec.md)); `fetcher.ts` và `runtime.ts` giữ nguyên cho các flow đó tới khi chúng cutover. Không đổi hành vi nhìn thấy được.
+Một client `/api/v1` dùng chung cho browser và server, chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau interface được inject. Endpoint nhận client qua tham số, không tự chọn môi trường. Catalog chuyển sang client này. Không chuyển màn hình auth, cart, checkout, orders (thuộc [50](../../todo/50-auth-session-real-api/spec.md)–[53](../../todo/53-order-history-guest-lookup/spec.md)); `fetcher.ts` và `runtime.ts` giữ nguyên cho các flow đó tới khi chúng cutover. Không đổi hành vi nhìn thấy được.
 
 ### 1. Pin contract
 
@@ -141,7 +141,7 @@ Nếu `openapi-fetch` làm một chữ ký trên không gõ được, giữ trá
 
 Trong phạm vi: các file ở bảng mục 3; `client/api-error.ts` và test; `scripts/gen-api.mjs`; `generated/openapi.ts` (chỉ qua `pnpm gen:api`); fixture catalog cho contract mới; `package.json`, `pnpm-lock.yaml`; `vitest.config.ts` (coverage include file mới, bỏ `server/http.ts`); `COVERAGE_MANIFEST` trong `scripts/check-module-boundaries.ts` (`server/http.ts` → `server/backend-client.ts`, thêm file mới được collect); `docs/architecture/api-integration.md` (pin, client, session/cookie, map lỗi), `docs/architecture/README.md` nếu đoạn SSR/HTTP đổi.
 
-Ngoài phạm vi: `client/fetcher.ts`, `client/runtime.ts`, `AuthRuntimeProvider`, auth store và mọi endpoint ngoài catalog (thuộc 50–53); MSW và wishlist ([55](../55-mock-boundary-real-backend-e2e/spec.md)); đọc `nameEn`, `SalePrice` hay field mới nào khác lên UI; `next.config.ts`.
+Ngoài phạm vi: `client/fetcher.ts`, `client/runtime.ts`, `AuthRuntimeProvider`, auth store và mọi endpoint ngoài catalog (thuộc 50–53); MSW và wishlist ([55](../../todo/55-mock-boundary-real-backend-e2e/spec.md)); đọc `nameEn`, `SalePrice` hay field mới nào khác lên UI; `next.config.ts`.
 
 `allow-test-changes: true` chỉ cho: `server/http.test.ts` chuyển thành `server/backend-client.test.ts`, `server/catalog.test.ts` (seam fetch đổi từ `(url, init)` sang `Request`), fixture `CategoryTreeNodeDto` trong `catalog.mapper.test.ts` và `e2e/support/catalog-fixtures.ts`, thêm case vào `client/api-error.test.ts`. Ý nghĩa assertion cũ giữ nguyên: URL, query, không cookie/Authorization trên server, timeout, `NETWORK_ERROR`/`REQUEST_TIMEOUT`/`INVALID_RESPONSE`, rethrow lỗi Next.
 
@@ -164,13 +164,13 @@ Ngoài phạm vi: `client/fetcher.ts`, `client/runtime.ts`, `AuthRuntimeProvider
 - Contract: `pnpm gen:api && git diff --exit-code src/integrations/backend/generated`.
 - Root: `pnpm lint`, `pnpm format:check`, `pnpm docs:check`, `pnpm typecheck`, `pnpm test`, `pnpm test:coverage`, `pnpm build`.
 - Browser: `pnpm build && pnpm test:e2e:production`; Playwright chromium cho các spec catalog ở trên.
-- Không bắt buộc Backend thật trong ticket này; project Playwright trên Backend local thuộc [55](../55-mock-boundary-real-backend-e2e/spec.md).
+- Không bắt buộc Backend thật trong ticket này; project Playwright trên Backend local thuộc [55](../../todo/55-mock-boundary-real-backend-e2e/spec.md).
 
 ## Ghi chú/rủi ro
 
 - Guard agent hiện mở mọi path và lệnh (`.claude/agent-guard.json`). `approved` ghi các file cấu hình, lockfile, generated và lệnh cài dependency mà ticket cần, để vẫn chạy được nếu guard siết lại.
-- Cookie `Secure` trên `http://`: trình duyệt chỉ nhận ở `localhost` (secure context). Test transport không phụ thuộc điều này; Playwright trên Backend thật dùng `localhost` ([55](../55-mock-boundary-real-backend-e2e/spec.md)).
-- SSR có session: với cookie `Path=/api/v1/auth; SameSite=Strict`, request trang không mang refresh token. Client chỉ cho phép truyền session theo request; trang cần đăng nhập render ở client hay Backend đổi cookie là quyết định của [50](../50-auth-session-real-api/spec.md).
-- Giỏ Khách vãng lai của Backend dùng header `X-Cart-Session`, không phải cookie, và header này không có trong OpenAPI. Client cho phép truyền header theo request (`params.header` hoặc `headers` của `openapi-fetch`); cách dùng thuộc [51](../51-server-cart/spec.md).
+- Cookie `Secure` trên `http://`: trình duyệt chỉ nhận ở `localhost` (secure context). Test transport không phụ thuộc điều này; Playwright trên Backend thật dùng `localhost` ([55](../../todo/55-mock-boundary-real-backend-e2e/spec.md)).
+- SSR có session: với cookie `Path=/api/v1/auth; SameSite=Strict`, request trang không mang refresh token. Client chỉ cho phép truyền session theo request; trang cần đăng nhập render ở client hay Backend đổi cookie là quyết định của [50](../../todo/50-auth-session-real-api/spec.md).
+- Giỏ Khách vãng lai của Backend dùng header `X-Cart-Session`, không phải cookie, và header này không có trong OpenAPI. Client cho phép truyền header theo request (`params.header` hoặc `headers` của `openapi-fetch`); cách dùng thuộc [51](../../todo/51-server-cart/spec.md).
 
 ## Comments

@@ -9,7 +9,7 @@ import {
   getProductsServer,
   getSizesServer,
 } from '@/integrations/backend/server/catalog';
-import { SERVER_REQUEST_TIMEOUT_MS, serverApiOrigin } from '@/integrations/backend/server/http';
+import { SERVER_REQUEST_TIMEOUT_MS } from '@/integrations/backend/server/backend-client';
 
 vi.mock('server-only', () => ({}));
 
@@ -33,10 +33,13 @@ function lastCall(): { url: string; init: RequestInit } {
 }
 
 describe('server public catalog reader', () => {
-  it('reads API_ORIGIN, defaulting to the local Backend', () => {
-    expect(serverApiOrigin()).toBe('http://backend.test:9000');
+  it('reads API_ORIGIN, defaulting to the local Backend', async () => {
+    fetchMock.mockImplementation(async () => json([]));
+    await getSizesServer();
+    expect(lastCall().url).toBe('http://backend.test:9000/api/v1/sizes');
     vi.stubEnv('API_ORIGIN', '');
-    expect(serverApiOrigin()).toBe('http://localhost:8080');
+    await getSizesServer();
+    expect(lastCall().url).toBe('http://localhost:8080/api/v1/sizes');
   });
 
   it('calls the Backend directly with the list params and maps the page', async () => {
@@ -63,7 +66,9 @@ describe('server public catalog reader', () => {
     expect(init.cache).toBe('no-store');
     expect(init.credentials).toBe('omit');
     expect(init.method).toBe('GET');
-    expect(Object.keys((init.headers ?? {}) as Record<string, string>).map((key) => key.toLowerCase())).toEqual(['accept']);
+    const headers = new Headers(init.headers);
+    expect(headers.get('authorization')).toBeNull();
+    expect(headers.get('cookie')).toBeNull();
     expect(init.signal).toBeInstanceOf(AbortSignal);
     expect(SERVER_REQUEST_TIMEOUT_MS).toBe(5000);
   });

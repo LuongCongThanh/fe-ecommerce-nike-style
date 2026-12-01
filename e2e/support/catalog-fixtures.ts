@@ -1,7 +1,7 @@
 import type { components } from '@/integrations/backend/generated/openapi';
 
 type ProductListItem = components['schemas']['ProductListItemResponseDto'];
-type ProductDetail = components['schemas']['ProductDetailResponseDto'];
+type ProductDetail = components['schemas']['StorefrontProductDetailResponseDto'];
 type CategoryTreeNode = components['schemas']['CategoryTreeNodeDto'];
 type Size = components['schemas']['SizeResponseDto'];
 type Color = components['schemas']['ColorResponseDto'];
@@ -81,32 +81,22 @@ export const catalogProducts: CatalogProductFixture[] = productSeeds.map(({ id, 
   searchTerms: [...searchTerms],
 }));
 
+/** A visible Category node; the contract's localized names and images are not read by the Storefront yet. */
+function categoryNode(id: string, slug: string, name: string, children: CategoryTreeNode[] = []): CategoryTreeNode {
+  return { id, slug, name, nameVi: name, nameEn: null, thumbnailUrl: null, bannerUrl: null, children };
+}
+
 export const categoryTree: CategoryTreeNode[] = [
-  {
-    id: 'cat-shoes',
-    slug: 'shoes',
-    name: 'Shoes',
-    children: [
-      { id: 'cat-running', slug: 'running', name: 'Running', children: [] },
-      { id: 'cat-basketball', slug: 'basketball', name: 'Basketball', children: [] },
-    ],
-  },
-  {
-    id: 'cat-tops',
-    slug: 'tops',
-    name: 'Tops',
-    children: [
-      { id: 'cat-tshirts', slug: 't-shirts', name: 'T-Shirts', children: [] },
-      { id: 'cat-hoodies', slug: 'hoodies', name: 'Hoodies & Sweatshirts', children: [] },
-    ],
-  },
-  { id: 'cat-bags', slug: 'bags', name: 'Bags', children: [] },
-  {
-    id: 'cat-accessories',
-    slug: 'accessories',
-    name: 'Accessories',
-    children: [{ id: 'cat-hats', slug: 'hats', name: 'Hats & Caps', children: [] }],
-  },
+  categoryNode('cat-shoes', 'shoes', 'Shoes', [
+    categoryNode('cat-running', 'running', 'Running'),
+    categoryNode('cat-basketball', 'basketball', 'Basketball'),
+  ]),
+  categoryNode('cat-tops', 'tops', 'Tops', [
+    categoryNode('cat-tshirts', 't-shirts', 'T-Shirts'),
+    categoryNode('cat-hoodies', 'hoodies', 'Hoodies & Sweatshirts'),
+  ]),
+  categoryNode('cat-bags', 'bags', 'Bags'),
+  categoryNode('cat-accessories', 'accessories', 'Accessories', [categoryNode('cat-hats', 'hats', 'Hats & Caps')]),
 ];
 
 export const catalogSizes: Size[] = [
@@ -128,6 +118,8 @@ const detailVariants: ProductDetail['variants'] = [
       productId: 'p-1',
       status: 'ACTIVE' as const,
       price: 1_200_000 + sizeIndex * 10_000,
+      effectivePrice: 1_200_000 + sizeIndex * 10_000,
+      salePrice: null,
       createdAt: publishedAt,
       updatedAt: publishedAt,
       color: {
