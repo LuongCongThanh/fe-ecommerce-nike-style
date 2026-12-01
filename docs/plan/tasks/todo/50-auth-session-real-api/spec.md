@@ -1,6 +1,6 @@
 ---
 status: todo
-blocked-by: []
+blocked-by: [54-api-client-foundation, 55-mock-boundary-real-backend-e2e]
 pr:
 kind: logic
 approved:
@@ -14,30 +14,32 @@ allow-test-changes: false
 
 Branch: `feature/50-auth-session-real-api`
 
-Cross-repo blocked by: openapi-v0.7.1
+Cross-repo blocked by: —
 
 Work Item: `P2-IDN-SF` trong Phase 2 (workspace `docs/business-implementation/phases/phase-2.md`).
 
 ## Problem Statement
 
-Đăng ký, đăng nhập, xác thực email, quên mật khẩu, hồ sơ và đăng xuất trên Storefront đang chạy qua MSW. Backend đã có các endpoint `auth/*` và `me` (be-demo task 37), nhưng contract `openapi-v0.7.0` mà Storefront pin chưa có phần hồ sơ Khách hàng và Google login. Giỏ hàng gộp khi đăng nhập ([51](../51-server-cart/spec.md)) và lịch sử đơn ([53](../53-order-history-guest-lookup/spec.md)) đều cần session thật.
+Đăng ký, đăng nhập, xác thực email, quên mật khẩu, hồ sơ và đăng xuất trên Storefront đang chạy qua MSW với path cũ (`/api/auth/*/`, `/api/auth/me/`) và axios `client/fetcher.ts`. Backend đã có `auth/*` và `me` trong `openapi-v0.7.1` (be-demo task 37). Giỏ hàng gộp khi đăng nhập ([51](../51-server-cart/spec.md)) và lịch sử đơn ([53](../53-order-history-guest-lookup/spec.md)) đều cần session thật.
+
+Phần nền đã thuộc ticket khác: [54](../54-api-client-foundation/spec.md) pin `openapi-v0.7.1` và tạo client `/api/v1` (Bearer, một lần refresh khi 401, session store inject, client SSR theo request, map `ErrorResponseDto` thành `ApiError`). [55](../55-mock-boundary-real-backend-e2e/spec.md) cấm MSW trong build production và thêm project Playwright `real-backend`. Ticket này chỉ làm màn hình và flow.
 
 ## Solution
 
-Pin Contract Version có hồ sơ Khách hàng, chạy `pnpm gen:api`, chuyển module `auth` và `account` sang endpoint thật qua `integrations/backend`, và gỡ MSW handler tương ứng khỏi luồng chạy thật. Backend là nguồn sự thật cho session và quyền; Storefront không tự suy role.
+Chuyển module `auth` và `account` sang endpoint thật qua client của 54. Endpoint mới đặt trong `src/integrations/backend/endpoints/` theo mẫu `createCatalogApi(client)`. Auth store (`src/modules/auth/stores/auth.store.ts`) cài `SessionStore` cho `getBrowserBackendClient()`, nối `onSessionExpired` về trạng thái Khách vãng lai, và bỏ `refreshToken` khỏi store (refresh token chỉ nằm trong cookie HttpOnly của Backend). Gỡ endpoint auth/profile cũ khỏi `fetcher.ts`; giữ handler MSW tương ứng cho test cho tới khi không còn test nào dùng. Backend là nguồn sự thật cho session và quyền; Storefront không tự suy role.
 
 ## Acceptance criteria
 
-- [ ] Đăng ký, xác thực email, đăng nhập, quên/đặt lại mật khẩu, đăng xuất và đăng xuất mọi thiết bị dùng endpoint thật.
-- [ ] Refresh token chạy đúng khi access token hết hạn: request lỗi 401 được thử lại một lần sau refresh; refresh thất bại thì về trạng thái Khách vãng lai, không vòng lặp.
-- [ ] Token/cookie theo cách Backend quy định; không lưu token trong localStorage.
-- [ ] SSR đọc session đúng request, không rò session giữa các request.
-- [ ] Trang tài khoản đọc và sửa hồ sơ qua `me`; Tài khoản nội bộ (Staff/Admin) không dùng được Storefront như Khách hàng.
-- [ ] Google login chỉ bật nếu contract có; nếu chưa, ẩn nút và ghi trong report.
-- [ ] Lỗi từ Backend (sai mật khẩu, email chưa xác thực, bị khoá) hiện thông báo theo locale vi/en.
-- [ ] Không còn MSW trong luồng auth khi chạy build production.
+- [ ] Đăng ký, xác thực email, đăng nhập, quên/đặt lại mật khẩu, đăng xuất và đăng xuất mọi thiết bị dùng endpoint `/api/v1/auth/*` qua client của 54.
+- [ ] Tải lại trang khi refresh cookie còn hạn thì khôi phục session (gọi refresh lúc khởi động). Refresh thất bại thì về trạng thái Khách vãng lai, không vòng lặp.
+- [ ] Không lưu access token hay refresh token trong `localStorage`, `sessionStorage` hoặc URL; store không còn field `refreshToken`.
+- [ ] SSR không rò session giữa các request. Refresh cookie có `Path=/api/v1/auth`, nên request trang không mang session: trang cần đăng nhập (`/account`, `/checkout`) lấy dữ liệu người dùng ở client. Nếu cần SSR có session, dừng và ghi đề xuất cho Backend thay vì tự đổi cookie.
+- [ ] Trang tài khoản đọc và sửa hồ sơ qua `GET/PATCH /api/v1/me`; Tài khoản nội bộ (Staff/Admin) không dùng được Storefront như Khách hàng.
+- [ ] Google login (`POST /api/v1/auth/google`, có trong `openapi-v0.7.1`) có nút và luồng; nếu chưa có client ID cho môi trường thì ẩn nút và ghi vào report.
+- [ ] Lỗi từ Backend (sai mật khẩu, email chưa xác thực, bị khoá, rate limit) hiện thông báo theo locale vi/en, dựa trên `ApiError.code`/status, không dựa vào chuỗi message.
+- [ ] Không còn endpoint auth/profile nào gọi path cũ; `grep -rn "/api/auth/" src --include=*.ts --include=*.tsx` chỉ còn trong `mocks/` và test.
 
 ## Kiểm tra
 
-- `pnpm gen:api`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
-- Playwright với Backend local: đăng ký → xác thực (Mailpit) → đăng nhập → refresh → đăng xuất.
+- `pnpm typecheck`, `pnpm test`, `pnpm build && pnpm check:no-msw`.
+- Playwright project `real-backend` (55) với Backend local: đăng ký → xác thực (Mailpit) → đăng nhập → tải lại trang vẫn đăng nhập → đăng xuất.

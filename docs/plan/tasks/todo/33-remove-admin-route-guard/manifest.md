@@ -5,7 +5,7 @@ Snapshot tham chiếu ngày 25/11/2026. File dưới đây là source hiện t�
 ## Source owner hiện tại
 
 - `src/proxy.ts` (trước task 32 là `src/middleware.ts`)
-- `src/shared/constants/auth-cookies.ts` (xoá)
+- `src/shared/routing/auth-cookies.ts` (xoá; trước migration là `src/shared/constants/auth-cookies.ts`)
 
 ## Consumer trực tiếp hiện tại ngoài owner
 
@@ -14,7 +14,7 @@ Snapshot tham chiếu ngày 25/11/2026. File dưới đây là source hiện t�
 ## Config/docs cần đối chiếu
 
 - Docs hiện hành nhắc `is_admin` hoặc chặn `/admin` nếu `grep` tìm thấy
-- `src/lib/api/endpoints/order-transitions.ts`, `src/shared/ui/SocialMarks.tsx`, `src/lib/api/generated/openapi.ts`: ngoài phạm vi, không sửa
+- `src/integrations/backend/endpoints/order-transitions.ts`, `src/shared/components/SocialMarks.tsx`, `src/integrations/backend/generated/openapi.ts`: ngoài phạm vi, không sửa
 
 ## Test cũ được thích ứng trong scope
 

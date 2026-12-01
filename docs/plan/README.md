@@ -14,7 +14,7 @@ docs/plan/
 
 | Thư mục                   | Số ticket | Ý nghĩa                                                                 |
 | ------------------------- | --------- | ----------------------------------------------------------------------- |
-| [todo/](tasks/todo)       | 8         | Chưa hoàn tất, gồm 1 ticket `ready-for-agent` và 7 ticket `todo`.       |
+| [todo/](tasks/todo)       | 10        | Chưa hoàn tất, gồm 1 ticket `ready-for-agent` và 9 ticket `todo`.       |
 | [done/](tasks/done)       | 45        | 30 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
 | [wontfix/](tasks/wontfix) | 0         | Chưa có ticket được quyết định bỏ.                                      |
 
@@ -22,18 +22,20 @@ docs/plan/
 
 ## todo — Chưa hoàn tất
 
-Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực hiện. Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfinder và có tất cả `blocked-by` đã `done`. Chỉ người dùng chuyển ticket từ `todo` sang `ready-for-agent`.
+Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực hiện. Phase 0 (Foundation) của Storefront gồm 54, 55 và 33; theo quyết định ngày 2026-12-01 của workspace, Storefront làm xong ba ticket này trước khi bắt đầu ticket Feature. Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfinder và có tất cả `blocked-by` đã `done`. Chỉ người dùng chuyển ticket từ `todo` sang `ready-for-agent`.
 
-| #   | Ticket                                                                                        | Trạng thái        | Phụ thuộc                                                          |
-| --- | --------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------ |
-| 04  | [Nhãn trạng thái đơn hàng theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md)           | `ready-for-agent` | —                                                                  |
-| 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)                    | `todo`            | —                                                                  |
-| 33  | [Gỡ nhánh chặn `/admin` khỏi proxy](tasks/todo/33-remove-admin-route-guard/spec.md)           | `todo`            | [32](tasks/done/32-middleware-to-proxy/spec.md)                    |
-| 49  | [Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md)     | `todo`            | —                                                                  |
-| 50  | [Auth và session qua API thật](tasks/todo/50-auth-session-real-api/spec.md)                   | `todo`            | Contract `openapi-v0.7.1`                                          |
-| 51  | [Giỏ hàng server và Add to Cart](tasks/todo/51-server-cart/spec.md)                           | `todo`            | [50](tasks/todo/50-auth-session-real-api/spec.md)                  |
-| 52  | [Tính thử và đặt đơn COD qua API thật](tasks/todo/52-cod-checkout-real-api/spec.md)           | `todo`            | [51](tasks/todo/51-server-cart/spec.md)                            |
-| 53  | [Lịch sử đơn và tra cứu đơn Khách vãng lai](tasks/todo/53-order-history-guest-lookup/spec.md) | `todo`            | [52](tasks/todo/52-cod-checkout-real-api/spec.md), be-demo task 30 |
+| #   | Ticket                                                                                                | Trạng thái        | Phụ thuộc                                                                                                     |
+| --- | ----------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- |
+| 04  | [Nhãn trạng thái đơn hàng theo i18n](tasks/todo/04-order-status-badge-i18n/spec.md)                   | `ready-for-agent` | —                                                                                                             |
+| 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)                            | `todo`            | —                                                                                                             |
+| 33  | [Gỡ nhánh chặn `/admin` khỏi proxy](tasks/todo/33-remove-admin-route-guard/spec.md)                   | `todo`            | [32](tasks/done/32-middleware-to-proxy/spec.md)                                                               |
+| 49  | [Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md)             | `todo`            | —                                                                                                             |
+| 50  | [Auth và session qua API thật](tasks/todo/50-auth-session-real-api/spec.md)                           | `todo`            | [54](tasks/todo/54-api-client-foundation/spec.md), [55](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) |
+| 51  | [Giỏ hàng server và Add to Cart](tasks/todo/51-server-cart/spec.md)                                   | `todo`            | [50](tasks/todo/50-auth-session-real-api/spec.md)                                                             |
+| 52  | [Tính thử và đặt đơn COD qua API thật](tasks/todo/52-cod-checkout-real-api/spec.md)                   | `todo`            | [51](tasks/todo/51-server-cart/spec.md)                                                                       |
+| 53  | [Lịch sử đơn và tra cứu đơn Khách vãng lai](tasks/todo/53-order-history-guest-lookup/spec.md)         | `todo`            | [52](tasks/todo/52-cod-checkout-real-api/spec.md), be-demo task 30                                            |
+| 54  | [Nền client `/api/v1` cho browser và server](tasks/todo/54-api-client-foundation/spec.md)             | `todo`            | —                                                                                                             |
+| 55  | [Ranh giới MSW và Playwright trên Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) | `todo`            | [54](tasks/todo/54-api-client-foundation/spec.md)                                                             |
 
 ## done — Đã hoàn tất
 

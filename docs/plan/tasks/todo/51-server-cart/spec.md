@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/51-server-cart`
 
-Cross-repo blocked by: openapi-v0.7.1
+Cross-repo blocked by: be-demo#66
 
 Work Item: `P2-CRT-SF` trong Phase 2 (workspace `docs/business-implementation/phases/phase-2.md`). Hành trình: J1, J4 trong critical journeys (workspace `docs/testing/critical-journeys.md`).
 
@@ -24,11 +24,11 @@ Giỏ hàng đang là state phía client qua MSW và nút Add to Cart trên PDP 
 
 ## Solution
 
-Chuyển module `cart` sang endpoint thật: giỏ Khách vãng lai theo cookie của Backend, giỏ Khách hàng theo `cart/me`, gộp sau đăng nhập. Bật Add to Cart trên PDP theo khả năng bán do Backend trả về. Storefront không tự tính tồn kho hay giá.
+Chuyển module `cart` sang endpoint thật: giỏ Khách vãng lai theo header `X-Cart-Session` do Backend cấp (quyết định 2026-12-01: giữ header, Backend ghi nó vào contract ở be-demo#66), lưu ở phía trình duyệt, giỏ Khách hàng theo `cart/me`, gộp sau đăng nhập. Bật Add to Cart trên PDP theo khả năng bán do Backend trả về. Storefront không tự tính tồn kho hay giá.
 
 ## Acceptance criteria
 
-- [ ] Khách vãng lai thêm, sửa số lượng, xoá Biến thể; giỏ còn sau khi tải lại trang và đóng trình duyệt (cookie), hết hạn theo Backend (BR-CRT-02).
+- [ ] Khách vãng lai thêm, sửa số lượng, xoá Biến thể; giỏ còn sau khi tải lại trang và đóng trình duyệt (giá trị `X-Cart-Session` được lưu và gửi lại), hết hạn theo Backend (BR-CRT-02).
 - [ ] Khách hàng thấy cùng giỏ trên nhiều thiết bị.
 - [ ] Đăng nhập khi đang có giỏ vãng lai: gọi merge một lần; Biến thể trùng cộng dồn nhưng không vượt Số lượng bán được (BR-CRT-03, J4).
 - [ ] Giới hạn 10 mỗi Biến thể (BR-CRT-05) và lỗi vượt Số lượng bán được hiện thông báo rõ, theo lỗi Backend.
