@@ -54,7 +54,9 @@ export function validatePullRequestBody(body) {
     }
   }
 
-  const ticked = normalized.split('\n').filter((line) => new RegExp(`^- \\[[xX]\\] ${PR_TYPE_VALUES}$`).test(line)).length;
+  const ticked = normalized
+    .split('\n')
+    .filter((line) => new RegExp(`^- \\[[xX]\\] ${PR_TYPE_VALUES}$`).test(line)).length;
   if (ticked !== 1) {
     errors.push(`Tick exactly one PR Type checkbox (found ${ticked})`);
   }
@@ -64,7 +66,10 @@ export function validatePullRequestBody(body) {
     errors.push('Missing PR verification section');
   } else {
     const nextSectionStart = normalized.indexOf('\n## 6.', verificationStart);
-    const text = nextSectionStart === -1 ? normalized.slice(verificationStart) : normalized.slice(verificationStart, nextSectionStart);
+    const text =
+      nextSectionStart === -1
+        ? normalized.slice(verificationStart)
+        : normalized.slice(verificationStart, nextSectionStart);
     if (!/^- \[[xX]\] Code review: .+/m.test(text)) {
       errors.push('Record the code-review outcome under ## 5. Verification');
     }
@@ -102,7 +107,8 @@ async function main() {
     process.exit(2);
   }
 
-  const result = kind === 'pr' ? validatePullRequestBody(content) : kind === 'commit' ? validateCommitMessage(content) : null;
+  const result =
+    kind === 'pr' ? validatePullRequestBody(content) : kind === 'commit' ? validateCommitMessage(content) : null;
 
   if (!result) {
     console.error(`Unknown policy kind: ${kind}`);

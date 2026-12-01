@@ -5,7 +5,9 @@ import test from 'node:test';
 import { isDependabotCommit, validateCommitMessage, validatePullRequestBody } from './git-policy.mjs';
 
 test('rejects AI attribution in commit messages', () => {
-  const result = validateCommitMessage('chore(agent): improve guardrails\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n');
+  const result = validateCommitMessage(
+    'chore(agent): improve guardrails\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n',
+  );
 
   assert.equal(result.valid, false);
   assert.match(result.errors.join('\n'), /AI\/tool\/agent attribution/);

@@ -1,5 +1,5 @@
 // Synced from the fashion-store workspace (shared/git/). Edit it there, not here.
-// Conventional Commits + chặn AI attribution (CONTRIBUTING.md).
+// Conventional Commits + chặn AI attribution (docs/agents/git-flow.md mục 4–5).
 import { isDependabotCommit, validateCommitMessage } from './scripts/git-policy.mjs';
 
 export default {
@@ -10,7 +10,21 @@ export default {
     'type-enum': [
       2,
       'always',
-      ['feat', 'fix', 'refactor', 'test', 'docs', 'chore', 'style', 'perf', 'ci', 'build', 'revert', 'security', 'architecture'],
+      [
+        'feat',
+        'fix',
+        'refactor',
+        'test',
+        'docs',
+        'chore',
+        'style',
+        'perf',
+        'ci',
+        'build',
+        'revert',
+        'security',
+        'architecture',
+      ],
     ],
     'header-max-length': [2, 'always', 100],
     'no-ai-attribution': [2, 'always'],
