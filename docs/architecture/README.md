@@ -47,7 +47,7 @@ Token hiện nằm trong memory; mock session không tự khôi phục sau F5. K
 
 Page dùng prefetch trong `modules/catalog/server/prefetchCatalog.ts`, QueryClient riêng từng request và `HydrationBoundary`; query key/shape dùng chung với hook browser. Chỉ dehydrate query thành công; query lỗi để client thử lại. Không ISR hoặc persistent cache.
 
-Category ưu tiên slug từ path; slug lạ giữ UI không tìm thấy. Search rỗng không gọi Backend. PDP 404 giữ `null`; lỗi related không làm mất product, lựa chọn variant vẫn ở client. Transport chi tiết ở [public server reader](api-integration.md#public-server-reader-ssr).
+Category ưu tiên slug từ path; slug lạ giữ UI không tìm thấy. Search rỗng không gọi Backend. PDP 404 giữ `null`; lỗi related không làm mất product, lựa chọn variant vẫn ở client. Transport chi tiết ở [client `/api/v1`](api-integration.md#client-apiv1).
 
 ## Locale, PWA và kiểm chứng
 

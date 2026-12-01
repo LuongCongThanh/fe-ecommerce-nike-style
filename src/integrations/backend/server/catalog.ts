@@ -1,33 +1,32 @@
 import 'server-only';
 
-import { toCategory, toColors, toDetail, toProductListParams, toProductPage, toSizes } from '@/integrations/backend/endpoints/catalog.mapper';
-import type { components } from '@/integrations/backend/generated/openapi';
+import { createCatalogApi } from '@/integrations/backend/endpoints/catalog.api';
 import type { CategoryNode, ColorOption, ProductDetail, ProductPage, ProductQuery, SizeOption } from '@/integrations/backend/models/catalog';
-import { serverGet } from '@/integrations/backend/server/http';
-
-type Schemas = components['schemas'];
+import { createServerBackendClient } from '@/integrations/backend/server/backend-client';
 
 /**
- * Public catalog reader for Server Components. Same paths, params and mappers as
- * `endpoints/catalog.ts`, but anonymous, uncached, 5 s timeout and no retry. Product 404 surfaces
+ * Public catalog reader for Server Components: the same implementation as `endpoints/catalog.ts`, bound
+ * to a new anonymous server client on every call (uncached, 5 s timeout, no retry). Product 404 surfaces
  * as `ApiError` here; the catalog prefetch layer turns it into `null` like the browser hook does.
  */
+const catalog = () => createCatalogApi(createServerBackendClient());
+
 export async function getProductsServer(query: ProductQuery = {}): Promise<ProductPage> {
-  return toProductPage(await serverGet<Schemas['PaginatedProductListResponseDto']>('/products', toProductListParams(query)));
+  return catalog().getProducts(query);
 }
 
 export async function getProductBySlugServer(slug: string): Promise<ProductDetail> {
-  return toDetail(await serverGet<Schemas['StorefrontProductDetailResponseDto']>(`/products/slug/${encodeURIComponent(slug)}`));
+  return catalog().getProductBySlug(slug);
 }
 
 export async function getCategoryTreeServer(): Promise<CategoryNode[]> {
-  return (await serverGet<Array<Schemas['CategoryTreeNodeDto']>>('/categories')).map(toCategory);
+  return catalog().getCategoryTree();
 }
 
 export async function getSizesServer(): Promise<SizeOption[]> {
-  return toSizes(await serverGet<Array<Schemas['SizeResponseDto']>>('/sizes'));
+  return catalog().getSizes();
 }
 
 export async function getColorsServer(): Promise<ColorOption[]> {
-  return toColors(await serverGet<Array<Schemas['ColorResponseDto']>>('/colors'));
+  return catalog().getColors();
 }

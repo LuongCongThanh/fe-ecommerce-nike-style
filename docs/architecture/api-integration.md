@@ -16,19 +16,45 @@ Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữ
 
 ## Contract pin và mapper
 
-`scripts/gen-api.mjs` pin `be-demo/openapi-v0.7.0/openapi.json`. `pnpm gen:api` sinh `src/integrations/backend/generated/openapi.ts`; `OPENAPI_URL` cho phép thử URL/local path khác. Không sửa generated file bằng tay. CI regenerate và kiểm diff.
+`scripts/gen-api.mjs` pin `be-demo/openapi-v0.9.0/openapi.json` (Contract Version mới nhất lúc bắt đầu Ticket; không ghi cứng số ở chỗ khác). `pnpm gen:api` sinh `src/integrations/backend/generated/openapi.ts`; `OPENAPI_URL` cho phép thử URL/local path khác. Không sửa generated file bằng tay. CI regenerate và kiểm diff.
 
-Endpoint catalog dùng generated schemas; mapper thuần ở `endpoints/catalog.mapper.ts`, model ở `models/catalog.ts`. Component dùng model, không đoán DTO từ contract mới hơn. Pin catalog không chứng minh checkout/auth đã cutover.
+Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body, response có kiểu theo `paths`); mapper thuần ở `endpoints/catalog.mapper.ts`, model ở `models/catalog.ts`. Một cài đặt `createCatalogApi(client)` (`endpoints/catalog.api.ts`) dùng cho cả browser (`endpoints/catalog.ts`) và server (`server/catalog.ts`). Component dùng model, không đoán DTO từ contract mới hơn. Pin catalog không chứng minh checkout/auth đã cutover.
 
 `contract-bump.yml` và `scripts/contract-bump.sh` dùng `CONTRACT_BUMP_TOKEN` (Contents + Pull requests read/write), thiếu token thì bỏ qua. Workflow mở PR vào `dev`: patch tự squash merge khi CI xanh; minor được xử lý là breaking change và chờ sửa caller. Chỉ giữ một PR bump mở.
 
 Khi bump: xác minh release → cập nhật pin → gen:api → typecheck/focused tests → sửa caller → lint/build. Thay đổi UI/domain cần quyết định trước; quy tắc Git theo [CONTRIBUTING](../../CONTRIBUTING.md).
 
-## Public server reader (SSR)
+## Client `/api/v1`
 
-`server/catalog.ts` cung cấp reader products, product slug, category tree, sizes và colors; dùng chung mapper với browser. `server/http.ts` có `server-only`, `cache: 'no-store'`, `credentials: 'omit'`, không cookie/Authorization, không auth adapter/refresh, timeout 5 giây và không retry.
+`client/backend-client.ts` tạo client chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau `SessionStore` (`client/session-store.ts`) được inject; access token chỉ ở memory, không vào Web Storage hay URL.
 
-Lỗi thành `ApiError`: network/timeout có status 0; code gồm `NETWORK_ERROR`, `REQUEST_TIMEOUT`, `INVALID_RESPONSE`. Request-scoped prefetch, hydration và danh sách route hiện có nằm trong [kiến trúc SSR](README.md#ssr-public-catalog).
+|                    | Browser (`client/browser-client.ts`)          | Server (`server/backend-client.ts`)                                                                                                          |
+| ------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Instance           | Một instance lazy cho mỗi tab (`client-only`) | Instance mới mỗi lần gọi `createServerBackendClient()` (`server-only`)                                                                       |
+| Base URL           | Origin của trang, qua rewrite `/api/v1`       | `API_ORIGIN` (`readServerApiOrigin()`)                                                                                                       |
+| Session            | `getBrowserSessionStore()`                    | `anonymousSession`, hoặc `SessionStore` theo request do caller truyền                                                                        |
+| Refresh khi 401    | Có, một promise dùng chung cho mỗi instance   | Không bao giờ                                                                                                                                |
+| Cache, credentials | `same-origin`                                 | `no-store`, `omit`; timeout `SERVER_REQUEST_TIMEOUT_MS` = 5 giây, không retry; lỗi điều khiển của Next (`unstable_rethrow`) đi tới framework |
+
+Refresh theo Backend: `POST /api/v1/auth/login` trả `accessToken`; refresh token chỉ ở cookie `refresh_token` (`HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth`). Gặp 401 ngoài `/api/v1/auth/*`, client gọi `POST /api/v1/auth/refresh` không body với `credentials: 'same-origin'` (browser tự gửi cookie), rồi thử lại request một lần. Nhiều 401 cùng lúc chỉ tạo một refresh. Refresh trả 401 thì xoá session và gọi `onSessionExpired`; refresh 429, 5xx hay lỗi mạng thì giữ session và ném lỗi đó. Vì cookie có `Path=/api/v1/auth`, request trang (SSR) không mang refresh token: server không có session của người dùng trừ khi được truyền vào.
+
+`client/fetcher.ts` (axios) và `client/runtime.ts` còn phục vụ auth, cart, checkout, orders cho tới khi các flow đó cutover (task 50–53).
+
+### Map lỗi
+
+`unwrap(result)` trả `data`, hoặc ném `ApiError` có `status`, `code`, `messages` và `requestId`.
+
+| Tình huống                                                       | `code`                                                                                                                       |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `ErrorResponseDto` 400 / 401 / 403 / 404 / 409 / 422 / 429 / 503 | `VALIDATION` / `UNAUTHENTICATED` / `FORBIDDEN` / `NOT_FOUND` / `CONFLICT` / `UNPROCESSABLE` / `RATE_LIMITED` / `UNAVAILABLE` |
+| `ErrorResponseDto` 5xx khác                                      | `SERVER_ERROR`                                                                                                               |
+| `message` là mảng                                                | Mọi phần tử vào `messages`; `message` là phần tử đầu                                                                         |
+| Envelope MSW cũ `{ error: { code, message } }`                   | Giữ code của envelope (tới khi 50–53 xoá handler)                                                                            |
+| Body không khớp shape nào                                        | `UNKNOWN_ERROR`                                                                                                              |
+| Không có response: mạng / timeout / hủy (status 0)               | `NETWORK_ERROR` / `REQUEST_TIMEOUT` / `REQUEST_CANCELED`                                                                     |
+| Body 2xx không phải JSON                                         | `INVALID_RESPONSE`                                                                                                           |
+
+Request-scoped prefetch, hydration và danh sách route hiện có nằm trong [kiến trúc SSR](README.md#ssr-public-catalog).
 
 ## MSW boundary
 

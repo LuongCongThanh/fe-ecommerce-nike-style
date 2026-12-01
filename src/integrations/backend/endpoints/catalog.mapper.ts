@@ -1,4 +1,4 @@
-import type { components } from '@/integrations/backend/generated/openapi';
+import type { components, paths } from '@/integrations/backend/generated/openapi';
 import type {
   CategoryNode,
   ColorOption,
@@ -75,15 +75,18 @@ export function toColors(colors: Array<Schemas['ColorResponseDto']>): ColorOptio
 }
 
 /** Query-string params for `GET /products`, in the order the API documents them. */
-export function toProductListParams(query: ProductQuery) {
+/** Query of `GET /api/v1/products`, as the pinned contract types it. */
+export type ProductListParams = NonNullable<paths['/api/v1/products']['get']['parameters']['query']>;
+
+export function toProductListParams(query: ProductQuery): ProductListParams {
   return {
     page: query.page,
     limit: query.limit,
     categoryId: query.categoryId,
     q: query.q,
-    gender: query.gender,
-    size: query.size,
-    color: query.color,
+    gender: query.gender === undefined ? undefined : [...query.gender],
+    size: query.size === undefined ? undefined : [...query.size],
+    color: query.color === undefined ? undefined : [...query.color],
     minPrice: query.minPrice,
     maxPrice: query.maxPrice,
     sort: query.sort,

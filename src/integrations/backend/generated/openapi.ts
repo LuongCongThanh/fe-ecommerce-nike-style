@@ -36,8 +36,110 @@ export interface paths {
     delete: operations['AdminCategoryController_remove_v1'];
     options?: never;
     head?: never;
-    /** Update a category: rename (new slug), move to another parent or root, reorder, hide (ADMIN only) */
+    /** Update a category: rename (stable slug), move to another parent or root, reorder, hide (ADMIN only) */
     patch: operations['AdminCategoryController_update_v1'];
+    trace?: never;
+  };
+  '/api/v1/admin/categories/{id}/images/{slot}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Attach an uploaded category image, or clear it with null (ADMIN only) */
+    patch: operations['AdminCategoryImageController_set_v1'];
+    trace?: never;
+  };
+  '/api/v1/admin/categories/{id}/images/{slot}/presign': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Sign a thumbnail or banner upload (ADMIN only) */
+    post: operations['AdminCategoryImageController_presign_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/categories/{id}/translation/retry': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Queue a fresh English translation, replacing an override on success (ADMIN only) */
+    post: operations['AdminCategoryController_retryTranslation_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/categories/{id}/translations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List category translations by locale (STAFF/ADMIN) */
+    get: operations['AdminCategoryController_translations_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/categories/{id}/translations/{locale}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Set a manual category translation or request retranslation (ADMIN only) */
+    patch: operations['AdminCategoryController_updateTranslation_v1'];
+    trace?: never;
+  };
+  '/api/v1/admin/categories/{id}/translations/{locale}/retry': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Retry one category locale translation (ADMIN only) */
+    post: operations['AdminCategoryController_retryLocaleTranslation_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   '/api/v1/admin/colors': {
@@ -108,6 +210,108 @@ export interface paths {
     options?: never;
     head?: never;
     patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/inventory/counts/{countId}/confirm': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Confirm a stock count against current inventory */
+    post: operations['InventoryController_confirmCount_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/inventory/{variantId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get variant inventory availability */
+    get: operations['InventoryController_get_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/inventory/{variantId}/adjust': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Adjust variant inventory with an auditable movement */
+    post: operations['InventoryController_adjust_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/inventory/{variantId}/counts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Create a physical stock count snapshot */
+    post: operations['InventoryController_createCount_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/languages': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List category content languages (STAFF/ADMIN) */
+    get: operations['AdminCategoryLanguageController_list_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/admin/languages/{locale}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    /** Enable or disable a category content language (ADMIN only) */
+    patch: operations['AdminCategoryLanguageController_update_v1'];
     trace?: never;
   };
   '/api/v1/admin/permissions': {
@@ -578,6 +782,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/auth/google': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Sign in or create a Customer using a Google ID token */
+    post: operations['AuthController_googleLogin_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/auth/login': {
     parameters: {
       query?: never;
@@ -731,6 +952,127 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/cart': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get or create a guest cart */
+    get: operations['CartController_getGuest_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/cart/items': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add a variant to a guest cart */
+    post: operations['CartController_addGuest_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/cart/items/{itemId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Remove a guest cart item */
+    delete: operations['CartController_deleteGuest_v1'];
+    options?: never;
+    head?: never;
+    /** Update a guest cart item quantity */
+    patch: operations['CartController_updateGuest_v1'];
+    trace?: never;
+  };
+  '/api/v1/cart/me': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get the signed-in Customer cart */
+    get: operations['CartController_getCustomer_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/cart/me/items': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Add a variant to the signed-in Customer cart */
+    post: operations['CartController_addCustomer_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/cart/me/items/{itemId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Remove a signed-in Customer cart item */
+    delete: operations['CartController_deleteCustomer_v1'];
+    options?: never;
+    head?: never;
+    /** Update a signed-in Customer cart item quantity */
+    patch: operations['CartController_updateCustomer_v1'];
+    trace?: never;
+  };
+  '/api/v1/cart/merge': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Merge a guest cart into the signed-in Customer cart */
+    post: operations['CartController_merge_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/categories': {
     parameters: {
       query?: never;
@@ -759,6 +1101,40 @@ export interface paths {
     get: operations['CategoryController_findOne_v1'];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/checkout/orders/COD': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Place a COD order from a valid quote and decrement inventory atomically */
+    post: operations['CheckoutController_placeCod_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/v1/checkout/quote': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Calculate a 15-minute checkout quote without reserving inventory */
+    post: operations['CheckoutController_quote_v1'];
     delete?: never;
     options?: never;
     head?: never;
@@ -816,6 +1192,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/v1/languages': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List enabled category content languages (public) */
+    get: operations['CategoryLanguageController_list_v1'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/v1/me': {
     parameters: {
       query?: never;
@@ -830,7 +1223,44 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
+    /** Update the signed-in customer profile */
+    patch: operations['MeController_updateProfile_v1'];
+    trace?: never;
+  };
+  '/api/v1/me/addresses': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** List customer delivery addresses */
+    get: operations['MeController_listAddresses_v1'];
+    put?: never;
+    /** Create a customer delivery address */
+    post: operations['MeController_createAddress_v1'];
+    delete?: never;
+    options?: never;
+    head?: never;
     patch?: never;
+    trace?: never;
+  };
+  '/api/v1/me/addresses/{addressId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    /** Delete a customer delivery address */
+    delete: operations['MeController_deleteAddress_v1'];
+    options?: never;
+    head?: never;
+    /** Update a customer delivery address */
+    patch: operations['MeController_updateAddress_v1'];
     trace?: never;
   };
   '/api/v1/products': {
@@ -960,6 +1390,18 @@ export interface components {
        */
       price: number;
     };
+    AddCartItemDto: {
+      /** @default 1 */
+      quantity: number;
+      /** Format: uuid */
+      variantId: string;
+    };
+    AdjustInventoryDto: {
+      /** @example -5 */
+      delta: number;
+      /** @example Damaged stock count */
+      reason: string;
+    };
     AuthUserResponseDto: {
       email: string;
       emailVerified: boolean;
@@ -968,26 +1410,124 @@ export interface components {
       /** @example CUSTOMER */
       role: components['schemas']['AccountType'];
     };
+    CartItemResponseDto: {
+      /** Format: uuid */
+      id: string;
+      /** @description unitPrice × quantity; integer VND */
+      lineTotal: number;
+      /** @description The unit price differs from the price when the line was added */
+      priceChanged: boolean;
+      productName: string;
+      quantity: number;
+      /** @description Price before any Sale Price; integer VND */
+      regularPrice: number;
+      sku: string;
+      /** @description Running Sale Price, else the regular price; integer VND */
+      unitPrice: number;
+      /** Format: uuid */
+      variantId: string;
+    };
+    CartResponseDto: {
+      /**
+       * Format: date-time
+       * @description Guest cart expiry; null for a Customer cart
+       */
+      expiresAt: string | null;
+      /** Format: uuid */
+      id: string;
+      items: components['schemas']['CartItemResponseDto'][];
+      /** @description Guest cart session; send it back in the cart session request header. Null for a Customer cart. */
+      sessionId: string | null;
+      /** @enum {string} */
+      status: 'ACTIVE' | 'CHECKED_OUT' | 'MERGED';
+      /** @description Sum of the line totals; integer VND */
+      subtotal: number;
+    };
+    CategoryLanguageResponseDto: {
+      /** Format: date-time */
+      createdAt: string;
+      /** @example true */
+      enabled: boolean;
+      /** @example 1 */
+      generation: number;
+      /** @example en */
+      locale: string;
+      /** Format: date-time */
+      updatedAt: string;
+    };
     CategoryResponseDto: {
+      bannerStorageKey: string | null;
+      bannerUrl: string | null;
       /** Format: date-time */
       createdAt: string;
       description: string | null;
       id: string;
       isVisible: boolean;
       name: string;
-      /** @description null for a root category */
+      nameEn: string | null;
+      nameVi: string;
       parentId: string | null;
       slug: string;
       sortOrder: number;
+      thumbnailStorageKey: string | null;
+      thumbnailUrl: string | null;
+      /** @enum {string} */
+      translationStatus: 'PENDING' | 'TRANSLATED' | 'MANUAL' | 'REVIEW' | 'FAILED';
       /** Format: date-time */
       updatedAt: string;
     };
+    CategoryTranslationResponseDto: {
+      /** @example en */
+      locale: string;
+      /** @example T-shirts */
+      name: Record<string, never> | null;
+      status: components['schemas']['CategoryTranslationStatus'];
+      /** Format: date-time */
+      updatedAt: string;
+    };
+    /** @enum {string} */
+    CategoryTranslationStatus: 'PENDING' | 'TRANSLATED' | 'MANUAL' | 'REVIEW' | 'FAILED';
     CategoryTreeNodeDto: {
+      bannerUrl: string | null;
       /** @description Visible children ordered by sortOrder, then name */
       children: components['schemas']['CategoryTreeNodeDto'][];
       id: string;
       name: string;
+      nameEn: string | null;
+      nameVi: string;
       slug: string;
+      thumbnailUrl: string | null;
+    };
+    CheckoutLineInputDto: {
+      /** @example 2 */
+      quantity: number;
+      /** @example 0193e4d4-0b53-7a8b-9f2d-c2a4dcab249f */
+      variantId: string;
+    };
+    CheckoutQuoteLineDto: {
+      availableQuantity: number;
+      colorName: string;
+      lineTotal: number;
+      listPrice: number;
+      productName: string;
+      quantity: number;
+      sizeName: string;
+      sku: string;
+      unitPrice: number;
+      variantId: string;
+    };
+    CheckoutQuoteResponseDto: {
+      codAllowed: boolean;
+      discount: number;
+      /** Format: date-time */
+      expiresAt: string;
+      items: components['schemas']['CheckoutQuoteLineDto'][];
+      quoteId: string;
+      shippingFee: number;
+      shippingFeeFallback: boolean;
+      subtotal: number;
+      total: number;
+      voucherCode?: string;
     };
     ColorResponseDto: {
       /** @example WHT */
@@ -1020,6 +1560,11 @@ export interface components {
       /** @example Men's Clothing */
       name: string;
       /**
+       * @description Compatibility input for the English category translation; a name sets MANUAL, null requests automatic translation
+       * @example T-shirts
+       */
+      nameEn?: Record<string, never> | null;
+      /**
        * @description Parent category; omit or null for a root category
        * @example 550e8400-e29b-41d4-a716-446655440000
        */
@@ -1030,6 +1575,31 @@ export interface components {
        * @example 0
        */
       sortOrder?: number;
+    };
+    CreateCheckoutQuoteDto: {
+      /** @example buyer@example.com */
+      contactEmail?: string;
+      /** @example Nguyen Van A */
+      contactName: string;
+      /** @example 0901234567 */
+      contactPhone: string;
+      /**
+       * @example [
+       *       {
+       *         "quantity": 2,
+       *         "variantId": "0193e4d4-0b53-7a8b-9f2d-c2a4dcab249f"
+       *       }
+       *     ]
+       */
+      items: components['schemas']['CheckoutLineInputDto'][];
+      /** @example 123 Nguyen Hue, Ben Nghe */
+      shippingAddress: string;
+      /** @example 79 */
+      shippingProvinceCode: string;
+      /** @example 26734 */
+      shippingWardCode: string;
+      /** @example SALE10 */
+      voucherCode?: string;
     };
     CreateColorDto: {
       /** @example WHT */
@@ -1161,9 +1731,13 @@ export interface components {
       name: string;
       /**
        * @description Initial password, same policy as registration
-       * @example Abc@1234
+       * @example Abcde@123456789
        */
       password: string;
+    };
+    CreateStockCountDto: {
+      /** @example 48 */
+      physicalCount: number;
     };
     CreateVariantDto: {
       /**
@@ -1230,10 +1804,32 @@ export interface components {
        */
       value: number;
     };
+    CustomerAddressDto: {
+      /** @example 12 Nguyen Trai */
+      addressLine: string;
+      /** @example Nguyen Van A */
+      fullName: string;
+      /** @default false */
+      isDefault?: boolean;
+      /** @example 0912345678 */
+      phone: string;
+      /** @example 79 */
+      provinceCode: string;
+      /** @example TP Ho Chi Minh */
+      provinceName: string;
+      /** @example 767 */
+      wardCode: string;
+      /** @example Phuong X */
+      wardName: string;
+    };
     CustomerProfileResponseDto: {
       email: string;
+      /** @enum {string} */
+      emailLocale: 'vi' | 'en';
       fullName: string;
       id: string;
+      /** @enum {string} */
+      interfaceLocale: 'vi' | 'en';
       phone: string;
     };
     ErrorResponseDto: {
@@ -1256,6 +1852,10 @@ export interface components {
     };
     /** @enum {string} */
     Gender: 'MEN' | 'WOMEN' | 'KIDS' | 'UNISEX';
+    GoogleLoginDto: {
+      /** @description Google ID token from GIS/Google OAuth */
+      idToken: string;
+    };
     ImageResponseDto: {
       altText: string | null;
       colorId: string;
@@ -1272,7 +1872,7 @@ export interface components {
     LoginDto: {
       /** @example user@example.com */
       email: string;
-      /** @example Abc@1234 */
+      /** @example Abcde@123456789 */
       password: string;
     };
     LoginResponseDto: {
@@ -1304,6 +1904,8 @@ export interface components {
     MessageResponseDto: {
       message: string;
     };
+    /** @enum {string} */
+    OrderStatus: 'PENDING_PAYMENT' | 'PLACED' | 'CONFIRMED' | 'PACKING' | 'SHIPPING' | 'DELIVERED' | 'COMPLETED' | 'CANCELLED' | 'RETURNED_TO_SENDER';
     PaginatedCategoryResponseDto: {
       data: components['schemas']['CategoryResponseDto'][];
       meta: components['schemas']['PaginationMetaDto'];
@@ -1342,6 +1944,8 @@ export interface components {
       /** @example 3 */
       totalPages: number;
     };
+    /** @enum {string} */
+    PaymentMethod: 'COD' | 'ONLINE';
     /**
      * @description Union of the permissions granted by the account roles (empty for customers)
      * @enum {string}
@@ -1368,6 +1972,32 @@ export interface components {
        */
       group: string;
       permissions: components['schemas']['Permission'][];
+    };
+    PlaceCodOrderDto: {
+      /** @example 0193e4d4-0b53-7a8b-9f2d-c2a4dcab249f */
+      quoteId: string;
+    };
+    PlacedOrderResponseDto: {
+      discount: number;
+      id: string;
+      /** @example FS2611-7K3QZD */
+      orderNumber: string;
+      paymentMethod: components['schemas']['PaymentMethod'];
+      /** Format: date-time */
+      placedAt: string;
+      shippingFee: number;
+      status: components['schemas']['OrderStatus'];
+      subtotal: number;
+      total: number;
+    };
+    PresignCategoryImageDto: {
+      /**
+       * @example image/webp
+       * @enum {string}
+       */
+      contentType: 'image/jpeg' | 'image/png' | 'image/webp';
+      /** @example 524288 */
+      size: number;
     };
     PresignImageDto: {
       /**
@@ -1486,6 +2116,23 @@ export interface components {
     ProductSort: 'newest' | 'price_asc' | 'price_desc' | 'discount_desc';
     /** @enum {string} */
     ProductStatus: 'DRAFT' | 'ACTIVE' | 'ARCHIVED';
+    PublicCategoryResponseDto: {
+      bannerUrl: string | null;
+      /** Format: date-time */
+      createdAt: string;
+      description: string | null;
+      id: string;
+      isVisible: boolean;
+      name: string;
+      nameEn: string | null;
+      nameVi: string;
+      parentId: string | null;
+      slug: string;
+      sortOrder: number;
+      thumbnailUrl: string | null;
+      /** Format: date-time */
+      updatedAt: string;
+    };
     RefreshResponseDto: {
       accessToken: string;
     };
@@ -1494,7 +2141,7 @@ export interface components {
       email: string;
       /** @example John Doe */
       fullName: string;
-      /** @example Abc@1234 */
+      /** @example Abcde@123456789 */
       password: string;
       /** @example 0912345678 */
       phone: string;
@@ -1508,9 +2155,9 @@ export interface components {
       email: string;
     };
     ResetPasswordDto: {
-      /** @example NewAbc@1234 */
+      /** @example NewAbcde@123456789 */
       confirmPassword: string;
-      /** @example NewAbc@1234 */
+      /** @example NewAbcde@123456789 */
       password: string;
       /**
        * @description Raw token taken from the reset link in the password-reset email
@@ -1567,6 +2214,13 @@ export interface components {
      * @enum {string}
      */
     SalePriceStatus: 'UPCOMING' | 'ACTIVE' | 'ENDED';
+    SetCategoryImageDto: {
+      /**
+       * @description Uploaded key from presign, or null to remove the image
+       * @example categories/550e8400-e29b-41d4-a716-446655440000/banner/550e8400-e29b-41d4-a716-446655440001
+       */
+      storageKey: string | null;
+    };
     SizeResponseDto: {
       /** @example M */
       code: string;
@@ -1644,6 +2298,9 @@ export interface components {
       /** Format: date-time */
       updatedAt: string;
     };
+    UpdateCartItemDto: {
+      quantity: number;
+    };
     UpdateCategoryDto: {
       /** @example Apparel and accessories for men */
       description?: string;
@@ -1656,6 +2313,11 @@ export interface components {
       /** @example Men's Clothing */
       name?: string;
       /**
+       * @description Compatibility input for the English category translation; a name sets MANUAL, null requests automatic translation
+       * @example T-shirts
+       */
+      nameEn?: Record<string, never> | null;
+      /**
        * @description Parent category; omit or null for a root category
        * @example 550e8400-e29b-41d4-a716-446655440000
        */
@@ -1667,6 +2329,14 @@ export interface components {
        */
       sortOrder?: number;
     };
+    UpdateCategoryLanguageDto: {
+      /** @example true */
+      enabled: boolean;
+    };
+    UpdateCategoryTranslationDto: {
+      /** @example T-shirts */
+      name: Record<string, never> | null;
+    };
     UpdateColorDto: {
       /** @example #FFFFFF */
       hex?: string;
@@ -1677,6 +2347,16 @@ export interface components {
       isHidden?: boolean;
       /** @example Trắng */
       name?: string;
+    };
+    UpdateCustomerProfileDto: {
+      /** @enum {string} */
+      emailLocale?: 'vi' | 'en';
+      /** @example Nguyen Van A */
+      fullName?: string;
+      /** @enum {string} */
+      interfaceLocale?: 'vi' | 'en';
+      /** @example 0912345678 */
+      phone?: string;
     };
     UpdateImageDto: {
       /** @example Áo thun trắng, mặt trước */
@@ -2255,8 +2935,447 @@ export interface operations {
           'application/json': components['schemas']['ErrorResponseDto'];
         };
       };
-      /** @description Category name already exists */
+      /** @description Category content changed concurrently; reload and retry */
       409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCategoryImageController_set_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        slot: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SetCategoryImageDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CategoryResponseDto'];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Resource not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Request is well-formed but cannot be processed */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description A required external service is not configured or unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCategoryImageController_presign_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        slot: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PresignCategoryImageDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PresignedImageUploadResponseDto'];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Resource not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description A required external service is not configured or unavailable */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCategoryController_retryTranslation_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CategoryResponseDto'];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Resource not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCategoryController_translations_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CategoryTranslationResponseDto'][];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Resource not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCategoryController_updateTranslation_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        locale: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCategoryTranslationDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CategoryTranslationResponseDto'];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Resource not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCategoryController_retryLocaleTranslation_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        locale: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CategoryTranslationResponseDto'];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Resource not found */
+      404: {
         headers: {
           [name: string]: unknown;
         };
@@ -2659,6 +3778,233 @@ export interface operations {
       };
       /** @description Sole active Admin cannot lose the Admin role */
       409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  InventoryController_confirmCount_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        countId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  InventoryController_get_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        variantId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  InventoryController_adjust_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        variantId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AdjustInventoryDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  InventoryController_createCount_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        variantId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateStockCountDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCategoryLanguageController_list_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CategoryLanguageResponseDto'][];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  AdminCategoryLanguageController_update_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        locale: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCategoryLanguageDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CategoryLanguageResponseDto'];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
         headers: {
           [name: string]: unknown;
         };
@@ -5420,6 +6766,47 @@ export interface operations {
       };
     };
   };
+  AuthController_googleLogin_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['GoogleLoginDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LoginResponseDto'];
+        };
+      };
+      /** @description Invalid or unverified Google credentials */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
   AuthController_login_v1: {
     parameters: {
       query?: never;
@@ -5803,7 +7190,143 @@ export interface operations {
       };
     };
   };
-  CategoryController_tree_v1: {
+  CartController_getGuest_v1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The `sessionId` returned by a previous guest cart response. Without it the Backend creates a new guest cart and returns its new `sessionId`. */
+        'X-Cart-Session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CartResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CartController_addGuest_v1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The `sessionId` returned by a previous guest cart response. Without it the Backend creates a new guest cart and returns its new `sessionId`. */
+        'X-Cart-Session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddCartItemDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CartResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CartController_deleteGuest_v1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The `sessionId` returned by a previous guest cart response. Without it the Backend creates a new guest cart and returns its new `sessionId`. */
+        'X-Cart-Session'?: string;
+      };
+      path: {
+        itemId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CartResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CartController_updateGuest_v1: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description The `sessionId` returned by a previous guest cart response. Without it the Backend creates a new guest cart and returns its new `sessionId`. */
+        'X-Cart-Session'?: string;
+      };
+      path: {
+        itemId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCartItemDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CartResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CartController_getCustomer_v1: {
     parameters: {
       query?: never;
       header?: never;
@@ -5816,8 +7339,174 @@ export interface operations {
         headers: {
           [name: string]: unknown;
         };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CartController_addCustomer_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddCartItemDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CartController_deleteCustomer_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        itemId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CartController_updateCustomer_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        itemId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCartItemDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CartController_merge_v1: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description The `sessionId` of the guest cart to merge into the signed-in Customer cart. */
+        'X-Cart-Session': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The signed-in Customer cart after the merge, with a warning per capped or unavailable line */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description X-Cart-Session header is missing */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CategoryController_tree_v1: {
+    parameters: {
+      query?: {
+        locale?: 'vi' | 'en' | 'th' | 'ja' | 'ko' | 'zh-CN' | 'fr' | 'de' | 'es';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
         content: {
           'application/json': components['schemas']['CategoryTreeNodeDto'][];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
         };
       };
       /** @description Rate limit exceeded — retry after the window resets */
@@ -5833,7 +7522,9 @@ export interface operations {
   };
   CategoryController_findOne_v1: {
     parameters: {
-      query?: never;
+      query?: {
+        locale?: 'vi' | 'en' | 'th' | 'ja' | 'ko' | 'zh-CN' | 'fr' | 'de' | 'es';
+      };
       header?: never;
       path: {
         id: string;
@@ -5847,7 +7538,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['CategoryResponseDto'];
+          'application/json': components['schemas']['PublicCategoryResponseDto'];
         };
       };
       /** @description Invalid input (validation failed or malformed id) */
@@ -5860,6 +7551,154 @@ export interface operations {
         };
       };
       /** @description Category not found or hidden */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CheckoutController_placeCod_v1: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Unique key for this placement request; reusing it with a different body returns 409 */
+        'Idempotency-Key': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['PlaceCodOrderDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PlacedOrderResponseDto'];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Quote not found */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Quote changed, expired, used, or COD limit exceeded */
+      409: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  CheckoutController_quote_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateCheckoutQuoteDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CheckoutQuoteResponseDto'];
+        };
+      };
+      /** @description Invalid input (validation failed or malformed id) */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Missing, invalid, or expired access token */
+      401: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Authenticated user lacks the required permission or account type */
+      403: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Variant not found */
       404: {
         headers: {
           [name: string]: unknown;
@@ -5972,6 +7811,34 @@ export interface operations {
       };
     };
   };
+  CategoryLanguageController_list_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CategoryLanguageResponseDto'][];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
   MeController_getProfile_v1: {
     parameters: {
       query?: never;
@@ -6006,6 +7873,154 @@ export interface operations {
         content: {
           'application/json': components['schemas']['ErrorResponseDto'];
         };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  MeController_updateProfile_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCustomerProfileDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CustomerProfileResponseDto'];
+        };
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  MeController_listAddresses_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  MeController_createAddress_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CustomerAddressDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  MeController_deleteAddress_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        addressId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Rate limit exceeded — retry after the window resets */
+      429: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+    };
+  };
+  MeController_updateAddress_v1: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        addressId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CustomerAddressDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
       /** @description Rate limit exceeded — retry after the window resets */
       429: {
@@ -6058,6 +8073,15 @@ export interface operations {
       };
       /** @description Invalid input (validation failed or malformed id) */
       400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ErrorResponseDto'];
+        };
+      };
+      /** @description Category not found or hidden */
+      404: {
         headers: {
           [name: string]: unknown;
         };

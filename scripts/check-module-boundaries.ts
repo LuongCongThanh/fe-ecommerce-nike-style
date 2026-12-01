@@ -166,9 +166,14 @@ export const DEFAULT_POLICY: BoundaryPolicy = {
 export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null>> = {
   'src/integrations/backend/adapters/browser-bootstrap.ts': null,
   'src/integrations/backend/client/api-error.ts': null,
+  'src/integrations/backend/client/backend-client.ts': null,
+  'src/integrations/backend/client/session-store.ts': null,
+  'src/integrations/backend/endpoints/catalog.api.ts': null,
   'src/integrations/backend/endpoints/catalog.mapper.ts': null,
   'src/integrations/backend/server/catalog.ts': null,
-  'src/integrations/backend/server/http.ts': null,
+  'src/integrations/backend/server/backend-client.ts': null,
+  // Task 54: the anonymous SSR reader became the server backend client.
+  'src/integrations/backend/server/http.ts': ['src/integrations/backend/server/backend-client.ts'],
   'src/modules/catalog/mock-content.ts': null,
   'src/modules/catalog/queries/catalogQuery.ts': null,
   'src/modules/catalog/server/prefetchCatalog.ts': null,

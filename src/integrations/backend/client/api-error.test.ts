@@ -80,3 +80,41 @@ describe('ApiError', () => {
     expect(new ApiError(499, 'UNKNOWN_ERROR', '').isServerError).toBe(false);
   });
 });
+
+describe('ApiError.fromPayload with the Backend ErrorResponseDto', () => {
+  it.each([
+    [400, 'VALIDATION'],
+    [401, 'UNAUTHENTICATED'],
+    [403, 'FORBIDDEN'],
+    [404, 'NOT_FOUND'],
+    [409, 'CONFLICT'],
+    [422, 'UNPROCESSABLE'],
+    [429, 'RATE_LIMITED'],
+    [500, 'SERVER_ERROR'],
+    [503, 'UNAVAILABLE'],
+  ])('maps status %i to code %s with its message and requestId', (status, code) => {
+    const error = ApiError.fromPayload(status, { statusCode: status, message: 'Something went wrong', requestId: 'req-1' });
+
+    expect(error).toMatchObject({ status, code, message: 'Something went wrong', messages: ['Something went wrong'], requestId: 'req-1' });
+  });
+
+  it('keeps every validation message and uses the first as the error message', () => {
+    const error = ApiError.fromPayload(400, { statusCode: 400, message: ['email must be an email', 'password is too short'], requestId: 'req-2' });
+
+    expect(error.message).toBe('email must be an email');
+    expect(error.messages).toEqual(['email must be an email', 'password is too short']);
+    expect(error.isValidation).toBe(true);
+  });
+
+  it('keeps the code of the legacy MSW envelope', () => {
+    expect(ApiError.fromPayload(409, { error: { code: 'OUT_OF_STOCK', message: 'Sold out' } })).toMatchObject({
+      code: 'OUT_OF_STOCK',
+      messages: ['Sold out'],
+    });
+  });
+
+  it('maps an unknown body to UNKNOWN_ERROR', () => {
+    expect(ApiError.fromPayload(418, { teapot: true })).toMatchObject({ status: 418, code: 'UNKNOWN_ERROR' });
+    expect(ApiError.fromPayload(400, { statusCode: 400, message: 42 })).toMatchObject({ code: 'UNKNOWN_ERROR' });
+  });
+});
