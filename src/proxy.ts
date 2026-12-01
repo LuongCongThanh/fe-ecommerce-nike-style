@@ -3,16 +3,12 @@ import { NextResponse } from 'next/server';
 
 import createMiddleware from 'next-intl/middleware';
 
-import { USER_ROLE_COOKIE } from '@/shared/routing/auth-cookies';
-
 const intlMiddleware = createMiddleware({
   locales: ['vi', 'en'],
   defaultLocale: 'vi',
 });
 
-const PROTECTED_PATTERNS = [/^\/(vi|en)\/admin/, /^\/(vi|en)\/checkout/, /^\/(vi|en)\/account/];
-
-const ADMIN_PATTERN = /^\/(vi|en)\/admin/;
+const PROTECTED_PATTERNS = [/^\/(vi|en)\/checkout/, /^\/(vi|en)\/account/];
 
 const AUTH_ONLY_PATTERNS = [/^\/(vi|en)\/login$/, /^\/(vi|en)\/register$/];
 
@@ -25,21 +21,12 @@ export function proxy(request: NextRequest): ReturnType<typeof intlMiddleware> {
 
   const locale = pathname.startsWith('/en/') ? 'en' : 'vi';
 
+  // Chỉ là gợi ý cho UX, KHÔNG phải authorization: proxy không verify access token, chỉ đọc cookie
+  // nên có thể bị giả mạo. Backend (be-demo) enforce lại mọi quyền.
   if (PROTECTED_PATTERNS.some((p) => p.test(pathname))) {
     if (!isLoggedIn) {
       const returnUrl = encodeURIComponent(pathname + request.nextUrl.search);
       return NextResponse.redirect(new URL(`/${locale}/login?returnUrl=${returnUrl}`, request.url));
-    }
-
-    // Optimistic UX check — KHÔNG phải authorization thật. Cookie chỉ là hint để tránh
-    // user thường thấy flash UI admin trước khi Backend (be-demo) trả 403. Authorization thật
-    // (role, permission, ownership) phải được Backend enforce lại — proxy không decode/
-    // verify access token, chỉ đọc cookie nên có thể bị giả mạo phía nào cũng phải recheck.
-    if (ADMIN_PATTERN.test(pathname)) {
-      const isAdmin = request.cookies.get(USER_ROLE_COOKIE)?.value === 'true';
-      if (!isAdmin) {
-        return NextResponse.redirect(new URL(`/${locale}/home`, request.url));
-      }
     }
   }
 
