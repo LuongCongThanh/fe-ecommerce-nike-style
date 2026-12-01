@@ -9,6 +9,7 @@ import { runAgent } from './run';
 import { isStepDone, readState, recordBlock, updateState } from './state';
 import { on } from './testkit';
 import { makeWorld, PR_URL, reply, TASK_SPEC, type World } from './world';
+import { canSymlink } from '../testing/can-symlink';
 
 const spec = (w: World, task = '01-demo') => readFileSync(join(w.repo, 'docs/plan/tasks/todo', task, 'spec.md'), 'utf8');
 const inbox = (w: World) => readFileSync(join(w.repo, '.agent-run/AGENT-INBOX.md'), 'utf8');
@@ -34,7 +35,7 @@ describe('happy path (D39: script commits once, pushes, opens PR into dev, never
     const c = w.runner.calls;
     const at = (p: string) => c.findIndex((x) => x.startsWith(p));
     expect(at('git switch --no-overwrite-ignore -c feature/01-demo')).toBeGreaterThan(-1);
-    expect(at(`pnpm tokens all --project-dir ${wt} --out ${wt}/docs/plan/tasks/todo/01-demo/metric.md`)).toBeGreaterThan(-1);
+    expect(at(`pnpm tokens all --project-dir ${wt} --out ${join(wt, 'docs/plan/tasks/todo/01-demo/metric.md')}`)).toBeGreaterThan(-1);
     expect(c.filter((x) => x.startsWith('git commit'))).toEqual(['git commit -m feat(demo): add the thing']);
     expect(at('git commit')).toBeGreaterThan(at('pnpm tokens'));
     expect(at('git push -u origin feature/01-demo')).toBeGreaterThan(at('git commit'));
@@ -183,7 +184,10 @@ describe('before the agent starts (situations 3, 4, 13)', () => {
   });
   it('13: the guard hook does not block -> stop before any agent call', async () => {
     const w = makeWorld({
-      handlers: [(cmd, args) => (cmd.endsWith('.bin/tsx') && args[0]?.endsWith('agent-guard.ts') ? { code: 1, stderr: 'crash' } : undefined)],
+      handlers: [
+        (cmd, args) =>
+          cmd.replaceAll('\\', '/').endsWith('.bin/tsx') && args[0]?.endsWith('agent-guard.ts') ? { code: 1, stderr: 'crash' } : undefined,
+      ],
     });
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'stopped', situation: 13 });
@@ -370,7 +374,8 @@ describe('review (D27) and UI checks (D30)', () => {
       expect(w.runner.calls.some((c) => c.startsWith('gh pr create'))).toBe(false);
     },
   );
-  it.each(['stale', 'symlink', 'wrong-path', 'wrong-origin', 'zero-viewport', 'empty-actions', 'empty-state'])(
+  // The symlink case needs a symlink: left out on Windows without Developer Mode (EPERM).
+  it.each(['stale', ...(canSymlink ? ['symlink'] : []), 'wrong-path', 'wrong-origin', 'zero-viewport', 'empty-actions', 'empty-state'])(
     'rejects UI evidence with %s even with a screenshot',
     async (failure) => {
       const w = makeWorld({ tasks: { '01-demo': TASK_SPEC('').replace('kind: logic', 'kind: ui') } });

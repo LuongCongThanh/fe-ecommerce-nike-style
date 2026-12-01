@@ -77,7 +77,9 @@ export function makeWorld(opts: { tasks?: Record<string, string>; handlers?: Han
       writeFileSync(join(dir, 'node_modules/.bin/tsx'), '');
       writeFileSync(join(dir, '.env.example'), 'X=1\n');
     }),
-    (cmd, args) => (cmd.endsWith('node_modules/.bin/tsx') && args[0]?.endsWith('agent-guard.ts') ? { code: 2, stderr: 'blocked' } : undefined),
+    // `join` gives `\` on Windows; the probe matches with either separator.
+    (cmd, args) =>
+      cmd.replaceAll('\\', '/').endsWith('node_modules/.bin/tsx') && args[0]?.endsWith('agent-guard.ts') ? { code: 2, stderr: 'blocked' } : undefined,
     on('pnpm exec tsx scripts/verify-gates.ts', { code: 0, stdout: '{"ok":true}' }),
     on('git status --porcelain', { stdout: ' M src/a.ts\n' }),
     on('gh pr create', { stdout: `${PR_URL}\n` }),

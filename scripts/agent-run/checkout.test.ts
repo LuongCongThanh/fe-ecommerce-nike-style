@@ -36,6 +36,8 @@ it('switches two task branches in one Git checkout, preserving local edits and i
     await git('config', 'user.name', 'Checkout test');
     await git('config', 'user.email', 'checkout@example.invalid');
     await git('config', 'commit.gpgsign', 'false');
+    // Windows Git defaults to core.autocrlf=true and would check files out with CRLF.
+    await git('config', 'core.autocrlf', 'false');
     await git('remote', 'add', 'origin', root);
     mkdirSync(join(root, 'scripts/agent-run'), { recursive: true });
     writeFileSync(join(root, 'scripts/agent-run/checkout.ts'), '');

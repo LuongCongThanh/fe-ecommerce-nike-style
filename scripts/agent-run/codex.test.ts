@@ -9,6 +9,7 @@ import { guardConfigSchema, type GuardContext } from '../../.claude/hooks/lib/gu
 import type { ClaudeRequest } from './claude';
 import { checkCodexTool } from './codex-guard';
 import { codexProvider, parseCodexOutput } from './codex';
+import { canSymlink } from '../testing/can-symlink';
 
 const root = process.cwd();
 const taskDir = 'docs/plan/tasks/todo/example';
@@ -36,7 +37,8 @@ describe('Codex guard', () => {
     expect(decision('Bash', 'cat AGENTS.md > plan.md')).toMatch(/read-only/);
   });
 
-  it('blocks aliases and shell patterns that can resolve to paths outside the checkout', () => {
+  // Needs a symlink: skipped on Windows without Developer Mode (EPERM).
+  it.skipIf(!canSymlink)('blocks aliases and shell patterns that can resolve to paths outside the checkout', () => {
     const scratch = mkdtempSync(join(tmpdir(), 'storefront-guard-'));
     try {
       const checkout = join(scratch, 'checkout');

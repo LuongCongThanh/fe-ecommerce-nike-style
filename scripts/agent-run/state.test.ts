@@ -117,7 +117,8 @@ describe('updateState locking', () => {
     expect(existsSync(lockPath())).toBe(false);
   });
 
-  it('rethrows errors other than "lock exists" (e.g. permission denied)', () => {
+  // POSIX only: chmod 0o500 does not make a directory read-only on Windows, so no EACCES is raised.
+  it.skipIf(process.platform === 'win32')('rethrows errors other than "lock exists" (e.g. permission denied)', () => {
     mkdirSync(join(root, '.agent-run'));
     chmodSync(join(root, '.agent-run'), 0o500);
     try {

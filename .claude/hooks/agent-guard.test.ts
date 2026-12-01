@@ -2,14 +2,15 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { parseApproved } from './agent-guard';
 
 const HOOK = resolve(__dirname, 'agent-guard.ts');
-const TSX = resolve(__dirname, '../../node_modules/.bin/tsx');
+// Run tsx's CLI with node: `node_modules/.bin/tsx` is a shell script that Windows cannot spawn directly.
+const TSX_CLI = resolve(__dirname, '../../node_modules/tsx/dist/cli.mjs');
 const CONFIG = resolve(__dirname, 'lib/guard.fixture.json');
 
 let main: string;
@@ -20,7 +21,7 @@ function git(cwd: string, ...args: string[]) {
 }
 
 function run(input: object, env: Record<string, string> = {}, cwd = wt) {
-  const r = spawnSync(TSX, [HOOK], {
+  const r = spawnSync(process.execPath, [TSX_CLI, HOOK], {
     cwd,
     input: JSON.stringify({ cwd, ...input }),
     encoding: 'utf8',
@@ -33,7 +34,7 @@ beforeAll(() => {
   main = realpathSync(mkdtempSync(join(tmpdir(), 'guard-main-')));
   git(main, 'init', '-q', '-b', 'dev');
   git(main, '-c', 'user.email=a@b.c', '-c', 'user.name=t', 'commit', '-q', '--allow-empty', '-m', 'init');
-  wt = join(main, '..', `${main.split('/').pop()}-wt`);
+  wt = join(main, '..', `${basename(main)}-wt`);
   git(main, 'worktree', 'add', '-q', wt, '-b', 'feat/x');
   wt = realpathSync(wt);
   mkdirSync(join(wt, '.claude'), { recursive: true });
@@ -97,8 +98,12 @@ describe('agent-guard hook (process level)', () => {
 
   it('fails closed under AGENT_RUN on garbage input, open otherwise', () => {
     const bad = (env: Record<string, string>) =>
-      spawnSync(TSX, [HOOK], { cwd: wt, input: 'not json', encoding: 'utf8', env: { PATH: process.env.PATH ?? '', CLAUDE_PROJECT_DIR: wt, ...env } })
-        .status;
+      spawnSync(process.execPath, [TSX_CLI, HOOK], {
+        cwd: wt,
+        input: 'not json',
+        encoding: 'utf8',
+        env: { PATH: process.env.PATH ?? '', CLAUDE_PROJECT_DIR: wt, ...env },
+      }).status;
     expect(bad(AGENT)).toBe(2);
     expect(bad({})).toBe(0);
   });

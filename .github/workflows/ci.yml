@@ -111,6 +111,22 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test
 
+  # Task 56: the agent tooling (hooks, agent-run, token-usage) must pass on Windows too, where the
+  # pre-push hook runs the same tests. The runner has no Developer Mode, so symlink cases skip.
+  tooling-windows:
+    name: Tooling tests (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec vitest run .claude/hooks scripts
+
   coverage:
     name: Unit coverage
     runs-on: ubuntu-latest

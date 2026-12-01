@@ -7,6 +7,8 @@ import { describe, expect, it } from 'vitest';
 
 import { decide, type GuardConfig, type GuardContext, type HookInput } from './guard';
 
+import { canSymlink } from '../../../scripts/testing/can-symlink';
+
 const config = JSON.parse(readFileSync(resolve(__dirname, 'guard.fixture.json'), 'utf8')) as GuardConfig;
 const ROOT = '/work/wt/feat-x';
 const TASK = 'docs/plan/tasks/todo/03-card';
@@ -344,7 +346,8 @@ describe('decide()', () => {
     }
   });
 
-  it('denies symlinks for read paths, cd and input redirects', () => {
+  // Needs a symlink: skipped on Windows without Developer Mode (EPERM).
+  it.skipIf(!canSymlink)('denies symlinks for read paths, cd and input redirects', () => {
     const projectRoot = mkdtempSync(join(tmpdir(), 'guard-path-'));
     try {
       symlinkSync('/etc', join(projectRoot, 'alias'));

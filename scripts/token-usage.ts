@@ -84,7 +84,8 @@ export function encodeProjectDir(path: string): string {
 }
 
 export function classify(filePath: string, root: string): Category {
-  const p = relative(root, filePath);
+  // `relative` uses `\` on Windows; compare with `/` only.
+  const p = relative(root, filePath).replaceAll('\\', '/');
   if (/\.(test|spec)\.tsx?$/.test(p) || p.startsWith('e2e/')) return 'test';
   if (p.endsWith('.md') || p.startsWith('docs/')) return 'docs';
   if (p.startsWith('src/')) return 'code';

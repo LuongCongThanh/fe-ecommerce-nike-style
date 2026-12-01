@@ -1,7 +1,7 @@
 ---
-status: ready-for-agent
+status: done
 blocked-by: []
-pr:
+pr: 187
 kind: refactor
 approved:
   files:
