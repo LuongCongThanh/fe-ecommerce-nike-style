@@ -8,7 +8,7 @@ Cấu trúc thư mục theo [chuẩn tài liệu chung của workspace](agents/d
 | [architecture/](architecture/README.md)         | Cấu trúc code, state, runtime; [tích hợp API](architecture/api-integration.md): proxy, contract, SSR reader, cutover |
 | [conventions/](conventions/code-conventions.md) | Bản đồ convention và checklist trước/sau khi tạo file                                                                |
 | [testing/](testing/strategy.md)                 | Test gì, ở tầng nào; [traceability](testing/traceability.md)                                                         |
-| [plan/](plan/README.md)                         | Ticket theo `todo`, `done`, `wontfix`; [roadmap](plan/roadmap.md) giữ việc chưa làm                                  |
+| [plan/](plan/README.md)                         | Ticket theo `todo`, `done`, `wontfix`; mục "Thứ tự thực hiện" giữ việc chưa làm                                      |
 | [adr/](adr/)                                    | Quyết định kiến trúc và lý do lựa chọn                                                                               |
 | [research/](research/)                          | Nghiên cứu, không tự trở thành yêu cầu triển khai                                                                    |
 | [agents/](agents/)                              | Tracker, runner, UI workflow; `workspace.md` và `docs-structure.md` được sync từ workspace                           |

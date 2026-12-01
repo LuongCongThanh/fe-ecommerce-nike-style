@@ -2,7 +2,7 @@
 
 Hồ sơ tham khảo lịch sử, chuyển từ roadmap ngày 27/11/2026 để giữ thông tin độc nhất. Đây không phải contract API hiện hành hoặc quyền triển khai. Xác minh lại với Backend trước khi dùng từng quy tắc; các đường dẫn ghi trong code span là bối cảnh từ bản cũ.
 
-Đặc biệt, trả hàng theo dòng trong hồ sơ này chưa thống nhất với trả toàn đơn trong glossary và ticket 06. Quyết định còn mở được theo dõi ở [roadmap](../../../roadmap.md).
+Đặc biệt, trả hàng theo dòng trong hồ sơ này chưa thống nhất với trả toàn đơn trong glossary và ticket 06. Quyết định còn mở được theo dõi ở [plan](../../../README.md#thứ-tự-thực-hiện).
 
 ## Invariants frontend phải giữ khi nối API
 

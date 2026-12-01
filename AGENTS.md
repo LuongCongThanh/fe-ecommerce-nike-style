@@ -13,7 +13,7 @@
 - `README.md`: phạm vi sản phẩm, kiến trúc, môi trường và quy ước repository.
 - `CONTRIBUTING.md`: branch, commit, pull request, hook và CI.
 - `DESIGN.md`: hợp đồng visual và các commerce interaction checks.
-- `docs/architecture/README.md`: cấu trúc hiện tại; `docs/architecture/api-integration.md`: transport/cutover; `docs/plan/roadmap.md`: việc chưa làm.
+- `docs/architecture/README.md`: cấu trúc hiện tại; `docs/architecture/api-integration.md`: transport/cutover; `docs/plan/README.md`: ticket và thứ tự thực hiện.
 
 - Không dựa vào đường dẫn tài liệu trước khi xác nhận nó tồn tại trong checkout hiện tại.
 - Nếu tài liệu và code mâu thuẫn, báo rõ thay vì tự suy diễn yêu cầu ảnh hưởng public API hoặc domain behavior.

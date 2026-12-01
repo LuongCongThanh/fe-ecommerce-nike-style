@@ -41,6 +41,19 @@ Fixture/persistence phục vụ dev/test. Token mock ở memory, reload mất se
 1. Xác minh endpoint và contract đã phát hành; đối chiếu request/response/error, session và ownership.
 2. Map DTO tại integration; kiểm loading/empty/error/retry, query invalidation và `vi`/`en`.
 3. Chạy focused integration và hành trình browser với API thật; chỉ gỡ mock của flow đã có bằng chứng.
-4. Giữ giá/stock/quote/idempotency/payment/return do API quyết định; xem [roadmap](../plan/roadmap.md) cho dependency còn mở.
+4. Giữ giá/stock/quote/idempotency/payment/return do API quyết định; xem [điều kiện giữ khi cutover](#điều-kiện-giữ-khi-cutover). Thứ tự các ticket cutover ở [plan](../plan/README.md#thứ-tự-thực-hiện).
 
 Nguồn nghiệp vụ thuộc `be-demo/GLOSSARY.md`, ADR và OpenAPI của Backend; thuật ngữ kỹ thuật CMS thuộc repo `cms`. Hai consumer không gọi nhau; sibling repo không bắt buộc có trong checkout frontend.
+
+## Điều kiện giữ khi cutover
+
+- Product → Variant → SKU; giá, discount, stock, filter/sort và các hành động Order theo API. Backend là nguồn sự thật; không dùng localStorage hay catalog mới để viết lại OrderLine snapshot.
+- Cart Guest thuộc server/cookie; Customer cart đồng nhất đa thiết bị. Quote xác nhận subtotal, Voucher, shipping và tổng; thay đổi giá/stock phải lấy quote mới với feedback rõ.
+- Retry/double-click đặt đơn dùng idempotency key cho cùng lần đặt. API quản lý reservation/expiry, concurrency tồn kho và Order transition.
+- Payment return phục vụ UX; API IPN xác thực và quyết định paid. Shipping/email/side effects do API/worker xử lý. Storefront không tự quyết refund hoặc inventory.
+- Customer tách khỏi role nội bộ; API enforce authorization/ownership. Consent, retention và access/erasure cần contract trước go-live.
+- Một Store/một Warehouse; không tenant header và không gọi CMS từ Storefront. Wishlist ngoài MVP API có thể tiếp tục local trong boundary riêng.
+
+Readiness cần đi qua API thật: publish/stock → catalog; Guest cart → quote → đặt/thanh toán → tra cứu; return/refund và consent khi nằm trong phạm vi release. Kiểm endpoint, integration và browser journey trước khi gỡ mock.
+
+Chi tiết nghiệp vụ lịch sử được giữ tại [commerce context](../plan/tasks/done/07-workflow-structure-map/commerce-context.md), cần xác minh lại với Backend trước khi áp dụng.

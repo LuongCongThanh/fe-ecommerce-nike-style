@@ -33,7 +33,7 @@ Catalog nhận wishlist slot qua props; `layouts/catalog/CatalogWishlistAction` 
 
 Root mount `Providers` một lần; QueryClient browser được tạo bằng lazy state. Locale layout cấp messages, không mount lại session/query/theme. AuthRuntimeProvider đăng ký adapter với HTTP runtime rồi unregister khi cleanup; HTTP không import module auth.
 
-Token hiện nằm trong memory; mock session không tự khôi phục sau F5. Không lưu token vào localStorage để che giới hạn. Session, Guest cart và merge thật thuộc [roadmap](../plan/roadmap.md).
+Token hiện nằm trong memory; mock session không tự khôi phục sau F5. Không lưu token vào localStorage để che giới hạn. Session, Guest cart và merge thật thuộc [plan](../plan/README.md#thứ-tự-thực-hiện).
 
 ## SSR public catalog
 

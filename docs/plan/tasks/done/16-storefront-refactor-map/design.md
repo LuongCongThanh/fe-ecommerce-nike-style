@@ -43,7 +43,7 @@ Module chỉ import public entry được cấp phép; không deep import, depen
 | 40–44 | Các module còn lại, route mỏng và gỡ compatibility              | [Handoff](../21-storefront-delivery-breakdown/handoff.md)                                                                                                                                   |
 | 45–48 | SSR public catalog, category/search, PDP/related và home        | [45](../45-storefront-ssr-products/spec.md), [46](../46-storefront-ssr-category-search/spec.md), [47](../47-storefront-ssr-product-detail/spec.md), [48](../48-storefront-ssr-home/spec.md) |
 
-Di chuyển cấu trúc giữ URL, locale, session/cache lifecycle, API contract và behavior. SSR là đợt runtime riêng sau migration, dùng reader public và hydration theo request. Hoàn tất refactor không đồng nghĩa commerce API đã cutover hoặc browser SSR đã có đủ bằng chứng; xem [roadmap](../../../roadmap.md).
+Di chuyển cấu trúc giữ URL, locale, session/cache lifecycle, API contract và behavior. SSR là đợt runtime riêng sau migration, dùng reader public và hydration theo request. Hoàn tất refactor không đồng nghĩa commerce API đã cutover hoặc browser SSR đã có đủ bằng chứng; xem [plan](../../../README.md#thứ-tự-thực-hiện).
 
 ## Tra cứu quyết định và kiểm chứng
 
