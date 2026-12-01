@@ -42,7 +42,7 @@ jobs:
           ref: dev
           token: ${{ secrets.CONTRACT_BUMP_TOKEN }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: env.BUMP_TOKEN != ''
 
       - uses: actions/setup-node@v4
