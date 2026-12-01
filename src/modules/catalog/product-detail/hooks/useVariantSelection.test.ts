@@ -18,9 +18,9 @@ function product(overrides: Partial<ProductDetail> = {}): ProductDetail {
     categoryId: 'cat',
     gender: 'MEN',
     variants: [
-      { id: 'v1', sku: 'a', price: 100, size: sizeM, color: white },
-      { id: 'v2', sku: 'b', price: 120, size: sizeL, color: white },
-      { id: 'v3', sku: 'c', price: 100, size: sizeM, color: black },
+      { id: 'v1', sku: 'a', price: 100, regularPrice: 100, size: sizeM, color: white },
+      { id: 'v2', sku: 'b', price: 120, regularPrice: 120, size: sizeL, color: white },
+      { id: 'v3', sku: 'c', price: 100, regularPrice: 100, size: sizeM, color: black },
     ],
     images: [
       { id: 'i1', url: '/w1.jpg', colorId: 'c-w', isPrimary: false, altText: null },
@@ -67,7 +67,7 @@ describe('useVariantSelection', () => {
   });
 
   it('pre-selects an axis with a single value and reports the price range', () => {
-    const single = product({ variants: [{ id: 'v1', sku: 'a', price: 100, size: sizeM, color: white }] });
+    const single = product({ variants: [{ id: 'v1', sku: 'a', price: 100, regularPrice: 100, size: sizeM, color: white }] });
     const { result } = renderHook(() => useVariantSelection(single));
     expect(result.current.selectedVariant?.id).toBe('v1');
     expect(result.current.isRange).toBe(false);

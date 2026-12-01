@@ -38,7 +38,7 @@ function toImages(dtos: Array<Schemas['ImageResponseDto']>): ProductImage[] {
   );
 }
 
-export function toDetail(dto: Schemas['ProductDetailResponseDto']): ProductDetail {
+export function toDetail(dto: Schemas['StorefrontProductDetailResponseDto']): ProductDetail {
   return {
     id: dto.id,
     slug: dto.slug,
@@ -49,7 +49,9 @@ export function toDetail(dto: Schemas['ProductDetailResponseDto']): ProductDetai
     variants: dto.variants.map((variant) => ({
       id: variant.id,
       sku: variant.sku,
-      price: variant.price,
+      // The Shopper pays the effective price: the running Sale Price, else the regular price (BR-PRC-03).
+      price: variant.effectivePrice,
+      regularPrice: variant.price,
       size: { id: variant.size.id, code: variant.size.code, name: variant.size.name },
       color: { id: variant.color.id, code: variant.color.code, name: variant.color.name, hex: variant.color.hex },
     })),

@@ -70,7 +70,10 @@ export interface ProductQuery {
 export interface ProductVariant {
   readonly id: string;
   readonly sku: string;
+  /** What the Shopper pays: the Backend's effective price, the running Sale Price when there is one (BR-PRC-03). */
   readonly price: number;
+  /** The price before any Sale Price. */
+  readonly regularPrice: number;
   readonly size: SizeOption;
   readonly color: ColorOption;
 }

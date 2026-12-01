@@ -18,7 +18,7 @@ export async function getProducts(query: ProductQuery = {}): Promise<ProductPage
 }
 
 export async function getProductBySlug(slug: string): Promise<ProductDetail> {
-  const dto = await apiClient.get<Schemas['ProductDetailResponseDto']>(`${API}/products/slug/${encodeURIComponent(slug)}`);
+  const dto = await apiClient.get<Schemas['StorefrontProductDetailResponseDto']>(`${API}/products/slug/${encodeURIComponent(slug)}`);
   return toDetail(dto);
 }
 

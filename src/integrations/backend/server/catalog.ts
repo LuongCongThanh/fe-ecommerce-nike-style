@@ -17,7 +17,7 @@ export async function getProductsServer(query: ProductQuery = {}): Promise<Produ
 }
 
 export async function getProductBySlugServer(slug: string): Promise<ProductDetail> {
-  return toDetail(await serverGet<Schemas['ProductDetailResponseDto']>(`/products/slug/${encodeURIComponent(slug)}`));
+  return toDetail(await serverGet<Schemas['StorefrontProductDetailResponseDto']>(`/products/slug/${encodeURIComponent(slug)}`));
 }
 
 export async function getCategoryTreeServer(): Promise<CategoryNode[]> {
