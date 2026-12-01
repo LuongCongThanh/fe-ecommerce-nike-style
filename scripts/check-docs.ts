@@ -229,7 +229,10 @@ function isCheckedMarkdown(root: string, file: string): boolean {
 
 async function checkFormatting(root: string, files: string[]): Promise<string[]> {
   const problems: string[] = [];
+  const ignorePath = join(root, '.prettierignore');
   for (const file of files.filter((candidate) => isMaintainedMarkdown(root, candidate))) {
+    // Same exclusions as `pnpm format:check`: files synced byte-identical from the workspace are listed there.
+    if ((await prettier.getFileInfo(file, { ignorePath })).ignored) continue;
     const config = await prettier.resolveConfig(file);
     if (!(await prettier.check(readFileSync(file, 'utf8'), { ...config, filepath: file })))
       problems.push(`${display(root, file)}: not formatted by Prettier`);
