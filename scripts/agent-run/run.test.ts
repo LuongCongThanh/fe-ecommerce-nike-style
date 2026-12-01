@@ -9,6 +9,7 @@ import { runAgent } from './run';
 import { isStepDone, readState, recordBlock, updateState } from './state';
 import { on } from './testkit';
 import { makeWorld, PR_URL, reply, TASK_SPEC, type World } from './world';
+import { canSymlink } from '../testing/can-symlink';
 
 const spec = (w: World, task = '01-demo') => readFileSync(join(w.repo, 'docs/plan/tasks/todo', task, 'spec.md'), 'utf8');
 const inbox = (w: World) => readFileSync(join(w.repo, '.agent-run/AGENT-INBOX.md'), 'utf8');
@@ -373,7 +374,8 @@ describe('review (D27) and UI checks (D30)', () => {
       expect(w.runner.calls.some((c) => c.startsWith('gh pr create'))).toBe(false);
     },
   );
-  it.each(['stale', 'symlink', 'wrong-path', 'wrong-origin', 'zero-viewport', 'empty-actions', 'empty-state'])(
+  // The symlink case needs a symlink: left out on Windows without Developer Mode (EPERM).
+  it.each(['stale', ...(canSymlink ? ['symlink'] : []), 'wrong-path', 'wrong-origin', 'zero-viewport', 'empty-actions', 'empty-state'])(
     'rejects UI evidence with %s even with a screenshot',
     async (failure) => {
       const w = makeWorld({ tasks: { '01-demo': TASK_SPEC('').replace('kind: logic', 'kind: ui') } });
