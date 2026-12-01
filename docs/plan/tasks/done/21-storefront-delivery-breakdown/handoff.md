@@ -45,7 +45,7 @@ Ngày 25/11/2026. Người dùng yêu cầu viết specs từ backlog đã chố
 | [format-scope](../30-format-scope/spec.md)                                 | Foundation/root gates: format phạm vi theo config thật.                                        |
 | [skills-lock-integrity](../31-skills-lock-integrity/spec.md)               | Rule/convention: sync skill mirrors chỉ nếu sửa skill, không ghi đè lock.                      |
 | [middleware-to-proxy](../32-middleware-to-proxy/spec.md)                   | Auth/shared/thin routes: dùng entry hiện tại, không phục hồi middleware nếu đã chuyển proxy.   |
-| [remove-admin-route-guard](../../todo/33-remove-admin-route-guard/spec.md) | Auth/shared: giữ guard scope mới nếu task đã hoàn thành, không khôi phục admin legacy.         |
+| [remove-admin-route-guard](../../done/33-remove-admin-route-guard/spec.md) | Auth/shared: giữ guard scope mới nếu task đã hoàn thành, không khôi phục admin legacy.         |
 
 ## Ranh giới handoff
 
