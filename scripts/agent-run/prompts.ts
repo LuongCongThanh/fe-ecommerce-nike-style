@@ -50,7 +50,7 @@ export const prBodyPrompt = (args: {
     `Use the mattpocock-skills:pr skill for ideas, but .github/pull_request_template.md wins: keep every heading of the template exactly, tick exactly one "## 1. Type" box, fill every field, write in Vietnamese like the template, and record the review result as "- [x] Code review: <result>" under "## 5. Verification".`,
     `Facts: task spec ${args.taskDir}/spec.md, report ${args.taskDir}/report.md, diff via git diff dev...HEAD.`,
     args.minorFindings.length
-      ? `Review left these non-blocking findings (mention under "Gap và lưu ý"):\n${args.minorFindings.map((f) => `- [${f.severity}] ${f.file ?? ''} ${f.message}`).join('\n')}`
+      ? `Review left these non-blocking findings (mention under "## 6. Reviewer Notes"):\n${args.minorFindings.map((f) => `- [${f.severity}] ${f.file ?? ''} ${f.message}`).join('\n')}`
       : '',
     args.bundleNote,
     'Never mention AI tools, assistants or model names, and do not write the names of the agent configuration folder or the root guidance file; say "thư mục cấu hình agent" or "file hướng dẫn gốc" instead.',

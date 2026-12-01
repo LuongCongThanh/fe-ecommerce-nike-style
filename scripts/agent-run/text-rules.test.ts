@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { fallbackCommitMessage, hasForbiddenWord, pickCommitMessage, validateCommitMessage } from './text-rules';
 
-describe('hasForbiddenWord (mirrors .husky/commit-msg + pr-title-lint)', () => {
+describe('hasForbiddenWord (pre-check for scripts/git-policy.mjs)', () => {
   it.each(['Claude did it', 'see .claude/hooks', 'CLAUDE.md', 'uses OpenAI', 'Co-Authored-By: Some Bot <x@y>', 'cursor rules', 'llama'])(
     '%s',
     (s) => {

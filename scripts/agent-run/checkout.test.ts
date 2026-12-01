@@ -47,7 +47,7 @@ it('switches two task branches in one Git checkout, preserving local edits and i
 
     const first = task('01-first');
     const second = task('02-second');
-    const prep = (t: Task) => prepareCheckout({ runner: run }, { repoRoot: root }, t, `feat/${t.name}`, '---\nstatus: ready-for-agent\n---\n');
+    const prep = (t: Task) => prepareCheckout({ runner: run }, { repoRoot: root }, t, `feature/${t.name}`, '---\nstatus: ready-for-agent\n---\n');
     expect(await prep(first)).toMatchObject({ worktree: root, fresh: true });
     await expect(prep(second)).rejects.toMatchObject({ situation: 16 });
     expect(await prep(first)).toMatchObject({ worktree: root, fresh: false });
@@ -62,7 +62,7 @@ it('switches two task branches in one Git checkout, preserving local edits and i
     await git('commit', '-qm', 'first task');
 
     expect(await prep(second)).toMatchObject({ worktree: root, fresh: true });
-    expect((await git('branch', '--show-current')).trim()).toBe('feat/02-second');
+    expect((await git('branch', '--show-current')).trim()).toBe('feature/02-second');
     expect(readFileSync(join(root, 'tracked.txt'), 'utf8')).toBe('base\n');
     expect(readFileSync(join(root, '.env.local'), 'utf8')).toBe('KEEP\n');
     expect(calls.some(([command]) => command === 'worktree')).toBe(false);

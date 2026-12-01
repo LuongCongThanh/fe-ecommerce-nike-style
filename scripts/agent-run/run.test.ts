@@ -469,7 +469,11 @@ describe('PR creation (situation 12)', () => {
   it('invalid body gets one agent fix (resuming the writer session); then passes', async () => {
     let n = 0;
     const w = makeWorld({
-      handlers: [on('bash scripts/check-pr-body.sh', () => (++n === 1 ? { code: 1, stdout: '::error::Missing section: ## 💬 Notes' } : { code: 0 }))],
+      handlers: [
+        on('bash scripts/check-pr-body.sh', () =>
+          ++n === 1 ? { code: 1, stdout: 'Blocked: Missing required section: ## 5. Verification' } : { code: 0 },
+        ),
+      ],
     });
     w.script['pr-body'] = (_req, i) => reply({ body: i === 1 ? 'bad' : 'good' }, { sessionId: 'pr-1' });
     const out = await runAgent(w.deps, w.cfg);
@@ -477,10 +481,12 @@ describe('PR creation (situation 12)', () => {
     const calls = w.claudeCalls.filter((c) => c.role === 'pr-body');
     expect(calls).toHaveLength(2);
     expect(calls[1]?.req.resume).toBe('pr-1');
-    expect(calls[1]?.req.prompt).toContain('Missing section');
+    expect(calls[1]?.req.prompt).toContain('Missing required section');
   });
   it('still invalid after the fix -> situation 12, nothing pushed', async () => {
-    const w = makeWorld({ handlers: [on('bash scripts/check-pr-body.sh', { code: 1, stdout: '::error::Select exactly one PR Type' })] });
+    const w = makeWorld({
+      handlers: [on('bash scripts/check-pr-body.sh', { code: 1, stdout: 'Blocked: Tick exactly one PR Type checkbox (found 0)' })],
+    });
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ situation: 12 });
     expect(w.runner.calls.some((c) => c.startsWith('git push'))).toBe(false);
