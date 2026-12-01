@@ -1,6 +1,6 @@
 # Vận hành agent-run
 
-Owner: maintainer; hiện trạng runtime `scripts/agent-run/` ngày 18/11/2026. Schema task/report tại [tracker](issue-tracker.md), Git/PR tại [CONTRIBUTING](../../CONTRIBUTING.md). Đây là manual hiện tại; quyết định chưa chạy nằm ở [roadmap](../plan/roadmap.md).
+Owner: maintainer; hiện trạng runtime `scripts/agent-run/` ngày 18/11/2026. Schema task/report tại [tracker](issue-tracker.md), Git/PR tại [CONTRIBUTING](../../CONTRIBUTING.md). Đây là manual hiện tại; quyết định chưa chạy nằm ở [plan](../plan/README.md#thứ-tự-thực-hiện).
 
 ## Chạy và preflight
 

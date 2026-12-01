@@ -128,4 +128,4 @@ Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) 
 - `blocked-by` giữ tên thư mục ticket, không thêm `todo/`, `done/` hay `wontfix/`. Runner đọc cả ba nhóm để đối chiếu dependency, chỉ chọn ticket trong `todo/` để triển khai.
 - Khi thay đổi trạng thái, cập nhật bảng và số lượng tương ứng trong README; schema và vòng đời chi tiết theo tracker.
 
-Tài liệu vận hành: [Tracker](../agents/issue-tracker.md), [Runner](../agents/runner.md), [Roadmap](roadmap.md).
+Tài liệu vận hành: [Tracker](../agents/issue-tracker.md), [Runner](../agents/runner.md).

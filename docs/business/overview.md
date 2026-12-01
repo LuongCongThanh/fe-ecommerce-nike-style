@@ -23,4 +23,4 @@ Tắt mock không tự chuyển các flow chuyển tiếp sang API thật. Cách
 - Storefront không sở hữu back-office, database hoặc API nghiệp vụ. Backend kiểm authorization, ownership, giá và tồn kho; frontend guard phục vụ UX.
 - Mô hình tích hợp hiện tại là một Store/một Warehouse, không dùng `X-Store-Id` và không gọi CMS từ Storefront.
 
-Xem [kiến trúc](../architecture/README.md) để sửa code và [roadmap](../plan/roadmap.md) để biết việc tiếp theo. Hiện trạng này không phải chứng nhận sẵn sàng vận hành production.
+Xem [kiến trúc](../architecture/README.md) để sửa code và [plan](../plan/README.md#thứ-tự-thực-hiện) để biết việc tiếp theo. Hiện trạng này không phải chứng nhận sẵn sàng vận hành production.
