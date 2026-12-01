@@ -14,7 +14,6 @@ approved:
     - e2e/support/playwright-base.ts
     - .github/workflows/ci.yml
     - src/shared/lib/env.ts
-    - scripts/check-module-boundaries.ts
   commands:
     - pnpm build
     - pnpm check:no-msw
@@ -44,7 +43,7 @@ Không có gì bảo đảm build production không chứa MSW:
 
 Playwright chưa bao giờ chạy với Backend thật. `playwright.config.ts` (dev, MSW bật) và `playwright.production.config.ts` đều khởi động harness `e2e/support/catalog-server.ts` làm `API_ORIGIN`. `webServer` là cấu hình cấp file, nên không thêm được một project dùng Backend thật vào hai file này.
 
-Wishlist không có user story và không có endpoint Backend. Quyết định ngày 2026-12-01 (workspace `features.md`): ẩn khỏi Storefront phát hành cho tới khi có story. Hiện wishlist lộ ra ở link và badge trong `src/layouts/components/Header.tsx`, route `src/app/[locale]/(shop)/wishlist/page.tsx` và `mergeWishlistOnLogin` trong `src/layouts/hooks/useMergeGuestDataOnLogin.ts`. `CatalogWishlistAction` chưa được nối vào grid nào.
+Wishlist chưa có endpoint Backend và chỉ chạy trên MSW. Quyết định ngày 2026-12-01 (workspace `features.md`, F23): **không ẩn**; wishlist sẽ được nối API sau, khi có user story và contract. Ticket này không đụng wishlist; trong build production wishlist vẫn hiện nhưng không gọi được Backend cho tới ticket tích hợp đó.
 
 ## Solution
 
@@ -62,19 +61,7 @@ Wishlist không có user story và không có endpoint Backend. Quyết định 
 - CI: job `build` chạy `pnpm check:no-msw` ngay sau `pnpm run build`; job `production-browser` cũng vậy.
 - Trước khi sửa adapters, chạy build và check trên `dev` hiện tại, ghi vào `report.md` là check **fail** (bằng chứng check bắt được lỗi thật). Sau khi sửa, ghi lại lần chạy pass.
 
-### 3. Wishlist không tới được trong build production
-
-Chọn feature flag gắn với mock thay vì xoá module:
-
-- `env/config.ts` export `IS_WISHLIST_ENABLED = IS_API_MOCKING`, kèm comment: wishlist không có endpoint Backend, chỉ chạy được trên mock.
-- Lý do chọn: wishlist đã phụ thuộc MSW, nên một điều kiện mô tả đúng phụ thuộc thật, không thêm biến môi trường. Mục 1 đã cấm mock trong production, nên flag luôn tắt ở production. Xoá module đụng khoảng 20 file và test cho một quyết định tạm "tới khi có story", và sẽ phải viết lại khi Backend có contract.
-- `Header.tsx`: tách link và badge sang component riêng trong `src/layouts/components/` (component này gọi `useWishlist`), chỉ render khi `IS_WISHLIST_ENABLED`, để hook không bị gọi có điều kiện.
-- Route `wishlist/page.tsx`: `notFound()` khi flag tắt.
-- `useMergeGuestDataOnLogin`: chỉ gọi `mergeWishlistOnLogin` khi flag bật.
-- Giữ nguyên module `src/modules/wishlist`, handler và fixture. Không đổi hành vi khi chạy dev với mock.
-- Cập nhật matrix public entry trong `scripts/check-module-boundaries.ts` nếu consumer của `wishlist:hooks/useWishlist` đổi.
-
-### 4. Playwright trên Backend local
+### 3. Playwright trên Backend local
 
 - `playwright.real-backend.config.ts`: một project `real-backend` (Desktop Chrome), `testDir: './e2e/real-backend'`. Bắt buộc biến `E2E_BACKEND_ORIGIN` (ví dụ `http://localhost:8080`); thiếu biến thì config ném lỗi nêu tên biến.
 - `webServer` chỉ chạy app: `pnpm start --port 3102` trên build có sẵn, giống production config. Env: `API_ORIGIN=$E2E_BACKEND_ORIGIN`, `NEXT_PUBLIC_API_MOCKING=false`, `NEXT_PUBLIC_SITE_URL=http://localhost:3102`. Dùng `localhost` thay `127.0.0.1`, vì cookie `refresh_token` của Backend có `Secure` và trình duyệt chỉ nhận cookie đó trên `http://localhost`. Thêm `realBackendApp: 3102` vào `E2E_PORTS` trong `e2e/support/playwright-base.ts`, dùng lại `sharedRunnerConfig` và `sharedUseOptions`.
@@ -88,11 +75,11 @@ Chọn feature flag gắn với mock thay vì xoá module:
 
 ## Phạm vi
 
-Trong phạm vi: `src/integrations/backend/adapters/{browser,server}.ts`, `src/integrations/backend/env/config.ts` và test, `src/shared/lib/env.ts` và test, `public/mockServiceWorker.js` (xoá khỏi git), `.gitignore`, `package.json` (scripts, bỏ khoá `msw`), `eslint.config.mjs`, `scripts/check-no-msw.ts` và test, `.github/workflows/ci.yml`, `src/layouts/components/Header.tsx` và component link wishlist mới, `src/app/[locale]/(shop)/wishlist/page.tsx`, `src/layouts/hooks/useMergeGuestDataOnLogin.ts`, `scripts/check-module-boundaries.ts` (nếu matrix đổi), `playwright.config.ts`, `playwright.real-backend.config.ts`, `e2e/support/playwright-base.ts`, `e2e/real-backend/**`, `e2e/production/**` (assertion mới ở dưới), `docs/architecture/api-integration.md` (mục MSW boundary), `docs/testing/strategy.md`.
+Trong phạm vi: `src/integrations/backend/adapters/{browser,server}.ts`, `src/integrations/backend/env/config.ts` và test, `src/shared/lib/env.ts` và test, `public/mockServiceWorker.js` (xoá khỏi git), `.gitignore`, `package.json` (scripts, bỏ khoá `msw`), `eslint.config.mjs`, `scripts/check-no-msw.ts` và test, `.github/workflows/ci.yml`, `playwright.config.ts`, `playwright.real-backend.config.ts`, `e2e/support/playwright-base.ts`, `e2e/real-backend/**`, `e2e/production/**` (assertion mới ở dưới), `docs/architecture/api-integration.md` (mục MSW boundary), `docs/testing/strategy.md`.
 
-Ngoài phạm vi: xoá handler hay fixture MSW của auth, cart, checkout, orders (thuộc [50](../50-auth-session-real-api/spec.md)–[53](../53-order-history-guest-lookup/spec.md)); xoá module wishlist; seed dữ liệu Backend; chạy suite real-backend trong CI.
+Ngoài phạm vi: xoá handler hay fixture MSW của auth, cart, checkout, orders (thuộc [50](../50-auth-session-real-api/spec.md)–[53](../53-order-history-guest-lookup/spec.md)); mọi thay đổi wishlist (tích hợp API sau, F23); seed dữ liệu Backend; chạy suite real-backend trong CI.
 
-`allow-test-changes: true` chỉ cho: `Header.test.tsx` và `useMergeGuestDataOnLogin.test.tsx` (thêm trường hợp flag tắt, giữ assertion cũ cho flag bật), `src/integrations/backend/env/config.test.ts` (bỏ case `VITE_API_MOCKING`), `adapters/server.test.ts` nếu seam env đổi. Không sửa test wishlist trong `src/modules/wishlist`.
+`allow-test-changes: true` chỉ cho: `src/integrations/backend/env/config.test.ts` (bỏ case `VITE_API_MOCKING`), `adapters/server.test.ts` nếu seam env đổi.
 
 ## Acceptance criteria
 
@@ -101,14 +88,14 @@ Ngoài phạm vi: xoá handler hay fixture MSW của auth, cart, checkout, order
 - [ ] `NODE_ENV=production NEXT_PUBLIC_API_MOCKING=true pnpm build` thất bại, thông báo nêu `NEXT_PUBLIC_API_MOCKING`; ghi lệnh và output vào `report.md`.
 - [ ] `git ls-files public/mockServiceWorker.js` rỗng; `pnpm dev` vẫn tạo file và luồng MSW dev chạy như trước (`pnpm exec playwright test --project=chromium` trên config dev xanh).
 - [ ] Import `@/integrations/backend/mocks/handlers` từ một file trong `src/modules` làm `pnpm lint` lỗi (kiểm bằng một file tạm, không commit, ghi vào `report.md`).
-- [ ] Build production: Header không có link wishlist, `/vi/wishlist` và `/en/wishlist` trả 404, `mergeWishlistOnLogin` không được gọi. `/mockServiceWorker.js` trả 404. Có assertion trong `e2e/production/` (spec mới `mock-boundary.spec.ts`) và unit test cho Header và hook khi flag tắt.
-- [ ] Dev với mock: wishlist hoạt động như cũ (test wishlist hiện có xanh, không sửa).
+- [ ] Build production: `/mockServiceWorker.js` trả 404, có assertion trong `e2e/production/` (spec mới `mock-boundary.spec.ts`).
+- [ ] Dev với mock: mọi luồng MSW hiện có (kể cả wishlist) chạy như trước, test hiện có xanh, không sửa.
 - [ ] `E2E_BACKEND_ORIGIN=http://localhost:8080 pnpm test:e2e:real-backend` xanh trên Backend local đang chạy; thiếu biến hoặc Backend không ready thì dừng với thông báo rõ. Ghi môi trường, Contract Version của Backend và kết quả vào `report.md`.
 - [ ] `pnpm lint`, `pnpm format:check`, `pnpm docs:check`, `pnpm typecheck`, `pnpm test`, `pnpm build`, `pnpm test:e2e:production` xanh.
 
 ## Kiểm tra
 
-- Focused: `pnpm exec vitest run scripts/check-no-msw.test.ts src/shared/lib src/integrations/backend/env src/integrations/backend/adapters src/layouts`.
+- Focused: `pnpm exec vitest run scripts/check-no-msw.test.ts src/shared/lib src/integrations/backend/env src/integrations/backend/adapters`.
 - Build: `pnpm build && pnpm check:no-msw`; `pnpm test:e2e:production`.
 - Dev browser: `pnpm exec playwright test --project=chromium`.
 - Backend thật: khởi động Backend local (`mprocs` ở workspace), rồi `pnpm build && E2E_BACKEND_ORIGIN=http://localhost:8080 pnpm test:e2e:real-backend`.
@@ -119,6 +106,6 @@ Ngoài phạm vi: xoá handler hay fixture MSW của auth, cart, checkout, order
 - Guard agent hiện mở mọi path và lệnh. `approved` ghi các file cấu hình, CI và lệnh mà ticket cần, để vẫn chạy được nếu guard siết lại.
 - Chuỗi trong check có thể khớp nhầm thư viện khác. Gặp trường hợp đó thì thu hẹp chuỗi và ghi lý do vào `report.md`; không thêm allowlist theo đường dẫn file.
 - `prebuild` xoá file do `predev` sinh ra. Chạy `pnpm dev` lại sau một lần build local là có lại file.
-- Khi có user story cho wishlist, ticket mới thay `IS_WISHLIST_ENABLED` bằng điều kiện theo contract Backend.
+- Wishlist (F23) chỉ chạy trên MSW: sau ticket này, build production hiện wishlist nhưng không có Backend. Ticket tích hợp API wishlist phải xong trước go-live.
 
 ## Comments
