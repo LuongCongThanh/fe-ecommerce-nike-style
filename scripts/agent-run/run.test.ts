@@ -183,7 +183,10 @@ describe('before the agent starts (situations 3, 4, 13)', () => {
   });
   it('13: the guard hook does not block -> stop before any agent call', async () => {
     const w = makeWorld({
-      handlers: [(cmd, args) => (cmd.endsWith('.bin/tsx') && args[0]?.endsWith('agent-guard.ts') ? { code: 1, stderr: 'crash' } : undefined)],
+      handlers: [
+        (cmd, args) =>
+          cmd.replaceAll('\\', '/').endsWith('.bin/tsx') && args[0]?.endsWith('agent-guard.ts') ? { code: 1, stderr: 'crash' } : undefined,
+      ],
     });
     const out = await runAgent(w.deps, w.cfg);
     expect(out).toMatchObject({ kind: 'stopped', situation: 13 });
