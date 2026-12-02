@@ -1,7 +1,7 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 
+import { CategoryPageClient } from '@/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient';
 import { toSearchParams } from '@/modules/catalog/catalogUrlState';
-import { CategoryPageClient } from '@/modules/catalog/category-detail/components/CategoryPageClient';
 import { prefetchCategoryListing } from '@/modules/catalog/server/prefetchCatalog';
 
 interface CategoryPageProps {

@@ -76,12 +76,24 @@ const app = (route: string): string => `app:[locale]/${route}`;
  * (ADR suffixes such as `.service`) updates the target here in the same change.
  */
 export const PUBLIC_ENTRIES: readonly PublicEntry[] = [
-  // home → catalog
-  { consumers: ['home'], target: 'catalog:components/ProductCard', symbols: ['ProductCard'] },
-  { consumers: ['home'], target: 'catalog:components/CategoryCard', symbols: ['CategoryCard'] },
-  { consumers: ['home', 'layouts'], target: 'catalog:queries/useCategoryTree', symbols: ['useCategoryTree'] },
-  { consumers: ['home'], target: 'catalog:queries/catalogKeys', symbols: ['catalogKeys'] },
-  { consumers: ['home'], target: 'catalog:queries/catalogQuery', symbols: ['HOME_NEW_ARRIVALS_QUERY'] },
+  // home route → catalog
+  { consumers: [app('(shop)/home/_lib/components/SectionNewArrivals')], target: 'catalog:components/ProductCard', symbols: ['ProductCard'] },
+  {
+    consumers: [app('(shop)/home/_lib/components/SectionFeaturedCategories')],
+    target: 'catalog:components/CategoryCard',
+    symbols: ['CategoryCard'],
+  },
+  {
+    consumers: [app('(shop)/home/_lib/components/SectionFeaturedCategories'), 'layouts'],
+    target: 'catalog:queries/useCategoryTree',
+    symbols: ['useCategoryTree'],
+  },
+  { consumers: [app('(shop)/home/_lib/components/SectionNewArrivals')], target: 'catalog:queries/catalogKeys', symbols: ['catalogKeys'] },
+  {
+    consumers: [app('(shop)/home/_lib/components/SectionNewArrivals')],
+    target: 'catalog:queries/catalogQuery',
+    symbols: ['HOME_NEW_ARRIVALS_QUERY'],
+  },
   // layouts / providers → domain modules
   { consumers: ['layouts'], target: 'catalog:search/hooks/useHeaderSearch', symbols: ['useHeaderSearch'] },
   { consumers: ['layouts', 'providers'], target: 'auth:session/useAuth', symbols: ['useAuth'] },
@@ -89,14 +101,153 @@ export const PUBLIC_ENTRIES: readonly PublicEntry[] = [
   { consumers: ['layouts'], target: 'cart:components/CartDrawer', symbols: ['CartDrawer'] },
   { consumers: ['layouts'], target: 'cart:hooks/useCart', symbols: ['useCart', 'mergeCartOnLogin'] },
   { consumers: ['layouts'], target: 'wishlist:hooks/useWishlist', symbols: ['useWishlist', 'mergeWishlistOnLogin', 'useIsWishlisted'] },
-  // wishlist → catalog/cart
-  { consumers: ['wishlist'], target: 'catalog:priceRange', symbols: ['getProductPriceRange'] },
-  { consumers: ['wishlist'], target: 'catalog:variantResolution', symbols: ['getVariantAxes', 'resolveSku'] },
-  { consumers: ['wishlist'], target: 'cart:hooks/useCart', symbols: ['useCart'] },
-  { consumers: ['wishlist', 'checkout'], target: 'cart:testing/cart.fixture', symbols: ['resetCartForTest', 'readCartItemsForTest'], testOnly: true },
-  // checkout → cart/orders
-  { consumers: ['checkout'], target: 'cart:hooks/useCart', symbols: ['useCart', 'CartLine'] },
-  { consumers: ['checkout'], target: 'orders:queries/orderKeys', symbols: ['orderKeys'] },
+  // route-local code → shared modules
+  { consumers: [app('(shop)/cart/_lib/components/CartClient')], target: 'cart:hooks/useCart', symbols: ['useCart'] },
+  { consumers: [app('(shop)/cart/_lib/components/CartSummary')], target: 'cart:hooks/useCart', symbols: ['useCart'] },
+  { consumers: [app('(shop)/cart/_lib/components/CartTable')], target: 'cart:hooks/useCart', symbols: ['useCart', 'CartLine'] },
+  {
+    consumers: [app('(shop)/categories/_lib/components/CategoryClient')],
+    target: 'catalog:components/CatalogProductGrid',
+    symbols: ['CatalogProductGrid'],
+  },
+  {
+    consumers: [app('(shop)/categories/_lib/components/CategoryClient')],
+    target: 'catalog:hooks/useCatalogListing',
+    symbols: ['useCatalogListing'],
+  },
+  {
+    consumers: [app('(shop)/categories/_lib/components/CategoryPageClient')],
+    target: 'catalog:categoryTree',
+    symbols: ['getCategoryTrail'],
+  },
+  {
+    consumers: [app('(shop)/categories/_lib/components/CategoryPageClient'), app('(shop)/products/page')],
+    target: 'catalog:components/FilterSidebar',
+    symbols: ['FilterSidebar'],
+  },
+  {
+    consumers: [app('(shop)/categories/_lib/components/CategoryPageClient'), app('(shop)/home/_lib/components/SectionFeaturedCategories')],
+    target: 'catalog:queries/useCategoryTree',
+    symbols: ['useCategoryTree'],
+  },
+  {
+    consumers: [
+      app('(shop)/(protected)/checkout/_lib/components/checkout/CheckoutClient'),
+      app('(shop)/(protected)/checkout/_lib/components/checkout/OrderSummary'),
+      app('(shop)/(protected)/checkout/_lib/hooks/useRedirectIfCartEmpty'),
+      app('(shop)/(protected)/checkout/_lib/queries/useCreateOrder'),
+      app('(shop)/(protected)/checkout/_lib/queries/useCreateOrder.test'),
+    ],
+    target: 'cart:hooks/useCart',
+    symbols: ['useCart'],
+  },
+  {
+    consumers: [app('(shop)/(protected)/checkout/_lib/queries/useReservation'), app('(shop)/(protected)/checkout/_lib/queries/useReservation.test')],
+    target: 'cart:hooks/useCart',
+    symbols: ['CartLine'],
+  },
+  {
+    consumers: [app('(shop)/(protected)/checkout/_lib/queries/useCreateOrder.test'), app('(shop)/wishlist/_lib/components/WishlistClient.test')],
+    target: 'cart:testing/cart.fixture',
+    symbols: ['resetCartForTest', 'readCartItemsForTest'],
+    testOnly: true,
+  },
+  { consumers: [app('(shop)/(protected)/checkout/_lib/queries/useCreateOrder')], target: 'orders:queries/orderKeys', symbols: ['orderKeys'] },
+  {
+    consumers: [
+      app('(shop)/(protected)/orders/_lib/queries/orders/useOrders'),
+      app('(shop)/(protected)/orders/_lib/queries/detail/useOrder'),
+      app('(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder'),
+      app('(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn'),
+    ],
+    target: 'orders:queries/orderKeys',
+    symbols: ['orderKeys'],
+  },
+  {
+    consumers: [
+      app('(shop)/products/_lib/components/detail/ProductDetailPageClient'),
+      app('(shop)/products/_lib/components/listing/ProductsClient'),
+      app('(shop)/search/_lib/components/SearchClient'),
+      app('(shop)/categories/_lib/components/CategoryClient'),
+    ],
+    target: 'catalog:components/CatalogProductGrid',
+    symbols: ['CatalogProductGrid'],
+  },
+  {
+    consumers: [app('(shop)/products/_lib/components/detail/ProductDetailPageClient')],
+    target: 'catalog:components/ProductSkeletons',
+    symbols: ['ProductDetailSkeleton'],
+  },
+  {
+    consumers: [app('(shop)/products/_lib/components/listing/ProductsClient')],
+    target: 'catalog:components/ProductSkeletons',
+    symbols: ['CatalogGridSkeleton'],
+  },
+  {
+    consumers: [app('(shop)/products/_lib/components/listing/ProductsClient')],
+    target: 'catalog:hooks/useCatalogListing',
+    symbols: ['useCatalogListing'],
+  },
+  { consumers: [app('(shop)/products/_lib/components/detail/ProductDetailTabs')], target: 'catalog:mock-content', symbols: ['isMockContentEnabled'] },
+  {
+    consumers: [app('(shop)/products/_lib/queries/useProduct'), app('(shop)/products/_lib/queries/useRelatedProducts')],
+    target: 'catalog:queries/catalogKeys',
+    symbols: ['catalogKeys'],
+  },
+  {
+    consumers: [app('(shop)/products/_lib/queries/useRelatedProducts')],
+    target: 'catalog:queries/catalogQuery',
+    symbols: ['buildRelatedQuery', 'selectRelated'],
+  },
+  {
+    consumers: [app('(shop)/products/_lib/queries/useRelatedProducts.test')],
+    target: 'catalog:queries/catalogKeys',
+    symbols: ['catalogKeys'],
+    testOnly: true,
+  },
+  {
+    consumers: [app('(shop)/products/_lib/queries/useRelatedProducts.test')],
+    target: 'catalog:queries/catalogQuery',
+    symbols: ['buildRelatedQuery'],
+    testOnly: true,
+  },
+  {
+    consumers: [app('(shop)/search/_lib/components/SearchClient')],
+    target: 'catalog:components/CatalogProductGrid',
+    symbols: ['CatalogProductGrid'],
+  },
+  { consumers: [app('(shop)/search/_lib/hooks/useProductSearchListing')], target: 'catalog:catalogUrlState', symbols: ['parsePageParam'] },
+  {
+    consumers: [app('(shop)/search/_lib/hooks/useProductSearchListing')],
+    target: 'catalog:queries/useProductSearch',
+    symbols: ['useProductSearch'],
+  },
+  {
+    consumers: [app('(shop)/wishlist/_lib/components/WishlistClient')],
+    target: 'catalog:priceRange',
+    symbols: ['getProductPriceRange'],
+  },
+  {
+    consumers: [app('(shop)/wishlist/_lib/hooks/useMoveToCart')],
+    target: 'catalog:variantResolution',
+    symbols: ['getVariantAxes', 'resolveSku'],
+  },
+  {
+    consumers: [app('(shop)/wishlist/_lib/hooks/useMoveToCart')],
+    target: 'cart:hooks/useCart',
+    symbols: ['useCart'],
+  },
+  {
+    consumers: [app('(shop)/wishlist/_lib/components/WishlistClient'), app('(shop)/wishlist/_lib/hooks/useMoveToCart')],
+    target: 'wishlist:hooks/useWishlist',
+    symbols: ['useWishlist'],
+  },
+  {
+    consumers: [app('(shop)/wishlist/_lib/components/WishlistClient.test')],
+    target: 'wishlist:stores/wishlist.store',
+    symbols: ['resetWishlistState', 'useWishlistStore'],
+    testOnly: true,
+  },
   // app entries
   { consumers: [app('(auth)/forgot-password/page')], target: 'auth:forgot-password/components/ForgotPasswordForm', symbols: ['ForgotPasswordForm'] },
   { consumers: [app('(auth)/login/page')], target: 'auth:login/components/LoginForm', symbols: ['LoginForm'] },
@@ -108,53 +259,21 @@ export const PUBLIC_ENTRIES: readonly PublicEntry[] = [
   },
   { consumers: [app('(auth)/reset-password/[token]/page')], target: 'auth:schemas/auth.schema', symbols: ['isValidResetPasswordRequest'] },
   {
-    consumers: [app('(shop)/account/layout'), app('(shop)/checkout/layout'), app('(shop)/orders/layout')],
+    consumers: [app('(shop)/(protected)/layout')],
     target: 'auth:session/AuthGuard',
     symbols: ['AuthGuard'],
   },
-  // account and orders routes: screen code is colocated under the route; only the cache keys are shared with checkout
-  {
-    consumers: [
-      app('(shop)/orders/_lib/queries/useOrders'),
-      app('(shop)/orders/_lib/queries/useOrder'),
-      app('(shop)/orders/_lib/queries/useCancelOrder'),
-      app('(shop)/orders/_lib/queries/useRequestReturn'),
-    ],
-    target: 'orders:queries/orderKeys',
-    symbols: ['orderKeys'],
-  },
-  { consumers: [app('(shop)/cart/page')], target: 'cart:components/CartClient', symbols: ['CartClient'] },
-  {
-    consumers: [app('(shop)/categories/[slug]/page')],
-    target: 'catalog:category-detail/components/CategoryPageClient',
-    symbols: ['CategoryPageClient'],
-  },
-  { consumers: [app('(shop)/checkout/page')], target: 'checkout:components/CheckoutScreen', symbols: ['CheckoutScreen'] },
-  { consumers: [app('(shop)/checkout/success/page')], target: 'checkout:components/CheckoutSuccess', symbols: ['CheckoutSuccess'] },
-  { consumers: [app('(shop)/checkout/success/page')], target: 'orders:services/order.service', symbols: ['getOrderOrNull'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionEditorialCollection', symbols: ['SectionEditorialCollection'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionFeaturedCategories', symbols: ['SectionFeaturedCategories'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionHero', symbols: ['SectionHero'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionNewArrivals', symbols: ['SectionNewArrivals'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionNewsletter', symbols: ['SectionNewsletter'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionWhyChooseUs', symbols: ['SectionWhyChooseUs'] },
-  {
-    consumers: [app('(shop)/products/[slug]/page')],
-    target: 'catalog:product-detail/components/ProductDetailPageClient',
-    symbols: ['ProductDetailPageClient'],
-  },
+  // app routes keep composition and shared server work at the entry point
+  { consumers: [app('(shop)/(protected)/checkout/success/page')], target: 'orders:services/order.service', symbols: ['getOrderOrNull'] },
   { consumers: [app('(shop)/products/[slug]/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchProductDetail'] },
   { consumers: [app('(shop)/products/page')], target: 'catalog:catalogUrlState', symbols: ['toSearchParams'] },
   { consumers: [app('(shop)/products/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchProductsListing'] },
   { consumers: [app('(shop)/products/page')], target: 'catalog:components/FilterSidebar', symbols: ['FilterSidebar'] },
-  { consumers: [app('(shop)/products/page')], target: 'catalog:product-list/components/ProductsClient', symbols: ['default'] },
   { consumers: [app('(shop)/categories/[slug]/page')], target: 'catalog:catalogUrlState', symbols: ['toSearchParams'] },
   { consumers: [app('(shop)/categories/[slug]/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchCategoryListing'] },
   { consumers: [app('(shop)/search/page')], target: 'catalog:catalogUrlState', symbols: ['normalizeSearchQuery'] },
   { consumers: [app('(shop)/search/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchSearchResults'] },
   { consumers: [app('(shop)/home/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchHome'] },
-  { consumers: [app('(shop)/search/page')], target: 'catalog:search/components/SearchClient', symbols: ['SearchClient'] },
-  { consumers: [app('(shop)/wishlist/page')], target: 'wishlist:components/WishlistClient', symbols: ['WishlistClient'] },
 ];
 
 /** Exact edges that exist today and are deleted by a named delivery slice. Never add wildcards. */
@@ -188,7 +307,7 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   'src/modules/catalog/mock-content.ts': null,
   'src/modules/catalog/queries/catalogQuery.ts': null,
   'src/modules/catalog/server/prefetchCatalog.ts': null,
-  'src/modules/home/hooks/useCanRender3D.ts': null,
+  'src/modules/home/hooks/useCanRender3D.ts': ['src/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D.ts'],
   'src/shared/components/ErrorState.tsx': null,
   'src/shared/components/LoadingSpinner.tsx': null,
   'src/shared/components/PageLoader.tsx': null,

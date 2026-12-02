@@ -26,7 +26,7 @@ export default defineConfig({
       include: [
         'src/shared/lib/**/*.{ts,tsx}',
         'src/modules/catalog/mock-content.ts',
-        'src/modules/home/hooks/useCanRender3D.ts',
+        'src/app/**/home/_lib/hooks/useCanRender3D.ts',
         'src/integrations/backend/adapters/browser-bootstrap.ts',
         'src/integrations/backend/client/{api-error,backend-client,session-store}.ts',
         'src/integrations/backend/endpoints/{catalog.mapper,catalog.api}.ts',

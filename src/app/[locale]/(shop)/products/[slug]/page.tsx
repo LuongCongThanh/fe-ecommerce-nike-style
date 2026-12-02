@@ -1,6 +1,6 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 
-import { ProductDetailPageClient } from '@/modules/catalog/product-detail/components/ProductDetailPageClient';
+import { ProductDetailPageClient } from '@/app/[locale]/(shop)/products/_lib/components/detail/ProductDetailPageClient';
 import { prefetchProductDetail } from '@/modules/catalog/server/prefetchCatalog';
 
 interface ProductPageProps {

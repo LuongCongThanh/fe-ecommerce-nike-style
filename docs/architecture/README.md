@@ -4,18 +4,18 @@
 
 ## Cấu trúc và dependency
 
-| Vị trí                                          | Trách nhiệm                                                                                                    |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `src/app`                                       | Entry point Next.js, layout, metadata và composition mỏng; `account`, `orders` giữ code màn hình trong `_lib/` |
-| `src/modules`                                   | Catalog, home, auth, cart, wishlist, checkout, orders (chỉ `orderKeys` và `order.service`)                     |
-| `src/providers`                                 | QueryClient, session runtime, theme và provider dùng chung                                                     |
-| `src/layouts`                                   | Header, footer, navigation, error UI và composition giữa module                                                |
-| `src/integrations/backend`                      | HTTP, endpoints/mapper, schema, generated contract, MSW và public server reader                                |
-| `src/shared`                                    | UI primitive và helper dùng xuyên nghiệp vụ                                                                    |
-| `src/i18n`, `src/lang`, `src/styles`, `src/pwa` | Locale, bản dịch, giao diện và service worker                                                                  |
-| `src/testing`, `e2e`                            | Helper kiểm thử và browser journeys                                                                            |
+| Vị trí                                          | Trách nhiệm                                                                        |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `src/app`                                       | Entry point Next.js và composition mỏng; screen code riêng route nằm trong `_lib/` |
+| `src/modules`                                   | Code nghiệp vụ dùng chung: catalog, auth, cart, wishlist và order keys/service     |
+| `src/providers`                                 | QueryClient, session runtime, theme và provider dùng chung                         |
+| `src/layouts`                                   | Header, footer, navigation, error UI và composition giữa module                    |
+| `src/integrations/backend`                      | HTTP, endpoints/mapper, schema, generated contract, MSW và public server reader    |
+| `src/shared`                                    | UI primitive và helper dùng xuyên nghiệp vụ                                        |
+| `src/i18n`, `src/lang`, `src/styles`, `src/pwa` | Locale, bản dịch, giao diện và service worker                                      |
+| `src/testing`, `e2e`                            | Helper kiểm thử và browser journeys                                                |
 
-Route/layout phối hợp module; module dùng shared và integration. Shared/integration không import ngược module hoặc app. `src/features` đã được gỡ; module chỉ dùng public entry được cho phép, không deep import hay tạo barrel.
+Route/layout phối hợp module; code chỉ dùng cho một route nằm trong `_lib/`, còn code chia sẻ tiếp tục ở module sở hữu. Thư mục feature trong `_lib/<category>/` chỉ có khi category có từ 2 feature; route cần đăng nhập nằm trong `(shop)/(protected)/` với một layout `AuthGuard` ([ADR 0003](../adr/0003-route-local-screen-code.md)). Module dùng shared và integration; shared/integration không import ngược module hoặc app. `src/features` đã được gỡ; module chỉ dùng public entry được cho phép, không deep import hay tạo barrel.
 
 `pnpm lint` chạy ESLint boundary và `scripts/check-module-boundaries.ts`: kiểm entry theo consumer/file/symbol, dependency cycle, coverage manifest và ngoại lệ hết hạn. Ma trận chi tiết ở [ticket 18](../plan/tasks/done/18-storefront-module-boundaries/boundaries.md), convention tại [rule map](../conventions/code-conventions.md).
 
