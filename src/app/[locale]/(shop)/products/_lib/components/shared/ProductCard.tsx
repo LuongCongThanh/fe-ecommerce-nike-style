@@ -11,8 +11,8 @@ import { useTranslations } from 'next-intl';
 import type { BadgeValue } from '@/app/[locale]/(shop)/products/_lib/types/badge.types';
 import { resolveDiscount } from '@/app/[locale]/(shop)/products/_lib/utils/discount';
 import { Badge } from '@/shared/components/Badge';
-import { formatCurrency } from '@/shared/formatting/currency';
 import { SPRING_UI } from '@/shared/styles/motion';
+import { formatCurrency } from '@/shared/utils/currency';
 
 interface BadgeLabels {
   'best-seller': string;

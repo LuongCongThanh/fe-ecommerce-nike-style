@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 describe('formatCurrency', () => {
   it('formats number as VND', () => {

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 import { ApiError } from '@/integrations/backend/client/api-error';
-import { notify } from '@/shared/feedback/notification';
+import { notify } from '@/shared/utils/notification';
 
 /**
  * The interface used to be just `handleApiError`, which only set the inline alert — every call site

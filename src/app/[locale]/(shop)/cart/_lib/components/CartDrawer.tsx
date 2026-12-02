@@ -14,7 +14,7 @@ import { Button } from '@/shared/components/Button';
 import { QuantitySelector } from '@/shared/components/QuantitySelector';
 import { ScrollArea } from '@/shared/components/ScrollArea';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/shared/components/Sheet';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 interface CartDrawerProps {
   readonly children: React.ReactNode;

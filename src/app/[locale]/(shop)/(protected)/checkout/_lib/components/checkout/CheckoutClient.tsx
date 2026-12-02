@@ -16,7 +16,7 @@ import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import { Button } from '@/shared/components/Button';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/Form';
 import { Input } from '@/shared/components/Input';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 type CheckoutValues = CheckoutInput;
 

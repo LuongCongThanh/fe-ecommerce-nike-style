@@ -9,7 +9,7 @@ import { OrderStatusBadge } from '@/app/[locale]/(shop)/(protected)/orders/_lib/
 import { useOrders } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/orders/useOrders';
 import { formatOrderDate } from '@/app/[locale]/(shop)/(protected)/orders/_lib/utils/formatOrderDate';
 import { QueryState } from '@/shared/components/QueryState';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 /**
  * Fetches client-side via `useOrders()` rather than taking a server-fetched prop — the mock auth token

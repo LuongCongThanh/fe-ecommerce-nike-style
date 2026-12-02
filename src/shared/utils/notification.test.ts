@@ -13,7 +13,7 @@ vi.mock('sonner', () => ({
   toast: toastMock,
 }));
 
-import { notify } from '@/shared/feedback/notification';
+import { notify } from '@/shared/utils/notification';
 
 describe('notify', () => {
   beforeEach(() => {

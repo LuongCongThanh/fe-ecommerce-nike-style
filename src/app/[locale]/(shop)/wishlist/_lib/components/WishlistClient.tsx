@@ -11,7 +11,7 @@ import { useWishlist } from '@/app/[locale]/(shop)/wishlist/_lib/hooks/useWishli
 import { getProductPriceRange } from '@/app/[locale]/(shop)/wishlist/_lib/utils/priceRange';
 import { Button } from '@/shared/components/Button';
 import { QueryState } from '@/shared/components/QueryState';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 interface WishlistClientProps {
   readonly locale: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getPageItems } from '@/shared/pagination/pagination';
+import { getPageItems } from '@/shared/utils/pagination';
 
 describe('getPageItems', () => {
   it.each([

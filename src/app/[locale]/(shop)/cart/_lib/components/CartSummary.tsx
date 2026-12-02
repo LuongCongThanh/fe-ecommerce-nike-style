@@ -8,7 +8,7 @@ import { ArrowRight, Truck } from 'lucide-react';
 import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import { Button } from '@/shared/components/Button';
 import { Separator } from '@/shared/components/Separator';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 interface CartSummaryProps {
   readonly locale: string;

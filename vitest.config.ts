@@ -37,7 +37,7 @@ export default defineConfig({
         'src/shared/stores/**/*.{ts,tsx}',
         'src/shared/components/{ErrorState,LoadingSpinner,PageLoader,QueryState}.tsx',
         'src/shared/utils/**/*.{ts,tsx}',
-        'src/shared/{feedback,formatting,pagination,persistence,queries,styles}/**/*.{ts,tsx}',
+        'src/shared/{queries,styles}/**/*.{ts,tsx}',
       ],
       exclude: [
         'src/**/*.d.ts',
@@ -45,7 +45,7 @@ export default defineConfig({
         'src/**/*.spec.*',
         'src/shared/lib/guards/**',
         'src/shared/lib/env.ts',
-        'src/shared/monitoring/**',
+        'src/shared/utils/capture-error.ts',
         'src/shared/lib/errors/error-codes.ts',
       ],
       thresholds: {

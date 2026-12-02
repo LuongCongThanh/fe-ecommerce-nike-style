@@ -11,7 +11,7 @@ import type { CartLine } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import { Button } from '@/shared/components/Button';
 import { QuantitySelector } from '@/shared/components/QuantitySelector';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 export function CartTable() {
   const { items, updateQuantity, removeCartItemWithUndo } = useCart();

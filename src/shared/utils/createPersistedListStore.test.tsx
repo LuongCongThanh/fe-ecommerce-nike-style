@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { createPersistedListStore } from '@/shared/persistence/createPersistedListStore';
+import { createPersistedListStore } from '@/shared/utils/createPersistedListStore';
 
 interface Item {
   id: string;

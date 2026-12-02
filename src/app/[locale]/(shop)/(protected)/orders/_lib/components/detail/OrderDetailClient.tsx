@@ -16,7 +16,7 @@ import { canCancelOrder, canRequestReturn } from '@/integrations/backend/endpoin
 import { Button } from '@/shared/components/Button';
 import { QueryState } from '@/shared/components/QueryState';
 import { Separator } from '@/shared/components/Separator';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 interface OrderDetailClientProps {
   readonly id: string;

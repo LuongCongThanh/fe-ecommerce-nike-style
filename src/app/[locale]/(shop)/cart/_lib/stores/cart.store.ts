@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 
-import { createPersistedListStore } from '@/shared/persistence/createPersistedListStore';
+import { createPersistedListStore } from '@/shared/utils/createPersistedListStore';
 
 export interface CartItem {
   skuId: string;
