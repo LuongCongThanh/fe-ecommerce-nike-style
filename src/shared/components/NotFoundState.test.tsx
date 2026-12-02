@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { NotFoundState } from '@/layouts/components/NotFoundState';
+import { NotFoundState } from '@/shared/components/NotFoundState';
 
 describe('NotFoundState', () => {
   it('shows the 404 message and a link back to the vi home page', () => {

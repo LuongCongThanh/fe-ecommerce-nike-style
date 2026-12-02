@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { Footer } from '@/layouts/components/Footer';
+import { Footer } from '@/shared/components/Footer';
 
 describe('Footer', () => {
   it('renders the brand statement and the footer navigation links', () => {

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
 import { mergeCartAfterLogin } from '@/integrations/backend/endpoints/cart';
 import { mergeWishlistAfterLogin } from '@/integrations/backend/endpoints/wishlist';
-import { useMergeGuestDataOnLogin } from '@/layouts/hooks/useMergeGuestDataOnLogin';
+import { useMergeGuestDataOnLogin } from '@/app/[locale]/(shop)/_lib/hooks/useMergeGuestDataOnLogin';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('next-intl', () => ({ useLocale: () => 'vi' }));

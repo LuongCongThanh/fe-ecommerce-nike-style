@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { OfflineState } from '@/layouts/components/OfflineState';
+import { OfflineState } from '@/shared/components/OfflineState';
 
 describe('OfflineState', () => {
   it('tells the visitor they are offline and links to home and retry', () => {

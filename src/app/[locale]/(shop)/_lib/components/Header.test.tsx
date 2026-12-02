@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
-import { Header } from '@/layouts/components/Header';
+import { Header } from '@/app/[locale]/(shop)/_lib/components/Header';
 import { getCategoryTree } from '@/integrations/backend/endpoints/catalog';
 import { renderWithProviders } from '@/testing/render';
 

@@ -8,7 +8,6 @@
 | ----------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `src/app`                                       | Entry point Next.js và composition mỏng; screen code riêng route nằm trong `_lib/` |
 | `src/providers`                                 | QueryClient, theme, provider dùng chung; mount session từ `(auth)/_lib/guard`      |
-| `src/layouts`                                   | Header, footer, navigation, error UI và composition giữa module                    |
 | `src/integrations/backend`                      | HTTP, endpoints/mapper, schema, generated contract, MSW và public server reader    |
 | `src/shared`                                    | UI primitive và helper dùng xuyên nghiệp vụ                                        |
 | `src/i18n`, `src/lang`, `src/styles`, `src/pwa` | Locale, bản dịch, giao diện và service worker                                      |
@@ -18,7 +17,7 @@ Route/layout phối hợp module; code chỉ dùng cho một route nằm trong `
 
 `pnpm lint` chạy ESLint boundary và `scripts/check-module-boundaries.ts`: kiểm entry theo consumer/file/symbol, dependency cycle, coverage manifest và ngoại lệ hết hạn. Ma trận chi tiết ở [ticket 18](../plan/tasks/done/18-storefront-module-boundaries/boundaries.md), convention tại [rule map](../conventions/code-conventions.md).
 
-Catalog nhận wishlist slot qua props; `layouts/catalog/CatalogWishlistAction` sở hữu phần nối. Wishlist dùng public catalog API theo chiều một chiều. Test dùng private source cùng owner; test khác module phải theo public/test entry cho phép.
+Header và navigation của layout shop nằm trong `(shop)/_lib/` vì chúng import cart, wishlist và session từ `_lib` của route; footer và các trang lỗi, not-found, offline không phụ thuộc `src/app` nên nằm trong `src/shared/components`. Test dùng private source cùng owner; test khác module phải theo public/test entry cho phép.
 
 ## State và provider
 

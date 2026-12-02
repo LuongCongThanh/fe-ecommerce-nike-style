@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { DesktopMegaMenu } from '@/layouts/components/DesktopMegaMenu';
+import { DesktopMegaMenu } from '@/app/[locale]/(shop)/_lib/components/DesktopMegaMenu';
 import { getCategoryTree } from '@/integrations/backend/endpoints/catalog';
 import { renderWithProviders } from '@/testing/render';
 

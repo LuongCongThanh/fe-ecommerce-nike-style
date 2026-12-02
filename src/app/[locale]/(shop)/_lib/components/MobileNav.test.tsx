@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getCategoryTree } from '@/integrations/backend/endpoints/catalog';
-import { MobileNav } from '@/layouts/components/MobileNav';
+import { MobileNav } from '@/app/[locale]/(shop)/_lib/components/MobileNav';
 import { renderWithProviders } from '@/testing/render';
 
 vi.mock('@/integrations/backend/endpoints/catalog', () => ({ getCategoryTree: vi.fn() }));

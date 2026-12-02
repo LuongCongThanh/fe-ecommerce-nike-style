@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { RouteErrorState } from '@/layouts/components/RouteErrorState';
+import { RouteErrorState } from '@/shared/components/RouteErrorState';
 
 const { captureError } = vi.hoisted(() => ({ captureError: vi.fn() }));
 
