@@ -128,6 +128,8 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   'src/shared/styles/cn.ts': null,
   'src/shared/styles/focusRing.ts': null,
   'src/shared/styles/motion.ts': null,
+  // ADR 0004: the phone pattern left the address API schema, which coverage did not collect.
+  'src/shared/utils/phone.ts': null,
 };
 
 export interface Location {
