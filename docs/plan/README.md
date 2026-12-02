@@ -15,7 +15,7 @@ docs/plan/
 | Thư mục                   | Số ticket | Ý nghĩa                                                                 |
 | ------------------------- | --------- | ----------------------------------------------------------------------- |
 | [todo/](tasks/todo)       | 13        | Chưa hoàn tất, gồm 1 ticket `ready-for-agent` và 12 ticket `todo`.      |
-| [done/](tasks/done)       | 50        | 35 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
+| [done/](tasks/done)       | 51        | 36 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
 | [wontfix/](tasks/wontfix) | 0         | Chưa có ticket được quyết định bỏ.                                      |
 
 [Kế hoạch cấu trúc Storefront](tasks/done/16-storefront-refactor-map/design.md) mô tả hướng kiến trúc và lộ trình đã duyệt; các đợt migration và SSR tương ứng đã hoàn tất tại ticket 34–48. Quyết định nền nằm ở [ADR 0001](../adr/0001-domain-modules-and-readable-names.md).
@@ -44,6 +44,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 61  | [Thông báo kết quả của mutation theo i18n](tasks/todo/61-mutation-toast-i18n/spec.md)                                         | `todo`            | [59](tasks/done/59-shop-route-structure/spec.md)                                                              |
 | 62  | [JSON-LD tìm kiếm của site trỏ tới `/search`](tasks/todo/62-json-ld-search-target/spec.md)                                    | `todo`            | —                                                                                                             |
 | 63  | [Test tạo repo git tạm không bị biến `GIT_*` của hook làm lệch](tasks/todo/63-git-tests-ignore-hook-env/spec.md)              | `todo`            | —                                                                                                             |
+| 64  | [Code màn hình đăng nhập nằm trong một `_lib` chung của `(auth)`](tasks/done/64-auth-route-group-lib/spec.md)                 | `done`            | [59](tasks/done/59-shop-route-structure/spec.md)                                                              |
 
 ## done — Đã hoàn tất
 
@@ -116,11 +117,11 @@ Hiện chưa có ticket. Chỉ chuyển ticket vào đây khi đã ghi rõ quy�
 
 Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) và điểm chờ repo khác nằm ở mục "Execution plan" của `docs/business-implementation/roadmap.md` trong workspace. Trạng thái chỉ ghi trong `spec.md`. Agent chạy song song tối đa năm worktree.
 
-**Phase 0 (Foundation): xong 54, 55, 56, 33, 58, 59, 60, 61, 62, 63 rồi mới làm ticket Feature.**
+**Phase 0 (Foundation): xong 54, 55, 56, 33, 58, 59, 60, 61, 62, 63, 64 rồi mới làm ticket Feature.**
 
 1. **Đợt 1 (làm ngay, song song):** [54 Nền client `/api/v1`](tasks/done/54-api-client-foundation/spec.md) (pin Contract Version mới nhất); [33 Gỡ nhánh chặn `/admin`](tasks/done/33-remove-admin-route-guard/spec.md); [56 Test tooling trên Windows](tasks/done/56-windows-tooling-tests/spec.md).
 2. **Đợt 2:** [55 Ranh giới MSW và Playwright trên Backend thật](tasks/done/55-mock-boundary-real-backend-e2e/spec.md) sau 54.
-3. **Đợt 3 (song song):** [59 Cấu trúc route shop](tasks/done/59-shop-route-structure/spec.md); [62 JSON-LD tìm kiếm](tasks/todo/62-json-ld-search-target/spec.md); [63 Test git bỏ biến `GIT_*` của hook](tasks/todo/63-git-tests-ignore-hook-env/spec.md). 59 merge trước khi bắt đầu 50–53 vì các ticket đó sửa `account`, `checkout`, `orders`.
+3. **Đợt 3 (song song):** [59 Cấu trúc route shop](tasks/done/59-shop-route-structure/spec.md); [62 JSON-LD tìm kiếm](tasks/todo/62-json-ld-search-target/spec.md); [63 Test git bỏ biến `GIT_*` của hook](tasks/todo/63-git-tests-ignore-hook-env/spec.md); [64 `_lib` chung của `(auth)`](tasks/done/64-auth-route-group-lib/spec.md), trước 50. 59 merge trước khi bắt đầu 50–53 vì các ticket đó sửa `account`, `checkout`, `orders`.
 4. **Đợt 4 (song song, sau 59):** [60 Module kết quả danh sách catalog](tasks/todo/60-catalog-listing-results/spec.md); [61 Thông báo mutation theo i18n](tasks/todo/61-mutation-toast-i18n/spec.md).
 
 **Phase 1:** [49 Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md).

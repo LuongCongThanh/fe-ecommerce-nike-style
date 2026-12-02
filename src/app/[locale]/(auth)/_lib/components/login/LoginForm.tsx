@@ -10,11 +10,11 @@ import { Loader2, Lock, Mail } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
-import { ApiErrorAlert } from '@/modules/auth/components/ApiErrorAlert';
-import { PasswordInput } from '@/modules/auth/components/PasswordInput';
-import { useApiErrorMessage } from '@/modules/auth/hooks/useApiErrorMessage';
-import type { LoginFormInput } from '@/modules/auth/schemas/auth.schema';
-import { LoginFormSchema } from '@/modules/auth/schemas/auth.schema';
+import { ApiErrorAlert } from '@/app/[locale]/(auth)/_lib/components/shared/ApiErrorAlert';
+import { PasswordInput } from '@/app/[locale]/(auth)/_lib/components/shared/PasswordInput';
+import { useApiErrorMessage } from '@/app/[locale]/(auth)/_lib/hooks/useApiErrorMessage';
+import type { LoginFormInput } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
+import { LoginFormSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
 import { loginAction } from '@/modules/auth/services/auth.service';
 import { Button } from '@/shared/components/Button';
 import { Checkbox } from '@/shared/components/Checkbox';

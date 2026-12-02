@@ -249,15 +249,18 @@ export const PUBLIC_ENTRIES: readonly PublicEntry[] = [
     testOnly: true,
   },
   // app entries
-  { consumers: [app('(auth)/forgot-password/page')], target: 'auth:forgot-password/components/ForgotPasswordForm', symbols: ['ForgotPasswordForm'] },
-  { consumers: [app('(auth)/login/page')], target: 'auth:login/components/LoginForm', symbols: ['LoginForm'] },
-  { consumers: [app('(auth)/register/page')], target: 'auth:register/components/RegisterForm', symbols: ['RegisterForm'] },
+  { consumers: [app('(auth)/_lib/components/login/LoginForm')], target: 'auth:services/auth.service', symbols: ['loginAction'] },
+  { consumers: [app('(auth)/_lib/components/register/RegisterForm')], target: 'auth:services/auth.service', symbols: ['registerAction'] },
   {
-    consumers: [app('(auth)/reset-password/[token]/page')],
-    target: 'auth:reset-password/components/ResetPasswordForm',
-    symbols: ['ResetPasswordForm'],
+    consumers: [app('(auth)/_lib/components/forgot-password/ForgotPasswordForm')],
+    target: 'auth:services/auth.service',
+    symbols: ['forgotPasswordAction'],
   },
-  { consumers: [app('(auth)/reset-password/[token]/page')], target: 'auth:schemas/auth.schema', symbols: ['isValidResetPasswordRequest'] },
+  {
+    consumers: [app('(auth)/_lib/components/reset-password/ResetPasswordForm')],
+    target: 'auth:services/auth.service',
+    symbols: ['resetPasswordAction'],
+  },
   {
     consumers: [app('(shop)/(protected)/layout')],
     target: 'auth:session/AuthGuard',

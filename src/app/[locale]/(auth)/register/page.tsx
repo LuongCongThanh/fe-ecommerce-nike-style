@@ -1,6 +1,6 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
 
-import { RegisterForm } from '@/modules/auth/register/components/RegisterForm';
+import { RegisterForm } from '@/app/[locale]/(auth)/_lib/components/register/RegisterForm';
 
 export default function RegisterPage() {
   return (
