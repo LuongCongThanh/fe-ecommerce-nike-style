@@ -22,7 +22,7 @@ Work Item: `P2-IDN-SF` trong Phase 2 (workspace `docs/business-implementation/ph
 
 Đăng ký, đăng nhập, xác thực email, quên mật khẩu, hồ sơ và đăng xuất trên Storefront đang chạy qua MSW với path cũ (`/api/auth/*/`, `/api/auth/me/`) và axios `client/fetcher.ts`. Backend đã có `auth/*` và `me` trong `openapi-v0.7.1` (be-demo task 37). Giỏ hàng gộp khi đăng nhập ([51](../51-server-cart/spec.md)) và lịch sử đơn ([53](../53-order-history-guest-lookup/spec.md)) đều cần session thật.
 
-Phần nền đã thuộc ticket khác: [54](../../done/54-api-client-foundation/spec.md) pin Contract Version mới nhất và tạo client `/api/v1` (Bearer, một lần refresh khi 401, session store inject, client SSR theo request, map `ErrorResponseDto` thành `ApiError`). [55](../55-mock-boundary-real-backend-e2e/spec.md) cấm MSW trong build production và thêm project Playwright `real-backend`. Ticket này chỉ làm màn hình và flow.
+Phần nền đã thuộc ticket khác: [54](../../done/54-api-client-foundation/spec.md) pin Contract Version mới nhất và tạo client `/api/v1` (Bearer, một lần refresh khi 401, session store inject, client SSR theo request, map `ErrorResponseDto` thành `ApiError`). [55](../../done/55-mock-boundary-real-backend-e2e/spec.md) cấm MSW trong build production và thêm project Playwright `real-backend`. Ticket này chỉ làm màn hình và flow.
 
 ## Solution
 
