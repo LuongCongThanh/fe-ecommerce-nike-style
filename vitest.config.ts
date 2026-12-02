@@ -46,7 +46,6 @@ export default defineConfig({
         'src/shared/lib/guards/**',
         'src/shared/lib/env.ts',
         'src/shared/utils/capture-error.ts',
-        'src/shared/lib/errors/error-codes.ts',
       ],
       thresholds: {
         lines: 50,

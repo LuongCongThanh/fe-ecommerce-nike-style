@@ -1,6 +1,6 @@
 import { apiClient } from '@/integrations/backend/client/fetcher';
-import { API_BASE_URL } from '@/integrations/backend/env/config';
 import type { CartItem } from '@/integrations/backend/schemas/cart/cart.schema';
+import { API_BASE_URL } from '@/shared/lib/env';
 
 const CHECKOUT_API = {
   RESERVATIONS: `${API_BASE_URL}/api/checkout/reservations`,

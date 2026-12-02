@@ -3,7 +3,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest
 import { ApiError } from '@/integrations/backend/client/api-error';
 import { apiClient, resetAuthRuntime } from '@/integrations/backend/client/fetcher';
 import { registerAuthRuntimeAdapter } from '@/integrations/backend/client/runtime';
-import { API_BASE_URL } from '@/integrations/backend/env/config';
+import { API_BASE_URL } from '@/shared/lib/env';
 import { ACCESS_TOKEN_TTL_MS } from '@/integrations/backend/mocks/auth-fixtures';
 import { server } from '@/integrations/backend/testing/msw-server';
 import { forgotPassword, login, logout, refreshSession, register, resetPassword } from '@/integrations/backend/endpoints/auth';

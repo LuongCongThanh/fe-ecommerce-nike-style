@@ -1,12 +1,14 @@
 import { z } from 'zod';
 
 /**
- * The one declaration of the environment variables the Storefront reads. `next.config.ts` calls
- * `parseEnv` when Next.js loads it (`next dev`, `next build`, `next start`), so a missing or malformed
- * variable stops the app with the variable's name instead of failing later at runtime.
+ * The one place the Storefront reads its environment variables.
  *
- * App code must not import this module: it validates the *full* `process.env`, which holds only the
- * `NEXT_PUBLIC_*` values in a client bundle. Components read their own inlined `process.env.NEXT_PUBLIC_*`.
+ * `parseEnv` validates the *full* `process.env` and only `next.config.ts` calls it, when Next.js loads it
+ * (`next dev`, `next build`, `next start`): a missing or malformed variable stops the app with the
+ * variable's name instead of failing later at runtime. App code must not call it, because a client bundle
+ * holds only the inlined `NEXT_PUBLIC_*` values.
+ *
+ * `API_BASE_URL` and `readServerApiOrigin` below are the runtime readers app code imports.
  * Add a new variable here, to `.env.example` and to the CI env blocks together.
  */
 const DEFAULT_API_ORIGIN = 'http://localhost:8080';
@@ -64,4 +66,33 @@ export function parseEnv(input: Record<string, string | undefined> = process.env
   }
   if (!result.success || issues.length > 0) throw new EnvValidationError(issues);
   return { ...result.data, API_ORIGIN: result.data.API_ORIGIN ?? DEFAULT_API_ORIGIN };
+}
+
+const hasProcess = typeof process !== 'undefined';
+
+/**
+ * Absolute Storefront origin for the Node-side client of the not-yet-cutover flows: Node's `fetch`, unlike a
+ * browser, cannot resolve a path-only URL. Next.js inlines `NEXT_PUBLIC_*` only where the code names the
+ * variable literally, so it is read as `process.env.NEXT_PUBLIC_SITE_URL`, never through a dynamic key.
+ */
+export const API_BASE_URL = (hasProcess ? process.env.NEXT_PUBLIC_SITE_URL : undefined) ?? 'http://localhost:3000';
+
+let warnedMissingServerOrigin = false;
+
+/**
+ * Backend origin for server-side reads (`API_ORIGIN`, the same server-only setting the `/api/v1` rewrite
+ * proxies to), without a trailing slash. Read at call time, never exposed to the browser. A missing value
+ * falls back to the local Backend for development; in production that is a misconfiguration, so it is
+ * logged loudly, once per process.
+ */
+export function readServerApiOrigin(): string {
+  const configured = hasProcess ? process.env.API_ORIGIN : undefined;
+  if (configured === undefined || configured === '') {
+    if (hasProcess && process.env.NODE_ENV === 'production' && !warnedMissingServerOrigin) {
+      warnedMissingServerOrigin = true;
+      console.error(`[backend] API_ORIGIN is not set in production; server reads fall back to ${DEFAULT_API_ORIGIN}.`);
+    }
+    return DEFAULT_API_ORIGIN;
+  }
+  return configured.replace(/\/+$/, '');
 }

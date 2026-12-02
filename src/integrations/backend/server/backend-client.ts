@@ -6,7 +6,7 @@ import type { BackendClient } from '@/integrations/backend/client/backend-client
 import { createBackendClient } from '@/integrations/backend/client/backend-client';
 import type { SessionStore } from '@/integrations/backend/client/session-store';
 import { anonymousSession } from '@/integrations/backend/client/session-store';
-import { readServerApiOrigin } from '@/integrations/backend/env/config';
+import { readServerApiOrigin } from '@/shared/lib/env';
 
 /** Abort timeout for each SSR request; the server client never retries (runtime.md). */
 export const SERVER_REQUEST_TIMEOUT_MS = 5_000;

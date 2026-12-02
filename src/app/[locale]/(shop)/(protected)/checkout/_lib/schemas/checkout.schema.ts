@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { VIETNAM_PHONE_REGEX } from '@/integrations/backend/schemas/address/address.schema';
+import { VIETNAM_PHONE_REGEX } from '@/shared/utils/phone';
 
 export const addressSchema = z.object({
   fullName: z.string().min(1, 'Vui lòng nhập họ tên'),

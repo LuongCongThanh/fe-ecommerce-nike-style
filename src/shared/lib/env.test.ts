@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { EnvValidationError, parseEnv } from '@/shared/lib/env';
 
@@ -98,5 +98,70 @@ describe('parseEnv', () => {
 
   it('rejects an API_ORIGIN with a trailing slash', () => {
     expect(() => parseEnv({ ...validDev, API_ORIGIN: 'http://127.0.0.1:8080/' })).toThrow(/API_ORIGIN.*must not end with a slash/);
+  });
+});
+
+// The runtime readers keep module state (the one-time warning) and read `process.env` when the module loads,
+// so each test loads a fresh copy after stubbing the environment.
+async function loadFresh(): Promise<typeof import('@/shared/lib/env')> {
+  vi.resetModules();
+  return import('@/shared/lib/env');
+}
+
+afterEach(() => {
+  vi.resetModules();
+});
+
+describe('API_BASE_URL', () => {
+  it('is the configured Storefront origin', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://shop.example');
+    const { API_BASE_URL } = await loadFresh();
+
+    expect(API_BASE_URL).toBe('https://shop.example');
+  });
+
+  it('falls back to the local Storefront when the origin is unset', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', undefined);
+    const { API_BASE_URL } = await loadFresh();
+
+    expect(API_BASE_URL).toBe('http://localhost:3000');
+  });
+});
+
+describe('readServerApiOrigin', () => {
+  it('returns the configured origin without a trailing slash', async () => {
+    vi.stubEnv('API_ORIGIN', 'http://backend.test:9000/');
+    const { readServerApiOrigin } = await loadFresh();
+
+    expect(readServerApiOrigin()).toBe('http://backend.test:9000');
+  });
+
+  it('falls back to the local Backend quietly outside production', async () => {
+    vi.stubEnv('API_ORIGIN', '');
+    vi.stubEnv('NODE_ENV', 'development');
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { readServerApiOrigin } = await loadFresh();
+
+    expect(readServerApiOrigin()).toBe('http://localhost:8080');
+    expect(error).not.toHaveBeenCalled();
+  });
+
+  it('uses the same default origin as parseEnv', async () => {
+    vi.stubEnv('API_ORIGIN', '');
+    const { readServerApiOrigin } = await loadFresh();
+
+    expect(readServerApiOrigin()).toBe(parseEnv(validDev).API_ORIGIN);
+  });
+
+  it('logs loudly once when production has no origin', async () => {
+    vi.stubEnv('API_ORIGIN', '');
+    vi.stubEnv('NODE_ENV', 'production');
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { readServerApiOrigin } = await loadFresh();
+
+    expect(readServerApiOrigin()).toBe('http://localhost:8080');
+    readServerApiOrigin();
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(String(error.mock.calls[0]?.[0])).toContain('API_ORIGIN');
   });
 });

@@ -1,8 +1,8 @@
 import { apiClient } from '@/integrations/backend/client/fetcher';
-import { API_BASE_URL } from '@/integrations/backend/env/config';
 import type { AuthSessionResponse, RefreshSessionResponse } from '@/integrations/backend/schemas/auth/auth.schema';
 import { AuthSessionResponseSchema, RefreshSessionResponseSchema } from '@/integrations/backend/schemas/auth/auth.schema';
 import type { Profile } from '@/integrations/backend/schemas/profile/profile.schema';
+import { API_BASE_URL } from '@/shared/lib/env';
 
 const AUTH_API = {
   LOGIN: `${API_BASE_URL}/api/auth/login/`,

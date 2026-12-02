@@ -1,7 +1,7 @@
 import { apiClient } from '@/integrations/backend/client/fetcher';
-import { API_BASE_URL } from '@/integrations/backend/env/config';
 import type { Product } from '@/integrations/backend/schemas/catalog/catalog.schema';
 import type { WishlistItem } from '@/integrations/backend/schemas/wishlist/wishlist.schema';
+import { API_BASE_URL } from '@/shared/lib/env';
 
 const WISHLIST_API = {
   PRODUCTS: `${API_BASE_URL}/api/wishlist/products`,
