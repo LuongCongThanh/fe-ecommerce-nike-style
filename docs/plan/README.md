@@ -35,7 +35,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 52  | [Tính thử và đặt đơn COD qua API thật](tasks/todo/52-cod-checkout-real-api/spec.md)                   | `todo`            | [51](tasks/todo/51-server-cart/spec.md)                                                                       |
 | 53  | [Lịch sử đơn và tra cứu đơn Khách vãng lai](tasks/todo/53-order-history-guest-lookup/spec.md)         | `todo`            | [52](tasks/todo/52-cod-checkout-real-api/spec.md), be-demo task 30                                            |
 | 54  | [Nền client `/api/v1` cho browser và server](tasks/done/54-api-client-foundation/spec.md)             | `done`            | —                                                                                                             |
-| 55  | [Ranh giới MSW và Playwright trên Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) | `ready-for-agent` | [54](tasks/done/54-api-client-foundation/spec.md)                                                             |
+| 55  | [Ranh giới MSW và Playwright trên Backend thật](tasks/todo/55-mock-boundary-real-backend-e2e/spec.md) | `review`          | [54](tasks/done/54-api-client-foundation/spec.md)                                                             |
 | 56  | [Test tooling chạy được trên Windows](tasks/done/56-windows-tooling-tests/spec.md)                    | `done`            | —                                                                                                             |
 
 ## done — Đã hoàn tất

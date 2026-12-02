@@ -1,5 +1,5 @@
 ---
-status: ready-for-agent
+status: review
 blocked-by: [54-api-client-foundation]
 pr:
 kind: refactor

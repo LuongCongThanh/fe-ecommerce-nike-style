@@ -360,6 +360,45 @@ const eslintConfig = tseslint.config(
     },
   },
 
+  // MSW is a development/test tool: production code must not reach it (ticket 55). Only the mock folders
+  // themselves, the two adapters that `import()` them behind a literal env check, and test support may.
+  // This block repeats the base `paths`, because a later `no-restricted-imports` replaces the earlier one.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: [
+      'src/integrations/backend/mocks/**',
+      'src/integrations/backend/testing/**',
+      'src/integrations/backend/adapters/browser.ts',
+      'src/integrations/backend/adapters/server.ts',
+      'src/testing/**',
+      '**/*.test.{ts,tsx}',
+    ],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            { name: 'next/router', message: 'App Router projects must use next/navigation instead of next/router.' },
+            { name: 'next/head', message: 'Prefer the Metadata API in the App Router instead of next/head.' },
+            { name: 'msw', message: 'MSW is for development and tests only; production code must not import it.' },
+          ],
+          patterns: [
+            {
+              group: [
+                'msw/*',
+                '@/integrations/backend/mocks/*',
+                '@/integrations/backend/mocks/**',
+                '@/integrations/backend/testing/*',
+                '@/integrations/backend/testing/**',
+              ],
+              message: 'MSW handlers, fixtures and workers are for development and tests only; production code must not import them.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
   // Transitional storefront mocks remain until each purchasing flow has a real API cutover.
   // Preserve the existing fixture truthiness policy; do not infer removal from generated types.
   {

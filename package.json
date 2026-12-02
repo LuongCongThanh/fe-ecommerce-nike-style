@@ -7,8 +7,11 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "predev": "msw init public --save=false",
     "dev": "next dev --port 3000",
+    "prebuild": "node -e \"require('node:fs').rmSync('public/mockServiceWorker.js', { force: true })\"",
     "build": "next build --webpack",
+    "check:no-msw": "tsx scripts/check-no-msw.ts",
     "start": "next start",
     "lint": "eslint . && pnpm lint:boundaries",
     "lint:boundaries": "tsx scripts/check-module-boundaries.ts",
@@ -26,6 +29,7 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:e2e:production": "playwright test --config=playwright.production.config.ts --project=chromium",
+    "test:e2e:real-backend": "playwright test --config=playwright.real-backend.config.ts",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:debug": "playwright test --debug",
@@ -122,10 +126,5 @@
     "typescript-eslint": "8.65.0",
     "vite-tsconfig-paths": "6.1.1",
     "vitest": "4.1.12"
-  },
-  "msw": {
-    "workerDirectory": [
-      "public"
-    ]
   }
 }

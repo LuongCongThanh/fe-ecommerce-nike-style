@@ -59,6 +59,9 @@ export function parseEnv(input: Record<string, string | undefined> = process.env
   if (nodeEnv === 'production' && source.API_ORIGIN === undefined) {
     issues.push('API_ORIGIN: is required when NODE_ENV=production (the Backend origin the /api/v1 proxy targets)');
   }
+  if (nodeEnv === 'production' && source.NEXT_PUBLIC_API_MOCKING === 'true') {
+    issues.push('NEXT_PUBLIC_API_MOCKING: must not be "true" when NODE_ENV=production (MSW never ships in a production build)');
+  }
   if (!result.success || issues.length > 0) throw new EnvValidationError(issues);
   return { ...result.data, API_ORIGIN: result.data.API_ORIGIN ?? DEFAULT_API_ORIGIN };
 }

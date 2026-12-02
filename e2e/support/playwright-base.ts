@@ -6,6 +6,7 @@ export const E2E_PORTS = {
   devCatalog: 4010,
   productionApp: 3101,
   productionCatalog: 4011,
+  realBackendApp: 3102,
 } as const;
 
 const isCi = Boolean(process.env.CI);

@@ -17,11 +17,14 @@ function readEnv(viteKey: string, nextValue: string | undefined): string | undef
 // literally (`process.env.NEXT_PUBLIC_X`); a dynamic `process.env[key]` lookup stays undefined in
 // the browser. Each value is therefore read here by its literal name and passed to `readEnv`.
 const hasProcess = typeof process !== 'undefined';
-const nextApiMocking = hasProcess ? process.env.NEXT_PUBLIC_API_MOCKING : undefined;
 const nextSiteUrl = hasProcess ? process.env.NEXT_PUBLIC_SITE_URL : undefined;
 
-/** Baseline per docs/architecture/api-integration.md — reads whether the app should run against MSW mocks instead of the real backend. */
-export const IS_API_MOCKING = readEnv('VITE_API_MOCKING', nextApiMocking) === 'true';
+/**
+ * Whether the app runs against MSW mocks instead of the real backend (docs/architecture/api-integration.md).
+ * A literal comparison so the bundler can inline it; code that `import()`s MSW must repeat the literal in its
+ * own `if` (see `adapters/browser.ts`), because webpack only drops a dead `import()` it can see directly.
+ */
+export const IS_API_MOCKING = hasProcess && process.env.NEXT_PUBLIC_API_MOCKING === 'true';
 
 /** Absolute origin per docs/architecture/api-integration.md — needed because Node's `fetch` (unlike a browser) can't resolve a path-only URL. */
 export const API_BASE_URL = readEnv('VITE_SITE_URL', nextSiteUrl) ?? 'http://localhost:3000';
