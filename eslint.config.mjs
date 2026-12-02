@@ -100,7 +100,7 @@ const eslintConfig = tseslint.config(
       '.husky/**',
       'public/**',
       'scripts/**',
-      'src/integrations/backend/generated/**',
+      'src/shared/api/generated/**',
       'src/**/*.d.ts',
       '.skills/**',
       '.claude/**',
@@ -363,19 +363,13 @@ const eslintConfig = tseslint.config(
     },
   },
 
-  // MSW is a development/test tool: production code must not reach it (ticket 55). Only the mock folders
-  // themselves, the two adapters that `import()` them behind a literal env check, and test support may.
+  // MSW is a development/test tool: production code must not reach it (ticket 55). It lives in src/testing/msw
+  // (ADR 0004); production code may import only the two adapters there, which `import()` the workers behind a
+  // literal env check. The handlers, fixtures and workers stay out of reach.
   // This block repeats the base `paths`, because a later `no-restricted-imports` replaces the earlier one.
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: [
-      'src/integrations/backend/mocks/**',
-      'src/integrations/backend/testing/**',
-      'src/integrations/backend/adapters/browser.ts',
-      'src/integrations/backend/adapters/server.ts',
-      'src/testing/**',
-      '**/*.test.{ts,tsx}',
-    ],
+    ignores: ['src/testing/**', '**/*.test.{ts,tsx}'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -387,13 +381,7 @@ const eslintConfig = tseslint.config(
           ],
           patterns: [
             {
-              group: [
-                'msw/*',
-                '@/integrations/backend/mocks/*',
-                '@/integrations/backend/mocks/**',
-                '@/integrations/backend/testing/*',
-                '@/integrations/backend/testing/**',
-              ],
+              group: ['msw/*', '@/testing/msw/mocks/*', '@/testing/msw/mocks/**', '@/testing/msw/msw-browser', '@/testing/msw/msw-server'],
               message: 'MSW handlers, fixtures and workers are for development and tests only; production code must not import them.',
             },
           ],
@@ -405,7 +393,7 @@ const eslintConfig = tseslint.config(
   // Transitional storefront mocks remain until each purchasing flow has a real API cutover.
   // Preserve the existing fixture truthiness policy; do not infer removal from generated types.
   {
-    files: ['src/integrations/backend/mocks/**/*.ts'],
+    files: ['src/testing/msw/mocks/**/*.ts'],
     rules: {
       'import-x/no-cycle': 'off',
       'import-x/no-relative-parent-imports': 'off',

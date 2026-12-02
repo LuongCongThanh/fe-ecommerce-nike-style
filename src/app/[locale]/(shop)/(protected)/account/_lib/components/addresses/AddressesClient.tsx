@@ -12,7 +12,7 @@ import { useAddresses } from '@/app/[locale]/(shop)/(protected)/account/_lib/que
 import { useDeleteAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useDeleteAddress';
 import { useSetDefaultAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSetDefaultAddress';
 import type { AddressFormInput } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address.schema';
-import type { StorefrontAddress } from '@/integrations/backend/endpoints/address';
+import type { StorefrontAddress } from '@/shared/api/endpoints/address';
 import { Badge } from '@/shared/components/Badge';
 import { Button } from '@/shared/components/Button';
 import { Checkbox } from '@/shared/components/Checkbox';

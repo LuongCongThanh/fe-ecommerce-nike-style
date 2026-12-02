@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Providers } from '@/providers/AppProviders';
-import { getAuthRuntimeAdapter } from '@/integrations/backend/client/runtime';
+import { getAuthRuntimeAdapter } from '@/shared/api/client/runtime';
 import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
 
 // Auth stays real: the observable bootstrap result is the public guard status, not a mocked private store.

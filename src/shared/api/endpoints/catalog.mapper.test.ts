@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'vitest';
+
+import { toCategory, toColors, toDetail, toProductListParams, toProductPage, toSizes } from '@/shared/api/endpoints/catalog.mapper';
+import type { components } from '@/shared/api/generated/openapi';
+
+type Schemas = components['schemas'];
+
+describe('catalog mappers', () => {
+  it('maps a paginated list to summaries and meta only', () => {
+    const page = toProductPage({
+      data: [{ id: 'p1', slug: 's', name: 'N', gender: 'MEN', imageUrl: null, minPrice: 1, maxPrice: 2, extra: 'x' }],
+      meta: { page: 2, total: 30, totalPages: 3, limit: 12 },
+    } as unknown as Schemas['PaginatedProductListResponseDto']);
+
+    expect(page).toEqual({
+      data: [{ id: 'p1', slug: 's', name: 'N', gender: 'MEN', imageUrl: null, minPrice: 1, maxPrice: 2 }],
+      meta: { page: 2, total: 30, totalPages: 3 },
+    });
+  });
+
+  it('maps the category tree recursively', () => {
+    const tree = toCategory({
+      id: 'a',
+      slug: 'a',
+      name: 'A',
+      children: [{ id: 'b', slug: 'b', name: 'B', children: [] }],
+    } as unknown as Schemas['CategoryTreeNodeDto']);
+
+    expect(tree.children[0]?.slug).toBe('b');
+  });
+
+  it('keeps only code/name/hex fields of sizes and colors', () => {
+    expect(toSizes([{ id: '1', code: 'M', name: 'Medium', sortOrder: 2 }] as unknown as Array<Schemas['SizeResponseDto']>)).toEqual([
+      { id: '1', code: 'M', name: 'Medium' },
+    ]);
+    expect(toColors([{ id: '1', code: 'WHT', name: 'White', hex: '#fff', sortOrder: 1 }] as unknown as Array<Schemas['ColorResponseDto']>)).toEqual([
+      { id: '1', code: 'WHT', name: 'White', hex: '#fff' },
+    ]);
+  });
+
+  it('defaults a null description and drops images without a url', () => {
+    const detail = toDetail({
+      id: 'p',
+      slug: 's',
+      name: 'N',
+      description: null,
+      categoryId: 'c',
+      gender: 'UNISEX',
+      variants: [],
+      images: [
+        { id: 'i1', url: null, colorId: 'c1', isPrimary: true, altText: null },
+        { id: 'i2', url: 'https://x/y.png', colorId: 'c1', isPrimary: false, altText: 'alt' },
+      ],
+    } as unknown as Schemas['StorefrontProductDetailResponseDto']);
+
+    expect(detail.description).toBe('');
+    expect(detail.images.map((image) => image.id)).toEqual(['i2']);
+  });
+
+  it('a Variant costs its effective price (Sale Price when one runs) and keeps the regular price (BR-PRC-03)', () => {
+    const detail = toDetail({
+      id: 'p',
+      slug: 's',
+      name: 'N',
+      description: 'd',
+      categoryId: 'c',
+      gender: 'UNISEX',
+      images: [],
+      variants: [
+        {
+          id: 'v1',
+          sku: 'SKU-1',
+          price: 1_700_000,
+          effectivePrice: 1_200_000,
+          salePrice: { price: 1_200_000, endsAt: '2026-12-31T00:00:00.000Z' },
+          size: { id: 's1', code: '40', name: '40' },
+          color: { id: 'c1', code: 'W', name: 'White', hex: '#fff' },
+        },
+        {
+          id: 'v2',
+          sku: 'SKU-2',
+          price: 1_500_000,
+          effectivePrice: 1_500_000,
+          salePrice: null,
+          size: { id: 's1', code: '40', name: '40' },
+          color: { id: 'c2', code: 'B', name: 'Black', hex: '#000' },
+        },
+      ],
+    } as unknown as Schemas['StorefrontProductDetailResponseDto']);
+
+    expect(detail.variants.map(({ price, regularPrice }) => ({ price, regularPrice }))).toEqual([
+      { price: 1_200_000, regularPrice: 1_700_000 },
+      { price: 1_500_000, regularPrice: 1_500_000 },
+    ]);
+  });
+
+  it('builds list params from a ProductQuery', () => {
+    expect(toProductListParams({ page: 1, size: ['M'] })).toMatchObject({ page: 1, size: ['M'], q: undefined });
+  });
+});

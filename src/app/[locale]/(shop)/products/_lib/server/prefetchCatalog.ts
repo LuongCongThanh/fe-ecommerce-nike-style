@@ -16,20 +16,20 @@ import {
   toCategoryData,
 } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 import {
-  normalizeSearchQuery,
-  parseCatalogFilters,
-  parseCatalogOptionFilters,
-  parsePageParam,
-} from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
-import { ApiError } from '@/integrations/backend/client/api-error';
-import type { ProductDetail, ProductPage, ProductQuery } from '@/integrations/backend/models/catalog';
-import {
   getCategoryTreeServer,
   getColorsServer,
   getProductBySlugServer,
   getProductsServer,
   getSizesServer,
-} from '@/integrations/backend/server/catalog';
+} from '@/app/[locale]/(shop)/products/_lib/server/catalog';
+import {
+  normalizeSearchQuery,
+  parseCatalogFilters,
+  parseCatalogOptionFilters,
+  parsePageParam,
+} from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
+import { ApiError } from '@/shared/api/client/api-error';
+import type { ProductDetail, ProductPage, ProductQuery } from '@/shared/api/models/catalog';
 import { QUERY_CLIENT_DEFAULTS } from '@/shared/queries/queryClientDefaults';
 
 /**

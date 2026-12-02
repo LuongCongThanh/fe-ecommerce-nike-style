@@ -1,17 +1,17 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { resetAuthRuntime } from '@/integrations/backend/client/fetcher';
-import { registerAuthRuntimeAdapter } from '@/integrations/backend/client/runtime';
-import { encodeAccessToken } from '@/integrations/backend/mocks/auth-fixtures';
-import { resetMockCatalogStockForTesting } from '@/integrations/backend/mocks/catalog-fixtures';
-import { resetMockReservationsForTesting } from '@/integrations/backend/mocks/reservation-fixtures';
-import { server } from '@/integrations/backend/testing/msw-server';
+import { resetAuthRuntime } from '@/shared/api/client/fetcher';
+import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
+import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
+import { resetMockCatalogStockForTesting } from '@/testing/msw/mocks/catalog-fixtures';
+import { resetMockReservationsForTesting } from '@/testing/msw/mocks/reservation-fixtures';
+import { server } from '@/testing/msw/msw-server';
 
 import { useReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation';
 import type { CartLine } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 
-// Real seeded SKUs from `src/integrations/backend/mocks/catalog-fixtures.ts`.
+// Real seeded SKUs from `src/testing/msw/mocks/catalog-fixtures.ts`.
 const SKU_HIGH_STOCK = 'p-1-0-0'; // stock 14
 const SKU_LOW_STOCK = 'p-1-0-2'; // stock 4
 const ACCOUNT_USER_ID = 1;

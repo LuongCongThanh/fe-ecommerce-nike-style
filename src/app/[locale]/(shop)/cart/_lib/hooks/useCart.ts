@@ -10,8 +10,8 @@ import {
   replaceCartItems,
   useCartStore,
 } from '@/app/[locale]/(shop)/cart/_lib/stores/cart.store';
-import { ensureApiMockingReady } from '@/integrations/backend/adapters/browser-bootstrap';
-import { getSkusByIds, mergeCartAfterLogin } from '@/integrations/backend/endpoints/cart';
+import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
+import { getSkusByIds, mergeCartAfterLogin } from '@/shared/api/endpoints/cart';
 import { notify } from '@/shared/utils/notification';
 
 /** Live-resolved line for display/totals — price/stock are never cached, always read from the SKU (glossary.md). */

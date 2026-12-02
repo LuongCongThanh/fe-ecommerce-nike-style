@@ -1,12 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { server } from '@/integrations/backend/testing/msw-server';
+import { server } from '@/testing/msw/msw-server';
 
 import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import { clearCart, initCartFromStorage, resetCartState, useCartStore } from '@/app/[locale]/(shop)/cart/_lib/stores/cart.store';
 
-// p-1-0-0 (stock 14) / p-1-0-2 (stock 4) — real seeded SKUs from `src/integrations/backend/mocks/catalog-fixtures.ts`.
+// p-1-0-0 (stock 14) / p-1-0-2 (stock 4) — real seeded SKUs from `src/testing/msw/mocks/catalog-fixtures.ts`.
 const SKU_HIGH_STOCK = 'p-1-0-0';
 const SKU_LOW_STOCK = 'p-1-0-2';
 

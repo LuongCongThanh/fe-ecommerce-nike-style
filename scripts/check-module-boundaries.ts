@@ -20,7 +20,7 @@ import { DOMAIN_MODULES } from '../eslint.boundaries.mjs';
 /** Composition units may wire domain modules together through public entries. */
 const COMPOSITION_UNITS = new Set(['app', 'layouts', 'providers']);
 /** Foundation units never depend on domain modules or composition. */
-const FOUNDATION_UNITS = new Set(['shared', 'integrations', 'platform']);
+const FOUNDATION_UNITS = new Set(['shared', 'platform']);
 
 /** Ordered: the first matching prefix wins. `logicalPrefix` prefixes the logical path when set. */
 const ROOTS: ReadonlyArray<{ prefix: string; unit: string; logicalPrefix?: string }> = [
@@ -28,13 +28,12 @@ const ROOTS: ReadonlyArray<{ prefix: string; unit: string; logicalPrefix?: strin
   { prefix: 'src/providers/', unit: 'providers' },
   { prefix: 'src/app/', unit: 'app' },
   { prefix: 'src/shared/', unit: 'shared' },
-  { prefix: 'src/integrations/backend/', unit: 'integrations' },
   { prefix: 'src/testing/', unit: 'testing' },
 ];
 
 const SOURCE_EXTENSIONS = ['.ts', '.tsx'];
 const RESOLVE_SUFFIXES = ['', '.ts', '.tsx', '.js', '.mjs', '.json', '/index.ts', '/index.tsx'];
-const IGNORED_DIRS = new Set(['src/integrations/backend/generated']);
+const IGNORED_DIRS = new Set(['src/shared/api/generated']);
 
 export interface PublicEntry {
   /** Unit names (`layouts`, `wishlist`, …) or one exact app file as `app:<logical path>`. */
@@ -95,16 +94,16 @@ export const DEFAULT_POLICY: BoundaryPolicy = {
  * file stays in place.
  */
 export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null>> = {
-  'src/integrations/backend/adapters/browser-bootstrap.ts': null,
-  'src/integrations/backend/client/api-error.ts': null,
-  'src/integrations/backend/client/backend-client.ts': null,
-  'src/integrations/backend/client/session-store.ts': null,
-  'src/integrations/backend/endpoints/catalog.api.ts': null,
-  'src/integrations/backend/endpoints/catalog.mapper.ts': null,
-  'src/integrations/backend/server/catalog.ts': null,
-  'src/integrations/backend/server/backend-client.ts': null,
+  'src/integrations/backend/adapters/browser-bootstrap.ts': ['src/shared/api/adapters/browser-bootstrap.ts'],
+  'src/integrations/backend/client/api-error.ts': ['src/shared/api/client/api-error.ts'],
+  'src/integrations/backend/client/backend-client.ts': ['src/shared/api/client/backend-client.ts'],
+  'src/integrations/backend/client/session-store.ts': ['src/shared/api/client/session-store.ts'],
+  'src/integrations/backend/endpoints/catalog.api.ts': ['src/shared/api/endpoints/catalog.api.ts'],
+  'src/integrations/backend/endpoints/catalog.mapper.ts': ['src/shared/api/endpoints/catalog.mapper.ts'],
+  'src/integrations/backend/server/catalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/catalog.ts'],
+  'src/integrations/backend/server/backend-client.ts': ['src/shared/api/server/backend-client.ts'],
   // Task 54: the anonymous SSR reader became the server backend client.
-  'src/integrations/backend/server/http.ts': ['src/integrations/backend/server/backend-client.ts'],
+  'src/integrations/backend/server/http.ts': ['src/shared/api/server/backend-client.ts'],
   'src/modules/catalog/mock-content.ts': ['src/app/[locale]/(shop)/products/_lib/utils/mock-content.ts'],
   'src/modules/catalog/queries/catalogQuery.ts': ['src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts'],
   'src/modules/catalog/server/prefetchCatalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/prefetchCatalog.ts'],

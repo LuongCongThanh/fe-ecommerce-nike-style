@@ -13,7 +13,7 @@ import { ArrowLeft, RotateCcw, ShieldCheck, Truck } from 'lucide-react';
 import { AddToCartSection } from '@/app/[locale]/(shop)/products/_lib/components/detail/AddToCartSection';
 import { MobileBuyBar } from '@/app/[locale]/(shop)/products/_lib/components/detail/MobileBuyBar';
 import type { VariantSelectionState } from '@/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection';
-import type { ProductDetail } from '@/integrations/backend/models/catalog';
+import type { ProductDetail } from '@/shared/api/models/catalog';
 import { SPRING_UI } from '@/shared/styles/motion';
 import { formatCurrency } from '@/shared/utils/currency';
 

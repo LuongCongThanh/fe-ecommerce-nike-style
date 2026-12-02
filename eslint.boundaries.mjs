@@ -10,14 +10,14 @@ const domainModuleRoots = ['./src/modules/**/*'];
 /** App routes, layouts and providers. */
 const compositionRoots = ['./src/app/**/*', './src/layouts/**/*', './src/providers/**/*'];
 
-const foundationRoots = ['./src/shared/**/*', './src/integrations/**/*'];
+const foundationRoots = ['./src/shared/**/*'];
 
 /** Zones for `import/no-restricted-paths`: `target` is the importing file, `from` the imported one. */
 export const restrictedPathZones = [
   {
     target: foundationRoots,
     from: ['./src/modules/**/*', ...compositionRoots],
-    message: 'Shared and integration code cannot depend on app, layouts, providers or domain modules.',
+    message: 'Shared code cannot depend on app, layouts, providers or domain modules.',
   },
   {
     target: domainModuleRoots,

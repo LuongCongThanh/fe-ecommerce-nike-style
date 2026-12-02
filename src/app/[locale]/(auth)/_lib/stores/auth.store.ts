@@ -1,9 +1,9 @@
 import { create } from 'zustand';
 
-import { ensureApiMockingReady } from '@/integrations/backend/adapters/browser-bootstrap';
-import { logout, refreshSession } from '@/integrations/backend/endpoints/auth';
-import { getProfile } from '@/integrations/backend/endpoints/profile';
-import type { User } from '@/integrations/backend/models/user.types';
+import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
+import { logout, refreshSession } from '@/shared/api/endpoints/auth';
+import { getProfile } from '@/shared/api/endpoints/profile';
+import type { User } from '@/shared/api/models/user.types';
 
 export type AuthStatus = 'initializing' | 'authenticated' | 'anonymous';
 

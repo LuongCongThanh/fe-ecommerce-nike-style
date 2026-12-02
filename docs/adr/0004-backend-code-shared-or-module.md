@@ -16,7 +16,7 @@ The dependency direction stays `src/app → src/shared`: a route `_lib` endpoint
 ## Migration
 
 1. Storefront PR 201: environment readers merged into `src/shared/lib/env.ts`, the address form and the phone pattern out of `integrations`.
-2. Next PR: `src/integrations/backend` moves to `src/shared/api/`, MSW to `src/testing/msw/`, `server/catalog` to `products/_lib`. The legacy endpoints only one route calls (auth, cart, checkout, address, order transitions, wishlist) wait in `src/shared/api/` for step 3, so they move only once.
+2. Done in the next Storefront PR: `src/integrations/backend` moved to `src/shared/api/`, MSW to `src/testing/msw/`, `server/catalog` to `products/_lib/server/`. The legacy endpoints only one route calls (auth, cart, checkout, address, order transitions, wishlist) wait in `src/shared/api/` for step 3, so they move only once.
 3. Tickets 50–53 write each flow's new endpoint straight into its route `_lib` (or `src/shared/api/` when several routes call it) and delete the legacy one.
 
 ## Considered options

@@ -1,6 +1,6 @@
 # Tích hợp API
 
-Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữu back-office. Đối chiếu source ngày 27/11/2026; mọi HTTP và contract nằm trong `src/integrations/backend`.
+Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữu back-office. Đối chiếu source ngày 27/11/2026; mọi HTTP và contract nằm trong `src/shared/api`.
 
 ## Proxy và môi trường
 
@@ -16,7 +16,7 @@ Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữ
 
 ## Contract pin và mapper
 
-`scripts/gen-api.mjs` pin `be-demo/openapi-v0.9.0/openapi.json` (Contract Version mới nhất lúc bắt đầu Ticket; không ghi cứng số ở chỗ khác). `pnpm gen:api` sinh `src/integrations/backend/generated/openapi.ts`; `OPENAPI_URL` cho phép thử URL/local path khác. Không sửa generated file bằng tay. CI regenerate và kiểm diff.
+`scripts/gen-api.mjs` pin `be-demo/openapi-v0.9.0/openapi.json` (Contract Version mới nhất lúc bắt đầu Ticket; không ghi cứng số ở chỗ khác). `pnpm gen:api` sinh `src/shared/api/generated/openapi.ts`; `OPENAPI_URL` cho phép thử URL/local path khác. Không sửa generated file bằng tay. CI regenerate và kiểm diff.
 
 Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body, response có kiểu theo `paths`); mapper thuần ở `endpoints/catalog.mapper.ts`, model ở `models/catalog.ts`. Một cài đặt `createCatalogApi(client)` (`endpoints/catalog.api.ts`) dùng cho cả browser (`endpoints/catalog.ts`) và server (`server/catalog.ts`). Component dùng model, không đoán DTO từ contract mới hơn. Pin catalog không chứng minh checkout/auth đã cutover.
 
@@ -65,7 +65,7 @@ MSW chỉ có ở development và test (ticket 55):
 - `adapters/browser.ts` và `adapters/server.ts` `import()` module MSW trong `if (process.env.NEXT_PUBLIC_API_MOCKING === 'true')` viết literal ngay tại `if`, để webpack bỏ cả chunk khi build với flag `false`. Đọc flag qua biến của module khác thì chunk vẫn còn.
 - `src/shared/lib/env.ts` dừng `next build`/`next start` khi `NODE_ENV=production` mà `NEXT_PUBLIC_API_MOCKING=true`.
 - `public/mockServiceWorker.js` không nằm trong git: `predev` sinh bằng `msw init public --save=false`, `prebuild` xoá. Vitest dùng `msw/node`, không cần file này.
-- ESLint cấm `msw`, `msw/*`, `@/integrations/backend/mocks/*`, `@/integrations/backend/testing/*` trong `src/**`, trừ chính hai thư mục đó, hai adapter, `src/testing/**` và file test.
+- ESLint cấm `msw`, `msw/*`, `@/testing/msw/mocks/*`, `@/testing/msw/*` trong `src/**`, trừ chính hai thư mục đó, hai adapter, `src/testing/**` và file test.
 - `pnpm check:no-msw` (`scripts/check-no-msw.ts`) quét `.next/static`, `.next/server` sau build và fail khi gặp dấu vết MSW hoặc còn worker trong `public/`; CI chạy ngay sau `pnpm run build`. `e2e/production/mock-boundary.spec.ts` kiểm `/mockServiceWorker.js` trả 404.
 
 Fixture/persistence phục vụ dev/test. Token mock ở memory, reload mất session. Tắt flag không tự làm endpoint, DTO hoặc session tương thích API thật; giữ handler đến khi flow tương ứng cutover và có regression checks.

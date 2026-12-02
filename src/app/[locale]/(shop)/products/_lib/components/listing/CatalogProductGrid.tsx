@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { ProductCard } from '@/app/[locale]/(shop)/products/_lib/components/shared/ProductCard';
-import type { ProductSummary } from '@/integrations/backend/models/catalog';
+import type { ProductSummary } from '@/shared/api/models/catalog';
 import { SPRING_MOVE } from '@/shared/styles/motion';
 
 interface CatalogProductGridProps {

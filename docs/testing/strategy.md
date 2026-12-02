@@ -22,7 +22,7 @@ Backend quyết định giá, Tồn kho, Voucher, quyền và trạng thái đơ
 | E2E production    | `playwright.production.config.ts`, Chromium, build production                                               | PWA, runtime, SSR của trang công khai                                                                  |
 | E2E Backend local | `playwright.real-backend.config.ts`, build production, Backend local đang chạy, MSW tắt; không chạy ở CI PR | Proxy `/api/v1` tới Backend, SSR `/vi/products` từ dữ liệu thật, refresh không cookie trả 401          |
 | E2E full-stack    | Repo workspace, Backend thật, MSW tắt                                                                       | J0–J4, J6, J7                                                                                          |
-| Contract          | CI `gen:api` + `git diff --exit-code src/integrations/backend/generated` + typecheck                        | Storefront dùng field đã đổi hoặc bị bỏ                                                                |
+| Contract          | CI `gen:api` + `git diff --exit-code src/shared/api/generated` + typecheck                                  | Storefront dùng field đã đổi hoặc bị bỏ                                                                |
 
 MSW là lớp giả HTTP cho test và cho flow chuyển tiếp chưa nối API. Handler MSW phải trả payload đúng schema sinh từ OpenAPI; khi một flow chuyển sang API thật, giữ handler cho test và thêm hành trình full-stack tương ứng.
 
@@ -30,7 +30,7 @@ MSW là lớp giả HTTP cho test và cho flow chuyển tiếp chưa nối API. 
 
 Cách viết test (đặt file, đặt tên, AAA, mock, chống flaky) theo [testing rule](../../.claude/rules/process/testing.md). File này chỉ bổ sung:
 
-- Kiểu dữ liệu fake lấy từ schema sinh trong `src/integrations/backend`, không viết tay.
+- Kiểu dữ liệu fake lấy từ schema sinh trong `src/shared/api`, không viết tay.
 - Không tính lại tiền trong test của Storefront: expected là số lấy từ payload Backend giả, test chỉ kiểm hiển thị và định dạng.
 - Mã kịch bản (quy ước chung ở README `docs/testing/` của repo workspace) là tiền tố đặt trước mô tả hành vi theo testing rule, ví dụ `it('SF-CHK-03: sends one request when Place order is clicked twice')`.
 - Test khác module chỉ dùng public hoặc test entry được cho phép (theo [kiến trúc](../architecture/README.md)).

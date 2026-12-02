@@ -3,7 +3,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 
 import { addressKeys } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/addressKeys';
-import { deleteAddress } from '@/integrations/backend/endpoints/address';
+import { deleteAddress } from '@/shared/api/endpoints/address';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 export const useDeleteAddress = () => {

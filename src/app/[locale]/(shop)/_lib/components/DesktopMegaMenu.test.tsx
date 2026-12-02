@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DesktopMegaMenu } from '@/app/[locale]/(shop)/_lib/components/DesktopMegaMenu';
-import { getCategoryTree } from '@/integrations/backend/endpoints/catalog';
+import { getCategoryTree } from '@/shared/api/endpoints/catalog';
 import { renderWithProviders } from '@/testing/render';
 
-vi.mock('@/integrations/backend/endpoints/catalog', () => ({ getCategoryTree: vi.fn() }));
+vi.mock('@/shared/api/endpoints/catalog', () => ({ getCategoryTree: vi.fn() }));
 
 const TREE = [
   { id: 'c1', slug: 'men', name: 'Nam', children: [{ id: 'c11', slug: 'men-shoes', name: 'Giày nam', children: [] }] },

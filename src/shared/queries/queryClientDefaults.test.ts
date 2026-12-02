@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ApiError } from '@/integrations/backend/client/api-error';
+import { ApiError } from '@/shared/api/client/api-error';
 import { QUERY_CLIENT_DEFAULTS } from '@/shared/queries/queryClientDefaults';
 
 describe('QUERY_CLIENT_DEFAULTS', () => {
