@@ -1,4 +1,4 @@
-import { WishlistClient } from '@/modules/wishlist/components/WishlistClient';
+import { WishlistClient } from '@/app/[locale]/(shop)/wishlist/_lib/components/WishlistClient';
 import { PageShell } from '@/shared/components/PageShell';
 
 interface WishlistPageProps {

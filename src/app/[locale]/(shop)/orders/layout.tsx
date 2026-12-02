@@ -1,8 +1,0 @@
-'use client';
-
-import { AuthGuard } from '@/modules/auth/session/AuthGuard';
-
-/** Gates every `/orders/*` route — client-side, since the proxy's cookie check can't observe the in-memory-only mock session (Decision #90). */
-export default function OrdersLayout({ children }: { readonly children: React.ReactNode }): React.JSX.Element {
-  return <AuthGuard>{children}</AuthGuard>;
-}

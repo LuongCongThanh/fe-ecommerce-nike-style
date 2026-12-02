@@ -1,12 +1,12 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 
+import { SectionEditorialCollection } from '@/app/[locale]/(shop)/home/_lib/components/SectionEditorialCollection';
+import { SectionFeaturedCategories } from '@/app/[locale]/(shop)/home/_lib/components/SectionFeaturedCategories';
+import { SectionHero } from '@/app/[locale]/(shop)/home/_lib/components/SectionHero';
+import { SectionNewArrivals } from '@/app/[locale]/(shop)/home/_lib/components/SectionNewArrivals';
+import { SectionNewsletter } from '@/app/[locale]/(shop)/home/_lib/components/SectionNewsletter';
+import { SectionWhyChooseUs } from '@/app/[locale]/(shop)/home/_lib/components/SectionWhyChooseUs';
 import { prefetchHome } from '@/modules/catalog/server/prefetchCatalog';
-import { SectionEditorialCollection } from '@/modules/home/components/SectionEditorialCollection';
-import { SectionFeaturedCategories } from '@/modules/home/components/SectionFeaturedCategories';
-import { SectionHero } from '@/modules/home/components/SectionHero';
-import { SectionNewArrivals } from '@/modules/home/components/SectionNewArrivals';
-import { SectionNewsletter } from '@/modules/home/components/SectionNewsletter';
-import { SectionWhyChooseUs } from '@/modules/home/components/SectionWhyChooseUs';
 
 export default async function HomePage() {
   const dehydratedState = await prefetchHome();

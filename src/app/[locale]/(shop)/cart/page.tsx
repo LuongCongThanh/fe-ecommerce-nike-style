@@ -1,6 +1,6 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
 
-import { CartClient } from '@/modules/cart/components/CartClient';
+import { CartClient } from '@/app/[locale]/(shop)/cart/_lib/components/CartClient';
 import { PageShell } from '@/shared/components/PageShell';
 
 interface CartPageProps {
