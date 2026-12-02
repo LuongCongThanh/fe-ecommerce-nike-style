@@ -125,6 +125,6 @@
     "typescript": "5.9.3",
     "typescript-eslint": "8.65.0",
     "vite-tsconfig-paths": "6.1.1",
-    "vitest": "4.1.12"
+    "vitest": "5.1.2"
   }
 }
