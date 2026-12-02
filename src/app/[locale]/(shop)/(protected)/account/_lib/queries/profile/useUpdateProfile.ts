@@ -2,8 +2,8 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 
-import { updateProfile } from '@/integrations/backend/endpoints/profile';
-import type { User } from '@/integrations/backend/models/user.types';
+import { updateProfile } from '@/shared/api/endpoints/profile';
+import type { User } from '@/shared/api/models/user.types';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 const profileKey = ['profile'] as const;

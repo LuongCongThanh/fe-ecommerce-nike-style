@@ -8,7 +8,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import type { CheckoutInput } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/schemas/checkout.schema';
 import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import { orderKeys } from '@/app/[locale]/(shop)/products/_lib/queries/orderKeys';
-import { createOrder } from '@/integrations/backend/endpoints/orders';
+import { createOrder } from '@/shared/api/endpoints/orders';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 /**

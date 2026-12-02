@@ -5,8 +5,8 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import type { CartLine } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
-import { ApiError } from '@/integrations/backend/client/api-error';
-import { createReservation } from '@/integrations/backend/endpoints/checkout';
+import { ApiError } from '@/shared/api/client/api-error';
+import { createReservation } from '@/shared/api/endpoints/checkout';
 
 interface ReservationState {
   reservationId: string | null;

@@ -26,7 +26,7 @@ Phần nền đã thuộc ticket khác: [54](../../done/54-api-client-foundation
 
 ## Solution
 
-Chuyển module `auth` và `account` sang endpoint thật qua client của 54. Endpoint mới đặt trong `src/integrations/backend/endpoints/` theo mẫu `createCatalogApi(client)`. Auth store (`src/modules/auth/stores/auth.store.ts`) cài `SessionStore` cho `getBrowserBackendClient()`, nối `onSessionExpired` về trạng thái Khách vãng lai, và bỏ `refreshToken` khỏi store (refresh token chỉ nằm trong cookie HttpOnly của Backend). Gỡ endpoint auth/profile cũ khỏi `fetcher.ts`; giữ handler MSW tương ứng cho test cho tới khi không còn test nào dùng. Backend là nguồn sự thật cho session và quyền; Storefront không tự suy role.
+Chuyển module `auth` và `account` sang endpoint thật qua client của 54. Endpoint mới đặt trong `src/shared/api/endpoints/` theo mẫu `createCatalogApi(client)`. Auth store (`src/modules/auth/stores/auth.store.ts`) cài `SessionStore` cho `getBrowserBackendClient()`, nối `onSessionExpired` về trạng thái Khách vãng lai, và bỏ `refreshToken` khỏi store (refresh token chỉ nằm trong cookie HttpOnly của Backend). Gỡ endpoint auth/profile cũ khỏi `fetcher.ts`; giữ handler MSW tương ứng cho test cho tới khi không còn test nào dùng. Backend là nguồn sự thật cho session và quyền; Storefront không tự suy role.
 
 ## Acceptance criteria
 
@@ -39,7 +39,7 @@ Chuyển module `auth` và `account` sang endpoint thật qua client của 54. E
 - [ ] Lỗi từ Backend (sai mật khẩu, email chưa xác thực, bị khoá, rate limit) hiện thông báo theo locale vi/en, dựa trên `ApiError.code`/status, không dựa vào chuỗi message.
 - [ ] Không còn endpoint auth/profile nào gọi path cũ; `grep -rn "/api/auth/" src --include=*.ts --include=*.tsx` chỉ còn trong `mocks/` và test.
 - [ ] Endpoint, mapper và schema response mới của luồng này nằm trong `_lib` của route nếu chỉ route đó gọi, hoặc trong `src/shared/api/` nếu nhiều route gọi; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md)). Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
-- [ ] Code gọi người mua đã đăng nhập là Khách hàng (`Customer`, `GLOSSARY.md`): bỏ alias `User` trong `src/integrations/backend/models/user.types.ts`.
+- [ ] Code gọi người mua đã đăng nhập là Khách hàng (`Customer`, `GLOSSARY.md`): bỏ alias `User` trong `src/shared/api/models/user.types.ts`.
 
 ## Kiểm tra
 

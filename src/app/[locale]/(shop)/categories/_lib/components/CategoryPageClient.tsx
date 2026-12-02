@@ -10,7 +10,7 @@ import { CategoryClient } from '@/app/[locale]/(shop)/categories/_lib/components
 import { FilterSidebar } from '@/app/[locale]/(shop)/products/_lib/components/listing/FilterSidebar';
 import { useCategoryTree } from '@/app/[locale]/(shop)/products/_lib/queries/useCategoryTree';
 import { getCategoryTrail } from '@/app/[locale]/(shop)/products/_lib/utils/categoryTree';
-import type { CategoryEntry } from '@/integrations/backend/models/catalog';
+import type { CategoryEntry } from '@/shared/api/models/catalog';
 import { PageShell } from '@/shared/components/PageShell';
 import { QueryState } from '@/shared/components/QueryState';
 

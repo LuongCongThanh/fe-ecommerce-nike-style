@@ -3,12 +3,12 @@ import { renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { getProducts } from '@/integrations/backend/endpoints/catalog';
+import { getProducts } from '@/shared/api/endpoints/catalog';
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { buildRelatedQuery } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 import { useRelatedProducts } from '@/app/[locale]/(shop)/products/_lib/queries/useRelatedProducts';
 
-vi.mock('@/integrations/backend/endpoints/catalog', () => ({ getProducts: vi.fn() }));
+vi.mock('@/shared/api/endpoints/catalog', () => ({ getProducts: vi.fn() }));
 
 const summary = (slug: string) => ({ id: slug, slug, name: slug, gender: 'MEN' as const, imageUrl: null, minPrice: 1, maxPrice: 2 });
 

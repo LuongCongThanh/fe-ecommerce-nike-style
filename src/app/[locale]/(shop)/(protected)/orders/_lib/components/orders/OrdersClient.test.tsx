@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { resetAuthRuntime } from '@/integrations/backend/client/fetcher';
-import { registerAuthRuntimeAdapter } from '@/integrations/backend/client/runtime';
-import { encodeAccessToken } from '@/integrations/backend/mocks/auth-fixtures';
-import { server } from '@/integrations/backend/testing/msw-server';
+import { resetAuthRuntime } from '@/shared/api/client/fetcher';
+import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
+import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
+import { server } from '@/testing/msw/msw-server';
 
 import { renderWithProviders } from '@/testing/render';
 import { OrdersClient } from '@/app/[locale]/(shop)/(protected)/orders/_lib/components/orders/OrdersClient';

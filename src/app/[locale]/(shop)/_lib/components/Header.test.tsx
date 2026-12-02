@@ -4,23 +4,23 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
 import { Header } from '@/app/[locale]/(shop)/_lib/components/Header';
-import { getCategoryTree } from '@/integrations/backend/endpoints/catalog';
+import { getCategoryTree } from '@/shared/api/endpoints/catalog';
 import { renderWithProviders } from '@/testing/render';
 
 const push = vi.hoisted(() => vi.fn());
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push }) }));
 vi.mock('next-intl', async (importOriginal) => ({ ...(await importOriginal<typeof import('next-intl')>()), useLocale: () => 'vi' }));
-vi.mock('@/integrations/backend/endpoints/catalog', () => ({ getCategoryTree: vi.fn() }));
-vi.mock('@/integrations/backend/endpoints/cart', () => ({
+vi.mock('@/shared/api/endpoints/catalog', () => ({ getCategoryTree: vi.fn() }));
+vi.mock('@/shared/api/endpoints/cart', () => ({
   getSkusByIds: vi.fn().mockResolvedValue([]),
   mergeCartAfterLogin: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('@/integrations/backend/endpoints/wishlist', () => ({
+vi.mock('@/shared/api/endpoints/wishlist', () => ({
   getProductsByIds: vi.fn().mockResolvedValue([]),
   mergeWishlistAfterLogin: vi.fn().mockResolvedValue([]),
 }));
-vi.mock('@/integrations/backend/endpoints/auth', () => ({ logout: vi.fn().mockResolvedValue(undefined) }));
+vi.mock('@/shared/api/endpoints/auth', () => ({ logout: vi.fn().mockResolvedValue(undefined) }));
 
 const customer = {
   id: 1,

@@ -1,6 +1,6 @@
 import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { getAccountOrder } from '@/integrations/backend/mocks/order-fixtures';
+import { getAccountOrder } from '@/testing/msw/mocks/order-fixtures';
 
 import { CheckoutSuccess } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/components/success/CheckoutSuccess';
 import { renderWithProviders } from '@/testing/render';

@@ -17,7 +17,7 @@ import { ProductDetailSkeleton } from '@/app/[locale]/(shop)/products/_lib/compo
 import { useVariantSelection } from '@/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection';
 import { useProduct } from '@/app/[locale]/(shop)/products/_lib/queries/useProduct';
 import { useRelatedProducts } from '@/app/[locale]/(shop)/products/_lib/queries/useRelatedProducts';
-import type { ProductDetail } from '@/integrations/backend/models/catalog';
+import type { ProductDetail } from '@/shared/api/models/catalog';
 import { PageShell } from '@/shared/components/PageShell';
 import { QueryState } from '@/shared/components/QueryState';
 import { SectionHeading } from '@/shared/components/SectionHeading';

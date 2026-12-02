@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import { ApiError } from '@/integrations/backend/client/api-error';
+import { ApiError } from '@/shared/api/client/api-error';
 import { notify } from '@/shared/utils/notification';
 
 /**

@@ -45,6 +45,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 62  | [JSON-LD tìm kiếm của site trỏ tới `/search`](tasks/todo/62-json-ld-search-target/spec.md)                                    | `todo`            | —                                                                                                             |
 | 63  | [Test tạo repo git tạm không bị biến `GIT_*` của hook làm lệch](tasks/todo/63-git-tests-ignore-hook-env/spec.md)              | `todo`            | —                                                                                                             |
 | 64  | [Code màn hình đăng nhập nằm trong một `_lib` chung của `(auth)`](tasks/done/64-auth-route-group-lib/spec.md)                 | `done`            | [59](tasks/done/59-shop-route-structure/spec.md)                                                              |
+| 65  | [Code gọi Backend đặt theo ai dùng](tasks/done/65-backend-code-shared-or-module/spec.md)                                      | `done`            | [64](tasks/done/64-auth-route-group-lib/spec.md)                                                              |
 
 ## done — Đã hoàn tất
 
@@ -117,11 +118,11 @@ Hiện chưa có ticket. Chỉ chuyển ticket vào đây khi đã ghi rõ quy�
 
 Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) và điểm chờ repo khác nằm ở mục "Execution plan" của `docs/business-implementation/roadmap.md` trong workspace. Trạng thái chỉ ghi trong `spec.md`. Agent chạy song song tối đa năm worktree.
 
-**Phase 0 (Foundation): xong 54, 55, 56, 33, 58, 59, 60, 61, 62, 63, 64 rồi mới làm ticket Feature.**
+**Phase 0 (Foundation): xong 54, 55, 56, 33, 58, 59, 60, 61, 62, 63, 64, 65 rồi mới làm ticket Feature.**
 
 1. **Đợt 1 (làm ngay, song song):** [54 Nền client `/api/v1`](tasks/done/54-api-client-foundation/spec.md) (pin Contract Version mới nhất); [33 Gỡ nhánh chặn `/admin`](tasks/done/33-remove-admin-route-guard/spec.md); [56 Test tooling trên Windows](tasks/done/56-windows-tooling-tests/spec.md).
 2. **Đợt 2:** [55 Ranh giới MSW và Playwright trên Backend thật](tasks/done/55-mock-boundary-real-backend-e2e/spec.md) sau 54.
-3. **Đợt 3 (song song):** [59 Cấu trúc route shop](tasks/done/59-shop-route-structure/spec.md); [62 JSON-LD tìm kiếm](tasks/todo/62-json-ld-search-target/spec.md); [63 Test git bỏ biến `GIT_*` của hook](tasks/todo/63-git-tests-ignore-hook-env/spec.md); [64 `_lib` chung của `(auth)`](tasks/done/64-auth-route-group-lib/spec.md), trước 50. 59 merge trước khi bắt đầu 50–53 vì các ticket đó sửa `account`, `checkout`, `orders`.
+3. **Đợt 3 (song song):** [59 Cấu trúc route shop](tasks/done/59-shop-route-structure/spec.md); [62 JSON-LD tìm kiếm](tasks/todo/62-json-ld-search-target/spec.md); [63 Test git bỏ biến `GIT_*` của hook](tasks/todo/63-git-tests-ignore-hook-env/spec.md); [64 `_lib` chung của `(auth)`](tasks/done/64-auth-route-group-lib/spec.md), trước 50; [65 code gọi Backend đặt theo ai dùng](tasks/done/65-backend-code-shared-or-module/spec.md), sau 64 và trước 50–53. 59 merge trước khi bắt đầu 50–53 vì các ticket đó sửa `account`, `checkout`, `orders`.
 4. **Đợt 4 (song song, sau 59):** [60 Module kết quả danh sách catalog](tasks/todo/60-catalog-listing-results/spec.md); [61 Thông báo mutation theo i18n](tasks/todo/61-mutation-toast-i18n/spec.md).
 
 **Phase 1:** [49 Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md).

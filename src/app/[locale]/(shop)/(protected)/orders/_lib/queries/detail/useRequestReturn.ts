@@ -3,7 +3,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 
 import { orderKeys } from '@/app/[locale]/(shop)/products/_lib/queries/orderKeys';
-import { requestReturn } from '@/integrations/backend/endpoints/orders';
+import { requestReturn } from '@/shared/api/endpoints/orders';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 export const useRequestReturn = (id: string) => {

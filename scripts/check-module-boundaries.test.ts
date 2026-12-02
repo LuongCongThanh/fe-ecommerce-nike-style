@@ -56,7 +56,7 @@ describe('locate', () => {
     ['src/modules/catalog/priceRange.ts', 'catalog:priceRange'],
     ['src/layouts/components/Header.tsx', 'layouts:components/Header'],
     ['src/providers/AppProviders.tsx', 'providers:AppProviders'],
-    ['src/integrations/backend/schemas/cart/cart.schema.ts', 'integrations:schemas/cart/cart.schema'],
+    ['src/shared/api/schemas/cart/cart.schema.ts', 'shared:api/schemas/cart/cart.schema'],
     ['src/app/[locale]/(shop)/cart/page.tsx', 'app:[locale]/(shop)/cart/page'],
     ['src/i18n/request.ts', 'platform:i18n/request'],
   ])('maps %s to the logical owner %s', (path, key) => {
@@ -150,7 +150,7 @@ describe('checkModuleBoundaries layers', () => {
     ['src/modules/cart/useLayout.ts', "import { value } from '@/layouts/Header';\n"],
     ['src/modules/cart/useApp.ts', "import { value } from '@/app/[locale]/layout';\n"],
     ['src/shared/useCart.ts', "import { useCart } from '@/modules/cart/hooks/useCart';\n"],
-    ['src/integrations/backend/client.ts', "import { value } from '@/providers/query-client';\n"],
+    ['src/shared/api/client.ts', "import { value } from '@/providers/query-client';\n"],
   ])('rejects %s importing up the dependency direction', (file, source) => {
     write('src/layouts/Header.tsx');
     write('src/app/[locale]/layout.tsx');

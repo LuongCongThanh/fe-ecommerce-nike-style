@@ -17,7 +17,7 @@ cd "$(dirname "$0")/.."
 
 BACKEND_REPO=LuongCongThanh/be-demo
 PIN_FILE=scripts/gen-api.mjs
-GENERATED=src/integrations/backend/generated/openapi.ts
+GENERATED=src/shared/api/generated/openapi.ts
 LABEL=breaking-contract
 BRANCH_PREFIX=chore/contract-
 DRY_RUN=${DRY_RUN:-}
@@ -102,7 +102,7 @@ cat >"$body" <<EOF
 
 ### Output
 
-- Type sinh lại trong \`src/integrations/backend/generated/openapi.ts\`; caller dùng type mới.
+- Type sinh lại trong \`src/shared/api/generated/openapi.ts\`; caller dùng type mới.
 
 ## 4. Changes
 

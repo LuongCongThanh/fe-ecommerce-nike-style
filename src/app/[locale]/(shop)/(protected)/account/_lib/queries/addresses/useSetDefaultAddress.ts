@@ -3,7 +3,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 
 import { addressKeys } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/addressKeys';
-import { setDefaultAddress } from '@/integrations/backend/endpoints/address';
+import { setDefaultAddress } from '@/shared/api/endpoints/address';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 export const useSetDefaultAddress = () => {

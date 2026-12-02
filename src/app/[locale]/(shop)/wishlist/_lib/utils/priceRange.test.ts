@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Product } from '@/integrations/backend/schemas/catalog/catalog.schema';
+import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
 
 import { getProductPriceRange } from '@/app/[locale]/(shop)/wishlist/_lib/utils/priceRange';
 

@@ -1,4 +1,4 @@
-import type { Product } from '@/integrations/backend/schemas/catalog/catalog.schema';
+import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
 
 export interface PriceRange {
   readonly min: number;

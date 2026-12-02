@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import { CheckCircle } from 'lucide-react';
 
-import type { StorefrontOrder } from '@/integrations/backend/endpoints/orders';
+import type { StorefrontOrder } from '@/shared/api/endpoints/orders';
 import { Button } from '@/shared/components/Button';
 import { Separator } from '@/shared/components/Separator';
 import { formatCurrency } from '@/shared/utils/currency';

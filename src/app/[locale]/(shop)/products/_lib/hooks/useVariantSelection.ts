@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 
-import type { ColorOption, ProductDetail, ProductVariant, SizeOption } from '@/integrations/backend/models/catalog';
+import type { ColorOption, ProductDetail, ProductVariant, SizeOption } from '@/shared/api/models/catalog';
 
 const PLACEHOLDER_IMAGE = '/images/products/placeholder.jpg';
 

@@ -25,7 +25,7 @@ const TARGETS = [
   'src/layouts/Header.js',
   'src/modules/wishlist/useWishlist.js',
   'src/shared/flag.js',
-  'src/integrations/backend/client.js',
+  'src/shared/api/client.js',
 ];
 
 beforeAll(() => {
@@ -63,17 +63,17 @@ describe('restrictedPathZones', () => {
     ['src/modules/wishlist/useHeader.js', 'src/layouts/Header.js'],
     ['src/shared/useWishlist.js', 'src/modules/wishlist/useWishlist.js'],
     ['src/shared/useWishlistNew.js', 'src/modules/wishlist/useWishlist.js'],
-    ['src/integrations/backend/useLayout.js', 'src/layouts/Header.js'],
+    ['src/shared/api/useLayout.js', 'src/layouts/Header.js'],
   ])('blocks %s importing %s', async (file, importPath) => {
     await expect(lint(file, importPath)).resolves.toEqual(['import/no-restricted-paths']);
   });
 
   it.each([
     ['src/layouts/HeaderWishlist.js', 'src/modules/wishlist/useWishlist.js'],
-    ['src/providers/Bootstrap.js', 'src/integrations/backend/client.js'],
+    ['src/providers/Bootstrap.js', 'src/shared/api/client.js'],
     ['src/modules/wishlist/useFlag.js', 'src/shared/flag.js'],
-    ['src/modules/wishlist/useClient.js', 'src/integrations/backend/client.js'],
-    ['src/shared/useClient.js', 'src/integrations/backend/client.js'],
+    ['src/modules/wishlist/useClient.js', 'src/shared/api/client.js'],
+    ['src/shared/useClient.js', 'src/shared/api/client.js'],
   ])('allows %s importing %s', async (file, importPath) => {
     await expect(lint(file, importPath)).resolves.toEqual([]);
   });
