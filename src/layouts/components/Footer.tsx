@@ -12,7 +12,7 @@ const UTILITY_GROUPS = [
     links: [
       { href: '/login', label: 'Đăng nhập' },
       { href: '/register', label: 'Đăng ký' },
-      { href: '/account/orders', label: 'Đơn hàng của tôi' },
+      { href: '/orders', label: 'Đơn hàng của tôi' },
     ],
   },
 ] as const;

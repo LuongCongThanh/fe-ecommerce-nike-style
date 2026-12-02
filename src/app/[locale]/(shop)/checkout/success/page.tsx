@@ -2,7 +2,7 @@
 import { CheckoutSuccess } from '@/modules/checkout/components/CheckoutSuccess';
 import { getOrderOrNull } from '@/modules/orders/services/order.service';
 
-// Depends on the request's auth cookies to fetch a real order — see `account/orders/page.tsx` for why
+// Depends on the request's auth cookies to fetch a real order — see `orders/page.tsx` for why
 // this can't be statically generated.
 export const dynamic = 'force-dynamic';
 

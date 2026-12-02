@@ -4,16 +4,16 @@
 
 ## Cấu trúc và dependency
 
-| Vị trí                                          | Trách nhiệm                                                                     |
-| ----------------------------------------------- | ------------------------------------------------------------------------------- |
-| `src/app`                                       | Entry point Next.js, layout, metadata và composition mỏng                       |
-| `src/modules`                                   | Catalog, home, auth, account, cart, wishlist, checkout, orders                  |
-| `src/providers`                                 | QueryClient, session runtime, theme và provider dùng chung                      |
-| `src/layouts`                                   | Header, footer, navigation, error UI và composition giữa module                 |
-| `src/integrations/backend`                      | HTTP, endpoints/mapper, schema, generated contract, MSW và public server reader |
-| `src/shared`                                    | UI primitive và helper dùng xuyên nghiệp vụ                                     |
-| `src/i18n`, `src/lang`, `src/styles`, `src/pwa` | Locale, bản dịch, giao diện và service worker                                   |
-| `src/testing`, `e2e`                            | Helper kiểm thử và browser journeys                                             |
+| Vị trí                                          | Trách nhiệm                                                                                                    |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `src/app`                                       | Entry point Next.js, layout, metadata và composition mỏng; `account`, `orders` giữ code màn hình trong `_lib/` |
+| `src/modules`                                   | Catalog, home, auth, cart, wishlist, checkout, orders (chỉ `orderKeys` và `order.service`)                     |
+| `src/providers`                                 | QueryClient, session runtime, theme và provider dùng chung                                                     |
+| `src/layouts`                                   | Header, footer, navigation, error UI và composition giữa module                                                |
+| `src/integrations/backend`                      | HTTP, endpoints/mapper, schema, generated contract, MSW và public server reader                                |
+| `src/shared`                                    | UI primitive và helper dùng xuyên nghiệp vụ                                                                    |
+| `src/i18n`, `src/lang`, `src/styles`, `src/pwa` | Locale, bản dịch, giao diện và service worker                                                                  |
+| `src/testing`, `e2e`                            | Helper kiểm thử và browser journeys                                                                            |
 
 Route/layout phối hợp module; module dùng shared và integration. Shared/integration không import ngược module hoặc app. `src/features` đã được gỡ; module chỉ dùng public entry được cho phép, không deep import hay tạo barrel.
 

@@ -1,5 +1,5 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
-import { AddressesClient } from '@/modules/account/addresses/components/AddressesClient';
+import { AddressesClient } from '@/app/[locale]/(shop)/account/addresses/_lib/components/AddressesClient';
 import { PageShell } from '@/shared/components/PageShell';
 
 export default function AddressesPage(): React.JSX.Element {

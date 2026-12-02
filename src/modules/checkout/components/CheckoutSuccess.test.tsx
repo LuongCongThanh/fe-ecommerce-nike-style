@@ -15,7 +15,7 @@ describe('CheckoutSuccess', () => {
 
     expect(screen.getByText(`Mã đơn hàng: #${order.code}`)).toBeInTheDocument();
     expect(screen.getByText('Địa chỉ giao hàng')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Xem đơn hàng' })).toHaveAttribute('href', '/vi/account/orders');
+    expect(screen.getByRole('link', { name: 'Xem đơn hàng' })).toHaveAttribute('href', '/vi/orders');
     expect(screen.getByRole('link', { name: 'Tiếp tục mua sắm' })).toHaveAttribute('href', '/vi/products');
   });
 

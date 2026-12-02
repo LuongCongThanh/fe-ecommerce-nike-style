@@ -107,11 +107,22 @@ export const PUBLIC_ENTRIES: readonly PublicEntry[] = [
     symbols: ['ResetPasswordForm'],
   },
   { consumers: [app('(auth)/reset-password/[token]/page')], target: 'auth:schemas/auth.schema', symbols: ['isValidResetPasswordRequest'] },
-  { consumers: [app('(shop)/account/addresses/page')], target: 'account:addresses/components/AddressesClient', symbols: ['AddressesClient'] },
-  { consumers: [app('(shop)/account/layout'), app('(shop)/checkout/layout')], target: 'auth:session/AuthGuard', symbols: ['AuthGuard'] },
-  { consumers: [app('(shop)/account/orders/[id]/page')], target: 'orders:order-detail/components/OrderDetailClient', symbols: ['OrderDetailClient'] },
-  { consumers: [app('(shop)/account/orders/page')], target: 'orders:order-list/components/OrdersClient', symbols: ['OrdersClient'] },
-  { consumers: [app('(shop)/account/profile/page')], target: 'account:profile/components/ProfileClient', symbols: ['ProfileClient'] },
+  {
+    consumers: [app('(shop)/account/layout'), app('(shop)/checkout/layout'), app('(shop)/orders/layout')],
+    target: 'auth:session/AuthGuard',
+    symbols: ['AuthGuard'],
+  },
+  // account and orders routes: screen code is colocated under the route; only the cache keys are shared with checkout
+  {
+    consumers: [
+      app('(shop)/orders/_lib/queries/useOrders'),
+      app('(shop)/orders/_lib/queries/useOrder'),
+      app('(shop)/orders/_lib/queries/useCancelOrder'),
+      app('(shop)/orders/_lib/queries/useRequestReturn'),
+    ],
+    target: 'orders:queries/orderKeys',
+    symbols: ['orderKeys'],
+  },
   { consumers: [app('(shop)/cart/page')], target: 'cart:components/CartClient', symbols: ['CartClient'] },
   {
     consumers: [app('(shop)/categories/[slug]/page')],

@@ -4,6 +4,7 @@
 
 - Repo này là một app Next.js độc lập ở root (App Router; phục vụ khách hàng; hỗ trợ `vi` và `en`); không còn Turborepo/pnpm workspace.
 - `src/app` giữ các entry point Next.js. Code màn hình và nghiệp vụ nằm trong `src/modules/<module>` (layout và provider dùng chung ở `src/layouts` và `src/providers`), UI và tiện ích dùng xuyên nghiệp vụ nằm trong `src/shared`. HTTP và hợp đồng nằm trong `src/integrations/backend` và `src/integrations/backend/schemas`.
+- Ngoại lệ: route `account` và `orders` không có module màn hình. Code màn hình chỉ route đó dùng (components, hooks, queries, form schema, test) nằm cạnh route trong private folder `_lib/`: `src/app/[locale]/(shop)/account/<route>/_lib/` cho `profile`, `addresses`, và `src/app/[locale]/(shop)/orders/_lib/` cho Đơn hàng (URL `/orders`, nằm ngoài `account`). Mỗi route gốc chỉ có một `_lib`; route con như `orders/[id]` dùng chung `_lib` của route gốc. Thứ dùng chung với route khác (`auth`, `orders/queries/orderKeys`, `orders/services/order.service`) vẫn ở `src/modules`; endpoint và schema hợp đồng vẫn ở `src/integrations/backend`.
 - Đặt file `*.test.ts(x)` cạnh mã hoặc điểm vào được kiểm thử. Vitest setup nằm ở `src/testing/setup.ts`; helper render dùng chung ở `src/testing/render.tsx`.
 - Catalog đọc API thật từ `be-demo`. MSW hỗ trợ các luồng storefront đang chờ API tương ứng.
 - Không import source backend hoặc gọi API trực tiếp ngoài `src/integrations/backend`.

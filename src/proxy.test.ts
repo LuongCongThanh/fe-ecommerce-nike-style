@@ -31,6 +31,12 @@ describe('proxy', () => {
     expect(res.headers.get('location')).toContain('/vi/login');
   });
 
+  it('redirects to login when opening orders without a token', () => {
+    const res = proxy(makeRequest('/vi/orders/42'));
+    expect(res.status).toBe(307);
+    expect(res.headers.get('location')).toContain('/vi/login');
+  });
+
   it('lets a logged-in user through to a protected path', () => {
     const res = proxy(makeRequest('/vi/checkout', { access_token: 'tok' }));
     expect(res.status).not.toBe(307);

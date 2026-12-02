@@ -8,7 +8,7 @@ const intlMiddleware = createMiddleware({
   defaultLocale: 'vi',
 });
 
-const PROTECTED_PATTERNS = [/^\/(vi|en)\/checkout/, /^\/(vi|en)\/account/];
+const PROTECTED_PATTERNS = [/^\/(vi|en)\/checkout/, /^\/(vi|en)\/account/, /^\/(vi|en)\/orders/];
 
 const AUTH_ONLY_PATTERNS = [/^\/(vi|en)\/login$/, /^\/(vi|en)\/register$/];
 
