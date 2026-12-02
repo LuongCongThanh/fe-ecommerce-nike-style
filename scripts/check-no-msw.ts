@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { isAbsolute, join, relative, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 /** Strings that only appear in a bundle when MSW (worker, handlers or interceptors) was bundled. */
@@ -29,7 +29,8 @@ export function checkNoMsw(root: string): string[] {
     for (const file of jsFilesUnder(join(absoluteRoot, dir))) {
       const contents = readFileSync(file, 'utf8');
       const found = MSW_MARKERS.filter((marker) => contents.includes(marker));
-      if (found.length > 0) problems.push(`${relative(absoluteRoot, file)}: ${found.join(', ')}`);
+      // Đường dẫn luôn dùng `/` để output giống nhau trên Windows và Linux.
+      if (found.length > 0) problems.push(`${relative(absoluteRoot, file).split(sep).join('/')}: ${found.join(', ')}`);
     }
   }
   return problems;
