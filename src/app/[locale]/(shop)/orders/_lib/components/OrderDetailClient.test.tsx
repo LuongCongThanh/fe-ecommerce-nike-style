@@ -7,7 +7,7 @@ import { resetMockOrderDbForTesting, setOrderStatusForTesting } from '@/integrat
 import { server } from '@/integrations/backend/testing/msw-server';
 
 import { renderWithProviders } from '@/testing/render';
-import { OrderDetailClient } from '@/app/[locale]/(shop)/account/orders/_lib/components/OrderDetailClient';
+import { OrderDetailClient } from '@/app/[locale]/(shop)/orders/_lib/components/OrderDetailClient';
 
 // Demo account (user id 1), order 1002 is seeded PENDING (order-fixtures.ts).
 const ACCOUNT_USER_ID = 1;

@@ -1,7 +1,7 @@
 // Path-level layer rules for the Storefront (task 35, old roots removed by task 44). Symbol allowlist, module cycles and the
 // exact snapshot of known violations live in scripts/check-module-boundaries.ts.
 
-// `account` has no module: its screen code is colocated under src/app/[locale]/(shop)/account.
+// `account` and `orders` screen code is colocated under their routes in src/app/[locale]/(shop).
 export const DOMAIN_MODULES = ['auth', 'cart', 'catalog', 'checkout', 'home', 'orders', 'wishlist'];
 
 const domainModuleRoots = DOMAIN_MODULES.map((name) => `./src/modules/${name}/**/*`);

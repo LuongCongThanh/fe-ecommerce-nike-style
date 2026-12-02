@@ -61,7 +61,7 @@ export function CheckoutSuccess({ locale, orderId, order }: CheckoutSuccessProps
 
       <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
         <Button asChild variant="outline" className="border-secondary-300 text-secondary-700 hover:bg-secondary-50 hover:text-secondary-800">
-          <Link href={`/${locale}/account/orders`}>Xem đơn hàng</Link>
+          <Link href={`/${locale}/orders`}>Xem đơn hàng</Link>
         </Button>
         <Button asChild>
           <Link href={`/${locale}/products`}>Tiếp tục mua sắm</Link>

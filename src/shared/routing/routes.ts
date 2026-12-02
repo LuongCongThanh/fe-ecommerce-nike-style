@@ -11,9 +11,9 @@ export const ROUTES = {
     REGISTER: '/register',
     FORGOT_PASSWORD: '/forgot-password',
   },
+  ORDERS: '/orders',
+  ORDER: (id: string | number) => `/orders/${String(id)}`,
   ACCOUNT: {
-    ORDERS: '/account/orders',
-    ORDER: (id: string | number) => `/account/orders/${String(id)}`,
     PROFILE: '/account/profile',
     ADDRESSES: '/account/addresses',
   },

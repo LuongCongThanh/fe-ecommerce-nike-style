@@ -6,11 +6,11 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
-import { OrderStatusBadge } from '@/app/[locale]/(shop)/account/orders/_lib/components/OrderStatusBadge';
-import { formatOrderDate } from '@/app/[locale]/(shop)/account/orders/_lib/formatOrderDate';
-import { useCancelOrder } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useCancelOrder';
-import { useOrder } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useOrder';
-import { useRequestReturn } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useRequestReturn';
+import { OrderStatusBadge } from '@/app/[locale]/(shop)/orders/_lib/components/OrderStatusBadge';
+import { formatOrderDate } from '@/app/[locale]/(shop)/orders/_lib/formatOrderDate';
+import { useCancelOrder } from '@/app/[locale]/(shop)/orders/_lib/queries/useCancelOrder';
+import { useOrder } from '@/app/[locale]/(shop)/orders/_lib/queries/useOrder';
+import { useRequestReturn } from '@/app/[locale]/(shop)/orders/_lib/queries/useRequestReturn';
 import { ApiError } from '@/integrations/backend/client/api-error';
 import { canCancelOrder, canRequestReturn } from '@/integrations/backend/endpoints/order-transitions';
 import { Button } from '@/shared/components/Button';
@@ -35,7 +35,7 @@ export function OrderDetailClient({ id }: OrderDetailClientProps): React.JSX.Ele
   return (
     <>
       <Link
-        href={`/${locale}/account/orders`}
+        href={`/${locale}/orders`}
         className="text-secondary-600 hover:text-secondary-700 mb-4 inline-flex items-center gap-1 text-sm font-medium transition-colors"
       >
         <ChevronLeft className="size-4" />

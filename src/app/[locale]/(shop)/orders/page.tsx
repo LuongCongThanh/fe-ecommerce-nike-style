@@ -1,5 +1,5 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
-import { OrdersClient } from '@/app/[locale]/(shop)/account/orders/_lib/components/OrdersClient';
+import { OrdersClient } from '@/app/[locale]/(shop)/orders/_lib/components/OrdersClient';
 import { PageShell } from '@/shared/components/PageShell';
 
 export default function OrdersPage(): React.JSX.Element {

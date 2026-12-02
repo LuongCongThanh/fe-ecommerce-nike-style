@@ -5,9 +5,9 @@ import Link from 'next/link';
 
 import { useLocale, useTranslations } from 'next-intl';
 
-import { OrderStatusBadge } from '@/app/[locale]/(shop)/account/orders/_lib/components/OrderStatusBadge';
-import { formatOrderDate } from '@/app/[locale]/(shop)/account/orders/_lib/formatOrderDate';
-import { useOrders } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useOrders';
+import { OrderStatusBadge } from '@/app/[locale]/(shop)/orders/_lib/components/OrderStatusBadge';
+import { formatOrderDate } from '@/app/[locale]/(shop)/orders/_lib/formatOrderDate';
+import { useOrders } from '@/app/[locale]/(shop)/orders/_lib/queries/useOrders';
 import { QueryState } from '@/shared/components/QueryState';
 import { formatCurrency } from '@/shared/formatting/currency';
 
@@ -44,7 +44,7 @@ export function OrdersClient(): React.JSX.Element {
           {orders.map((order) => (
             <Link
               key={order.id}
-              href={`/${locale}/account/orders/${String(order.id)}`}
+              href={`/${locale}/orders/${String(order.id)}`}
               className="bg-card hover:border-secondary-300 focus-visible:ring-ring block rounded-xl border p-4 transition-[border-color,box-shadow] duration-(--duration-fast) ease-out hover:shadow-sm focus-visible:ring-2 focus-visible:outline-none"
             >
               <div className="flex items-center justify-between gap-3">

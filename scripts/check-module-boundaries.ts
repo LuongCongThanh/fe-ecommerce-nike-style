@@ -107,14 +107,18 @@ export const PUBLIC_ENTRIES: readonly PublicEntry[] = [
     symbols: ['ResetPasswordForm'],
   },
   { consumers: [app('(auth)/reset-password/[token]/page')], target: 'auth:schemas/auth.schema', symbols: ['isValidResetPasswordRequest'] },
-  { consumers: [app('(shop)/account/layout'), app('(shop)/checkout/layout')], target: 'auth:session/AuthGuard', symbols: ['AuthGuard'] },
-  // account route: screen code is colocated under the route; only the cache keys are shared with checkout
+  {
+    consumers: [app('(shop)/account/layout'), app('(shop)/checkout/layout'), app('(shop)/orders/layout')],
+    target: 'auth:session/AuthGuard',
+    symbols: ['AuthGuard'],
+  },
+  // account and orders routes: screen code is colocated under the route; only the cache keys are shared with checkout
   {
     consumers: [
-      app('(shop)/account/orders/_lib/queries/useOrders'),
-      app('(shop)/account/orders/_lib/queries/useOrder'),
-      app('(shop)/account/orders/_lib/queries/useCancelOrder'),
-      app('(shop)/account/orders/_lib/queries/useRequestReturn'),
+      app('(shop)/orders/_lib/queries/useOrders'),
+      app('(shop)/orders/_lib/queries/useOrder'),
+      app('(shop)/orders/_lib/queries/useCancelOrder'),
+      app('(shop)/orders/_lib/queries/useRequestReturn'),
     ],
     target: 'orders:queries/orderKeys',
     symbols: ['orderKeys'],
