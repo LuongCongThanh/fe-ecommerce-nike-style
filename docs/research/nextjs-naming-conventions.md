@@ -178,10 +178,10 @@ Folder thường đều lowercase/kebab; các ngoại lệ route đã liệt kê
 
 Các điểm cụ thể:
 
-- [auth.store.test.ts](../../src/modules/auth/stores/auth.store.test.ts) kiểm [auth.store.ts](../../src/modules/auth/stores/auth.store.ts): stem test đã đồng dạng sau task 40.
+- `(auth)/_lib/stores/auth.store.test.ts` kiểm `(auth)/_lib/stores/auth.store.ts`: stem test đã đồng dạng sau task 40.
 - [home-content.ts](../../src/app/[locale]/%28shop%29/home/_lib/content/home-content.ts) vẫn là legacy kebab utility; file mới tương đương theo owner nên là `homeContent.ts`.
 - [checkout-flow.test.tsx](../../src/app/[locale]/%28shop%29/%28protected%29/checkout/_lib/components/checkout/checkout-flow.test.tsx) đặt theo flow: được testing rule cho phép; không tự kết luận sai chỉ vì thiếu component cùng tên.
-- [catalogUrlState.ts](../../src/modules/catalog/catalogUrlState.ts) và [useProducts.ts](../../src/modules/catalog/queries/useProducts.ts) đã đúng hướng camelCase/hook hiện hành.
+- `products/_lib/utils/catalogUrlState.ts` và `products/_lib/queries/useProducts.ts` đã đúng hướng camelCase/hook hiện hành.
 
 Đây là inventory tĩnh, không phải kết quả lint/test toàn repo. Rule owner nói không bulk-rename legacy chỉ để đồng bộ hình thức.
 

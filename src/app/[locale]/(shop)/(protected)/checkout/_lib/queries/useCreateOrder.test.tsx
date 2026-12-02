@@ -10,8 +10,8 @@ import { resetMockOrderDbForTesting } from '@/integrations/backend/mocks/order-f
 import { resetMockReservationsForTesting } from '@/integrations/backend/mocks/reservation-fixtures';
 import { server } from '@/integrations/backend/testing/msw-server';
 
-import { readCartItemsForTest, resetCartForTest } from '@/modules/cart/testing/cart.fixture';
-import { useCart } from '@/modules/cart/hooks/useCart';
+import { readCartItemsForTest, resetCartForTest } from '@/app/[locale]/(shop)/cart/_lib/testing/cart.fixture';
+import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import type { CheckoutInput } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/schemas/checkout.schema';
 import { useCreateOrder } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useCreateOrder';
 

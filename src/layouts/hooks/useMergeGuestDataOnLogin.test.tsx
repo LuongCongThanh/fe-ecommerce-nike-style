@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useAuth } from '@/modules/auth/session/useAuth';
+import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
 import { mergeCartAfterLogin } from '@/integrations/backend/endpoints/cart';
 import { mergeWishlistAfterLogin } from '@/integrations/backend/endpoints/wishlist';
 import { useMergeGuestDataOnLogin } from '@/layouts/hooks/useMergeGuestDataOnLogin';
@@ -43,7 +43,7 @@ afterEach(() => {
 });
 
 describe('useMergeGuestDataOnLogin', () => {
-  it('merges the guest cart and wishlist once when the session becomes authenticated, not before', async () => {
+  it('merges the guest cart and wishlist once when the guard becomes authenticated, not before', async () => {
     const { result, rerender } = renderHook(useProbe);
 
     expect(mergeCartAfterLogin).not.toHaveBeenCalled();

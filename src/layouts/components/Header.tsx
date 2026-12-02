@@ -7,14 +7,14 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { Heart, LogOut, Search, ShoppingCart, User, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
+import { CartDrawer } from '@/app/[locale]/(shop)/cart/_lib/components/CartDrawer';
+import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
+import { useWishlist } from '@/app/[locale]/(shop)/wishlist/_lib/hooks/useWishlist';
 import { DesktopMegaMenu } from '@/layouts/components/DesktopMegaMenu';
 import { MobileNav } from '@/layouts/components/MobileNav';
+import { useHeaderSearch } from '@/layouts/hooks/useHeaderSearch';
 import { useMergeGuestDataOnLogin } from '@/layouts/hooks/useMergeGuestDataOnLogin';
-import { useAuth } from '@/modules/auth/session/useAuth';
-import { CartDrawer } from '@/modules/cart/components/CartDrawer';
-import { useCart } from '@/modules/cart/hooks/useCart';
-import { useHeaderSearch } from '@/modules/catalog/search/hooks/useHeaderSearch';
-import { useWishlist } from '@/modules/wishlist/hooks/useWishlist';
 import { Button } from '@/shared/components/Button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/components/DropdownMenu';
 import { Input } from '@/shared/components/Input';

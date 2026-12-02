@@ -4,8 +4,8 @@ import { server } from '@/integrations/backend/testing/msw-server';
 
 import { renderWithProviders } from '@/testing/render';
 import { WishlistClient } from '@/app/[locale]/(shop)/wishlist/_lib/components/WishlistClient';
-import { readCartItemsForTest, resetCartForTest } from '@/modules/cart/testing/cart.fixture';
-import { resetWishlistState, useWishlistStore } from '@/modules/wishlist/stores/wishlist.store';
+import { readCartItemsForTest, resetCartForTest } from '@/app/[locale]/(shop)/cart/_lib/testing/cart.fixture';
+import { resetWishlistState, useWishlistStore } from '@/app/[locale]/(shop)/wishlist/_lib/stores/wishlist.store';
 
 // Real seeded Products from `src/integrations/backend/mocks/catalog-fixtures.ts`.
 const PRODUCT_WITH_VARIANT_SLUG = 'running-shoe-alpha'; // p-1 — has Color x Size

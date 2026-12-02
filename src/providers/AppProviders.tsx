@@ -9,7 +9,7 @@ import { AppProgressBar } from 'next-nprogress-bar';
 import { ThemeProvider } from 'next-themes';
 import { Toaster } from 'sonner';
 
-import { AuthRuntimeProvider } from '@/modules/auth/session/AuthRuntimeProvider';
+import { AuthRuntimeProvider } from '@/app/[locale]/(auth)/_lib/guard/AuthRuntimeProvider';
 import { makeQueryClient } from '@/providers/query-client';
 
 const progressBarOptions = { showSpinner: false };

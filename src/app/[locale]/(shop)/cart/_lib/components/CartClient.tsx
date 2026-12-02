@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 
 import { CartSummary } from '@/app/[locale]/(shop)/cart/_lib/components/CartSummary';
 import { CartTable } from '@/app/[locale]/(shop)/cart/_lib/components/CartTable';
-import { useCart } from '@/modules/cart/hooks/useCart';
+import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import { Button } from '@/shared/components/Button';
 import { QueryState } from '@/shared/components/QueryState';
 

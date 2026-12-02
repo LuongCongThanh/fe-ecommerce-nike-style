@@ -77,7 +77,7 @@ const transcript = [
   .join('\n');
 
 describe('Codex provider', () => {
-  it('reads the final JSON, session and usage, and stops when the guarded tool budget is exhausted', () => {
+  it('reads the final JSON, guard and usage, and stops when the guarded tool budget is exhausted', () => {
     expect(parseCodexOutput(transcript, '', 0, 2, request)).toMatchObject({
       kind: 'ok',
       sessionId: 'test-thread',

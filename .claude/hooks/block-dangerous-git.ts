@@ -1,7 +1,7 @@
 // PreToolUse hook (matcher: Bash). Blocks destructive git commands, exit code 2.
 // Plain `git push` stays allowed (settings.json allows it); force pushes do not.
 // Parsing is shared with agent-guard (lib/shell.ts, lenient mode: nested commands are inspected, not rejected).
-// Unparseable input: fail open for a human session (never wedge it), fail closed when AGENT_RUN=1 (unattended).
+// Unparseable input: fail open for a human guard (never wedge it), fail closed when AGENT_RUN=1 (unattended).
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 

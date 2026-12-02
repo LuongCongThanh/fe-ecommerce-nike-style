@@ -825,7 +825,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Log out the current session (revokes its refresh token) */
+    /** Log out the current guard (revokes its refresh token) */
     post: operations['AuthController_logout_v1'];
     delete?: never;
     options?: never;
@@ -1436,7 +1436,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       items: components['schemas']['CartItemResponseDto'][];
-      /** @description Guest cart session; send it back in the cart session request header. Null for a Customer cart. */
+      /** @description Guest cart guard; send it back in the cart guard request header. Null for a Customer cart. */
       sessionId: string | null;
       /** @enum {string} */
       status: 'ACTIVE' | 'CHECKED_OUT' | 'MERGED';

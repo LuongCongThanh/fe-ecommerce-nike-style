@@ -1,4 +1,4 @@
-/** Retro (D26, D43 exception; situation 15): resumes the implementer session with its own turn allowance. */
+/** Retro (D26, D43 exception; situation 15): resumes the implementer guard with its own turn allowance. */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -13,7 +13,7 @@ export async function retroStep(ctx: RunContext, turns: number): Promise<void> {
   setStage(ctx, 'retro');
   const session = readState(ctx.worktree).implementerSession;
   if (session === undefined) {
-    // D26: the retro must look back at the implementer's own session; without it there is nothing to resume.
+    // D26: the retro must look back at the implementer's own guard; without it there is nothing to resume.
     throw new Stop(
       SITUATION.other,
       `Không có session implementer nào được ghi lại cho task ${ctx.task.name}, nên không chạy được retro (D26). Kiểm tra ${ctx.worktree}/.agent-run/state.json, rồi chạy retro tay hoặc bỏ qua.`,

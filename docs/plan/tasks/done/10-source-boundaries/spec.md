@@ -3,7 +3,7 @@ status: done
 blocked-by: []
 kind: docs
 labels: [wayfinder:task]
-assignee: maintainer-session
+assignee: maintainer-guard
 ---
 
 Part of 07-workflow-structure-map

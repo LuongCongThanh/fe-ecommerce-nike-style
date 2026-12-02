@@ -49,7 +49,7 @@ const AGENT = { AGENT_RUN: '1' };
 const edit = (p: string) => ({ tool_name: 'Edit', tool_input: { file_path: join(wt, p) } });
 
 describe('agent-guard hook (process level)', () => {
-  it('allows ordinary work for a human session', () => {
+  it('allows ordinary work for a human guard', () => {
     expect(run(edit('.claude/settings.json')).code).toBe(0);
   });
 

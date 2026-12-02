@@ -75,7 +75,7 @@ describe('happy path (D39: script commits once, pushes, opens PR into dev, never
     expect(roles(w)).toEqual(['planner']);
   });
 
-  it('uses the selected Codex preflight and reuses the recorded implementer session for retro', async () => {
+  it('uses the selected Codex preflight and reuses the recorded implementer guard for retro', async () => {
     const w = makeWorld();
     w.cfg.provider = 'codex';
     const checked: string[] = [];
@@ -236,7 +236,7 @@ describe('agent asks or is denied (situations 5, 6)', () => {
 });
 
 describe('fix loop (situations 7, 14; D19)', () => {
-  it('red gate -> resumes the implementer session to fix; green afterwards', async () => {
+  it('red gate -> resumes the implementer guard to fix; green afterwards', async () => {
     const w = makeWorld({ handlers: [gatesRed(1)] });
     const out = await runAgent(w.deps, w.cfg);
     expect(out.kind).toBe('pr');
@@ -471,7 +471,7 @@ describe('limits and failures (situations 8, 9, 10, 11)', () => {
 });
 
 describe('PR creation (situation 12)', () => {
-  it('invalid body gets one agent fix (resuming the writer session); then passes', async () => {
+  it('invalid body gets one agent fix (resuming the writer guard); then passes', async () => {
     let n = 0;
     const w = makeWorld({
       handlers: [
@@ -528,7 +528,7 @@ describe('retro (situation 15, D26, D43 exception)', () => {
     expect(state.turnsUsed).toBe(3 + 3 + 3); // planner + implementer + reviewer; retro not counted
     expect(w.runner.calls.some((c) => c.startsWith('git commit'))).toBe(false);
   });
-  it('after retro-turns: resumes the OLD session with X turns, then commits and opens the PR (no re-plan, no re-implement)', async () => {
+  it('after retro-turns: resumes the OLD guard with X turns, then commits and opens the PR (no re-plan, no re-implement)', async () => {
     const w = makeWorld();
     w.script.retro = (_r, n) =>
       n === 1 ? reply(undefined, { kind: 'max_turns', sessionId: 'impl-1', numTurns: 6 }) : reply(undefined, { sessionId: 'impl-1' });
@@ -571,7 +571,7 @@ describe('resume (D43)', () => {
     );
   };
 
-  it('runs on the old worktree with a NEW implementer session, fresh 40 turns, resumeCount 1, plan.md kept, new approved list', async () => {
+  it('runs on the old worktree with a NEW implementer guard, fresh 40 turns, resumeCount 1, plan.md kept, new approved list', async () => {
     const w = makeWorld();
     stopAtImplementer(w);
     await runAgent(w.deps, w.cfg);
@@ -670,7 +670,7 @@ describe('one task at a time (D15)', () => {
 
 describe('handoff on situations 7 and 8 (skill table)', () => {
   const handoffCalls = (w: World) => w.claudeCalls.filter((c) => c.role === 'handoff');
-  it('7: resumes the implementer session with a small uncounted budget and writes handoff.md into the task dir', async () => {
+  it('7: resumes the implementer guard with a small uncounted budget and writes handoff.md into the task dir', async () => {
     const w = makeWorld({ handlers: [gatesRed(99)] });
     w.script.handoff = () => reply(undefined, { result: '# Handoff\nnext: fix lint' });
     const out = await runAgent(w.deps, w.cfg);
@@ -682,7 +682,7 @@ describe('handoff on situations 7 and 8 (skill table)', () => {
     const state = readState(w.wt('01-demo'));
     expect(state.turnsUsed).toBe(3 + 3 + 3 * 3); // planner + implementer + 3 fixes; the handoff is not counted
   });
-  it('8: also hands off when the turn budget is hit after an implementer session exists', async () => {
+  it('8: also hands off when the turn budget is hit after an implementer guard exists', async () => {
     const w = makeWorld();
     w.script.reviewer = () => reply({ result: 'blocked', reason: 'changes_requested', findings: [{ severity: 'major', message: 'x' }] });
     w.script.implementer = (_req, n) => (n === 2 ? reply(undefined, { kind: 'max_turns', numTurns: 50, sessionId: 'impl-1' }) : undefined);
@@ -699,7 +699,7 @@ describe('handoff on situations 7 and 8 (skill table)', () => {
     expect(spec(w)).toContain('status: blocked');
     expect(w.logs.join('\n')).toContain('handoff exploded');
   });
-  it('no handoff for other situations, and none without an implementer session', async () => {
+  it('no handoff for other situations, and none without an implementer guard', async () => {
     const w = makeWorld();
     w.script.implementer = () => reply({ result: 'blocked', reason: 'needs_approval' });
     await runAgent(w.deps, w.cfg);
@@ -715,7 +715,7 @@ describe('handoff on situations 7 and 8 (skill table)', () => {
 });
 
 describe('retro details (D26, D30)', () => {
-  it('13: no recorded implementer session -> stop instead of silently skipping the retro', async () => {
+  it('13: no recorded implementer guard -> stop instead of silently skipping the retro', async () => {
     const w = makeWorld();
     w.script.implementer = () => reply({ result: 'ok', reason: 'done', commit_message: 'feat: x' }, { sessionId: null });
     const out = await runAgent(w.deps, w.cfg);

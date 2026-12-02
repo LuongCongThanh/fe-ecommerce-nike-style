@@ -19,12 +19,12 @@ await page.goto("/login");
 await page.getByLabel("Username").fill("testuser@example.com");
 await page.getByLabel("Password").fill("secretPass123");
 await page.getByRole("button", { name: "Log in" }).click();
-await page.context().storageState({ path: ".auth/session.json" });
+await page.context().storageState({ path: ".auth/guard.json" });
 
 // Reuse in config — every test starts authenticated
 {
   use: {
-    storageState: ".auth/session.json"
+    storageState: ".auth/guard.json"
   }
 }
 
@@ -33,7 +33,7 @@ const context = await browser.newContext();
 const response = await context.request.post("/api/auth/login", {
   data: { email: "testuser@example.com", password: "secretPass123" },
 });
-await context.storageState({ path: ".auth/session.json" });
+await context.storageState({ path: ".auth/guard.json" });
 ```
 
 ## Patterns
@@ -60,7 +60,7 @@ async function generateAuthState() {
   await page.getByRole("button", { name: "Log in" }).click();
   await page.waitForURL("**/home");
 
-  await context.storageState({ path: ".auth/session.json" });
+  await context.storageState({ path: ".auth/guard.json" });
   await browser.close();
 }
 
@@ -74,7 +74,7 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   use: {
     baseURL: "http://localhost:4000",
-    storageState: ".auth/session.json",
+    storageState: ".auth/guard.json",
   },
 });
 ```
@@ -110,7 +110,7 @@ async function globalSetup(config: FullConfig) {
   await page.getByRole("button", { name: "Log in" }).click();
   await page.waitForURL("**/home");
 
-  await context.storageState({ path: ".auth/session.json" });
+  await context.storageState({ path: ".auth/guard.json" });
   await browser.close();
 }
 
@@ -125,7 +125,7 @@ export default defineConfig({
   globalSetup: require.resolve("./global-setup"),
   use: {
     baseURL: "http://localhost:4000",
-    storageState: ".auth/session.json",
+    storageState: ".auth/guard.json",
   },
 });
 ```
@@ -381,13 +381,13 @@ test("login via mocked OAuth flow", async ({ page }) => {
 ```
 
 ```typescript
-// tests/oauth-login.spec.ts — API-based session injection
+// tests/oauth-login.spec.ts — API-based guard injection
 import { test, expect } from "@playwright/test";
 
 test("bypass OAuth entirely via API session injection", async ({
   page,
 }) => {
-  // Call a test-only endpoint that creates a session without OAuth
+  // Call a test-only endpoint that creates a guard without OAuth
   const response = await page.request.post("/api/test/create-session", {
     data: {
       email: "oauth-user@example.com",
@@ -469,7 +469,7 @@ type AuthFixtures = {
 
 export const test = base.extend<AuthFixtures>({
   authenticatedPage: async ({ browser }, use) => {
-    const statePath = ".auth/session.json";
+    const statePath = ".auth/guard.json";
 
     let context: BrowserContext;
     if (fs.existsSync(statePath)) {
@@ -635,7 +635,7 @@ async function globalSetup(config: FullConfig) {
     );
   }
 
-  await requestContext.storageState({ path: ".auth/session.json" });
+  await requestContext.storageState({ path: ".auth/guard.json" });
   await requestContext.dispose();
 }
 
@@ -705,7 +705,7 @@ test.describe("unauthenticated access", () => {
 
     await page.goto("/settings");
     await page.waitForURL("**/login**");
-    await expect(page.getByText("Your session has expired")).toBeVisible();
+    await expect(page.getByText("Your guard has expired")).toBeVisible();
   });
 
   test("signup flow creates account", async ({ page }) => {
@@ -809,7 +809,7 @@ const cookies = await context.cookies();
 if (cookies.length === 0) {
   throw new Error("No cookies found after login");
 }
-await context.storageState({ path: ".auth/session.json" });
+await context.storageState({ path: ".auth/guard.json" });
 ```
 
 ### Different browsers get different cookies
@@ -825,11 +825,11 @@ await context.storageState({ path: ".auth/session.json" });
 projects: [
   {
     name: 'chromium',
-    use: { ...devices['Desktop Chrome'], storageState: '.auth/chromium-session.json' },
+    use: { ...devices['Desktop Chrome'], storageState: '.auth/chromium-guard.json' },
   },
   {
     name: 'firefox',
-    use: { ...devices['Desktop Firefox'], storageState: '.auth/firefox-session.json' },
+    use: { ...devices['Desktop Firefox'], storageState: '.auth/firefox-guard.json' },
   },
 ],
 ```

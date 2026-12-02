@@ -7,10 +7,10 @@ import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { CategoryClient } from '@/app/[locale]/(shop)/categories/_lib/components/CategoryClient';
+import { FilterSidebar } from '@/app/[locale]/(shop)/products/_lib/components/listing/FilterSidebar';
+import { useCategoryTree } from '@/app/[locale]/(shop)/products/_lib/queries/useCategoryTree';
+import { getCategoryTrail } from '@/app/[locale]/(shop)/products/_lib/utils/categoryTree';
 import type { CategoryEntry } from '@/integrations/backend/models/catalog';
-import { getCategoryTrail } from '@/modules/catalog/categoryTree';
-import { FilterSidebar } from '@/modules/catalog/components/FilterSidebar';
-import { useCategoryTree } from '@/modules/catalog/queries/useCategoryTree';
 import { PageShell } from '@/shared/components/PageShell';
 import { QueryState } from '@/shared/components/QueryState';
 

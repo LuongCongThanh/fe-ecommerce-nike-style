@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
-import { useCart } from '@/modules/cart/hooks/useCart';
+import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 
 /**
  * Guard rule: Checkout never renders for a genuinely empty cart — redirects back to `/cart` instead.

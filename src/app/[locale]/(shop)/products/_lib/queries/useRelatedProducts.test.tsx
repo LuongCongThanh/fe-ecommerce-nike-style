@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { getProducts } from '@/integrations/backend/endpoints/catalog';
-import { catalogKeys } from '@/modules/catalog/queries/catalogKeys';
-import { buildRelatedQuery } from '@/modules/catalog/queries/catalogQuery';
+import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
+import { buildRelatedQuery } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 import { useRelatedProducts } from '@/app/[locale]/(shop)/products/_lib/queries/useRelatedProducts';
 
 vi.mock('@/integrations/backend/endpoints/catalog', () => ({ getProducts: vi.fn() }));

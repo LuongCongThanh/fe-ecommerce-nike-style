@@ -1,10 +1,10 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
 import { HydrationBoundary } from '@tanstack/react-query';
 
+import { FilterSidebar } from '@/app/[locale]/(shop)/products/_lib/components/listing/FilterSidebar';
 import ProductsClient from '@/app/[locale]/(shop)/products/_lib/components/listing/ProductsClient';
-import { toSearchParams } from '@/modules/catalog/catalogUrlState';
-import { FilterSidebar } from '@/modules/catalog/components/FilterSidebar';
-import { prefetchProductsListing } from '@/modules/catalog/server/prefetchCatalog';
+import { prefetchProductsListing } from '@/app/[locale]/(shop)/products/_lib/server/prefetchCatalog';
+import { toSearchParams } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
 import { PageShell } from '@/shared/components/PageShell';
 
 interface ProductsPageProps {

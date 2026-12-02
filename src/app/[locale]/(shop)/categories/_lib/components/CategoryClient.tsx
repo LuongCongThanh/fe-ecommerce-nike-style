@@ -5,8 +5,8 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 import { useTranslations } from 'next-intl';
 
-import { CatalogProductGrid } from '@/modules/catalog/components/CatalogProductGrid';
-import { useCatalogListing } from '@/modules/catalog/hooks/useCatalogListing';
+import { CatalogProductGrid } from '@/app/[locale]/(shop)/products/_lib/components/listing/CatalogProductGrid';
+import { useCatalogListing } from '@/app/[locale]/(shop)/products/_lib/hooks/useCatalogListing';
 import { Button } from '@/shared/components/Button';
 import { Pagination } from '@/shared/components/Pagination';
 

@@ -2,8 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import { orderKeys } from '@/app/[locale]/(shop)/products/_lib/queries/orderKeys';
 import { getOrders } from '@/integrations/backend/endpoints/orders';
-import { orderKeys } from '@/modules/orders/queries/orderKeys';
 
 export const useOrders = () =>
   useQuery({

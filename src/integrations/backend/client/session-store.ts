@@ -7,7 +7,7 @@ export interface SessionStore {
   setAccessToken(token: string | null): void;
 }
 
-/** A session held in memory, one per owner (a browser tab, or one server request). */
+/** A guard held in memory, one per owner (a browser tab, or one server request). */
 export function createMemorySessionStore(initialToken: string | null = null): SessionStore {
   let token = initialToken;
   return {
@@ -18,7 +18,7 @@ export function createMemorySessionStore(initialToken: string | null = null): Se
   };
 }
 
-/** No session: never returns a token and ignores writes. The default for server requests. */
+/** No guard: never returns a token and ignores writes. The default for server requests. */
 export const anonymousSession: SessionStore = {
   getAccessToken: () => null,
   setAccessToken: () => undefined,

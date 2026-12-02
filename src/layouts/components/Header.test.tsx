@@ -2,7 +2,7 @@ import { act, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useAuth } from '@/modules/auth/session/useAuth';
+import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
 import { Header } from '@/layouts/components/Header';
 import { getCategoryTree } from '@/integrations/backend/endpoints/catalog';
 import { renderWithProviders } from '@/testing/render';
@@ -69,7 +69,7 @@ describe('Header', () => {
     expect(screen.getByRole('button', { name: 'Menu' })).toBeInTheDocument();
   });
 
-  it('replaces the login link with the account menu once the session is authenticated', async () => {
+  it('replaces the login link with the account menu once the guard is authenticated', async () => {
     const user = userEvent.setup();
     renderWithProviders(
       <>

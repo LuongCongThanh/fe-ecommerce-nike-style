@@ -14,7 +14,7 @@ import { PasswordInput } from '@/app/[locale]/(auth)/_lib/components/shared/Pass
 import { useApiErrorMessage } from '@/app/[locale]/(auth)/_lib/hooks/useApiErrorMessage';
 import type { ResetPasswordFormInput } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
 import { ResetPasswordFormSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
-import { resetPasswordAction } from '@/modules/auth/services/auth.service';
+import { resetPasswordAction } from '@/app/[locale]/(auth)/_lib/services/auth.service';
 import { Button } from '@/shared/components/Button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/Form';
 

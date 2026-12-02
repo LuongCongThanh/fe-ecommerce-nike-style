@@ -12,7 +12,7 @@ export interface ClaudeRequest {
   phase: AgentPhase;
   /** `--agent <name>` (planner, implementer, reviewer) */
   agent?: string;
-  /** `--resume <session id>` */
+  /** `--resume <guard id>` */
   resume?: string;
   /** JSON schema for `--json-schema` (answer comes back in `structured_output`) */
   schema?: object;

@@ -2,9 +2,9 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 
+import { CategoryCard } from '@/app/[locale]/(shop)/home/_lib/components/CategoryCard';
 import { placeholderImage } from '@/app/[locale]/(shop)/home/_lib/content/home-content';
-import { CategoryCard } from '@/modules/catalog/components/CategoryCard';
-import { useCategoryTree } from '@/modules/catalog/queries/useCategoryTree';
+import { useCategoryTree } from '@/app/[locale]/(shop)/products/_lib/queries/useCategoryTree';
 import { QueryState } from '@/shared/components/QueryState';
 import { Reveal } from '@/shared/components/Reveal';
 import { SectionHeading } from '@/shared/components/SectionHeading';

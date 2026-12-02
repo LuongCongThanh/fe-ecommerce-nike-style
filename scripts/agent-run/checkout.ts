@@ -75,7 +75,7 @@ export async function prepareCheckout(
   const checkout = await git(['switch', '--no-overwrite-ignore', '-c', branch, 'origin/dev']);
   if (checkout.code !== 0) throw new Stop(SITUATION.other, `Không thể chuyển branch task: ${trimLog(checkout.stderr, 800)}`, checkout.stderr);
 
-  // Start with new state so no step or session from the previous task is reused.
+  // Start with new state so no step or guard from the previous task is reused.
   writeState(worktree, {
     blocks: [],
     turnsUsed: 0,

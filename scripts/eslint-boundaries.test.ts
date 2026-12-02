@@ -23,7 +23,7 @@ const TARGETS = [
   'src/app/[locale]/layout.js',
   'src/providers/AppProviders.js',
   'src/layouts/Header.js',
-  'src/modules/cart/useCart.js',
+  'src/modules/wishlist/useWishlist.js',
   'src/shared/flag.js',
   'src/integrations/backend/client.js',
 ];
@@ -58,21 +58,21 @@ async function lint(file: string, importPath: string): Promise<string[]> {
 
 describe('restrictedPathZones', () => {
   it.each([
-    ['src/modules/cart/useApp.js', 'src/app/[locale]/layout.js'],
-    ['src/modules/cart/useApp.js', 'src/providers/AppProviders.js'],
-    ['src/modules/cart/useHeader.js', 'src/layouts/Header.js'],
-    ['src/shared/useCart.js', 'src/modules/cart/useCart.js'],
-    ['src/shared/useCartNew.js', 'src/modules/cart/useCart.js'],
+    ['src/modules/wishlist/useApp.js', 'src/app/[locale]/layout.js'],
+    ['src/modules/wishlist/useApp.js', 'src/providers/AppProviders.js'],
+    ['src/modules/wishlist/useHeader.js', 'src/layouts/Header.js'],
+    ['src/shared/useWishlist.js', 'src/modules/wishlist/useWishlist.js'],
+    ['src/shared/useWishlistNew.js', 'src/modules/wishlist/useWishlist.js'],
     ['src/integrations/backend/useLayout.js', 'src/layouts/Header.js'],
   ])('blocks %s importing %s', async (file, importPath) => {
     await expect(lint(file, importPath)).resolves.toEqual(['import/no-restricted-paths']);
   });
 
   it.each([
-    ['src/layouts/HeaderCart.js', 'src/modules/cart/useCart.js'],
+    ['src/layouts/HeaderWishlist.js', 'src/modules/wishlist/useWishlist.js'],
     ['src/providers/Bootstrap.js', 'src/integrations/backend/client.js'],
-    ['src/modules/cart/useFlag.js', 'src/shared/flag.js'],
-    ['src/modules/cart/useClient.js', 'src/integrations/backend/client.js'],
+    ['src/modules/wishlist/useFlag.js', 'src/shared/flag.js'],
+    ['src/modules/wishlist/useClient.js', 'src/integrations/backend/client.js'],
     ['src/shared/useClient.js', 'src/integrations/backend/client.js'],
   ])('allows %s importing %s', async (file, importPath) => {
     await expect(lint(file, importPath)).resolves.toEqual([]);
