@@ -98,7 +98,7 @@
     "@vitejs/plugin-react": "6.3.0",
     "@vitest/coverage-v8": "4.1.12",
     "@vitest/eslint-plugin": "1.6.28",
-    "eslint": "9.39.5",
+    "eslint": "10.16.0",
     "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "10.1.8",
     "eslint-import-resolver-typescript": "4.4.5",
@@ -123,7 +123,7 @@
     "tailwindcss": "4.3.5",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.65.0",
+    "typescript-eslint": "8.74.0",
     "vite-tsconfig-paths": "6.1.1",
     "vitest": "4.1.12"
   }
