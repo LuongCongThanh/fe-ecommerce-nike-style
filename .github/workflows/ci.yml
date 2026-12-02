@@ -181,7 +181,7 @@ jobs:
       - run: pnpm run build
       - run: pnpm run check:no-msw
       - run: pnpm run test:e2e:production
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: production-playwright-results
