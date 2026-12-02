@@ -34,6 +34,18 @@ describe('parseEnv', () => {
     expect(env.API_ORIGIN).toBe('http://127.0.0.1:8080');
   });
 
+  it('refuses API mocking in production and names NEXT_PUBLIC_API_MOCKING', () => {
+    const production = { ...validDev, NODE_ENV: 'production', API_ORIGIN: 'http://127.0.0.1:8080' };
+
+    expect(() => parseEnv({ ...production, NEXT_PUBLIC_API_MOCKING: 'true' })).toThrow(/NEXT_PUBLIC_API_MOCKING/);
+    expect(parseEnv({ ...production, NEXT_PUBLIC_API_MOCKING: 'false' }).NEXT_PUBLIC_API_MOCKING).toBe('false');
+  });
+
+  it('allows API mocking in development and test', () => {
+    expect(parseEnv({ ...validDev, NEXT_PUBLIC_API_MOCKING: 'true' }).NEXT_PUBLIC_API_MOCKING).toBe('true');
+    expect(parseEnv({ ...validDev, NODE_ENV: 'test', NEXT_PUBLIC_API_MOCKING: 'true' }).NEXT_PUBLIC_API_MOCKING).toBe('true');
+  });
+
   it('requires NEXT_PUBLIC_SITE_URL and names it', () => {
     expect(() => parseEnv({ NODE_ENV: 'development' })).toThrow(/NEXT_PUBLIC_SITE_URL/);
   });

@@ -8,7 +8,7 @@ const catalogPort = Number(process.env.E2E_CATALOG_PORT ?? E2E_PORTS.devCatalog)
 export default defineConfig({
   ...sharedRunnerConfig,
   testDir: './e2e',
-  testIgnore: '**/production/**',
+  testIgnore: ['**/production/**', '**/real-backend/**'],
   use: {
     ...sharedUseOptions,
     baseURL,

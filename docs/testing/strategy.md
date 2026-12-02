@@ -13,15 +13,16 @@ Backend quyết định giá, Tồn kho, Voucher, quyền và trạng thái đơ
 
 ## Tầng test
 
-| Tầng           | Công cụ và seam                                                                         | Dùng cho                                                                                               |
-| -------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Unit           | Vitest                                                                                  | Mapper API → model, định dạng VND, schema form, query key, URL filter, chọn Biến thể theo màu × size   |
-| Component      | Testing Library + `src/testing/render.tsx`, MSW cho HTTP                                | Trạng thái loading/rỗng/lỗi/thành công, form, nút disabled, double submit, keyboard                    |
-| Integration    | Testing Library + MSW + TanStack Query thật, hoặc HTTP-level cho route handler và proxy | Gọi đúng endpoint, cache invalidation sau thêm giỏ, request cũ không ghi đè, refresh phiên, SSR reader |
-| E2E giao diện  | Playwright với catalog harness và MSW (`playwright.config.ts`)                          | Điều hướng, tìm kiếm, lọc, PDP, luồng giỏ và checkout trên dữ liệu giả                                 |
-| E2E production | `playwright.production.config.ts`, Chromium, build production                           | PWA, runtime, SSR của trang công khai                                                                  |
-| E2E full-stack | Repo workspace, Backend thật, MSW tắt                                                   | J0–J4, J6, J7                                                                                          |
-| Contract       | CI `gen:api` + `git diff --exit-code src/integrations/backend/generated` + typecheck    | Storefront dùng field đã đổi hoặc bị bỏ                                                                |
+| Tầng              | Công cụ và seam                                                                                             | Dùng cho                                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Unit              | Vitest                                                                                                      | Mapper API → model, định dạng VND, schema form, query key, URL filter, chọn Biến thể theo màu × size   |
+| Component         | Testing Library + `src/testing/render.tsx`, MSW cho HTTP                                                    | Trạng thái loading/rỗng/lỗi/thành công, form, nút disabled, double submit, keyboard                    |
+| Integration       | Testing Library + MSW + TanStack Query thật, hoặc HTTP-level cho route handler và proxy                     | Gọi đúng endpoint, cache invalidation sau thêm giỏ, request cũ không ghi đè, refresh phiên, SSR reader |
+| E2E giao diện     | Playwright với catalog harness và MSW (`playwright.config.ts`)                                              | Điều hướng, tìm kiếm, lọc, PDP, luồng giỏ và checkout trên dữ liệu giả                                 |
+| E2E production    | `playwright.production.config.ts`, Chromium, build production                                               | PWA, runtime, SSR của trang công khai                                                                  |
+| E2E Backend local | `playwright.real-backend.config.ts`, build production, Backend local đang chạy, MSW tắt; không chạy ở CI PR | Proxy `/api/v1` tới Backend, SSR `/vi/products` từ dữ liệu thật, refresh không cookie trả 401          |
+| E2E full-stack    | Repo workspace, Backend thật, MSW tắt                                                                       | J0–J4, J6, J7                                                                                          |
+| Contract          | CI `gen:api` + `git diff --exit-code src/integrations/backend/generated` + typecheck                        | Storefront dùng field đã đổi hoặc bị bỏ                                                                |
 
 MSW là lớp giả HTTP cho test và cho flow chuyển tiếp chưa nối API. Handler MSW phải trả payload đúng schema sinh từ OpenAPI; khi một flow chuyển sang API thật, giữ handler cho test và thêm hành trình full-stack tương ứng.
 
@@ -52,10 +53,10 @@ Ngưỡng Lighthouse và axe đặt sau lần đo đầu tiên; trước đó ch
 
 ## CI
 
-| Giai đoạn         | Chạy                                                                                                                                                 |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PR                | `docs:check`, `lint` (gồm boundaries), `format:check`, contract diff, `typecheck`, `test`, `test:coverage` (sàn 50%), `build`, `test:e2e:production` |
-| Nightly (dự kiến) | E2E full-stack ở repo workspace; Firefox, WebKit; axe; Lighthouse                                                                                    |
+| Giai đoạn         | Chạy                                                                                                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PR                | `docs:check`, `lint` (gồm boundaries), `format:check`, contract diff, `typecheck`, `test`, `test:coverage` (sàn 50%), `build`, `check:no-msw`, `test:e2e:production` |
+| Nightly (dự kiến) | E2E full-stack ở repo workspace; Firefox, WebKit; axe; Lighthouse                                                                                                    |
 
 ## Thứ tự làm
 

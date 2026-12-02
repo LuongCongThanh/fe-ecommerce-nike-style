@@ -60,6 +60,14 @@ Request-scoped prefetch, hydration và danh sách route hiện có nằm trong [
 
 Mock chỉ bật khi `NEXT_PUBLIC_API_MOCKING` đúng chuỗi `true`. Server khởi động qua instrumentation; browser chờ worker sẵn sàng. Handler chuyển tiếp auth/profile/address/cart/wishlist/checkout/orders; catalog `/api/v1` vẫn gọi API thật, unhandled request bypass.
 
+MSW chỉ có ở development và test (ticket 55):
+
+- `adapters/browser.ts` và `adapters/server.ts` `import()` module MSW trong `if (process.env.NEXT_PUBLIC_API_MOCKING === 'true')` viết literal ngay tại `if`, để webpack bỏ cả chunk khi build với flag `false`. Đọc flag qua biến của module khác thì chunk vẫn còn.
+- `src/shared/lib/env.ts` dừng `next build`/`next start` khi `NODE_ENV=production` mà `NEXT_PUBLIC_API_MOCKING=true`.
+- `public/mockServiceWorker.js` không nằm trong git: `predev` sinh bằng `msw init public --save=false`, `prebuild` xoá. Vitest dùng `msw/node`, không cần file này.
+- ESLint cấm `msw`, `msw/*`, `@/integrations/backend/mocks/*`, `@/integrations/backend/testing/*` trong `src/**`, trừ chính hai thư mục đó, hai adapter, `src/testing/**` và file test.
+- `pnpm check:no-msw` (`scripts/check-no-msw.ts`) quét `.next/static`, `.next/server` sau build và fail khi gặp dấu vết MSW hoặc còn worker trong `public/`; CI chạy ngay sau `pnpm run build`. `e2e/production/mock-boundary.spec.ts` kiểm `/mockServiceWorker.js` trả 404.
+
 Fixture/persistence phục vụ dev/test. Token mock ở memory, reload mất session. Tắt flag không tự làm endpoint, DTO hoặc session tương thích API thật; giữ handler đến khi flow tương ứng cutover và có regression checks.
 
 ## Trước khi cutover một flow
