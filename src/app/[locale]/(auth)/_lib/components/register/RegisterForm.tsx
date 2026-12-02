@@ -9,11 +9,11 @@ import { Loader2 } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
-import { ApiErrorAlert } from '@/modules/auth/components/ApiErrorAlert';
-import { PasswordInput } from '@/modules/auth/components/PasswordInput';
-import { useApiErrorMessage } from '@/modules/auth/hooks/useApiErrorMessage';
-import type { RegisterFormInput } from '@/modules/auth/schemas/auth.schema';
-import { RegisterFormSchema } from '@/modules/auth/schemas/auth.schema';
+import { ApiErrorAlert } from '@/app/[locale]/(auth)/_lib/components/shared/ApiErrorAlert';
+import { PasswordInput } from '@/app/[locale]/(auth)/_lib/components/shared/PasswordInput';
+import { useApiErrorMessage } from '@/app/[locale]/(auth)/_lib/hooks/useApiErrorMessage';
+import type { RegisterFormInput } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
+import { RegisterFormSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
 import { registerAction } from '@/modules/auth/services/auth.service';
 import { Button } from '@/shared/components/Button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/Form';

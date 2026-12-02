@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
-import { PasswordInput } from '@/modules/auth/components/PasswordInput';
+import { PasswordInput } from '@/app/[locale]/(auth)/_lib/components/shared/PasswordInput';
 
 describe('PasswordInput', () => {
   it('renders input with type password by default', () => {

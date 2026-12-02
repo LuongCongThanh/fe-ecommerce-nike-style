@@ -9,10 +9,10 @@ import { Loader2, Mail } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { useForm } from 'react-hook-form';
 
-import { ApiErrorAlert } from '@/modules/auth/components/ApiErrorAlert';
-import { useApiErrorMessage } from '@/modules/auth/hooks/useApiErrorMessage';
-import type { ForgotPasswordFormInput } from '@/modules/auth/schemas/auth.schema';
-import { ForgotPasswordFormSchema } from '@/modules/auth/schemas/auth.schema';
+import { ApiErrorAlert } from '@/app/[locale]/(auth)/_lib/components/shared/ApiErrorAlert';
+import { useApiErrorMessage } from '@/app/[locale]/(auth)/_lib/hooks/useApiErrorMessage';
+import type { ForgotPasswordFormInput } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
+import { ForgotPasswordFormSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
 import { forgotPasswordAction } from '@/modules/auth/services/auth.service';
 import { Button } from '@/shared/components/Button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/Form';
