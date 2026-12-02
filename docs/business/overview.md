@@ -17,7 +17,7 @@ Tắt mock không tự chuyển các flow chuyển tiếp sang API thật. Cách
 
 ## Trải nghiệm và phạm vi
 
-- Route nằm trong `src/app/[locale]`; code nghiệp vụ ở `src/modules`. Không suy ra URL từ tên module.
+- Route nằm trong `src/app/[locale]`; code nghiệp vụ ở `_lib/` của route (ADR 0003). Không suy ra URL từ tên module.
 - Home gồm Hero, danh mục nổi bật, editorial, hàng mới về, lý do chọn cửa hàng và newsletter. Flash sale, bestseller, review cần dữ liệu thật trước khi bật.
 - Catalog dùng Product → Variant → SKU; size/màu/giá/ảnh theo mapper API. Không suy diễn tồn kho, rating hoặc giảm giá từ fixture.
 - Storefront không sở hữu back-office, database hoặc API nghiệp vụ. Backend kiểm authorization, ownership, giá và tồn kho; frontend guard phục vụ UX.

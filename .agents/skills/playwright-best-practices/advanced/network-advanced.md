@@ -375,7 +375,7 @@ test("slow network simulation", async ({ page }) => {
 
 ```typescript
 test("slow network experience", async ({ page, context }) => {
-  // Create CDP session for network throttling
+  // Create CDP guard for network throttling
   const client = await context.newCDPSession(page);
 
   await client.send("Network.emulateNetworkConditions", {

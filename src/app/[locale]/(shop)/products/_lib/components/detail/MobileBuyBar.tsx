@@ -9,8 +9,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ShoppingCart } from 'lucide-react';
 
 import { Button } from '@/shared/components/Button';
-import { formatCurrency } from '@/shared/formatting/currency';
 import { SPRING_SHEET } from '@/shared/styles/motion';
+import { formatCurrency } from '@/shared/utils/currency';
 
 interface MobileBuyBarProps {
   readonly productName: string;

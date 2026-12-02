@@ -40,15 +40,14 @@ Presentational component
 ## Structuring a feature with an API connection
 
 ```text
-src/modules/catalog/
-├── components/                 # Shared catalog views
+src/app/[locale]/(shop)/products/_lib/
+├── components/listing/         # Listing views shared by /products, /categories, /search
+├── components/shared/          # ProductCard, skeletons
 ├── hooks/                      # Listing/filter orchestration
-├── queries/                    # Query keys, server cache and mutation policy
-├── schemas/                    # Feature-owned input validation
-├── product-list/components/    # List screen
-├── product-detail/             # Detail screen, variant hooks and queries
-├── catalogUrlState.ts          # Shared catalog URL rules
-└── catalogUrlState.test.ts     # Colocated behavior test
+├── queries/                    # Query keys, server cache and query policy
+├── server/                     # SSR prefetch
+├── utils/catalogUrlState.ts    # Shared catalog URL rules
+└── utils/catalogUrlState.test.ts
 ```
 
 - Not every file is mandatory. Create a mapper/view-model/container only when that layer has a genuine responsibility.
@@ -60,10 +59,10 @@ src/modules/catalog/
 Read the actual contracts rather than copying a synthetic endpoint example:
 
 - `src/integrations/backend/endpoints/catalog.ts`: endpoint/transport boundary.
-- `src/modules/catalog/queries/catalogKeys.ts`: shared catalog cache keys.
-- `src/modules/catalog/queries/useProducts.ts`: query/cache policy.
-- `src/modules/catalog/hooks/useCatalogListing.ts`: URL and listing orchestration.
-- `src/modules/catalog/product-list/components/ProductsClient.tsx`: screen composition.
+- `src/app/[locale]/(shop)/products/_lib/queries/catalogKeys.ts`: shared catalog cache keys.
+- `src/app/[locale]/(shop)/products/_lib/queries/useProducts.ts`: query/cache policy.
+- `src/app/[locale]/(shop)/products/_lib/hooks/useCatalogListing.ts`: URL and listing orchestration.
+- `src/app/[locale]/(shop)/products/_lib/components/listing/ProductsClient.tsx`: screen composition.
 
 Presentational children receive normalized state and callbacks. A container may connect query/controller hooks; it does not add another transport client.
 

@@ -308,7 +308,7 @@ const eslintConfig = tseslint.config(
       'jsx-a11y/no-static-element-interactions': 'error',
       'jsx-a11y/tabindex-no-positive': 'error',
 
-      // Cross-route-group isolation: (shop) cannot import from (auth) and vice versa.
+      // Cross-route-group isolation: (shop) cannot import from (auth) and vice versa, except the (auth)/_lib/guard session.
       // New route groups are auto-detected via the capture pattern — no config update needed.
       'boundaries/dependencies': [
         'error',
@@ -316,13 +316,16 @@ const eslintConfig = tseslint.config(
           default: 'disallow',
           policies: [
             { from: { element: { type: 'shared' } }, allow: { to: { element: { type: 'shared' } } } },
-            { from: { element: { type: 'core-session' } }, allow: { to: { element: { type: 'shared' } } } },
+            {
+              from: { element: { type: 'core-guard' } },
+              allow: { to: [{ element: { type: 'shared' } }, { element: { type: 'app-feature', captured: { group: '(auth)' } } }] },
+            },
             {
               from: { element: { type: 'app-feature' } },
               allow: {
                 to: [
                   { element: { type: 'shared' } },
-                  { element: { type: 'core-session' } },
+                  { element: { type: 'core-guard' } },
                   { element: { type: 'app-feature', captured: { group: '{{from.captured.group}}' } } },
                 ],
               },

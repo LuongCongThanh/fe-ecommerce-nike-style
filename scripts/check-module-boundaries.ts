@@ -5,7 +5,7 @@
  * ESLint cannot express: the public entry matrix (consumer + owner file + named symbol), module-level
  * cycles, exact snapshots of known violations and the coverage old→new manifest.
  *
- * Every file maps to a logical owner, e.g. `src/modules/catalog/priceRange.ts` is `catalog:priceRange`. Design source:
+ * Every file maps to a logical owner, e.g. `src/modules/<module>/hooks/useThing.ts` is `<module>:hooks/useThing`. Design source:
  * docs/plan/tasks/done/18-storefront-module-boundaries/boundaries.md.
  */
 import { existsSync, globSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -75,209 +75,7 @@ const app = (route: string): string => `app:[locale]/${route}`;
  * Public entry matrix. Targets use the owner file's current basename; a slice that renames an entry
  * (ADR suffixes such as `.service`) updates the target here in the same change.
  */
-export const PUBLIC_ENTRIES: readonly PublicEntry[] = [
-  // home route → catalog
-  { consumers: [app('(shop)/home/_lib/components/SectionNewArrivals')], target: 'catalog:components/ProductCard', symbols: ['ProductCard'] },
-  {
-    consumers: [app('(shop)/home/_lib/components/SectionFeaturedCategories')],
-    target: 'catalog:components/CategoryCard',
-    symbols: ['CategoryCard'],
-  },
-  {
-    consumers: [app('(shop)/home/_lib/components/SectionFeaturedCategories'), 'layouts'],
-    target: 'catalog:queries/useCategoryTree',
-    symbols: ['useCategoryTree'],
-  },
-  { consumers: [app('(shop)/home/_lib/components/SectionNewArrivals')], target: 'catalog:queries/catalogKeys', symbols: ['catalogKeys'] },
-  {
-    consumers: [app('(shop)/home/_lib/components/SectionNewArrivals')],
-    target: 'catalog:queries/catalogQuery',
-    symbols: ['HOME_NEW_ARRIVALS_QUERY'],
-  },
-  // layouts / providers → domain modules
-  { consumers: ['layouts'], target: 'catalog:search/hooks/useHeaderSearch', symbols: ['useHeaderSearch'] },
-  { consumers: ['layouts', 'providers'], target: 'auth:session/useAuth', symbols: ['useAuth'] },
-  { consumers: ['providers'], target: 'auth:session/AuthRuntimeProvider', symbols: ['AuthRuntimeProvider'] },
-  { consumers: ['layouts'], target: 'cart:components/CartDrawer', symbols: ['CartDrawer'] },
-  { consumers: ['layouts'], target: 'cart:hooks/useCart', symbols: ['useCart', 'mergeCartOnLogin'] },
-  { consumers: ['layouts'], target: 'wishlist:hooks/useWishlist', symbols: ['useWishlist', 'mergeWishlistOnLogin', 'useIsWishlisted'] },
-  // route-local code → shared modules
-  { consumers: [app('(shop)/cart/_lib/components/CartClient')], target: 'cart:hooks/useCart', symbols: ['useCart'] },
-  { consumers: [app('(shop)/cart/_lib/components/CartSummary')], target: 'cart:hooks/useCart', symbols: ['useCart'] },
-  { consumers: [app('(shop)/cart/_lib/components/CartTable')], target: 'cart:hooks/useCart', symbols: ['useCart', 'CartLine'] },
-  {
-    consumers: [app('(shop)/categories/_lib/components/CategoryClient')],
-    target: 'catalog:components/CatalogProductGrid',
-    symbols: ['CatalogProductGrid'],
-  },
-  {
-    consumers: [app('(shop)/categories/_lib/components/CategoryClient')],
-    target: 'catalog:hooks/useCatalogListing',
-    symbols: ['useCatalogListing'],
-  },
-  {
-    consumers: [app('(shop)/categories/_lib/components/CategoryPageClient')],
-    target: 'catalog:categoryTree',
-    symbols: ['getCategoryTrail'],
-  },
-  {
-    consumers: [app('(shop)/categories/_lib/components/CategoryPageClient'), app('(shop)/products/page')],
-    target: 'catalog:components/FilterSidebar',
-    symbols: ['FilterSidebar'],
-  },
-  {
-    consumers: [app('(shop)/categories/_lib/components/CategoryPageClient'), app('(shop)/home/_lib/components/SectionFeaturedCategories')],
-    target: 'catalog:queries/useCategoryTree',
-    symbols: ['useCategoryTree'],
-  },
-  {
-    consumers: [
-      app('(shop)/(protected)/checkout/_lib/components/checkout/CheckoutClient'),
-      app('(shop)/(protected)/checkout/_lib/components/checkout/OrderSummary'),
-      app('(shop)/(protected)/checkout/_lib/hooks/useRedirectIfCartEmpty'),
-      app('(shop)/(protected)/checkout/_lib/queries/useCreateOrder'),
-      app('(shop)/(protected)/checkout/_lib/queries/useCreateOrder.test'),
-    ],
-    target: 'cart:hooks/useCart',
-    symbols: ['useCart'],
-  },
-  {
-    consumers: [app('(shop)/(protected)/checkout/_lib/queries/useReservation'), app('(shop)/(protected)/checkout/_lib/queries/useReservation.test')],
-    target: 'cart:hooks/useCart',
-    symbols: ['CartLine'],
-  },
-  {
-    consumers: [app('(shop)/(protected)/checkout/_lib/queries/useCreateOrder.test'), app('(shop)/wishlist/_lib/components/WishlistClient.test')],
-    target: 'cart:testing/cart.fixture',
-    symbols: ['resetCartForTest', 'readCartItemsForTest'],
-    testOnly: true,
-  },
-  { consumers: [app('(shop)/(protected)/checkout/_lib/queries/useCreateOrder')], target: 'orders:queries/orderKeys', symbols: ['orderKeys'] },
-  {
-    consumers: [
-      app('(shop)/(protected)/orders/_lib/queries/orders/useOrders'),
-      app('(shop)/(protected)/orders/_lib/queries/detail/useOrder'),
-      app('(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder'),
-      app('(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn'),
-    ],
-    target: 'orders:queries/orderKeys',
-    symbols: ['orderKeys'],
-  },
-  {
-    consumers: [
-      app('(shop)/products/_lib/components/detail/ProductDetailPageClient'),
-      app('(shop)/products/_lib/components/listing/ProductsClient'),
-      app('(shop)/search/_lib/components/SearchClient'),
-      app('(shop)/categories/_lib/components/CategoryClient'),
-    ],
-    target: 'catalog:components/CatalogProductGrid',
-    symbols: ['CatalogProductGrid'],
-  },
-  {
-    consumers: [app('(shop)/products/_lib/components/detail/ProductDetailPageClient')],
-    target: 'catalog:components/ProductSkeletons',
-    symbols: ['ProductDetailSkeleton'],
-  },
-  {
-    consumers: [app('(shop)/products/_lib/components/listing/ProductsClient')],
-    target: 'catalog:components/ProductSkeletons',
-    symbols: ['CatalogGridSkeleton'],
-  },
-  {
-    consumers: [app('(shop)/products/_lib/components/listing/ProductsClient')],
-    target: 'catalog:hooks/useCatalogListing',
-    symbols: ['useCatalogListing'],
-  },
-  { consumers: [app('(shop)/products/_lib/components/detail/ProductDetailTabs')], target: 'catalog:mock-content', symbols: ['isMockContentEnabled'] },
-  {
-    consumers: [app('(shop)/products/_lib/queries/useProduct'), app('(shop)/products/_lib/queries/useRelatedProducts')],
-    target: 'catalog:queries/catalogKeys',
-    symbols: ['catalogKeys'],
-  },
-  {
-    consumers: [app('(shop)/products/_lib/queries/useRelatedProducts')],
-    target: 'catalog:queries/catalogQuery',
-    symbols: ['buildRelatedQuery', 'selectRelated'],
-  },
-  {
-    consumers: [app('(shop)/products/_lib/queries/useRelatedProducts.test')],
-    target: 'catalog:queries/catalogKeys',
-    symbols: ['catalogKeys'],
-    testOnly: true,
-  },
-  {
-    consumers: [app('(shop)/products/_lib/queries/useRelatedProducts.test')],
-    target: 'catalog:queries/catalogQuery',
-    symbols: ['buildRelatedQuery'],
-    testOnly: true,
-  },
-  {
-    consumers: [app('(shop)/search/_lib/components/SearchClient')],
-    target: 'catalog:components/CatalogProductGrid',
-    symbols: ['CatalogProductGrid'],
-  },
-  { consumers: [app('(shop)/search/_lib/hooks/useProductSearchListing')], target: 'catalog:catalogUrlState', symbols: ['parsePageParam'] },
-  {
-    consumers: [app('(shop)/search/_lib/hooks/useProductSearchListing')],
-    target: 'catalog:queries/useProductSearch',
-    symbols: ['useProductSearch'],
-  },
-  {
-    consumers: [app('(shop)/wishlist/_lib/components/WishlistClient')],
-    target: 'catalog:priceRange',
-    symbols: ['getProductPriceRange'],
-  },
-  {
-    consumers: [app('(shop)/wishlist/_lib/hooks/useMoveToCart')],
-    target: 'catalog:variantResolution',
-    symbols: ['getVariantAxes', 'resolveSku'],
-  },
-  {
-    consumers: [app('(shop)/wishlist/_lib/hooks/useMoveToCart')],
-    target: 'cart:hooks/useCart',
-    symbols: ['useCart'],
-  },
-  {
-    consumers: [app('(shop)/wishlist/_lib/components/WishlistClient'), app('(shop)/wishlist/_lib/hooks/useMoveToCart')],
-    target: 'wishlist:hooks/useWishlist',
-    symbols: ['useWishlist'],
-  },
-  {
-    consumers: [app('(shop)/wishlist/_lib/components/WishlistClient.test')],
-    target: 'wishlist:stores/wishlist.store',
-    symbols: ['resetWishlistState', 'useWishlistStore'],
-    testOnly: true,
-  },
-  // app entries
-  { consumers: [app('(auth)/_lib/components/login/LoginForm')], target: 'auth:services/auth.service', symbols: ['loginAction'] },
-  { consumers: [app('(auth)/_lib/components/register/RegisterForm')], target: 'auth:services/auth.service', symbols: ['registerAction'] },
-  {
-    consumers: [app('(auth)/_lib/components/forgot-password/ForgotPasswordForm')],
-    target: 'auth:services/auth.service',
-    symbols: ['forgotPasswordAction'],
-  },
-  {
-    consumers: [app('(auth)/_lib/components/reset-password/ResetPasswordForm')],
-    target: 'auth:services/auth.service',
-    symbols: ['resetPasswordAction'],
-  },
-  {
-    consumers: [app('(shop)/(protected)/layout')],
-    target: 'auth:session/AuthGuard',
-    symbols: ['AuthGuard'],
-  },
-  // app routes keep composition and shared server work at the entry point
-  { consumers: [app('(shop)/(protected)/checkout/success/page')], target: 'orders:services/order.service', symbols: ['getOrderOrNull'] },
-  { consumers: [app('(shop)/products/[slug]/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchProductDetail'] },
-  { consumers: [app('(shop)/products/page')], target: 'catalog:catalogUrlState', symbols: ['toSearchParams'] },
-  { consumers: [app('(shop)/products/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchProductsListing'] },
-  { consumers: [app('(shop)/products/page')], target: 'catalog:components/FilterSidebar', symbols: ['FilterSidebar'] },
-  { consumers: [app('(shop)/categories/[slug]/page')], target: 'catalog:catalogUrlState', symbols: ['toSearchParams'] },
-  { consumers: [app('(shop)/categories/[slug]/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchCategoryListing'] },
-  { consumers: [app('(shop)/search/page')], target: 'catalog:catalogUrlState', symbols: ['normalizeSearchQuery'] },
-  { consumers: [app('(shop)/search/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchSearchResults'] },
-  { consumers: [app('(shop)/home/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchHome'] },
-];
+export const PUBLIC_ENTRIES: readonly PublicEntry[] = [];
 
 /** Exact edges that exist today and are deleted by a named delivery slice. Never add wildcards. */
 export const KNOWN_VIOLATIONS: readonly KnownViolation[] = [];
@@ -307,30 +105,31 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   'src/integrations/backend/server/backend-client.ts': null,
   // Task 54: the anonymous SSR reader became the server backend client.
   'src/integrations/backend/server/http.ts': ['src/integrations/backend/server/backend-client.ts'],
-  'src/modules/catalog/mock-content.ts': null,
-  'src/modules/catalog/queries/catalogQuery.ts': null,
-  'src/modules/catalog/server/prefetchCatalog.ts': null,
+  'src/modules/catalog/mock-content.ts': ['src/app/[locale]/(shop)/products/_lib/utils/mock-content.ts'],
+  'src/modules/catalog/queries/catalogQuery.ts': ['src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts'],
+  'src/modules/catalog/server/prefetchCatalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/prefetchCatalog.ts'],
   'src/modules/home/hooks/useCanRender3D.ts': ['src/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D.ts'],
   'src/shared/components/ErrorState.tsx': null,
   'src/shared/components/LoadingSpinner.tsx': null,
   'src/shared/components/PageLoader.tsx': null,
   'src/shared/components/QueryState.tsx': null,
-  'src/shared/feedback/notification.ts': null,
-  'src/shared/formatting/currency.ts': null,
+  'src/shared/feedback/notification.ts': ['src/shared/utils/notification.ts'],
+  'src/shared/formatting/currency.ts': ['src/shared/utils/currency.ts'],
   'src/shared/hooks/useLocalStorage.ts': null,
   'src/shared/hooks/useMediaQuery.ts': null,
   'src/shared/hooks/usePagination.ts': null,
   'src/shared/lib/cloudinary.ts': null,
   'src/shared/lib/next-policy.ts': null,
   'src/shared/lib/seo.ts': null,
-  'src/shared/pagination/pagination.ts': null,
-  'src/shared/persistence/createPersistedListStore.ts': null,
+  'src/shared/pagination/pagination.ts': ['src/shared/utils/pagination.ts'],
+  'src/shared/persistence/createPersistedListStore.ts': ['src/shared/utils/createPersistedListStore.ts'],
   'src/shared/queries/queryClientDefaults.ts': null,
   'src/shared/queries/useApiMutation.ts': null,
   'src/shared/styles/cn.ts': null,
   'src/shared/styles/focusRing.ts': null,
   'src/shared/styles/motion.ts': null,
-  'src/shared/utils/utils.ts': null,
+  // ADR 0004: the phone pattern left the address API schema, which coverage did not collect.
+  'src/shared/utils/phone.ts': null,
 };
 
 export interface Location {

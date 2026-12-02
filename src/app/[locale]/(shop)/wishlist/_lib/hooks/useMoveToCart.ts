@@ -2,11 +2,11 @@
 
 import { useRouter } from 'next/navigation';
 
+import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
+import { useWishlist } from '@/app/[locale]/(shop)/wishlist/_lib/hooks/useWishlist';
+import { getVariantAxes, resolveSku } from '@/app/[locale]/(shop)/wishlist/_lib/utils/variantResolution';
 import type { Product } from '@/integrations/backend/schemas/catalog/catalog.schema';
-import { useCart } from '@/modules/cart/hooks/useCart';
-import { getVariantAxes, resolveSku } from '@/modules/catalog/variantResolution';
-import { useWishlist } from '@/modules/wishlist/hooks/useWishlist';
-import { notify } from '@/shared/feedback/notification';
+import { notify } from '@/shared/utils/notification';
 
 /**
  * Move to cart (glossary.md — Move to cart): a Product with ≥1 Variant navigates to the PDP so the

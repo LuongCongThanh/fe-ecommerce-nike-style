@@ -3,8 +3,8 @@
 import { SearchX } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { CatalogProductGrid } from '@/app/[locale]/(shop)/products/_lib/components/listing/CatalogProductGrid';
 import { useProductSearchListing } from '@/app/[locale]/(shop)/search/_lib/hooks/useProductSearchListing';
-import { CatalogProductGrid } from '@/modules/catalog/components/CatalogProductGrid';
 import { Pagination } from '@/shared/components/Pagination';
 import { QueryState } from '@/shared/components/QueryState';
 

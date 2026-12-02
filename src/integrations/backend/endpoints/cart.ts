@@ -1,6 +1,6 @@
 import { apiClient } from '@/integrations/backend/client/fetcher';
-import { API_BASE_URL } from '@/integrations/backend/env/config';
 import type { CartItem } from '@/integrations/backend/schemas/cart/cart.schema';
+import { API_BASE_URL } from '@/shared/lib/env';
 
 const CART_API = {
   SKUS: `${API_BASE_URL}/api/catalog/skus`,

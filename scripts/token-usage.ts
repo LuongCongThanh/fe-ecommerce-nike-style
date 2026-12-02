@@ -1,6 +1,6 @@
 /**
  * Đếm token Claude Code thực tế đã dùng cho một task, đọc từ transcript JSONL
- * của Claude Code (~/.claude/projects/<slug>/<session>.jsonl + subagents/).
+ * của Claude Code (~/.claude/projects/<slug>/<guard>.jsonl + subagents/).
  * Bản chỉnh từ be-demo/scripts/token-usage.ts (D12/D20).
  *
  * Phân loại output token của mỗi assistant message theo file nó ghi (Write/Edit):
@@ -12,8 +12,8 @@
  * Message ghi nhiều loại file thì chia đều token cho các loại đó.
  *
  * Usage:
- *   pnpm tokens <sessionId|prefix|latest|all> [...more]   (all = mọi session của --project-dir)
- *     [--project-dir <worktree path>]  thư mục làm việc của session (mặc định: cwd)
+ *   pnpm tokens <sessionId|prefix|latest|all> [...more]   (all = mọi guard của --project-dir)
+ *     [--project-dir <worktree path>]  thư mục làm việc của guard (mặc định: cwd)
  *     [--since 2026-11-07T00:00] [--until ...]
  *     [--md]                           in bảng markdown
  *     [--out <metric.md>]              ghi/cập nhật mục "Token (đo thật)" trong metric.md
@@ -143,7 +143,7 @@ function resolveSession(dir: string, id: string): string {
   return only.id;
 }
 
-/** Every session in the project dir; a task worktree's dir holds only that task's calls. */
+/** Every guard in the project dir; a task worktree's dir holds only that task's calls. */
 function allSessions(dir: string): string[] {
   if (!existsSync(dir)) throw new Error(`Không có thư mục transcript: ${dir} (kiểm tra --project-dir).`);
   const ids = readdirSync(dir)
@@ -197,7 +197,7 @@ function addUsage(row: Row, usage: Usage, share: number): void {
 export interface MeasureInput {
   /** Thư mục chứa các project transcript (mặc định `~/.claude/projects`); tiêm vào khi test. */
   baseDir: string;
-  /** Thư mục làm việc của session (worktree); suy ra tên thư mục transcript. */
+  /** Thư mục làm việc của guard (worktree); suy ra tên thư mục transcript. */
   root: string;
   ids: string[];
   since?: string;

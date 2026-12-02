@@ -218,7 +218,7 @@ test("handles concurrent session limit", async ({ browser }) => {
   await page2.getByLabel("Password").fill("password");
   await page2.getByRole("button", { name: "Sign in" }).click();
 
-  // First session should be invalidated (or warning shown)
+  // First guard should be invalidated (or warning shown)
   await page1.reload();
   await expect(
     page1.getByText(/session.*another device|logged out/i),

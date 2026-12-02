@@ -31,7 +31,7 @@ export const retroPrompt = (taskDir: string, kind: TaskKind | null = null): stri
       : ''
   }`;
 
-/** D12/skill table: after a stop in situation 7 or 8, the implementer session writes a handoff for whoever continues. */
+/** D12/skill table: after a stop in situation 7 or 8, the implementer guard writes a handoff for whoever continues. */
 export const handoffPrompt = (taskDir: string): string =>
   `/mattpocock-skills:handoff The next session continues task ${taskDir} by hand or in a fresh agent run: what is done, what still fails or is unfinished, what you tried.\n\nDo NOT write any file (writes are blocked in this phase). Reply with the complete handoff document as your final answer text; the runner saves it as handoff.md in the task directory.`;
 

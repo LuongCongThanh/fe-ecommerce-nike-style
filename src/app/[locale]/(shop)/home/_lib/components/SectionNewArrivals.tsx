@@ -3,11 +3,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { ProductCard } from '@/app/[locale]/(shop)/products/_lib/components/shared/ProductCard';
+import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
+import { HOME_NEW_ARRIVALS_QUERY as NEWEST } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 import { getProducts } from '@/integrations/backend/endpoints/catalog';
 import type { ProductSummary } from '@/integrations/backend/models/catalog';
-import { ProductCard } from '@/modules/catalog/components/ProductCard';
-import { catalogKeys } from '@/modules/catalog/queries/catalogKeys';
-import { HOME_NEW_ARRIVALS_QUERY as NEWEST } from '@/modules/catalog/queries/catalogQuery';
 import { QueryState } from '@/shared/components/QueryState';
 import { Reveal } from '@/shared/components/Reveal';
 import { SectionHeading } from '@/shared/components/SectionHeading';

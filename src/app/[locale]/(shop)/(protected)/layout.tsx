@@ -1,8 +1,8 @@
-import { AuthGuard } from '@/modules/auth/session/AuthGuard';
+import { AuthGuard } from '@/app/[locale]/(auth)/_lib/guard/AuthGuard';
 
 /**
  * Gates every route in `(protected)`: `/account/*`, `/checkout`, `/checkout/success`, `/orders/*`.
- * Client-side, since the proxy's cookie check can't observe the in-memory-only mock session
+ * Client-side, since the proxy's cookie check can't observe the in-memory-only mock guard
  * (Decision #90). `PROTECTED_PATTERNS` in `src/proxy.ts` is the server-side half; a test keeps
  * the two lists in step.
  */

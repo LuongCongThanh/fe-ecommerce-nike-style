@@ -12,11 +12,11 @@ import { useCreateOrder } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/
 import { useReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation';
 import type { CheckoutInput } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/schemas/checkout.schema';
 import { SHIPPING_FEE_BY_METHOD } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/schemas/checkout.schema';
-import { useCart } from '@/modules/cart/hooks/useCart';
+import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
 import { Button } from '@/shared/components/Button';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/Form';
 import { Input } from '@/shared/components/Input';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 type CheckoutValues = CheckoutInput;
 

@@ -1,8 +1,8 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 
+import { prefetchSearchResults } from '@/app/[locale]/(shop)/products/_lib/server/prefetchCatalog';
+import { normalizeSearchQuery } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
 import { SearchClient } from '@/app/[locale]/(shop)/search/_lib/components/SearchClient';
-import { normalizeSearchQuery } from '@/modules/catalog/catalogUrlState';
-import { prefetchSearchResults } from '@/modules/catalog/server/prefetchCatalog';
 import { PageShell } from '@/shared/components/PageShell';
 
 interface SearchPageProps {

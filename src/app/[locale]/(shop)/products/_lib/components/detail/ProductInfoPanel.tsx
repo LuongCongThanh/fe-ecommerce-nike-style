@@ -14,8 +14,8 @@ import { AddToCartSection } from '@/app/[locale]/(shop)/products/_lib/components
 import { MobileBuyBar } from '@/app/[locale]/(shop)/products/_lib/components/detail/MobileBuyBar';
 import type { VariantSelectionState } from '@/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection';
 import type { ProductDetail } from '@/integrations/backend/models/catalog';
-import { formatCurrency } from '@/shared/formatting/currency';
 import { SPRING_UI } from '@/shared/styles/motion';
+import { formatCurrency } from '@/shared/utils/currency';
 
 // Decision #59 / docs/architecture/README.md#3d-trong-storefront — three.js only ever loads for a mounted PDP, never at a
 // higher-level route/layout, and never during SSR (WebGL has no server-side renderer).

@@ -10,8 +10,8 @@ import { useFormContext, useWatch } from 'react-hook-form';
 
 import type { CheckoutInput } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/schemas/checkout.schema';
 import { SHIPPING_FEE_BY_METHOD } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/schemas/checkout.schema';
-import { useCart } from '@/modules/cart/hooks/useCart';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
+import { formatCurrency } from '@/shared/utils/currency';
 
 export function OrderSummary() {
   const t = useTranslations('checkout');

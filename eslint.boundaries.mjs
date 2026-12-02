@@ -1,10 +1,11 @@
 // Path-level layer rules for the Storefront (task 35, old roots removed by task 44). Symbol allowlist, module cycles and the
 // exact snapshot of known violations live in scripts/check-module-boundaries.ts.
 
-// Route-specific screen code is colocated under its route in src/app/[locale]/(shop).
-export const DOMAIN_MODULES = ['auth', 'cart', 'catalog', 'orders', 'wishlist'];
+// Screen and domain code lives in the route `_lib` folders (ADR 0003); no `src/modules/<module>` is left. A new module must be
+// registered here; the layer zone below already covers any folder under src/modules.
+export const DOMAIN_MODULES = [];
 
-const domainModuleRoots = DOMAIN_MODULES.map((name) => `./src/modules/${name}/**/*`);
+const domainModuleRoots = ['./src/modules/**/*'];
 
 /** App routes, layouts and providers. */
 const compositionRoots = ['./src/app/**/*', './src/layouts/**/*', './src/providers/**/*'];
@@ -50,8 +51,14 @@ export const restrictedPathZones = [
   },
 ];
 
-/** `boundaries/elements` for route-group isolation and the auth session element. */
+/**
+ * `boundaries/elements` for route-group isolation and the auth guard element. Order matters: a file takes the first
+ * element it matches, so the guard comes before the route-group element that would otherwise claim it as (auth).
+ */
 export const boundaryElements = [
+  // The session (`AuthGuard`, `useAuth`, the runtime provider) lives in (auth)/_lib/guard, but the (shop) protected
+  // layout, layouts and providers need it, so it is its own element that every route group may import.
+  { type: 'core-guard', pattern: 'src/app/*/\\(auth\\)/_lib/guard/**' },
   {
     type: 'app-feature',
     // capture[0] = locale segment, capture[1] = route group name e.g. (shop), (auth)
@@ -59,5 +66,4 @@ export const boundaryElements = [
     capture: ['_locale', 'group'],
   },
   { type: 'shared', pattern: 'src/shared/**' },
-  { type: 'core-session', pattern: 'src/modules/auth/session/**' },
 ];

@@ -75,7 +75,7 @@ describe('server backend client: error mapping', () => {
 });
 
 describe('server backend client: isolation', () => {
-  it('sends each request with only its own session token when two clients run in parallel', async () => {
+  it('sends each request with only its own guard token when two clients run in parallel', async () => {
     fetchMock.mockImplementation(() => Promise.resolve(json([])));
     const alice = createServerBackendClient({ session: createMemorySessionStore('token-alice') });
     const bob = createServerBackendClient({ session: createMemorySessionStore('token-bob') });
@@ -86,7 +86,7 @@ describe('server backend client: isolation', () => {
     expect([...sent].sort()).toEqual(['Bearer token-alice', 'Bearer token-alice', 'Bearer token-bob', 'Bearer token-bob']);
   });
 
-  it('sends no Authorization and no cookie without a session, uncached with a timeout', async () => {
+  it('sends no Authorization and no cookie without a guard, uncached with a timeout', async () => {
     fetchMock.mockResolvedValue(json([]));
 
     await createServerBackendClient().GET('/api/v1/sizes');

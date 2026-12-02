@@ -13,7 +13,7 @@ import { ApiErrorAlert } from '@/app/[locale]/(auth)/_lib/components/shared/ApiE
 import { useApiErrorMessage } from '@/app/[locale]/(auth)/_lib/hooks/useApiErrorMessage';
 import type { ForgotPasswordFormInput } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
 import { ForgotPasswordFormSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
-import { forgotPasswordAction } from '@/modules/auth/services/auth.service';
+import { forgotPasswordAction } from '@/app/[locale]/(auth)/_lib/services/auth.service';
 import { Button } from '@/shared/components/Button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/Form';
 import { Input } from '@/shared/components/Input';

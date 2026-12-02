@@ -1,7 +1,7 @@
 import { apiClient } from '@/integrations/backend/client/fetcher';
-import { API_BASE_URL } from '@/integrations/backend/env/config';
 import type { Address, AddressInput } from '@/integrations/backend/schemas/address/address.schema';
 import { AddressListSchema, AddressSchema } from '@/integrations/backend/schemas/address/address.schema';
+import { API_BASE_URL } from '@/shared/lib/env';
 
 const ADDRESS_API = {
   LIST: `${API_BASE_URL}/api/addresses/`,

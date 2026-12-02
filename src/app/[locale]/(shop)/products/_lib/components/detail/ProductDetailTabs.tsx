@@ -3,7 +3,7 @@
 
 import { Check } from 'lucide-react';
 
-import { isMockContentEnabled } from '@/modules/catalog/mock-content';
+import { isMockContentEnabled } from '@/app/[locale]/(shop)/products/_lib/utils/mock-content';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/components/Accordion';
 
 interface ProductDetailTabsProps {

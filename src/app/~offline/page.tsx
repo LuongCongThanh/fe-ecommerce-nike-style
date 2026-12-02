@@ -1,4 +1,4 @@
-import { OfflineState } from '@/layouts/components/OfflineState';
+import { OfflineState } from '@/shared/components/OfflineState';
 
 export const dynamic = 'force-static';
 

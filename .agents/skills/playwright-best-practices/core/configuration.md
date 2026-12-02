@@ -173,7 +173,7 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: 'playwright/.auth/session.json',
+        storageState: 'playwright/.auth/guard.json',
       },
       dependencies: ['setup'],
     },
@@ -181,7 +181,7 @@ export default defineConfig({
       name: 'firefox',
       use: {
         ...devices['Desktop Firefox'],
-        storageState: 'playwright/.auth/session.json',
+        storageState: 'playwright/.auth/guard.json',
       },
       dependencies: ['setup'],
     },
@@ -193,7 +193,7 @@ export default defineConfig({
 // e2e/auth.setup.ts
 import { test as setup, expect } from '@playwright/test';
 
-const authFile = 'playwright/.auth/session.json';
+const authFile = 'playwright/.auth/guard.json';
 
 setup('authenticate', async ({ page }) => {
   await page.goto('/login');

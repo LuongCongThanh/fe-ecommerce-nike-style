@@ -15,7 +15,7 @@ import { PasswordInput } from '@/app/[locale]/(auth)/_lib/components/shared/Pass
 import { useApiErrorMessage } from '@/app/[locale]/(auth)/_lib/hooks/useApiErrorMessage';
 import type { LoginFormInput } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
 import { LoginFormSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
-import { loginAction } from '@/modules/auth/services/auth.service';
+import { loginAction } from '@/app/[locale]/(auth)/_lib/services/auth.service';
 import { Button } from '@/shared/components/Button';
 import { Checkbox } from '@/shared/components/Checkbox';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/Form';

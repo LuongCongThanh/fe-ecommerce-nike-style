@@ -36,6 +36,7 @@ Sau khi be-demo task 30 merge và có Contract Version chứa nó, pin version �
 - [ ] Nhãn trạng thái đơn theo locale (dùng kết quả của [04](../04-order-status-badge-i18n/spec.md) nếu đã có).
 - [ ] Huỷ đơn chưa bật (chờ be-demo task 31 ở Phase 3).
 - [ ] Không còn MSW trong luồng đơn hàng khi chạy build production.
+- [ ] Endpoint, mapper và schema response mới của luồng này nằm trong `_lib` của route nếu chỉ route đó gọi, hoặc trong `src/shared/api/` nếu nhiều route gọi; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md)). Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
 
 ## Kiểm tra
 

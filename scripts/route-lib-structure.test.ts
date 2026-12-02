@@ -30,8 +30,15 @@ it('a _lib category only has feature folders when it holds two or more features 
 });
 
 it('a route inside a group that has its own shared _lib has no _lib of its own (ADR 0003)', () => {
-  const groups = dirs(APP).filter((name) => name.startsWith('(') && existsSync(join(APP, name, '_lib')));
+  // (shop)/_lib is the shop layout's own code, not screen code its routes share (see the next test).
+  const groups = dirs(APP).filter((name) => name.startsWith('(') && name !== '(shop)' && existsSync(join(APP, name, '_lib')));
   const routeLibs = groups.flatMap((group) => libFolders(join(APP, group)).filter((lib) => lib !== join(APP, group, '_lib')));
   expect(groups).toContain('(auth)');
   expect(routeLibs.map((lib) => lib.slice(APP.length))).toEqual([]);
+});
+
+it('(shop)/_lib only holds the shop layout chrome: components and hooks (ADR 0003)', () => {
+  const categories = dirs(join(APP, '(shop)', '_lib'));
+
+  expect(categories.filter((category) => category !== 'components' && category !== 'hooks')).toEqual([]);
 });

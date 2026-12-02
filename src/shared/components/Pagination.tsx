@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import { Button } from '@/shared/components/Button';
-import { getPageItems } from '@/shared/pagination/pagination';
+import { getPageItems } from '@/shared/utils/pagination';
 
 interface PaginationProps {
   readonly currentPage: number;

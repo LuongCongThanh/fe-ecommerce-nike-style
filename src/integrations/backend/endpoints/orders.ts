@@ -1,5 +1,4 @@
 import { apiClient } from '@/integrations/backend/client/fetcher';
-import { API_BASE_URL } from '@/integrations/backend/env/config';
 import type {
   CreateOrderPayload,
   Order,
@@ -8,6 +7,7 @@ import type {
   OrderStatus,
 } from '@/integrations/backend/schemas/order/order.schema';
 import { CreateOrderPayloadSchema, OrderListSchema, OrderSchema } from '@/integrations/backend/schemas/order/order.schema';
+import { API_BASE_URL } from '@/shared/lib/env';
 
 const ORDERS_API = {
   LIST: `${API_BASE_URL}/api/orders/`,

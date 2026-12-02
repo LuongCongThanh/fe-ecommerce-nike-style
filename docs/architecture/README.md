@@ -4,22 +4,20 @@
 
 ## Cấu trúc và dependency
 
-| Vị trí                                          | Trách nhiệm                                                                        |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `src/app`                                       | Entry point Next.js và composition mỏng; screen code riêng route nằm trong `_lib/` |
-| `src/modules`                                   | Code nghiệp vụ dùng chung: catalog, auth, cart, wishlist và order keys/service     |
-| `src/providers`                                 | QueryClient, session runtime, theme và provider dùng chung                         |
-| `src/layouts`                                   | Header, footer, navigation, error UI và composition giữa module                    |
-| `src/integrations/backend`                      | HTTP, endpoints/mapper, schema, generated contract, MSW và public server reader    |
-| `src/shared`                                    | UI primitive và helper dùng xuyên nghiệp vụ                                        |
-| `src/i18n`, `src/lang`, `src/styles`, `src/pwa` | Locale, bản dịch, giao diện và service worker                                      |
-| `src/testing`, `e2e`                            | Helper kiểm thử và browser journeys                                                |
+| Vị trí                                          | Trách nhiệm                                                                                                                                                                  |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app`                                       | Entry point Next.js và composition mỏng; screen code riêng route nằm trong `_lib/`                                                                                           |
+| `src/providers`                                 | QueryClient, theme, provider dùng chung; mount session từ `(auth)/_lib/guard`                                                                                                |
+| `src/integrations/backend`                      | HTTP, endpoint, schema, generated contract, MSW; đang chuyển sang `src/shared/api/`, `_lib` và `src/testing/msw/` ([ADR 0004](../adr/0004-backend-code-shared-or-module.md)) |
+| `src/shared`                                    | UI primitive và helper dùng xuyên nghiệp vụ                                                                                                                                  |
+| `src/i18n`, `src/lang`, `src/styles`, `src/pwa` | Locale, bản dịch, giao diện và service worker                                                                                                                                |
+| `src/testing`, `e2e`                            | Helper kiểm thử và browser journeys                                                                                                                                          |
 
-Route/layout phối hợp module; code chỉ dùng cho một route nằm trong `_lib/`, còn code chia sẻ tiếp tục ở module sở hữu. Thư mục feature trong `_lib/<category>/` chỉ có khi category có từ 2 feature; route cần đăng nhập nằm trong `(shop)/(protected)/` với một layout `AuthGuard`; các trang `(auth)` dùng chung một `(auth)/_lib/` ([ADR 0003](../adr/0003-route-local-screen-code.md)). Module dùng shared và integration; shared/integration không import ngược module hoặc app. `src/features` đã được gỡ; module chỉ dùng public entry được cho phép, không deep import hay tạo barrel.
+Route/layout phối hợp module; code chỉ dùng cho một route nằm trong `_lib/`; domain nhiều route dùng nằm trong `_lib` của route sở hữu (catalog ở `products/_lib/`, cart ở `cart/_lib/`, session ở `(auth)/_lib/guard/`); order keys/service cũng ở `products/_lib/`, wishlist ở `wishlist/_lib/`; không còn `src/modules`. Thư mục feature trong `_lib/<category>/` chỉ có khi category có từ 2 feature; route cần đăng nhập nằm trong `(shop)/(protected)/` với một layout `AuthGuard`; các trang `(auth)` dùng chung một `(auth)/_lib/` ([ADR 0003](../adr/0003-route-local-screen-code.md)). Module dùng shared và integration; shared/integration không import ngược module hoặc app. `src/features` đã được gỡ; module chỉ dùng public entry được cho phép, không deep import hay tạo barrel.
 
 `pnpm lint` chạy ESLint boundary và `scripts/check-module-boundaries.ts`: kiểm entry theo consumer/file/symbol, dependency cycle, coverage manifest và ngoại lệ hết hạn. Ma trận chi tiết ở [ticket 18](../plan/tasks/done/18-storefront-module-boundaries/boundaries.md), convention tại [rule map](../conventions/code-conventions.md).
 
-Catalog nhận wishlist slot qua props; `layouts/catalog/CatalogWishlistAction` sở hữu phần nối. Wishlist dùng public catalog API theo chiều một chiều. Test dùng private source cùng owner; test khác module phải theo public/test entry cho phép.
+Header và navigation của layout shop nằm trong `(shop)/_lib/` vì chúng import cart, wishlist và session từ `_lib` của route; footer và các trang lỗi, not-found, offline không phụ thuộc `src/app` nên nằm trong `src/shared/components`. Test dùng private source cùng owner; test khác module phải theo public/test entry cho phép.
 
 ## State và provider
 
@@ -45,7 +43,7 @@ Token hiện nằm trong memory; mock session không tự khôi phục sau F5. K
 | `/products/[slug]`     | Sản phẩm và related products            |
 | `/home`                | Danh mục nổi bật và 5 sản phẩm mới nhất |
 
-Page dùng prefetch trong `modules/catalog/server/prefetchCatalog.ts`, QueryClient riêng từng request và `HydrationBoundary`; query key/shape dùng chung với hook browser. Chỉ dehydrate query thành công; query lỗi để client thử lại. Không ISR hoặc persistent cache.
+Page dùng prefetch trong `(shop)/products/_lib/server/prefetchCatalog.ts`, QueryClient riêng từng request và `HydrationBoundary`; query key/shape dùng chung với hook browser. Chỉ dehydrate query thành công; query lỗi để client thử lại. Không ISR hoặc persistent cache.
 
 Category ưu tiên slug từ path; slug lạ giữ UI không tìm thấy. Search rỗng không gọi Backend. PDP 404 giữ `null`; lỗi related không làm mất product, lựa chọn variant vẫn ở client. Transport chi tiết ở [client `/api/v1`](api-integration.md#client-apiv1).
 

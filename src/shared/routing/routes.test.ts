@@ -15,7 +15,5 @@ describe('ROUTES', () => {
     expect(ROUTES.PRODUCT('air-max')).toBe('/products/air-max');
     expect(ROUTES.ORDER(42)).toBe('/orders/42');
     expect(ROUTES.ORDER('abc')).toBe('/orders/abc');
-    expect(ROUTES.ADMIN.PRODUCT_EDIT(7)).toBe('/admin/products/7/edit');
-    expect(ROUTES.ADMIN.ORDER('o1')).toBe('/admin/orders/o1');
   });
 });

@@ -28,10 +28,9 @@ Hai bản đã lệch. `ProductsClient` dùng `QueryState`, skeleton, hiệu ứ
 
 ## Solution
 
-- `modules/catalog/components/CatalogListingResults.tsx`: tự gọi `useCatalogListing(categorySlug?)`, render `QueryState` + skeleton + lưới (mờ khi `isPlaceholderData`) + trạng thái rỗng có "Xoá bộ lọc" khi đang lọc + phân trang, theo bản `ProductsClient` hiện tại. Interface: `categorySlug?` và `header?: (total: number) => ReactNode` để `/products` vẫn hiện số kết quả mà không gọi hook lần hai.
-- `modules/catalog/catalogUrlState.ts`: thêm hàm thuần `hasActiveFilters(searchParams)`; chỉ module mới dùng.
+- `(shop)/products/_lib/components/listing/CatalogListingResults.tsx`: tự gọi `useCatalogListing(categorySlug?)`, render `QueryState` + skeleton + lưới (mờ khi `isPlaceholderData`) + trạng thái rỗng có "Xoá bộ lọc" khi đang lọc + phân trang, theo bản `ProductsClient` hiện tại. Interface: `categorySlug?` và `header?: (total: number) => ReactNode` để `/products` vẫn hiện số kết quả mà không gọi hook lần hai.
+- `(shop)/products/_lib/utils/catalogUrlState.ts`: thêm hàm thuần `hasActiveFilters(searchParams)`; chỉ module mới dùng.
 - `ProductsClient` chỉ còn tiêu đề trang và truyền `header`. `CategoryPageClient` (breadcrumb) render thẳng `CatalogListingResults`. Xoá `CategoryClient`.
-- Cập nhật allowlist `check-module-boundaries.ts` cho entry mới.
 
 ## Acceptance criteria
 

@@ -7,11 +7,11 @@ import { Heart, ShoppingCart, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { useMoveToCart } from '@/app/[locale]/(shop)/wishlist/_lib/hooks/useMoveToCart';
-import { getProductPriceRange } from '@/modules/catalog/priceRange';
-import { useWishlist } from '@/modules/wishlist/hooks/useWishlist';
+import { useWishlist } from '@/app/[locale]/(shop)/wishlist/_lib/hooks/useWishlist';
+import { getProductPriceRange } from '@/app/[locale]/(shop)/wishlist/_lib/utils/priceRange';
 import { Button } from '@/shared/components/Button';
 import { QueryState } from '@/shared/components/QueryState';
-import { formatCurrency } from '@/shared/formatting/currency';
+import { formatCurrency } from '@/shared/utils/currency';
 
 interface WishlistClientProps {
   readonly locale: string;

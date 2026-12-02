@@ -2,8 +2,8 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 
+import { orderKeys } from '@/app/[locale]/(shop)/products/_lib/queries/orderKeys';
 import { cancelOrder } from '@/integrations/backend/endpoints/orders';
-import { orderKeys } from '@/modules/orders/queries/orderKeys';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 export const useCancelOrder = (id: string) => {

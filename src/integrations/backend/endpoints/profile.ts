@@ -1,7 +1,7 @@
 import { apiClient } from '@/integrations/backend/client/fetcher';
-import { API_BASE_URL } from '@/integrations/backend/env/config';
 import type { Profile, ProfileUpdateInput } from '@/integrations/backend/schemas/profile/profile.schema';
 import { ProfileSchema, ProfileUpdateInputSchema } from '@/integrations/backend/schemas/profile/profile.schema';
+import { API_BASE_URL } from '@/shared/lib/env';
 
 const PROFILE_API = {
   ME: `${API_BASE_URL}/api/auth/me/`,

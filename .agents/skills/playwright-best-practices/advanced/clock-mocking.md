@@ -127,7 +127,7 @@ test("session timeout warning", async ({ page }) => {
   await page.clock.install({ time: new Date("2025-01-15T09:00:00") });
   await page.goto("/dashboard");
 
-  // Advance 25 minutes (session timeout at 30 min)
+  // Advance 25 minutes (guard timeout at 30 min)
   await page.clock.fastForward("25:00");
 
   await expect(page.getByText("Session expires in 5 minutes")).toBeVisible();

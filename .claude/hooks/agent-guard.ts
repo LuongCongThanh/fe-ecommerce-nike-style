@@ -5,7 +5,7 @@
  * Env: AGENT_RUN=1, AGENT_PHASE (plan|implement|retro|review), AGENT_TASK_DIR, AGENT_APPROVED
  *      ({"paths":[...],"commands":[...]}), CLAUDE_PROJECT_DIR.
  * Block = exit 2 + reason on stderr (shown to the agent). Under AGENT_RUN=1 every internal
- * error also blocks (fail closed); outside AGENT_RUN it never wedges a human session.
+ * error also blocks (fail closed); outside AGENT_RUN it never wedges a human guard.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
