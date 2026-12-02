@@ -14,7 +14,7 @@ docs/plan/
 
 | Thư mục                   | Số ticket | Ý nghĩa                                                                 |
 | ------------------------- | --------- | ----------------------------------------------------------------------- |
-| [todo/](tasks/todo)       | 11        | Chưa hoàn tất, gồm 4 ticket `ready-for-agent` và 7 ticket `todo`.       |
+| [todo/](tasks/todo)       | 12        | Chưa hoàn tất, gồm 4 ticket `ready-for-agent` và 8 ticket `todo`.       |
 | [done/](tasks/done)       | 45        | 30 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
 | [wontfix/](tasks/wontfix) | 0         | Chưa có ticket được quyết định bỏ.                                      |
 
@@ -37,6 +37,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 54  | [Nền client `/api/v1` cho browser và server](tasks/done/54-api-client-foundation/spec.md)             | `done`            | —                                                                                                             |
 | 55  | [Ranh giới MSW và Playwright trên Backend thật](tasks/done/55-mock-boundary-real-backend-e2e/spec.md) | `done`            | [54](tasks/done/54-api-client-foundation/spec.md)                                                             |
 | 56  | [Test tooling chạy được trên Windows](tasks/done/56-windows-tooling-tests/spec.md)                    | `done`            | —                                                                                                             |
+| 57  | [Nâng các dependency major](tasks/todo/57-major-dependency-upgrades/spec.md)                          | `todo`            | —                                                                                                             |
 
 ## done — Đã hoàn tất
 
