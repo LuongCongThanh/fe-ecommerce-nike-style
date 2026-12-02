@@ -7,12 +7,12 @@ import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Controller } from 'react-hook-form';
 
+import { useAddressForm } from '@/app/[locale]/(shop)/account/addresses/_lib/hooks/useAddressForm';
+import { useAddresses } from '@/app/[locale]/(shop)/account/addresses/_lib/queries/useAddresses';
+import { useDeleteAddress } from '@/app/[locale]/(shop)/account/addresses/_lib/queries/useDeleteAddress';
+import { useSetDefaultAddress } from '@/app/[locale]/(shop)/account/addresses/_lib/queries/useSetDefaultAddress';
+import type { AddressFormInput } from '@/app/[locale]/(shop)/account/addresses/_lib/schemas/address.schema';
 import type { StorefrontAddress } from '@/integrations/backend/endpoints/address';
-import { useAddressForm } from '@/modules/account/addresses/hooks/useAddressForm';
-import { useAddresses } from '@/modules/account/addresses/queries/useAddresses';
-import { useDeleteAddress } from '@/modules/account/addresses/queries/useDeleteAddress';
-import { useSetDefaultAddress } from '@/modules/account/addresses/queries/useSetDefaultAddress';
-import type { AddressFormInput } from '@/modules/account/addresses/schemas/address.schema';
 import { Badge } from '@/shared/components/Badge';
 import { Button } from '@/shared/components/Button';
 import { Checkbox } from '@/shared/components/Checkbox';

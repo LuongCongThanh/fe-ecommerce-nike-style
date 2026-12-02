@@ -6,7 +6,7 @@ import { encodeAccessToken } from '@/integrations/backend/mocks/auth-fixtures';
 import { server } from '@/integrations/backend/testing/msw-server';
 
 import { renderWithProviders } from '@/testing/render';
-import { OrdersClient } from '@/modules/orders/order-list/components/OrdersClient';
+import { OrdersClient } from '@/app/[locale]/(shop)/account/orders/_lib/components/OrdersClient';
 
 const ACCOUNT_USER_ID = 1;
 

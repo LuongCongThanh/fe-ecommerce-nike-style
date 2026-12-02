@@ -2,9 +2,9 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 
+import { addressKeys } from '@/app/[locale]/(shop)/account/addresses/_lib/queries/addressKeys';
 import type { StorefrontAddressInput } from '@/integrations/backend/endpoints/address';
 import { createAddress, updateAddress } from '@/integrations/backend/endpoints/address';
-import { addressKeys } from '@/modules/account/addresses/queries/addressKeys';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 /** Create when `id` is absent, update otherwise — one mutation for the add/edit form. */

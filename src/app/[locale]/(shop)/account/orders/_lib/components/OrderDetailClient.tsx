@@ -6,13 +6,13 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { OrderStatusBadge } from '@/app/[locale]/(shop)/account/orders/_lib/components/OrderStatusBadge';
+import { formatOrderDate } from '@/app/[locale]/(shop)/account/orders/_lib/formatOrderDate';
+import { useCancelOrder } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useCancelOrder';
+import { useOrder } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useOrder';
+import { useRequestReturn } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useRequestReturn';
 import { ApiError } from '@/integrations/backend/client/api-error';
 import { canCancelOrder, canRequestReturn } from '@/integrations/backend/endpoints/order-transitions';
-import { OrderStatusBadge } from '@/modules/orders/components/OrderStatusBadge';
-import { formatOrderDate } from '@/modules/orders/formatOrderDate';
-import { useCancelOrder } from '@/modules/orders/order-detail/queries/useCancelOrder';
-import { useOrder } from '@/modules/orders/order-detail/queries/useOrder';
-import { useRequestReturn } from '@/modules/orders/order-detail/queries/useRequestReturn';
 import { Button } from '@/shared/components/Button';
 import { QueryState } from '@/shared/components/QueryState';
 import { Separator } from '@/shared/components/Separator';

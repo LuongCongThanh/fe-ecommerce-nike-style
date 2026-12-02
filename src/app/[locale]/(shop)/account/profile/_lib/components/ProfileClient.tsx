@@ -3,7 +3,7 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
 import { useTranslations } from 'next-intl';
 
-import { useProfileForm } from '@/modules/account/profile/hooks/useProfileForm';
+import { useProfileForm } from '@/app/[locale]/(shop)/account/profile/_lib/hooks/useProfileForm';
 import { Button } from '@/shared/components/Button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/components/Form';
 import { Input } from '@/shared/components/Input';

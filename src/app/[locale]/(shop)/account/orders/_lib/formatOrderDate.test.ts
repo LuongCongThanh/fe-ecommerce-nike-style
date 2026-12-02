@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatOrderDate } from '@/modules/orders/formatOrderDate';
+import { formatOrderDate } from '@/app/[locale]/(shop)/account/orders/_lib/formatOrderDate';
 
 // Ngày/tháng một chữ số để thấy padding, giờ 14 để kiểm 24h, có giây (09) để kiểm việc bỏ giây.
 const ISO = '2024-03-05T14:07:09Z';

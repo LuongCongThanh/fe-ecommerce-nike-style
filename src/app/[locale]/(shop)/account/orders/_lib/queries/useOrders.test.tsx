@@ -6,8 +6,8 @@ import { registerAuthRuntimeAdapter } from '@/integrations/backend/client/runtim
 import { encodeAccessToken } from '@/integrations/backend/mocks/auth-fixtures';
 import { server } from '@/integrations/backend/testing/msw-server';
 
-import { useOrder } from '@/modules/orders/order-detail/queries/useOrder';
-import { useOrders } from '@/modules/orders/order-list/queries/useOrders';
+import { useOrder } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useOrder';
+import { useOrders } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useOrders';
 import { ApiError } from '@/integrations/backend/client/api-error';
 
 // Demo account (user id 1) seeded in `src/integrations/backend/mocks/order-fixtures.ts` with orders 1001/1002.

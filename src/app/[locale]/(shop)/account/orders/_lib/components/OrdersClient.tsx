@@ -5,9 +5,9 @@ import Link from 'next/link';
 
 import { useLocale, useTranslations } from 'next-intl';
 
-import { OrderStatusBadge } from '@/modules/orders/components/OrderStatusBadge';
-import { formatOrderDate } from '@/modules/orders/formatOrderDate';
-import { useOrders } from '@/modules/orders/order-list/queries/useOrders';
+import { OrderStatusBadge } from '@/app/[locale]/(shop)/account/orders/_lib/components/OrderStatusBadge';
+import { formatOrderDate } from '@/app/[locale]/(shop)/account/orders/_lib/formatOrderDate';
+import { useOrders } from '@/app/[locale]/(shop)/account/orders/_lib/queries/useOrders';
 import { QueryState } from '@/shared/components/QueryState';
 import { formatCurrency } from '@/shared/formatting/currency';
 

@@ -6,7 +6,7 @@ import { registerAuthRuntimeAdapter } from '@/integrations/backend/client/runtim
 import { server } from '@/integrations/backend/testing/msw-server';
 
 import { renderWithProviders } from '@/testing/render';
-import { ProfileClient } from '@/modules/account/profile/components/ProfileClient';
+import { ProfileClient } from '@/app/[locale]/(shop)/account/profile/_lib/components/ProfileClient';
 
 // Demo account seeded in `src/integrations/backend/mocks/auth-fixtures.ts`.
 const ACCOUNT_USER_ID = 1;

@@ -7,7 +7,7 @@ import { encodeAccessToken } from '@/integrations/backend/mocks/auth-fixtures';
 import { server } from '@/integrations/backend/testing/msw-server';
 
 import { renderWithProviders } from '@/testing/render';
-import { AddressesClient } from '@/modules/account/addresses/components/AddressesClient';
+import { AddressesClient } from '@/app/[locale]/(shop)/account/addresses/_lib/components/AddressesClient';
 
 // Demo account (user id 1) seeded in `src/integrations/backend/mocks/address-fixtures.ts` with 1 default address.
 const ACCOUNT_USER_ID = 1;

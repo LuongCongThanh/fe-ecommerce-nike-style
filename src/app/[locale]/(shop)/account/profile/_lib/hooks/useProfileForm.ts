@@ -5,10 +5,10 @@ import { useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 
-import { useProfile } from '@/modules/account/profile/queries/useProfile';
-import { useUpdateProfile } from '@/modules/account/profile/queries/useUpdateProfile';
-import type { ProfileInput } from '@/modules/account/profile/schemas/profile.schema';
-import { profileSchema } from '@/modules/account/profile/schemas/profile.schema';
+import { useProfile } from '@/app/[locale]/(shop)/account/profile/_lib/queries/useProfile';
+import { useUpdateProfile } from '@/app/[locale]/(shop)/account/profile/_lib/queries/useUpdateProfile';
+import type { ProfileInput } from '@/app/[locale]/(shop)/account/profile/_lib/schemas/profile.schema';
+import { profileSchema } from '@/app/[locale]/(shop)/account/profile/_lib/schemas/profile.schema';
 
 /**
  * Owns the profile form's whole lifecycle — fetch, prefill-on-load, validate, submit — so

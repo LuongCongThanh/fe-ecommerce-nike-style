@@ -1,5 +1,5 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
-import { ProfileClient } from '@/modules/account/profile/components/ProfileClient';
+import { ProfileClient } from '@/app/[locale]/(shop)/account/profile/_lib/components/ProfileClient';
 import { PageShell } from '@/shared/components/PageShell';
 
 export default function ProfilePage(): React.JSX.Element {

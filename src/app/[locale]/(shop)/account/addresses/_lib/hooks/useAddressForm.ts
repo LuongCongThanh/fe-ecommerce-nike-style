@@ -3,9 +3,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 
-import { useSaveAddress } from '@/modules/account/addresses/queries/useSaveAddress';
-import type { AddressFormInput } from '@/modules/account/addresses/schemas/address.schema';
-import { addressFormSchema } from '@/modules/account/addresses/schemas/address.schema';
+import { useSaveAddress } from '@/app/[locale]/(shop)/account/addresses/_lib/queries/useSaveAddress';
+import { type AddressFormInput, addressFormSchema } from '@/app/[locale]/(shop)/account/addresses/_lib/schemas/address.schema';
 
 interface UseAddressFormOptions {
   readonly initial: AddressFormInput;
