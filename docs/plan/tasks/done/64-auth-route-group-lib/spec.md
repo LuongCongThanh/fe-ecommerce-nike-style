@@ -1,8 +1,8 @@
 ---
-status: in-progress
+status: done
 blocked-by:
   - 59-shop-route-structure
-pr:
+pr: 200
 kind: refactor
 approved:
   files: []
