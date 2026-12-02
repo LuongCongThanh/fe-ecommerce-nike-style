@@ -36,6 +36,7 @@ Chuyển module `checkout` sang endpoint thật: form địa chỉ 2 cấp, Vouc
 - [ ] Tổng bằng 0 bị từ chối theo lỗi Backend (BR-ORD-09).
 - [ ] Đặt đơn thành công hiện Mã đơn; Khách vãng lai xem được đơn vừa đặt trong cửa sổ Backend cho phép.
 - [ ] Không còn MSW trong luồng checkout COD khi chạy build production. Thanh toán online vẫn ẩn tới Phase 3.
+- [ ] Endpoint, mapper và schema response mới của luồng này nằm trong `_lib` của route nếu chỉ route đó gọi, hoặc trong `src/shared/api/` nếu nhiều route gọi; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md)). Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
 
 ## Kiểm tra
 

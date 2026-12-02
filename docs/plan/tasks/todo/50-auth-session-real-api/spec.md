@@ -38,6 +38,8 @@ Chuyển module `auth` và `account` sang endpoint thật qua client của 54. E
 - [ ] Google login (`POST /api/v1/auth/google`, có trong `openapi-v0.7.1`) có nút và luồng; nếu chưa có client ID cho môi trường thì ẩn nút và ghi vào report.
 - [ ] Lỗi từ Backend (sai mật khẩu, email chưa xác thực, bị khoá, rate limit) hiện thông báo theo locale vi/en, dựa trên `ApiError.code`/status, không dựa vào chuỗi message.
 - [ ] Không còn endpoint auth/profile nào gọi path cũ; `grep -rn "/api/auth/" src --include=*.ts --include=*.tsx` chỉ còn trong `mocks/` và test.
+- [ ] Endpoint, mapper và schema response mới của luồng này nằm trong `_lib` của route nếu chỉ route đó gọi, hoặc trong `src/shared/api/` nếu nhiều route gọi; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md)). Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
+- [ ] Code gọi người mua đã đăng nhập là Khách hàng (`Customer`, `GLOSSARY.md`): bỏ alias `User` trong `src/integrations/backend/models/user.types.ts`.
 
 ## Kiểm tra
 

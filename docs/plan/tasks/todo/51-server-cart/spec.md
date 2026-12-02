@@ -36,6 +36,7 @@ Chuyển module `cart` sang endpoint thật: giỏ Khách vãng lai theo header 
 - [ ] Add to Cart chỉ bật khi đã chọn đủ size và màu; Biến thể hết hàng không thêm được (BR-CAT-08). Cách hiển thị nhãn hết hàng theo quyết định "PDP availability UX" trong release gates của workspace.
 - [ ] Wishlist giữ nguyên hành vi local, không đổi trong ticket này.
 - [ ] Không còn MSW trong luồng giỏ khi chạy build production.
+- [ ] Endpoint, mapper và schema response mới của luồng này nằm trong `_lib` của route nếu chỉ route đó gọi, hoặc trong `src/shared/api/` nếu nhiều route gọi; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md)). Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
 
 ## Kiểm tra
 
