@@ -8,7 +8,7 @@ This repository follows **one Git flow shared with the Backend and the CMS**: [d
 
 Storefront specifics:
 
-- Hooks: `pre-commit` runs `pnpm run git-policy:test` and `pnpm exec lint-staged` (Prettier on staged files); `pre-push` runs `pnpm run typecheck` and `pnpm run test`.
+- Hooks: `pre-commit` runs `pnpm run git-policy:test` and `pnpm exec lint-staged` (Prettier on staged files); `pre-push` runs `pnpm run typecheck`; tests run in CI.
 - The task runner (`pnpm agent-run`) names branches from the task `kind`: `ui` and `logic` → `feature/<NN>-<slug>`, `refactor` → `chore/<NN>-<slug>`, `docs` → `docs/<NN>-<slug>`.
 
 ## CI
@@ -21,7 +21,7 @@ Storefront specifics:
 2. Locate the owning module in [the structure guide](docs/architecture/README.md). Keep Next.js entry points in `app`, domain code in `modules`, reusable UI in `shared`, and test support in `testing`.
 3. Write or update the plan for task work. Make one coherent change; update imports, related docs and tests together when moving files.
 4. Run focused checks first, then `pnpm lint`, `pnpm format:check`, `pnpm docs:check`, `pnpm typecheck`, `pnpm test` and `pnpm build` for source/config changes. Run affected E2E tests when browser behavior changes. For documentation-only work, run `pnpm docs:check`.
-5. Review the diff and record checks and limitations. For a `ready-for-agent` task any agent commits, pushes, opens a PR to `dev` and squash-merges it once required checks pass; other work does so only when requested. Never merge into `main` outside a release PR.
+5. Review the diff and record checks and limitations. For a `ready-for-agent` task any agent commits, pushes, opens a PR to `dev`, and squash-merges it once required checks pass and the user has reviewed it and asked for the merge; other work does so only when requested. Never merge into `main` outside a release PR.
 
 Delete obsolete instructions once their replacement is linked from the documentation index. Preserve accepted decisions and useful task evidence; mark historical context explicitly. Do not remove fixtures, generated contracts or public assets solely because an import scan finds no reference.
 
