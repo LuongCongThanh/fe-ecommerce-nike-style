@@ -2,7 +2,7 @@
 
 Ngày khảo sát: 2026-12-04. Trạng thái: khảo sát nguồn chính (source GitHub và tài liệu chính thức), chưa chạy thử, chưa đo, chưa phải quyết định chọn thư viện hay kế hoạch triển khai.
 
-Phạm vi sản phẩm, viewer và brief atelier nằm ở [Giao diện web 3D](3d-storefront-ui.md); skill hỗ trợ agent nằm ở [Khảo sát skill](3d-storefront-skills.md). File này chỉ trả lời: dự án và ví dụ chính thức nào trên GitHub làm mẫu được cho viewer suit, và source của chúng thực sự làm gì.
+Phạm vi sản phẩm, viewer và brief atelier nằm ở [Giao diện web 3D](3d-storefront-ui.md); skill hỗ trợ agent nằm ở [Khảo sát skill](3d-storefront-skills.md). Trọng tâm là dự án và ví dụ chính thức trên GitHub làm mẫu cho viewer suit, và source của chúng thực sự làm gì. Mục showcase bổ sung giữ các ứng viên tham khảo trải nghiệm, chưa phải bằng chứng về mã nguồn hoặc hiệu năng.
 
 ## Cách đọc và giới hạn
 
@@ -10,6 +10,14 @@ Phạm vi sản phẩm, viewer và brief atelier nằm ở [Giao diện web 3D](
 - Link trỏ tới commit đã đọc, không trỏ `main`, nên số dòng còn đúng khi upstream đổi. Số sao và hoạt động lấy bằng `gh api` ngày 2026-12-04.
 - Bản dependency của Storefront: `three` 0.187.0, `@react-three/fiber` 9.8.2, `@react-three/drei` 10.7.9, `next` 16.4.6 ([package.json](../../package.json)). Source R3F/drei/three đọc là nhánh mặc định mới nhất, có thể lệch vài bản nhỏ so với bản đã pin. Chưa đối chiếu từng API với bản pin.
 - Không dùng blog hay video. Nguồn không đọc được hoặc không xác nhận được ghi ở [Chưa xác minh](#chưa-xác-minh).
+
+### Kết quả đánh giá đã thống nhất 2026-12-04
+
+- Tài liệu đủ làm nguồn nghiên cứu và đầu vào cho prototype, chưa phải hướng dẫn triển khai đã được kiểm nghiệm.
+- Prototype kỹ thuật riêng dùng R3F + drei hiện có và model SheenChair; chỉ đổi màu/texture trên cùng hình dáng, dùng dữ liệu demo có quyền sử dụng, không kết nối CMS/Backend, không AR.
+- Giới hạn một ngày, không mua thư viện/asset hoặc thuê dựng. Đo trên build production bằng Chrome desktop; mobile kiểm tra fallback và thao tác trang. Thu số đo ban đầu trước khi đặt ngưỡng hiệu năng cho bước tiếp theo.
+- Phải kiểm chứng tải sau khi bấm, lỗi/thử lại/quay về ảnh, bàn phím, reduced motion, đổi A → B → A và đóng/mở nhiều lần. Kết quả model mẫu không chứng minh độ trung thực hoặc hiệu năng suit thật.
+- Showcase là nguồn tìm ý tưởng trải nghiệm; source và license vẫn cần kiểm tra riêng. Phạm vi chi tiết và phần việc kỹ thuật còn lại nằm trong [brief](3d-storefront-ui.md#brief-cho-prototype).
 
 ## Các nguồn đã đọc
 
@@ -33,6 +41,18 @@ Phạm vi sản phẩm, viewer và brief atelier nằm ở [Giao diện web 3D](
 
 Các ứng viên đã tìm nhưng loại: `pmndrs/react-three-configurator` (404, không tồn tại). Tìm bằng `gh api search/repositories` không thấy configurator suit hay quần áo nào vừa nhiều sao vừa có license: kết quả cao nhất là [afilahkle/3D-Clothing-Configurator](https://github.com/afilahkle/3D-Clothing-Configurator) (89 sao, không license, push cuối 2024-02), nên **không dùng làm nguồn chép code**. Phần còn lại dưới 15 sao. Kết luận: mẫu đáng tin cho loại sản phẩm này chủ yếu là ví dụ chính thức, không phải dự án cộng đồng.
 
+## Showcase bổ sung — Three.js Resources
+
+Người dùng đề nghị tham khảo thêm [nhóm E-commerce](https://threejsresources.com/showcase/categories/e-commerce) ngày 2026-12-04. Dùng để tìm ứng viên về trình bày và tương tác; các kết luận kỹ thuật vẫn cần kiểm tra source chính thức hoặc thử nghiệm riêng.
+
+| Ứng viên                                                                                                            | Nội dung đã đọc                                                                                                                 | Hướng tham khảo cho Storefront (đề xuất)                                                                      |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [SneakerSketch](https://threejsresources.com/showcase/sneakersketch), [trang demo](https://mause.nl/sneakersketch/) | Trang demo công bố các nút Front/Left/Right/Back/Top/Bottom, preset, Panel Colors, Panel Decals, Reset Design và Save as Image. | Ưu tiên khảo sát cách chọn góc, chọn màu và reset. Các tính năng decal/xuất ảnh chưa thuộc phạm vi prototype. |
+| [Garden](https://threejsresources.com/showcase/garden)                                                              | Bài giới thiệu mô tả mini-world cho thương hiệu quần áo, kể chuyện qua môi trường 3D và âm thanh click/hover.                   | Tham khảo cách kể chuyện thương hiệu; chưa chọn mini-world hoặc âm thanh cho brief atelier/PDP.               |
+| [Shopify Spring 2026](https://threejsresources.com/showcase/shopify-spring-2026)                                    | Showcase gắn nhãn 3D, animation và storytelling. Chưa khảo sát tương tác trang đích.                                            | Ứng viên đọc thêm về cách giới thiệu thương hiệu; nhãn E-commerce chưa chứng minh có viewer sản phẩm phù hợp. |
+
+Giới hạn kiểm tra: đã đọc HTML/nội dung giới thiệu và điều khiển được công bố, chưa thao tác WebGL, chưa đánh giá hình ảnh trực tiếp, chưa benchmark, chưa xác minh source hoặc license code/asset của các website. Không suy ra quyền sao chép từ việc được liệt kê trong showcase. Không đổi các quyết định đã chốt: prototype riêng, R3F + drei, tải model sau khi bấm, không AR, giới hạn một ngày.
+
 ## 1. Tải viewer khi bấm, ảnh poster và tải trước code
 
 ### Source làm gì
@@ -46,8 +66,8 @@ Các ứng viên đã tìm nhưng loại: `pmndrs/react-three-configurator` (404
 ### Khuyến nghị cho Storefront
 
 - Mô hình đã chốt (ảnh trước, bấm "Xem 3D" mới tải model, preload code khi rảnh hoặc hover/focus) **trùng khớp với mẫu chính thức của Next.js**. Dùng một hàm `loadViewer = () => import(...)` chung cho `dynamic()` và cho `onMouseEnter`/`onFocus`/`requestIdleCallback`. Không cần thư viện ngoài.
-- Hiện [ProductViewer3D](../../src/app/%5Blocale%5D/%28shop%29/products/_lib/components/detail/ProductViewer3D.tsx) đã được `ProductInfoPanel` nạp bằng `next/dynamic({ ssr: false })`; chỉ cần thêm hàm loader chung và preload.
-- `useGLTF.preload` chỉ gọi sau khi bấm (hoặc khi người mua rê vào nút nếu muốn đánh đổi dữ liệu mạng), vì brief chốt model chỉ tải sau khi bấm.
+- Hiện [ProductViewer3D](../../src/app/%5Blocale%5D/%28shop%29/products/_lib/components/detail/ProductViewer3D.tsx) đã được `ProductInfoPanel` nạp bằng `next/dynamic({ ssr: false })` nhưng vẫn mount ngay trên PDP. Cần thêm điều kiện mount sau khi bấm, ảnh poster, trạng thái tải/lỗi/thử lại, quay về ảnh và quản lý focus; dynamic import không tự tạo hành vi tải khi bấm.
+- Model chỉ được tải sau khi bấm. Không gọi `useGLTF.preload` khi hover/focus/idle hoặc ở cấp module được preload; tải trước code không được kéo theo model hoặc texture sản phẩm.
 - Học từ poster của model-viewer: sau khi viewer sẵn sàng, ẩn ảnh khỏi cây truy cập, chuyển focus vào canvas, và giữ ảnh chụp cùng góc với khung đầu của model để không giật hình.
 - Không dùng cách của react-three-next (Canvas toàn cục trong layout): trái với quy tắc "không import `three` từ layout trên PDP" trong [DESIGN.md](../../DESIGN.md) và placeholder hiện có.
 
@@ -73,7 +93,8 @@ Các ứng viên đã tìm nhưng loại: `pmndrs/react-three-configurator` (404
 - Chia state thành hai lớp, theo mẫu `store.ts`: **state lựa chọn của người mua** nằm ngoài canvas (React/URL, đã là DOM theo DESIGN.md), viewer chỉ nhận prop `fabricId`. Không để viewer giữ state thương mại.
 - Cho vải: ưu tiên **thay `map` / `normalMap` / `roughnessMap` trên một material** (texture swap có kiểm soát bằng `useTexture`) khi số vải lớn hoặc vải đến từ CMS. Chọn `KHR_materials_variants` khi số vải nhỏ, cố định, đã dựng cùng model và muốn trình viewer khác (model-viewer, Shopify, Quick Look) đọc được cùng file. Hai cách không loại trừ nhau; chưa đo cái nào nhẹ hơn.
 - Danh sách vải từ CMS/Backend (đã chốt trong brief) nghiêng về texture swap: variants phải có sẵn trong file GLB, không thêm vải mà không build lại model.
-- Khi đổi vải mà tải texture mới, cần dispose texture cũ (xem [mục 6](#6-giải-phóng-tài-nguyên-gpu-trong-r3f)) và dùng `Suspense` cục bộ để không chớp trắng.
+- Khi đổi vải mà tải texture mới, giữ hình đang hiển thị hoặc fallback ổn định trong lúc tải. Chỉ dispose texture cũ khi không còn consumer dùng nó và đã xử lý cache theo [mục 6](#6-giải-phóng-tài-nguyên-gpu-trong-r3f); không dispose vô điều kiện sau mỗi lần đổi.
+- Lựa chọn vải của người mua là dữ liệu nghiệp vụ, còn material variant trong GLB là cách biểu diễn. Nếu model chưa biểu diễn được một lựa chọn, phải báo rõ và chuyển sang ảnh phù hợp; không để hình vải cũ bị hiểu là vải mới.
 
 ## 3. Quy trình tối ưu model
 
@@ -127,9 +148,11 @@ Các ứng viên đã tìm nhưng loại: `pmndrs/react-three-configurator` (404
 ### Khuyến nghị cho Storefront
 
 - Tự viết xử lý phím cho viewer: hoặc gọi `listenToKeyEvents` trên canvas có `tabIndex={0}` và đổi hành vi mũi tên sang xoay (ví dụ chặn sự kiện rồi tự gọi API xoay), hoặc đọc `SmoothControls.ts` của model-viewer làm mẫu: mũi tên xoay, `PageUp/PageDown` zoom. Canvas cần `role`/`aria-label` mô tả và nút "Quay về ảnh" là phần tử DOM tiêu điểm được.
-- Đọc `matchMedia('(prefers-reduced-motion: reduce)')` một lần và tắt `autoRotate` và dao động `useFrame`, theo brief. Nguồn không cung cấp sẵn; phải tự làm.
+- Đọc `matchMedia('(prefers-reduced-motion: reduce)')` và theo dõi sự kiện `change` để cập nhật ngay khi cài đặt đổi trong phiên; tắt `autoRotate` và dao động tự động, dọn listener khi unmount. Xem [MediaQueryList change](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event).
+- Khi đóng hoặc lỗi làm mất canvas, trả focus về nút mở hoặc điều khiển DOM phù hợp; thông báo trạng thái tải/lỗi và bảo đảm người dùng bàn phím rời viewer được.
 - Kiểm tra WebGL **trước khi hiện nút "Xem 3D"** (brief: máy không hỗ trợ thì giữ ảnh, không hiện nút): dùng `WebGL.isWebGL2Available()` hoặc thử tạo context, rồi vẫn đặt error boundary cho lỗi trong lúc chạy. `Canvas fallback` chỉ là lớp thứ hai.
 - Dùng `frameloop="demand"` cho viewer chỉ xoay khi kéo; kết hợp `invalidate` với sự kiện `change` của controls (mẫu trong scaling-performance.mdx).
+- Giữ yêu cầu dừng vòng lặp hoạt ảnh khi ngoài viewport hoặc tab bị ẩn theo [kiến trúc hiện tại](../architecture/README.md); demand rendering không thay thế việc kiểm tra các animation còn chạy.
 
 ## 6. Giải phóng tài nguyên GPU trong R3F
 
@@ -142,9 +165,11 @@ Các ứng viên đã tìm nhưng loại: `pmndrs/react-three-configurator` (404
 
 ### Khuyến nghị cho Storefront
 
-- Quy tắc đề xuất cho viewer: (1) đóng viewer = unmount toàn bộ `<Canvas>` để R3F giải phóng renderer và context; (2) với mesh từ `useGLTF` có cache, hoặc cho phép R3F dispose (nghĩa là bắt buộc `useGLTF.clear` khi unmount để lần mở sau tải lại), hoặc `dispose={null}` + tự `traverse` dispose geometry, material và từng texture khi rời trang; không nên trộn hai cách; (3) texture vải tải bằng `useTexture` do R3F quản lý khi dùng như prop; texture tạo thủ công phải tự `dispose()`.
-- Chọn **một** trong hai cách trên khi viết prototype và kiểm chứng bằng `renderer.info.memory` (geometries, textures) sau khi mở rồi đóng viewer nhiều lần. Chưa chạy thử trong dự án này.
-- Dưới 5-6 vải thường chưa cần dọn texture từng cái, nhưng danh sách vải từ CMS có thể lớn, nên phải có quy tắc dọn.
+- Phân biệt unmount scene, dispose tài nguyên GPU và xóa cache loader: đây là ba thao tác khác nhau. `useGLTF.clear`/`useTexture.clear` không thay thế việc dispose; dispose cũng không tự xóa tham chiếu trong cache.
+- `useTexture` dùng cache của `useLoader`; không suy ra texture sẽ tự dispose chỉ vì được truyền qua prop. R3F tự dọn đối tượng được quản lý trong cây khai báo, có ngoại lệ như `primitive` và `dispose={null}`. Xem [R3F disposal](https://r3f.docs.pmnd.rs/api/objects#disposal) và [cảnh báo cache useLoader](https://r3f.docs.pmnd.rs/api/hooks#useloader).
+- Khi viết prototype, xác định owner và vòng đời của từng geometry/material/texture. Chỉ dispose khi consumer cuối cùng đã ngừng dùng; nếu xóa tài nguyên đã cache, đồng thời xử lý cache tương ứng. Tránh dispose hai lần hoặc để lần mở sau dùng lại tham chiếu đã dispose.
+- Đóng viewer unmount Canvas; kiểm chứng việc giải phóng renderer/context theo phiên bản đang cài. Đo cả chuỗi A → B → A và mở/đóng nhiều lần. `renderer.info.memory` là bộ đếm tài nguyên của renderer, không phải số byte GPU hay bằng chứng độc lập rằng mọi cache đã được dọn; không so bộ đếm của renderer mới với cũ rồi kết luận hết rò rỉ.
+- Không đặt ngưỡng theo số vải khi chưa đo. Báo cáo riêng dung lượng truyền mạng, thời gian tải/giải mã/hiển thị và xu hướng bộ nhớ; số texture, độ phân giải và định dạng đều ảnh hưởng chi phí. Chưa chạy thử trong dự án này.
 
 ## 7. License: cái gì dùng được cho prototype kỹ thuật
 
@@ -190,11 +215,11 @@ Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng
 ## Câu hỏi còn mở
 
 - Đổi vải làm bằng texture swap hay `KHR_materials_variants`? Phụ thuộc số vải, nguồn dữ liệu từ CMS và việc có cần file GLB dùng chung với Quick Look/Scene Viewer hay không. Cần thử trên một model suit thật hoặc model vải mẫu.
-- Dùng AR (Quick Look, Scene Viewer) hay không? Nếu có, model-viewer hợp hơn; brief hiện chưa nêu.
-- Tự host Draco/Meshopt/KTX2 decoder ở đâu (`public/`) và service worker hiện tại có cache chúng không? Cần đọc [service worker](../../public) và cấu hình offline của Storefront.
+- AR ngoài phạm vi prototype kỹ thuật đầu tiên (người dùng chốt 2026-12-04 trong [brief](3d-storefront-ui.md#brief-cho-prototype)); nhu cầu AR cho các bản sau chưa chốt, không dùng nó làm yêu cầu bắt buộc khi chọn stack bản thử này.
+- Tự host Draco/Meshopt/KTX2 decoder ở đâu (`public/`) và service worker hiện tại có cache chúng không? Source owner là [src/pwa/sw.ts](../../src/pwa/sw.ts); đối chiếu cấu hình production trong [next.config.ts](../../next.config.ts), không kết luận offline từ dev server.
 - Ngân sách dung lượng model cho suit là bao nhiêu? Không nguồn nào cho con số; phải đo trên mạng chậm.
 - `NeutralToneMapping` trong R3F 9.8.2 + three 0.187.0 có đặt qua `gl` prop hay `onCreated`, và có thay đổi gì so với ACES trên màu vải mẫu?
-- Mannequin có model thực hay chỉ dựng từ model suit? Nguồn model (thuê dựng, mua, tự dựng) vẫn chưa chốt trong [brief](3d-storefront-ui.md#câu-hỏi-còn-mở).
+- Nguồn model người mẫu 3D dựng sẵn mặc bộ vest (thay cho ma-nơ-canh từ 2026-12-04): thuê dựng, mua hay tự dựng vẫn chưa chốt trong [brief](3d-storefront-ui.md#câu-hỏi-còn-mở).
 - Cách dọn texture khi danh sách vải lớn (mục 6) và có cần kiểm tra rò rỉ GPU tự động trong E2E không.
 
 ## Chưa xác minh

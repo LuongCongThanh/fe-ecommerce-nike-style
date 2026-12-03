@@ -1,6 +1,6 @@
 # Giao diện web 3D cho Storefront
 
-Ngày ghi nhận: 2026-12-03. Trạng thái: đã chốt thời điểm tải viewer và brief atelier (2026-12-03); mục tiêu prototype còn mở. Chưa phải kế hoạch triển khai.
+Ngày ghi nhận: 2026-12-03; cập nhật 2026-12-04. Trạng thái: đã chốt thời điểm tải viewer, brief atelier và mục tiêu prototype kỹ thuật riêng; AR ngoài phạm vi bản thử đầu tiên. Chưa phải kế hoạch triển khai.
 
 Skill hỗ trợ agent khi làm phần này: [Khảo sát skill](3d-storefront-skills.md).
 
@@ -50,10 +50,10 @@ Mỗi nhóm cá nhân hóa trên bản bố cục có chi phí 3D khác nhau:
 | Nhóm       | Cách thể hiện trên 3D                     | Chi phí dựng mô hình                       |
 | ---------- | ----------------------------------------- | ------------------------------------------ |
 | Vải & màu  | Đổi chất liệu/texture trên cùng một mesh  | Thấp: thêm một bộ texture cho mỗi loại vải |
-| Phom dáng  | Mesh riêng hoặc morph target cho mỗi phom | Cao: dựng lại hình dáng cho mỗi phom       |
+| Phom       | Mesh riêng hoặc morph target cho mỗi phom | Cao: dựng lại hình dáng cho mỗi phom       |
 | Kiểu ve áo | Mesh riêng cho phần ve                    | Trung bình: tăng theo số kiểu ve           |
 
-Đề xuất: bản 3D đầu tiên chỉ đổi vải và màu trên model; phom dáng và kiểu ve áo minh họa bằng ảnh. Mở rộng sau khi biết chi phí dựng thật.
+**Đã chốt 2026-12-04:** bản 3D đầu tiên chỉ đổi vải và màu; phom và kiểu ve minh họa bằng ảnh. Mở rộng sau khi biết chi phí dựng thật. Với người mẫu 3D, mỗi tổ hợp phom × kiểu ve là một bản dựng áo vest riêng (ví dụ 3 phom × 2 kiểu ve = 6 bản), nên chi phí tăng nhanh.
 
 ## Brief cho prototype
 
@@ -64,14 +64,31 @@ Prototype là bản thử giới hạn để trả lời một câu hỏi trư�
 
 Brief cần có: sản phẩm thử; nguồn model (nhà cung cấp, asset có sẵn được phép dùng, tự dựng hoặc thuê dựng); độ đúng của hình dáng, tỷ lệ, chi tiết và chất liệu; giới hạn thời gian/chi phí. Ví dụ với giày: silhouette, đế, đường may, logo, màu và độ bóng phải được đối chiếu với ảnh hoặc mẫu thật. Đổi màu một mesh không tự chứng minh model đúng các biến thể.
 
-Chưa có model nên đề xuất bắt đầu bằng prototype kỹ thuật riêng, dùng asset được phép dùng và chưa phát sinh mua/thuê dựng. Đây là đề xuất chưa được chốt; nguồn asset cụ thể và quyền sử dụng phải được kiểm tra trước khi dùng.
+**Đã chốt với người dùng 2026-12-04:** bắt đầu bằng prototype kỹ thuật riêng, dùng asset có quyền sử dụng để kiểm chứng tải, đổi chất liệu, bàn phím và dọn tài nguyên. Không dùng kết quả này để khẳng định độ trung thực của suit thật. Nguồn asset cụ thể và quyền sử dụng phải được kiểm tra trước khi dùng; chưa chốt mua/thuê dựng.
+
+**Đã chốt với người dùng 2026-12-04:** AR (Quick Look, Scene Viewer, WebXR) ngoài phạm vi bản thử đầu tiên. Việc này không quyết định có hỗ trợ AR trong các bản sau hay không.
+
+### Phạm vi kỹ thuật đã chốt 2026-12-04
+
+- Chỉ đổi màu và texture trên cùng hình dáng; chưa đổi phom hoặc ve áo. Kết quả chỉ chứng minh cơ chế đổi chất liệu, chưa chứng minh vải suit hiển thị đúng thực tế.
+- Danh sách chất liệu mẫu có quyền sử dụng nằm trong bản thử riêng, ghi rõ demo; chưa kết nối CMS/Backend. Tính năng thật vẫn phải lấy tùy chọn từ CMS/Backend theo brief atelier.
+- Dùng R3F + drei hiện có cho prototype; model-viewer chỉ làm nguồn đối chiếu. Kết quả thử mới quyết định có giữ stack này cho sản phẩm thật.
+- Dùng [SheenChair của Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenChair) làm model thử. Đây là ghế bọc vải, không đại diện suit. Asset model dùng CC0; license của tài liệu đi kèm cần được giữ riêng theo nguồn.
+- Đo trên build production bằng Chrome desktop trước; mobile kiểm tra ảnh dự phòng và thao tác trang vẫn dùng được. Ghi rõ máy, phiên bản trình duyệt và cấu hình mạng; kết quả chưa đại diện cho mọi thiết bị.
+- Giới hạn prototype ở một ngày làm việc. Hết thời gian, ghi kết quả và phần chưa đạt để đánh giá tiếp; không tự mở rộng thời gian hoặc mua asset/thuê dựng trong vòng này. Đây là giới hạn khi triển khai được xác nhận, chưa phải lệnh bắt đầu triển khai.
+- Phải kiểm chứng cả luồng lỗi và vòng đời tài nguyên, không chỉ xoay và đổi màu thành công:
+  - Không tải model trước khi người mua bấm "Xem 3D".
+  - Tải lỗi có thử lại và quay về ảnh.
+  - Điều khiển bằng bàn phím và reduced motion hoạt động.
+  - Chọn chất liệu A → B → A và đóng/mở nhiều lần vẫn đúng.
+  - Đo thời gian mở, dung lượng tải và xu hướng bộ nhớ; báo cáo ghi rõ thiết bị và mạng thử. Chưa chốt ngưỡng định lượng hoặc số vòng lặp.
+- Trong giới hạn một ngày, thu số đo hiệu năng ban đầu và ghi hạn chế; dùng báo cáo để đặt ngưỡng cho bước tiếp theo. Không kết luận hiệu năng suit thật từ model mẫu. Các yêu cầu chức năng đã chốt vẫn phải kiểm chứng.
 
 ## Câu hỏi còn mở
 
-- Prototype đầu tiên kiểm chứng kỹ thuật bằng model mẫu riêng hay kiểm chứng một sản phẩm thật?
-- Sau khi chốt mục tiêu prototype: chọn sản phẩm/model cụ thể, nguồn asset, tiêu chí đối chiếu và ngân sách.
-
-- Bản 3D đầu tiên chỉ đổi vải và màu như [đề xuất](#tùy-chọn-may-và-chi-phí-dựng-mô-hình-3d)?
+- Chọn bộ texture thứ hai có quyền sử dụng để thử đổi texture thực sự; hai variant có sẵn của SheenChair chưa đủ chứng minh điều này.
+- Chốt máy/cấu hình mạng cụ thể và số vòng lặp trong môi trường Chrome desktop đã chọn; ngưỡng hiệu năng đặt sau báo cáo ban đầu.
+- Phạm vi chỉ đổi màu/texture đã chốt cho prototype kỹ thuật; phạm vi đổi vải trên sản phẩm suit thật vẫn cần xác nhận khi có model phù hợp.
 
 Chưa thêm dependency, sửa ứng dụng hay tạo ADR.
 
@@ -81,7 +98,7 @@ Phần này ghi nhận các lựa chọn của người dùng trong phiên thi�
 
 ### Đã chốt với người dùng
 
-- Trọng tâm là suit/áo vest may đo riêng; cửa hàng cũng bán hàng có sẵn như quần tây và áo sơ mi, cho phép mua trực tiếp.
+- Trọng tâm là suit/áo vest may đo riêng; cửa hàng cũng bán hàng có sẵn như quần âu và áo sơ mi, cho phép mua trực tiếp.
 - Hướng hình ảnh: atelier hiện đại, sang trọng và ấm áp; nền kem, chữ màu mực, ảnh cận vải và chuyển động chậm, theo hệ thống visual hiện có.
 - Với may đo, người dùng đồng ý hướng chọn mẫu, cá nhân hóa sơ bộ rồi đặt lịch đo/tư vấn. Chưa chốt quy trình đặt cọc, thanh toán hoặc lấy số đo.
 - Cần lựa chọn vải/màu và khám phá các phong cách như vintage, hiện đại, trẻ trung. Chưa chốt danh sách tùy chọn may cụ thể hoặc cách chúng tác động lên model.
@@ -92,10 +109,15 @@ Phần này ghi nhận các lựa chọn của người dùng trong phiên thi�
 - Trang chủ có hai lối vào rõ: khám phá suit may đo và mua hàng có sẵn; có khu vực khám phá theo phong cách.
 - Phong cách là bộ sưu tập/gợi ý phối đồ do cửa hàng tuyển chọn; vải, màu, ve áo và nút là các lựa chọn riêng khi sản phẩm hỗ trợ. Không suy ra một phong cách có duy nhất một cấu hình may.
 - Hàng có sẵn chỉ cho mua màu/size thực tế cửa hàng bán và còn hàng; yêu cầu vải hoặc kiểu khác chuyển sang yêu cầu may riêng. Chi tiết tiếp nhận yêu cầu này chưa chốt.
-- Trải nghiệm 3D đầu tiên tập trung một bộ suit trên mannequin có thể xoay; chưa bao gồm thử đồ theo cơ thể khách hoặc tự động phối mọi sản phẩm.
+- Trải nghiệm 3D đầu tiên là cả bộ vest mặc trên một người mẫu 3D dựng sẵn, có thể xoay khung nhìn (cập nhật 2026-12-04, thay cho ma-nơ-canh). Chi tiết:
+  - Người mẫu giống nhau cho mọi người mua, không dựng theo số đo hay cơ thể của khách.
+  - Mặc áo vest và quần âu, thêm gile nếu người mua chọn; sơ mi trắng và giày đen cố định; cà vạt để đợt sau.
+  - Bản đầu chỉ có người mẫu nam; người mẫu nữ đợt sau.
+  - Người mẫu đứng yên ở tư thế tự nhiên, không có chuyển động.
+  - Chưa bao gồm thử đồ theo cơ thể khách hoặc tự động phối mọi sản phẩm.
 - Bản thử giao diện đầu tiên gồm trang chủ và trang chi tiết suit.
 - Duyệt bố cục bằng ảnh minh họa trước; bản bố cục không có chức năng xoay thật. Thử tương tác 3D sau khi có model suit phù hợp.
-- Bản bố cục thể hiện ba nhóm cá nhân hóa: Vải & màu, Phom dáng, Kiểu ve áo. Các ví dụ phom ôm/thoải mái và ve chữ K/ve nhọn là minh họa giao diện; cần đối chiếu khả năng may trước khi thành tùy chọn bán thật. Nút, túi và lớp lót để đợt sau; chưa thu số đo cơ thể trên web.
+- Bản bố cục thể hiện ba nhóm cá nhân hóa: Vải & màu, Phom, Kiểu ve áo. Phom gồm Ôm, Vừa, Rộng (chốt 2026-12-04). Các ví dụ phom và ve chữ K/ve nhọn là minh họa giao diện; cần đối chiếu khả năng may trước khi thành tùy chọn bán thật. Nút, túi và lớp lót để đợt sau; chưa thu số đo cơ thể trên web.
 - CTA may đo là "Yêu cầu tư vấn may đo", mở form Tên, Số điện thoại, Ghi chú và kèm mẫu suit cùng lựa chọn của người mua. Cửa hàng liên hệ để thống nhất lịch đo; bản đầu không có bước chọn ngày/giờ trực tiếp. Đây là thiết kế mong muốn, chưa phải tính năng đã kết nối Backend. Trước khi triển khai cần:
   - Endpoint nhận yêu cầu tư vấn ở Backend, theo API Contract flow trong [workspace](../agents/workspace.md); không làm như một slice chỉ có frontend.
   - Danh sách vải, phom, ve áo lấy từ CMS/Backend, không viết cứng ở Storefront.
