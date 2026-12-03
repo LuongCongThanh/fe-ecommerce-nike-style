@@ -29,7 +29,7 @@ import {
   parseCatalogOptionFilters,
   parsePageParam,
 } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
-import { ApiError } from '@/shared/api/api-error';
+import { ApiError } from '@/shared/api/errors/api-error';
 import { QUERY_CLIENT_DEFAULTS } from '@/shared/queries/queryClientDefaults';
 
 /**

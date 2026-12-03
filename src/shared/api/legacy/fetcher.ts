@@ -1,6 +1,6 @@
 import axios, { type AxiosResponse } from 'axios';
 
-import { ApiError } from '@/shared/api/api-error';
+import { ApiError } from '@/shared/api/errors/api-error';
 import { type QueryParamValue, withQueryString } from '@/shared/api/legacy/query-string';
 import { type AuthRuntimeAdapter, clearAuthRuntimeAdapter, getAuthRuntimeAdapter } from '@/shared/api/legacy/runtime';
 

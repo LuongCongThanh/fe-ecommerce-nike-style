@@ -1,8 +1,8 @@
 import type { Client } from 'openapi-fetch';
 import createClient from 'openapi-fetch';
 
-import { ApiError } from '@/shared/api/api-error';
 import { ENDPOINTS } from '@/shared/api/endpoints';
+import { ApiError } from '@/shared/api/errors/api-error';
 import type { paths } from '@/shared/api/generated/openapi';
 import type { SessionStore } from '@/shared/api/session-store';
 

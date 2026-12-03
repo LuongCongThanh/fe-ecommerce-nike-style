@@ -1,6 +1,5 @@
+import { ApiError } from '@/shared/api/errors/api-error';
 import { describe, expect, it } from 'vitest';
-
-import { ApiError } from '@/shared/api/api-error';
 
 describe('ApiError.fromResponse', () => {
   it('parses a response matching the shared error envelope', async () => {

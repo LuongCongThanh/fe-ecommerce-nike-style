@@ -95,7 +95,7 @@ export const DEFAULT_POLICY: BoundaryPolicy = {
  */
 export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null>> = {
   'src/integrations/backend/adapters/browser-bootstrap.ts': ['src/testing/msw/adapters/browser.ts'],
-  'src/integrations/backend/client/api-error.ts': ['src/shared/api/api-error.ts'],
+  'src/integrations/backend/client/api-error.ts': ['src/shared/api/errors/api-error.ts'],
   'src/integrations/backend/client/backend-client.ts': ['src/shared/api/backend-client.ts'],
   'src/integrations/backend/client/session-store.ts': ['src/shared/api/session-store.ts'],
   'src/integrations/backend/endpoints/catalog.api.ts': ['src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts'],

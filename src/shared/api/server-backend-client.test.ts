@@ -1,10 +1,10 @@
 // @vitest-environment node
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { ApiError } from '@/shared/api/api-error';
 import { unwrap } from '@/shared/api/backend-client';
-import { createMemorySessionStore } from '@/shared/api/session-store';
+
+import { ApiError } from '@/shared/api/errors/api-error';
 import { createServerBackendClient, SERVER_REQUEST_TIMEOUT_MS } from '@/shared/api/server-backend-client';
+import { createMemorySessionStore } from '@/shared/api/session-store';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 

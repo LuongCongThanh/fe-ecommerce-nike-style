@@ -1,13 +1,13 @@
-import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { forgotPassword, login, logout, refreshSession, register, resetPassword } from '@/app/[locale]/(auth)/_lib/api/auth';
+import { getProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
 
-import { ApiError } from '@/shared/api/api-error';
+import { ApiError } from '@/shared/api/errors/api-error';
 import { apiClient, resetAuthRuntime } from '@/shared/api/legacy/fetcher';
 import { registerAuthRuntimeAdapter } from '@/shared/api/legacy/runtime';
 import { API_BASE_URL } from '@/shared/api/legacy/base-url';
 import { ACCESS_TOKEN_TTL_MS } from '@/testing/msw/mocks/auth-fixtures';
 import { server } from '@/testing/msw/msw-server';
-import { forgotPassword, login, logout, refreshSession, register, resetPassword } from '@/app/[locale]/(auth)/_lib/api/auth';
-import { getProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => server.resetHandlers());
