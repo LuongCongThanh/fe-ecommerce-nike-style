@@ -1,6 +1,6 @@
 'use client';
 
-import { RouteErrorState } from '@/layouts/components/RouteErrorState';
+import { RouteErrorState } from '@/shared/components/RouteErrorState';
 
 interface GlobalErrorProps {
   readonly error: Error & { digest?: string };

@@ -1,7 +1,7 @@
 ---
 paths:
-  - 'src/integrations/backend/schemas/**'
-  - 'src/integrations/backend/**'
+  - 'src/shared/api/schemas/**'
+  - 'src/shared/api/**'
   - 'src/**/*.{ts,tsx}'
 description: Data-flow layering contract from component to Zod schema, plus TanStack Query/Zustand ownership rules.
 ---
@@ -14,7 +14,7 @@ description: Data-flow layering contract from component to Zod schema, plus TanS
 Presentational component
   -> feature hook / view-model hook
     -> TanStack Query hook
-      -> src/integrations/backend endpoint
+      -> request function in the owning route's _lib/api (path from src/shared/api/endpoints.ts)
         -> apiClient
           -> pinned OpenAPI contract / transitional Zod schema
 ```
@@ -28,27 +28,28 @@ Presentational component
 
 ## Layer responsibilities
 
-| Layer                                | Allowed                                                                      | Not allowed                                            |
-| ------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `src/integrations/backend/schemas`   | Validate the transport contract, infer the transport type                    | Call the API, hold UI state, format labels             |
-| `src/integrations/backend/endpoints` | URL, method, params/body, response schema                                    | Query cache, toast, router, JSX                        |
-| Feature query/mutation hook          | Query key, queryFn, cache policy, invalidation                               | Render markup, read the DOM, hold layout               |
-| Mapper/selector                      | DTO -> domain/view model via a pure function                                 | Side effects, network calls, toast, mutating the cache |
-| View-model/controller hook           | Combine query, mutation, URL/local state into a model + intents for the view | Contain JSX or styles                                  |
-| Component                            | Render normalized state, accessibility, emit user intent                     | Know status codes, envelopes, cache keys, DTO parsing  |
+| Layer                                              | Allowed                                                                        | Not allowed                                            |
+| -------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `src/shared/api/schemas/` or route `_lib/schemas/` | Validate a shared or route-owned transport contract and infer its type         | Call the API, hold UI state, format labels             |
+| `src/shared/api/endpoints.ts`                      | Every Endpoint path, grouped by domain; contract paths checked against `paths` | Request logic, base URL, query cache                   |
+| Route `_lib/api/`                                  | Request functions: method, params/body, response schema, DTO mapper            | Query cache, toast, router, JSX                        |
+| Feature query/mutation hook                        | Query key, queryFn, cache policy, invalidation                                 | Render markup, read the DOM, hold layout               |
+| Mapper/selector                                    | DTO -> domain/view model via a pure function                                   | Side effects, network calls, toast, mutating the cache |
+| View-model/controller hook                         | Combine query, mutation, URL/local state into a model + intents for the view   | Contain JSX or styles                                  |
+| Component                                          | Render normalized state, accessibility, emit user intent                       | Know status codes, envelopes, cache keys, DTO parsing  |
 
 ## Structuring a feature with an API connection
 
 ```text
-src/modules/catalog/
-├── components/                 # Shared catalog views
+src/app/[locale]/(shop)/products/_lib/
+├── api/                        # Catalog request functions and DTO mapper (paths from src/shared/api/endpoints.ts)
+├── components/listing/         # Listing views shared by /products, /categories, /search
+├── components/shared/          # ProductCard, skeletons
 ├── hooks/                      # Listing/filter orchestration
-├── queries/                    # Query keys, server cache and mutation policy
-├── schemas/                    # Feature-owned input validation
-├── product-list/components/    # List screen
-├── product-detail/             # Detail screen, variant hooks and queries
-├── catalogUrlState.ts          # Shared catalog URL rules
-└── catalogUrlState.test.ts     # Colocated behavior test
+├── queries/                    # Query keys, server cache and query policy
+├── server/                     # SSR prefetch
+├── utils/catalogUrlState.ts    # Shared catalog URL rules
+└── utils/catalogUrlState.test.ts
 ```
 
 - Not every file is mandatory. Create a mapper/view-model/container only when that layer has a genuine responsibility.
@@ -59,11 +60,12 @@ src/modules/catalog/
 
 Read the actual contracts rather than copying a synthetic endpoint example:
 
-- `src/integrations/backend/endpoints/catalog.ts`: endpoint/transport boundary.
-- `src/modules/catalog/queries/catalogKeys.ts`: shared catalog cache keys.
-- `src/modules/catalog/queries/useProducts.ts`: query/cache policy.
-- `src/modules/catalog/hooks/useCatalogListing.ts`: URL and listing orchestration.
-- `src/modules/catalog/product-list/components/ProductsClient.tsx`: screen composition.
+- `src/shared/api/endpoints.ts`: the Endpoint list.
+- `src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts`: request functions on the typed client.
+- `src/app/[locale]/(shop)/products/_lib/queries/catalogKeys.ts`: shared catalog cache keys.
+- `src/app/[locale]/(shop)/products/_lib/queries/useProducts.ts`: query/cache policy.
+- `src/app/[locale]/(shop)/products/_lib/hooks/useCatalogListing.ts`: URL and listing orchestration.
+- `src/app/[locale]/(shop)/products/_lib/components/listing/ProductsClient.tsx`: screen composition.
 
 Presentational children receive normalized state and callbacks. A container may connect query/controller hooks; it does not add another transport client.
 
@@ -79,7 +81,7 @@ Presentational children receive normalized state and callbacks. A container may 
 
 ## Schema and contract
 
-- Catalog uses generated types from the pinned OpenAPI contract and endpoint-owned mapping. Transitional endpoints keep existing Zod transport validation in `src/integrations/backend/schemas`. Do not force both representations onto one endpoint or cast unknown data in the UI.
+- Catalog uses generated types from the pinned OpenAPI contract and endpoint-owned mapping. Transitional endpoints keep Zod transport validation beside the owning route when route-local, or in `src/shared/api/schemas/` when shared. Do not force both representations onto one endpoint or cast unknown data in the UI.
 - Name schemas `<Domain>Schema`, request/response as `<Action>RequestSchema` and `<Action>ResponseSchema`; the inferred type drops the `Schema` suffix.
 - Clearly distinguish nullable, optional and default per the transport contract; do not convert between them ad hoc in a component.
 - Price and stock belong to the SKU in the current domain; Gender is a Product attribute/filter, not a Category.
@@ -87,7 +89,7 @@ Presentational children receive normalized state and callbacks. A container may 
 
 ## API SDK
 
-- Every application API call goes through `src/integrations/backend`; components/hooks never call `fetch` or Axios directly.
+- Every application API call goes through `src/shared/api`; components/hooks never call `fetch` or Axios directly.
 - Preserve each endpoint's accepted contract/validation strategy. Endpoints using transitional schemas pass them to the API client; contract migrations update generated types and mapping together.
 - Normalize errors with `ApiError`; the UI does not infer an error shape from `unknown` itself.
 - Do not put business logic or React state into the API SDK. Browser/server adapters only handle runtime/transport differences.

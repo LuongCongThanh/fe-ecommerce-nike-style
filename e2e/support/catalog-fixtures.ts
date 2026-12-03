@@ -1,4 +1,4 @@
-import type { components } from '@/integrations/backend/generated/openapi';
+import type { components } from '@/shared/api/generated/openapi';
 
 type ProductListItem = components['schemas']['ProductListItemResponseDto'];
 type ProductDetail = components['schemas']['StorefrontProductDetailResponseDto'];

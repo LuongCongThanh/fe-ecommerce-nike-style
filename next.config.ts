@@ -8,9 +8,9 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 // The `@/` alias is not resolved while Next.js loads this file, so the import must be relative.
 // eslint-disable-next-line no-relative-import-paths/no-relative-import-paths
-import { parseEnv } from './src/shared/lib/env';
+import { parseEnv } from './src/shared/config/env';
 // eslint-disable-next-line no-relative-import-paths/no-relative-import-paths
-import { imageRemotePatterns, securityHeaders } from './src/shared/lib/next-policy';
+import { imageRemotePatterns, securityHeaders } from './src/shared/config/next-policy';
 
 // `/~offline` is precached as a rendered document, so its revision must change whenever anything it
 // renders changes (page, layout, styles), not only its own source file. Revision per commit, or per

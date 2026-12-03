@@ -1,5 +1,5 @@
-import { Footer } from '@/layouts/components/Footer';
-import { Header } from '@/layouts/components/Header';
+import { Footer } from '@/shared/components/Footer';
+import { Header } from '@/shared/components/Header';
 
 interface ShopLayoutProps {
   readonly children: React.ReactNode;

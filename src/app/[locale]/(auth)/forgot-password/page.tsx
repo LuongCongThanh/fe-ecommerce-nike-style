@@ -1,6 +1,6 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
 
-import { ForgotPasswordForm } from '@/modules/auth/forgot-password/components/ForgotPasswordForm';
+import { ForgotPasswordForm } from '@/app/[locale]/(auth)/_lib/components/forgot-password/ForgotPasswordForm';
 
 export default function ForgotPasswordPage() {
   return (

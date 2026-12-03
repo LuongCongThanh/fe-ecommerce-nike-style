@@ -4,6 +4,25 @@ Thuật ngữ nghiệp vụ dùng trong cửa hàng trực tuyến.
 
 ## Ngôn ngữ nghiệp vụ
 
+### Định danh
+
+Cùng nghĩa với `be-demo/GLOSSARY.md`.
+
+**Người mua** (`Buyer`)
+
+Người đặt đơn trên Storefront, gồm cả Khách vãng lai và Khách hàng.
+_Tránh_: user, khách (chung chung)
+
+**Khách vãng lai** (`Guest`)
+
+Người mua không có Tài khoản.
+_Tránh_: anonymous user, khách lẻ
+
+**Khách hàng** (`Customer`)
+
+Người mua có Tài khoản đã đăng ký.
+_Tránh_: user, member, thành viên
+
 ### Trả hàng
 
 **Đã ghi nhận yêu cầu trả hàng** (`RETURN_REQUESTED`)

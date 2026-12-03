@@ -5,7 +5,7 @@
  * ESLint cannot express: the public entry matrix (consumer + owner file + named symbol), module-level
  * cycles, exact snapshots of known violations and the coverage old→new manifest.
  *
- * Every file maps to a logical owner, e.g. `src/modules/catalog/priceRange.ts` is `catalog:priceRange`. Design source:
+ * Every file maps to a logical owner, e.g. `src/modules/<module>/hooks/useThing.ts` is `<module>:hooks/useThing`. Design source:
  * docs/plan/tasks/done/18-storefront-module-boundaries/boundaries.md.
  */
 import { existsSync, globSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -15,12 +15,12 @@ import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 
 // One module registry for ESLint zones and this checker.
-import { DOMAIN_MODULES } from '../eslint.boundaries.mjs';
+import { DOMAIN_MODULES, SHOP_CHROME_FILES } from '../eslint.boundaries.mjs';
 
 /** Composition units may wire domain modules together through public entries. */
 const COMPOSITION_UNITS = new Set(['app', 'layouts', 'providers']);
 /** Foundation units never depend on domain modules or composition. */
-const FOUNDATION_UNITS = new Set(['shared', 'integrations', 'platform']);
+const FOUNDATION_UNITS = new Set(['shared', 'platform']);
 
 /** Ordered: the first matching prefix wins. `logicalPrefix` prefixes the logical path when set. */
 const ROOTS: ReadonlyArray<{ prefix: string; unit: string; logicalPrefix?: string }> = [
@@ -28,13 +28,12 @@ const ROOTS: ReadonlyArray<{ prefix: string; unit: string; logicalPrefix?: strin
   { prefix: 'src/providers/', unit: 'providers' },
   { prefix: 'src/app/', unit: 'app' },
   { prefix: 'src/shared/', unit: 'shared' },
-  { prefix: 'src/integrations/backend/', unit: 'integrations' },
   { prefix: 'src/testing/', unit: 'testing' },
 ];
 
 const SOURCE_EXTENSIONS = ['.ts', '.tsx'];
 const RESOLVE_SUFFIXES = ['', '.ts', '.tsx', '.js', '.mjs', '.json', '/index.ts', '/index.tsx'];
-const IGNORED_DIRS = new Set(['src/integrations/backend/generated']);
+const IGNORED_DIRS = new Set(['src/shared/api/generated']);
 
 export interface PublicEntry {
   /** Unit names (`layouts`, `wishlist`, …) or one exact app file as `app:<logical path>`. */
@@ -75,76 +74,7 @@ const app = (route: string): string => `app:[locale]/${route}`;
  * Public entry matrix. Targets use the owner file's current basename; a slice that renames an entry
  * (ADR suffixes such as `.service`) updates the target here in the same change.
  */
-export const PUBLIC_ENTRIES: readonly PublicEntry[] = [
-  // home → catalog
-  { consumers: ['home'], target: 'catalog:components/ProductCard', symbols: ['ProductCard'] },
-  { consumers: ['home'], target: 'catalog:components/CategoryCard', symbols: ['CategoryCard'] },
-  { consumers: ['home', 'layouts'], target: 'catalog:queries/useCategoryTree', symbols: ['useCategoryTree'] },
-  { consumers: ['home'], target: 'catalog:queries/catalogKeys', symbols: ['catalogKeys'] },
-  { consumers: ['home'], target: 'catalog:queries/catalogQuery', symbols: ['HOME_NEW_ARRIVALS_QUERY'] },
-  // layouts / providers → domain modules
-  { consumers: ['layouts'], target: 'catalog:search/hooks/useHeaderSearch', symbols: ['useHeaderSearch'] },
-  { consumers: ['layouts', 'providers'], target: 'auth:session/useAuth', symbols: ['useAuth'] },
-  { consumers: ['providers'], target: 'auth:session/AuthRuntimeProvider', symbols: ['AuthRuntimeProvider'] },
-  { consumers: ['layouts'], target: 'cart:components/CartDrawer', symbols: ['CartDrawer'] },
-  { consumers: ['layouts'], target: 'cart:hooks/useCart', symbols: ['useCart', 'mergeCartOnLogin'] },
-  { consumers: ['layouts'], target: 'wishlist:hooks/useWishlist', symbols: ['useWishlist', 'mergeWishlistOnLogin', 'useIsWishlisted'] },
-  // wishlist → catalog/cart
-  { consumers: ['wishlist'], target: 'catalog:priceRange', symbols: ['getProductPriceRange'] },
-  { consumers: ['wishlist'], target: 'catalog:variantResolution', symbols: ['getVariantAxes', 'resolveSku'] },
-  { consumers: ['wishlist'], target: 'cart:hooks/useCart', symbols: ['useCart'] },
-  { consumers: ['wishlist', 'checkout'], target: 'cart:testing/cart.fixture', symbols: ['resetCartForTest', 'readCartItemsForTest'], testOnly: true },
-  // checkout → cart/orders
-  { consumers: ['checkout'], target: 'cart:hooks/useCart', symbols: ['useCart', 'CartLine'] },
-  { consumers: ['checkout'], target: 'orders:queries/orderKeys', symbols: ['orderKeys'] },
-  // app entries
-  { consumers: [app('(auth)/forgot-password/page')], target: 'auth:forgot-password/components/ForgotPasswordForm', symbols: ['ForgotPasswordForm'] },
-  { consumers: [app('(auth)/login/page')], target: 'auth:login/components/LoginForm', symbols: ['LoginForm'] },
-  { consumers: [app('(auth)/register/page')], target: 'auth:register/components/RegisterForm', symbols: ['RegisterForm'] },
-  {
-    consumers: [app('(auth)/reset-password/[token]/page')],
-    target: 'auth:reset-password/components/ResetPasswordForm',
-    symbols: ['ResetPasswordForm'],
-  },
-  { consumers: [app('(auth)/reset-password/[token]/page')], target: 'auth:schemas/auth.schema', symbols: ['isValidResetPasswordRequest'] },
-  { consumers: [app('(shop)/account/addresses/page')], target: 'account:addresses/components/AddressesClient', symbols: ['AddressesClient'] },
-  { consumers: [app('(shop)/account/layout'), app('(shop)/checkout/layout')], target: 'auth:session/AuthGuard', symbols: ['AuthGuard'] },
-  { consumers: [app('(shop)/account/orders/[id]/page')], target: 'orders:order-detail/components/OrderDetailClient', symbols: ['OrderDetailClient'] },
-  { consumers: [app('(shop)/account/orders/page')], target: 'orders:order-list/components/OrdersClient', symbols: ['OrdersClient'] },
-  { consumers: [app('(shop)/account/profile/page')], target: 'account:profile/components/ProfileClient', symbols: ['ProfileClient'] },
-  { consumers: [app('(shop)/cart/page')], target: 'cart:components/CartClient', symbols: ['CartClient'] },
-  {
-    consumers: [app('(shop)/categories/[slug]/page')],
-    target: 'catalog:category-detail/components/CategoryPageClient',
-    symbols: ['CategoryPageClient'],
-  },
-  { consumers: [app('(shop)/checkout/page')], target: 'checkout:components/CheckoutScreen', symbols: ['CheckoutScreen'] },
-  { consumers: [app('(shop)/checkout/success/page')], target: 'checkout:components/CheckoutSuccess', symbols: ['CheckoutSuccess'] },
-  { consumers: [app('(shop)/checkout/success/page')], target: 'orders:services/order.service', symbols: ['getOrderOrNull'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionEditorialCollection', symbols: ['SectionEditorialCollection'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionFeaturedCategories', symbols: ['SectionFeaturedCategories'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionHero', symbols: ['SectionHero'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionNewArrivals', symbols: ['SectionNewArrivals'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionNewsletter', symbols: ['SectionNewsletter'] },
-  { consumers: [app('(shop)/home/page')], target: 'home:components/SectionWhyChooseUs', symbols: ['SectionWhyChooseUs'] },
-  {
-    consumers: [app('(shop)/products/[slug]/page')],
-    target: 'catalog:product-detail/components/ProductDetailPageClient',
-    symbols: ['ProductDetailPageClient'],
-  },
-  { consumers: [app('(shop)/products/[slug]/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchProductDetail'] },
-  { consumers: [app('(shop)/products/page')], target: 'catalog:catalogUrlState', symbols: ['toSearchParams'] },
-  { consumers: [app('(shop)/products/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchProductsListing'] },
-  { consumers: [app('(shop)/products/page')], target: 'catalog:components/FilterSidebar', symbols: ['FilterSidebar'] },
-  { consumers: [app('(shop)/products/page')], target: 'catalog:product-list/components/ProductsClient', symbols: ['default'] },
-  { consumers: [app('(shop)/categories/[slug]/page')], target: 'catalog:catalogUrlState', symbols: ['toSearchParams'] },
-  { consumers: [app('(shop)/categories/[slug]/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchCategoryListing'] },
-  { consumers: [app('(shop)/search/page')], target: 'catalog:catalogUrlState', symbols: ['normalizeSearchQuery'] },
-  { consumers: [app('(shop)/search/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchSearchResults'] },
-  { consumers: [app('(shop)/home/page')], target: 'catalog:server/prefetchCatalog', symbols: ['prefetchHome'] },
-  { consumers: [app('(shop)/search/page')], target: 'catalog:search/components/SearchClient', symbols: ['SearchClient'] },
-  { consumers: [app('(shop)/wishlist/page')], target: 'wishlist:components/WishlistClient', symbols: ['WishlistClient'] },
-];
+export const PUBLIC_ENTRIES: readonly PublicEntry[] = [];
 
 /** Exact edges that exist today and are deleted by a named delivery slice. Never add wildcards. */
 export const KNOWN_VIOLATIONS: readonly KnownViolation[] = [];
@@ -164,40 +94,41 @@ export const DEFAULT_POLICY: BoundaryPolicy = {
  * file stays in place.
  */
 export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null>> = {
-  'src/integrations/backend/adapters/browser-bootstrap.ts': null,
-  'src/integrations/backend/client/api-error.ts': null,
-  'src/integrations/backend/client/backend-client.ts': null,
-  'src/integrations/backend/client/session-store.ts': null,
-  'src/integrations/backend/endpoints/catalog.api.ts': null,
-  'src/integrations/backend/endpoints/catalog.mapper.ts': null,
-  'src/integrations/backend/server/catalog.ts': null,
-  'src/integrations/backend/server/backend-client.ts': null,
+  'src/integrations/backend/adapters/browser-bootstrap.ts': ['src/testing/msw/adapters/browser.ts'],
+  'src/integrations/backend/client/api-error.ts': ['src/shared/api/errors/api-error.ts'],
+  'src/integrations/backend/client/backend-client.ts': ['src/shared/api/backend-client.ts'],
+  'src/integrations/backend/client/session-store.ts': ['src/shared/api/session-store.ts'],
+  'src/integrations/backend/endpoints/catalog.api.ts': ['src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts'],
+  'src/integrations/backend/endpoints/catalog.mapper.ts': ['src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.ts'],
+  // ADR 0005: the one list of Backend Endpoints, new with the request functions' move to route `_lib/api`.
+  'src/shared/api/endpoints.ts': null,
+  'src/integrations/backend/server/catalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/catalog.ts'],
+  'src/integrations/backend/server/backend-client.ts': ['src/shared/api/server-backend-client.ts'],
   // Task 54: the anonymous SSR reader became the server backend client.
-  'src/integrations/backend/server/http.ts': ['src/integrations/backend/server/backend-client.ts'],
-  'src/modules/catalog/mock-content.ts': null,
-  'src/modules/catalog/queries/catalogQuery.ts': null,
-  'src/modules/catalog/server/prefetchCatalog.ts': null,
-  'src/modules/home/hooks/useCanRender3D.ts': null,
+  'src/integrations/backend/server/http.ts': ['src/shared/api/server-backend-client.ts'],
+  'src/modules/catalog/mock-content.ts': ['src/app/[locale]/(shop)/products/_lib/utils/mock-content.ts'],
+  'src/modules/catalog/queries/catalogQuery.ts': ['src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts'],
+  'src/modules/catalog/server/prefetchCatalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/prefetchCatalog.ts'],
+  'src/modules/home/hooks/useCanRender3D.ts': ['src/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D.ts'],
   'src/shared/components/ErrorState.tsx': null,
   'src/shared/components/LoadingSpinner.tsx': null,
   'src/shared/components/PageLoader.tsx': null,
   'src/shared/components/QueryState.tsx': null,
-  'src/shared/feedback/notification.ts': null,
-  'src/shared/formatting/currency.ts': null,
-  'src/shared/hooks/useLocalStorage.ts': null,
+  'src/shared/feedback/notification.ts': ['src/shared/utils/notification.ts'],
+  'src/shared/formatting/currency.ts': ['src/shared/utils/currency.ts'],
+  'src/shared/hooks/useHeaderSearch.ts': null,
   'src/shared/hooks/useMediaQuery.ts': null,
-  'src/shared/hooks/usePagination.ts': null,
-  'src/shared/lib/cloudinary.ts': null,
-  'src/shared/lib/next-policy.ts': null,
-  'src/shared/lib/seo.ts': null,
-  'src/shared/pagination/pagination.ts': null,
-  'src/shared/persistence/createPersistedListStore.ts': null,
+  'src/shared/hooks/useMergeGuestDataOnLogin.ts': null,
+  'src/shared/lib/next-policy.ts': ['src/shared/config/next-policy.ts'],
+  'src/shared/pagination/pagination.ts': ['src/shared/components/page-items.ts'],
+  'src/shared/persistence/createPersistedListStore.ts': ['src/shared/hooks/createPersistedListStore.ts'],
   'src/shared/queries/queryClientDefaults.ts': null,
   'src/shared/queries/useApiMutation.ts': null,
   'src/shared/styles/cn.ts': null,
   'src/shared/styles/focusRing.ts': null,
   'src/shared/styles/motion.ts': null,
-  'src/shared/utils/utils.ts': null,
+  // ADR 0004: the phone pattern left the address API schema, which coverage did not collect.
+  'src/shared/utils/phone.ts': null,
 };
 
 export interface Location {
@@ -354,7 +285,21 @@ function checkPublicAccess(context: EdgeContext, policy: BoundaryPolicy): Violat
   return null;
 }
 
+const stem = (file: string): string => file.replace(/(\.(test|spec))?\.[jt]sx?$/, '');
+const SHOP_CHROME_STEMS = new Set(SHOP_CHROME_FILES.map(stem));
+
+/**
+ * ADR 0003 exception: the shop header in src/shared (SHOP_CHROME_FILES) may import the (shop) routes and the (auth)
+ * guard. Its tests may also reach the (auth) request functions they mock.
+ */
+export function isShopChromeEdge(edge: Pick<Edge, 'file' | 'isTest'>, to: Location): boolean {
+  if (!SHOP_CHROME_STEMS.has(stem(edge.file))) return false;
+  const allowed = ['app:[locale]/(shop)/', edge.isTest ? 'app:[locale]/(auth)/_lib/' : 'app:[locale]/(auth)/_lib/guard/'];
+  return allowed.some((prefix) => to.key.startsWith(prefix));
+}
+
 function checkLayer(from: Location, to: Location, edge: Edge): Violation | null {
+  if (isShopChromeEdge(edge, to)) return null;
   const toDomainOrComposition = !COMPOSITION_UNITS.has(to.unit) && !FOUNDATION_UNITS.has(to.unit) && to.unit !== 'testing';
   if (FOUNDATION_UNITS.has(from.unit) && (toDomainOrComposition || COMPOSITION_UNITS.has(to.unit))) {
     return { file: edge.file, line: edge.line, rule: 'layer', message: `${from.unit} must not depend on ${to.unit} (${to.key}).` };

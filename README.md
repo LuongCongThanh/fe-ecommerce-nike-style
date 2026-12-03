@@ -12,7 +12,7 @@ cp .env.example .env.local
 corepack pnpm dev
 ```
 
-Mở `http://127.0.0.1:3000`. `.env.example` mô tả URL local và mock flag; `API_ORIGIN` là origin backend phía server; `next.config.ts` kiểm tra biến môi trường khi khởi động (schema ở `src/shared/lib/env.ts`). Không có backend thì catalog không tự chuyển sang fixture. Không commit secret hoặc `.env.local`.
+Mở `http://127.0.0.1:3000`. `.env.example` mô tả URL local và mock flag; `API_ORIGIN` là origin backend phía server; `next.config.ts` kiểm tra biến môi trường khi khởi động (schema ở `src/shared/config/env.ts`). Không có backend thì catalog không tự chuyển sang fixture. Không commit secret hoặc `.env.local`.
 
 ## Đọc tiếp
 

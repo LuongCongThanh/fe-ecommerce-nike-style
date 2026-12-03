@@ -1,8 +1,8 @@
 // Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
 import { redirect } from 'next/navigation';
 
-import { ResetPasswordForm } from '@/modules/auth/reset-password/components/ResetPasswordForm';
-import { isValidResetPasswordRequest } from '@/modules/auth/schemas/auth.schema';
+import { ResetPasswordForm } from '@/app/[locale]/(auth)/_lib/components/reset-password/ResetPasswordForm';
+import { isValidResetPasswordRequest } from '@/app/[locale]/(auth)/_lib/schemas/auth.schema';
 
 interface ResetPasswordPageProps {
   readonly params: Promise<{ locale: string; token: string }>;

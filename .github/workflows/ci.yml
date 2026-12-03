@@ -81,7 +81,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # The committed types must match the contract tag pinned in scripts/gen-api.mjs.
       - run: pnpm gen:api
-      - run: git diff --exit-code src/integrations/backend/generated
+      - run: git diff --exit-code src/shared/api/generated
 
   typecheck:
     name: Typecheck
