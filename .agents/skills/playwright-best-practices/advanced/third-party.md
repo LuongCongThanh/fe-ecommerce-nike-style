@@ -75,7 +75,7 @@ export const test = base.extend<OAuthFixtures>({
         }),
       );
 
-      // Mock guard/user endpoint
+      // Mock session/user endpoint
       await page.route("**/api/auth/session", (route) =>
         route.fulfill({
           json: { user, provider, authenticated: true },
@@ -113,12 +113,12 @@ test("SAML SSO login", async ({ page }) => {
       status: 302,
       headers: {
         Location: "/dashboard",
-        "Set-Cookie": "guard=mock-saml-guard; Path=/; HttpOnly",
+        "Set-Cookie": "session=mock-saml-session; Path=/; HttpOnly",
       },
     });
   });
 
-  // Mock guard validation
+  // Mock session validation
   await page.route("**/api/session", (route) =>
     route.fulfill({
       json: {

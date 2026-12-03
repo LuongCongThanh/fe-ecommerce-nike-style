@@ -140,7 +140,7 @@ describe('mergeWishlistOnLogin (FE-INT — union+dedupe by Product, issue #14)',
     expect(merged.map((i) => i.productId).sort()).toEqual([PRODUCT_NO_VARIANT, PRODUCT_WITH_VARIANT].sort());
   });
 
-  it('rejects (leaves the guest wishlist untouched) when there is no valid guard', async () => {
+  it('rejects (leaves the guest wishlist untouched) when there is no valid session', async () => {
     act(() => {
       useWishlistStore.getState().addItem(PRODUCT_WITH_VARIANT);
     });

@@ -94,7 +94,7 @@ export async function refreshAccessToken(): Promise<string> {
 /**
  * Chạy 1 lần lúc app mount (AuthRuntimeProvider). Vì refresh token chỉ sống trong memory ở giai đoạn
  * mock (không cookie — xem docs/architecture/README.md, Session boundary (historical mock limitation): MSW browser Service Worker không forward
- * được Cookie theo cả 2 hướng), guard KHÔNG thể phục hồi sau F5 thật — nếu memory đã trống (luôn
+ * được Cookie theo cả 2 hướng), session KHÔNG thể phục hồi sau F5 thật — nếu memory đã trống (luôn
  * đúng ngay sau F5), coi như anonymous ngay, không gọi network. Refresh token còn sống trong memory
  * (ví dụ Fast Refresh dev, hoặc gọi lại trong cùng lần mount) mới thực sự thử refresh+lấy profile.
  */
@@ -114,7 +114,7 @@ export async function bootstrapAuth(): Promise<void> {
 }
 
 /**
- * Clears client-side guard state immediately, then revokes the refresh-token family server-side
+ * Clears client-side session state immediately, then revokes the refresh-token family server-side
  * (best-effort — logout succeeds client-side either way; ADR-0010 requires the revoke, not that the
  * user wait on it).
  */

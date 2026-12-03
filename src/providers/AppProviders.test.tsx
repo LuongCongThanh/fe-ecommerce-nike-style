@@ -7,7 +7,7 @@ import { Providers } from '@/providers/AppProviders';
 import { getAuthRuntimeAdapter } from '@/shared/api/client/runtime';
 import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
 
-// Auth stays real: the observable bootstrap result is the public guard status, not a mocked private store.
+// Auth stays real: the observable bootstrap result is the public session status, not a mocked private store.
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 vi.mock('next-intl', () => ({ useLocale: () => 'vi' }));
 vi.mock('@tanstack/react-query-devtools', () => ({ ReactQueryDevtools: () => null }));
@@ -29,7 +29,7 @@ function CacheProbe({ locale }: { readonly locale: string }) {
 }
 
 describe('App provider lifetime', () => {
-  it('retains cached data and one guard bootstrap when localized children change', async () => {
+  it('retains cached data and one session bootstrap when localized children change', async () => {
     const { rerender, unmount } = render(
       <Providers>
         <CacheProbe locale="vi" />
@@ -44,7 +44,7 @@ describe('App provider lifetime', () => {
     );
 
     expect(screen.getByRole('button', { name: 'en:cached' })).toBeInTheDocument();
-    // Bootstrap without a refresh token in memory settles to anonymous (no F5 guard restore).
+    // Bootstrap without a refresh token in memory settles to anonymous (no F5 session restore).
     await waitFor(() => {
       expect(screen.getByTestId('auth-status')).toHaveTextContent('anonymous');
     });

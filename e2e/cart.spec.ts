@@ -19,8 +19,8 @@ test.describe('Cart (guest + merge + rollback)', () => {
     await expect(page).toHaveURL(/\/home$/);
     expect((await mergeResponse).status()).toBe(200);
 
-    // The mock guard lives in memory only (Decision #90), so reach the cart page through client-side
-    // navigation; a full page load would drop the guard and show the guest cart instead.
+    // The mock session lives in memory only (Decision #90), so reach the cart page through client-side
+    // navigation; a full page load would drop the session and show the guest cart instead.
     await page.getByRole('button', { name: 'Giỏ hàng' }).click();
     await page.getByRole('link', { name: 'Xem giỏ hàng' }).click();
     await expect(page).toHaveURL(/\/cart$/);

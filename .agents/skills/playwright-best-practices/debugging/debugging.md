@@ -264,7 +264,7 @@ test("debug auth", async ({ page, context }) => {
 
   // Check if auth cookies are present
   const cookies = await context.cookies();
-  const authCookie = cookies.find((c) => c.name.includes("guard"));
+  const authCookie = cookies.find((c) => c.name.includes("session"));
   console.log("Auth cookie:", authCookie ? "present" : "MISSING");
 
   await page.goto("/protected");

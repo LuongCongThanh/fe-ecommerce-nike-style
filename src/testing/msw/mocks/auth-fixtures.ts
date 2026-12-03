@@ -11,9 +11,9 @@
  * Service Worker response nor a real `document.cookie`-set cookie ever reaches the SW-intercepted
  * request's `Cookie` header — browsers withhold cookies from Service Worker fetch interception
  * entirely. The refresh token is therefore kept in the same in-memory store as the access token
- * (`core/guard/auth-store.ts`), sent explicitly in the refresh/logout request body instead of riding
+ * (`core/session/auth-store.ts`), sent explicitly in the refresh/logout request body instead of riding
  * a cookie. It never touches `localStorage`/`sessionStorage`, so it carries the same XSS-exposure
- * profile as the access token already does — not a regression, and F5 guard-restore (`bootstrapAuth`)
+ * profile as the access token already does — not a regression, and F5 session-restore (`bootstrapAuth`)
  * simply can't be simulated cross-reload in mock mode as a result. See docs/architecture/README.md, Session boundary (historical mock limitation).
  *
  * This backing store's own data (the mock "database") *does* persist across a full page reload, via
@@ -21,7 +21,7 @@
  * database obviously survives the browser reloading the page (e.g. a customer clicking a password-reset
  * link from their email opens a brand-new page); a purely in-memory mock would forget every registered
  * user and reset token on that same reload, which isn't a faithful simulation. `sessionStorage` is only
- * ever touched from here, is keyed under its own namespace, and never holds a live guard's tokens.
+ * ever touched from here, is keyed under its own namespace, and never holds a live session's tokens.
  * Falls back to plain in-memory when `sessionStorage` isn't available (Node/vitest tests).
  */
 
@@ -210,7 +210,7 @@ function issueSessionTokens(userId: number, familyId: string, familyCreatedAt: n
   return { access: encodeAccessToken({ sub: userId, exp: now + ACCESS_TOKEN_TTL_MS }), refresh };
 }
 
-/** New login/register guard — a fresh refresh-token family. */
+/** New login/register session — a fresh refresh-token family. */
 export function createSession(userId: number): { access: string; refresh: string } {
   return issueSessionTokens(userId, crypto.randomUUID(), Date.now());
 }

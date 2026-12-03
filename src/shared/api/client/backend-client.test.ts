@@ -47,7 +47,7 @@ function client(overrides: Partial<BackendClientOptions> = {}) {
 }
 
 describe('backend client: auth header', () => {
-  it('sends a Bearer token when the guard has one, and no header when it has none', async () => {
+  it('sends a Bearer token when the session has one, and no header when it has none', async () => {
     const seen: Array<string | null> = [];
     server.use(
       http.get(`${ORIGIN}/api/v1/colors`, ({ request }) => {
@@ -105,7 +105,7 @@ describe('backend client: refresh on 401', () => {
     expect(refreshes).toHaveLength(1);
   });
 
-  it('clears the guard and calls onSessionExpired once when the refresh is 401', async () => {
+  it('clears the session and calls onSessionExpired once when the refresh is 401', async () => {
     const refreshes: Request[] = [];
     server.use(http.get(`${ORIGIN}/api/v1/sizes`, unauthorized), refreshEndpoint(refreshes, unauthorized));
     const { api, session, onSessionExpired } = client();
@@ -120,7 +120,7 @@ describe('backend client: refresh on 401', () => {
     expect(onSessionExpired).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the guard when the refresh is rate limited, and throws that error', async () => {
+  it('keeps the session when the refresh is rate limited, and throws that error', async () => {
     server.use(
       http.get(`${ORIGIN}/api/v1/sizes`, unauthorized),
       refreshEndpoint([], () => HttpResponse.json({ statusCode: 429, message: 'Too many requests' }, { status: 429 })),

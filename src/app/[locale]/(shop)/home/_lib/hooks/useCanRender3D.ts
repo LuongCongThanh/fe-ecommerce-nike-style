@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 /**
- * `'off'` — this device/guard never gets WebGL; stay on the 2D carousel forever.
+ * `'off'` — this device/session never gets WebGL; stay on the 2D carousel forever.
  * `'pending'` — still deciding, or waiting for an idle slot. Render 2D, load nothing.
  * `'ready'` — every gate passed; the caller may load the three.js chunk.
  */
@@ -98,9 +98,9 @@ function scheduleIdle(run: () => void): () => void {
 }
 
 /**
- * Decides whether this guard may load the three.js hero enhancement, and at what quality.
+ * Decides whether this session may load the three.js hero enhancement, and at what quality.
  *
- * Gates run in cost order and any failure is terminal — a guard that starts on a metered
+ * Gates run in cost order and any failure is terminal — a session that starts on a metered
  * connection is never re-evaluated, because flipping the hero to WebGL mid-visit is more jarring
  * than never showing it. `'ready'` is only reported from an idle callback, so the three.js chunk
  * can never compete with the hero image for the LCP window.

@@ -18,7 +18,7 @@ export interface BackendClientOptions {
   readonly credentials?: RequestCredentials;
   readonly cache?: RequestCache;
   readonly timeoutMs?: number;
-  /** Called when the refresh returns 401: the guard has been cleared. Task 50 wires it to the auth store. */
+  /** Called when the refresh returns 401: the session has been cleared. Task 50 wires it to the auth store. */
   readonly onSessionExpired?: () => void;
   /** Injected in tests; defaults to globalThis.fetch. */
   readonly fetch?: typeof fetch;

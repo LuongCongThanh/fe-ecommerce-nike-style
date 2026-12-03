@@ -74,7 +74,7 @@ Trong `src/integrations/backend/`:
 | `server/catalog.ts`        | Giữ tên export (`getProductsServer`, …), mỗi lần gọi bind `createServerBackendClient()`                                        |
 
 ```ts
-// client/guard-store.ts
+// client/session-store.ts
 export interface SessionStore {
   getAccessToken(): string | null;
   setAccessToken(token: string | null): void;
@@ -96,7 +96,7 @@ export interface BackendClientOptions {
   credentials?: RequestCredentials;
   cache?: RequestCache;
   timeoutMs?: number;
-  /** Gọi khi refresh trả 401: guard đã bị xoá. #50 nối vào auth store. */
+  /** Gọi khi refresh trả 401: session đã bị xoá. #50 nối vào auth store. */
   onSessionExpired?: () => void;
   /** Inject cho test; mặc định globalThis.fetch. */
   fetch?: typeof fetch;
