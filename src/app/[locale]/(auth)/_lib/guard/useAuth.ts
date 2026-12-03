@@ -4,9 +4,9 @@ import { useRouter } from 'next/navigation';
 
 import { useLocale } from 'next-intl';
 
+import type { AuthUser } from '@/app/[locale]/(auth)/_lib/api/auth';
 import { isAdminRole } from '@/app/[locale]/(auth)/_lib/guard/roles';
 import { performLogout, setAccessToken, setUser, useAuthStore } from '@/app/[locale]/(auth)/_lib/stores/auth.store';
-import type { AuthUser } from '@/shared/api/endpoints/auth';
 import { ROUTES } from '@/shared/routing/routes';
 
 export function login(token: string, userData: AuthUser): void {

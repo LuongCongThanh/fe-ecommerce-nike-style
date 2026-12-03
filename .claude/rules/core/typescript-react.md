@@ -62,8 +62,8 @@ import type { FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import { Button } from '@/shared/components/Button';
-import { getProducts } from '@/shared/api/endpoints/catalog';
-import type { ProductDetail } from '@/shared/api/endpoints/catalog.api';
+import { getProducts } from '@/app/[locale]/(shop)/products/_lib/api/catalog';
+import type { ProductDetail } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { ROUTES } from '@/shared/routing/routes';
 
 import { ProductCard } from './ProductCard';

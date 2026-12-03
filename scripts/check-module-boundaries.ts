@@ -98,8 +98,10 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   'src/integrations/backend/client/api-error.ts': ['src/shared/api/client/api-error.ts'],
   'src/integrations/backend/client/backend-client.ts': ['src/shared/api/client/backend-client.ts'],
   'src/integrations/backend/client/session-store.ts': ['src/shared/api/client/session-store.ts'],
-  'src/integrations/backend/endpoints/catalog.api.ts': ['src/shared/api/endpoints/catalog.api.ts'],
-  'src/integrations/backend/endpoints/catalog.mapper.ts': ['src/shared/api/endpoints/catalog.mapper.ts'],
+  'src/integrations/backend/endpoints/catalog.api.ts': ['src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts'],
+  'src/integrations/backend/endpoints/catalog.mapper.ts': ['src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.ts'],
+  // ADR 0005: the one list of Backend Endpoints, new with the request functions' move to route `_lib/api`.
+  'src/shared/api/endpoints.ts': null,
   'src/integrations/backend/server/catalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/catalog.ts'],
   'src/integrations/backend/server/backend-client.ts': ['src/shared/api/server/backend-client.ts'],
   // Task 54: the anonymous SSR reader became the server backend client.

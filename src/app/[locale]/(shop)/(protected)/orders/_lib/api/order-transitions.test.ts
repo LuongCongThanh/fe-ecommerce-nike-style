@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { canCancelOrder, canRequestReturn, isWithinReturnWindow, RETURN_WINDOW_MS } from '@/shared/api/endpoints/order-transitions';
+import {
+  canCancelOrder,
+  canRequestReturn,
+  isWithinReturnWindow,
+  RETURN_WINDOW_MS,
+} from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
 
 describe('canCancelOrder', () => {
   it.each(['PENDING', 'PROCESSING'] as const)('allows cancel from %s', (status) => {

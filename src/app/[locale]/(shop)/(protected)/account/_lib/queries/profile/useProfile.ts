@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { getProfile } from '@/shared/api/endpoints/profile';
+import { getProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
 
 const profileKey = ['profile'] as const;
 

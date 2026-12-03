@@ -2,10 +2,10 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import { getProducts } from '@/app/[locale]/(shop)/products/_lib/api/catalog';
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { buildSearchQuery } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 import { normalizeSearchQuery } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
-import { getProducts } from '@/shared/api/endpoints/catalog';
 
 /**
  * Search results — the same list call PLP uses, scoped to `q` only. Deliberately has no category,

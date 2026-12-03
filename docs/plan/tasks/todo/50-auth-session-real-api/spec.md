@@ -26,7 +26,7 @@ Phần nền đã thuộc ticket khác: [54](../../done/54-api-client-foundation
 
 ## Solution
 
-Chuyển module `auth` và `account` sang endpoint thật qua client của 54. Endpoint mới đặt trong `src/shared/api/endpoints/` theo mẫu `createCatalogApi(client)`. Auth store (`src/modules/auth/stores/auth.store.ts`) cài `SessionStore` cho `getBrowserBackendClient()`, nối `onSessionExpired` về trạng thái Khách vãng lai, và bỏ `refreshToken` khỏi store (refresh token chỉ nằm trong cookie HttpOnly của Backend). Gỡ endpoint auth/profile cũ khỏi `fetcher.ts`; giữ handler MSW tương ứng cho test cho tới khi không còn test nào dùng. Backend là nguồn sự thật cho session và quyền; Storefront không tự suy role.
+Chuyển module `auth` và `account` sang endpoint thật qua client của 54. Hàm gọi API mới đặt trong `(auth)/_lib/api/auth.ts` và `account/_lib/api/profile.ts` (ADR 0005), theo mẫu `createCatalogApi(client)` ở `products/_lib/api/catalog.api.ts`. Auth store (`src/modules/auth/stores/auth.store.ts`) cài `SessionStore` cho `getBrowserBackendClient()`, nối `onSessionExpired` về trạng thái Khách vãng lai, và bỏ `refreshToken` khỏi store (refresh token chỉ nằm trong cookie HttpOnly của Backend). Gỡ endpoint auth/profile cũ khỏi `fetcher.ts`; giữ handler MSW tương ứng cho test cho tới khi không còn test nào dùng. Backend là nguồn sự thật cho session và quyền; Storefront không tự suy role.
 
 ## Acceptance criteria
 
@@ -38,8 +38,8 @@ Chuyển module `auth` và `account` sang endpoint thật qua client của 54. E
 - [ ] Google login (`POST /api/v1/auth/google`, có trong `openapi-v0.7.1`) có nút và luồng; nếu chưa có client ID cho môi trường thì ẩn nút và ghi vào report.
 - [ ] Lỗi từ Backend (sai mật khẩu, email chưa xác thực, bị khoá, rate limit) hiện thông báo theo locale vi/en, dựa trên `ApiError.code`/status, không dựa vào chuỗi message.
 - [ ] Không còn endpoint auth/profile nào gọi path cũ; `grep -rn "/api/auth/" src --include=*.ts --include=*.tsx` chỉ còn trong `mocks/` và test.
-- [ ] Endpoint, mapper và schema response mới của luồng này nằm trong `_lib` của route nếu chỉ route đó gọi, hoặc trong `src/shared/api/` nếu nhiều route gọi; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md)). Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
-- [ ] Code gọi người mua đã đăng nhập là Khách hàng (`Customer`, `GLOSSARY.md`): đổi `AuthUser` (từ `@/shared/api/endpoints/auth`, thay alias `User` đã bỏ) thành `Customer` ở code session và profile.
+- [ ] Path của Endpoint mới thêm vào `ENDPOINTS.contract` trong `src/shared/api/endpoints.ts`; hàm gọi API và mapper mới nằm trong `_lib/api/` của route sở hữu domain, schema response trong `src/shared/api/schemas/`; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0005](../../../../adr/0005-one-endpoint-list-request-functions-in-routes.md)). Nhóm path cũ của luồng trong `ENDPOINTS` và handler MSW của nó bị xoá khi không còn caller. Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
+- [ ] Code gọi người mua đã đăng nhập là Khách hàng (`Customer`, `GLOSSARY.md`): đổi `AuthUser` (từ `(auth)/_lib/api/auth.ts`, thay alias `User` đã bỏ) thành `Customer` ở code session và profile.
 
 ## Kiểm tra
 

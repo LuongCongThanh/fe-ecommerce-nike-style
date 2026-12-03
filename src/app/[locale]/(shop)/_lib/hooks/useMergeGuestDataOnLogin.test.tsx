@@ -2,15 +2,18 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useAuth } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
-import { mergeCartAfterLogin } from '@/shared/api/endpoints/cart';
-import { mergeWishlistAfterLogin } from '@/shared/api/endpoints/wishlist';
+import { mergeCartAfterLogin } from '@/app/[locale]/(shop)/cart/_lib/api/cart';
+import { mergeWishlistAfterLogin } from '@/app/[locale]/(shop)/wishlist/_lib/api/wishlist';
 import { useMergeGuestDataOnLogin } from '@/app/[locale]/(shop)/_lib/hooks/useMergeGuestDataOnLogin';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('next-intl', () => ({ useLocale: () => 'vi' }));
-vi.mock('@/shared/api/endpoints/cart', () => ({ mergeCartAfterLogin: vi.fn(), getSkusByIds: vi.fn().mockResolvedValue([]) }));
-vi.mock('@/shared/api/endpoints/wishlist', () => ({ mergeWishlistAfterLogin: vi.fn(), getProductsByIds: vi.fn().mockResolvedValue([]) }));
-vi.mock('@/shared/api/endpoints/auth', () => ({ logout: vi.fn().mockResolvedValue(undefined) }));
+vi.mock('@/app/[locale]/(shop)/cart/_lib/api/cart', () => ({ mergeCartAfterLogin: vi.fn(), getSkusByIds: vi.fn().mockResolvedValue([]) }));
+vi.mock('@/app/[locale]/(shop)/wishlist/_lib/api/wishlist', () => ({
+  mergeWishlistAfterLogin: vi.fn(),
+  getProductsByIds: vi.fn().mockResolvedValue([]),
+}));
+vi.mock('@/app/[locale]/(auth)/_lib/api/auth', () => ({ logout: vi.fn().mockResolvedValue(undefined) }));
 
 const user = {
   id: 1,

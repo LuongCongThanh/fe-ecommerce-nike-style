@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createReservation } from '@/shared/api/endpoints/checkout';
+import { createReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/api/checkout';
 import { resetAuthRuntime } from '@/shared/api/client/fetcher';
 import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
 import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';

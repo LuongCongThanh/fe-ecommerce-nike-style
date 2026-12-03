@@ -3,8 +3,8 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { resetAuthRuntime } from '@/shared/api/client/fetcher';
 import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
 import { server } from '@/testing/msw/msw-server';
-import { login } from '@/shared/api/endpoints/auth';
-import { getSkusByIds, mergeCartAfterLogin } from '@/shared/api/endpoints/cart';
+import { login } from '@/app/[locale]/(auth)/_lib/api/auth';
+import { getSkusByIds, mergeCartAfterLogin } from '@/app/[locale]/(shop)/cart/_lib/api/cart';
 
 async function loginAndRegisterAdapter() {
   const session = await login({ email: 'customer@example.com', password: 'Password123' });

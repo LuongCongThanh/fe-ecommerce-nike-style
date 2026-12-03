@@ -6,8 +6,8 @@ import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
 import { API_BASE_URL } from '@/shared/lib/env';
 import { ACCESS_TOKEN_TTL_MS } from '@/testing/msw/mocks/auth-fixtures';
 import { server } from '@/testing/msw/msw-server';
-import { forgotPassword, login, logout, refreshSession, register, resetPassword } from '@/shared/api/endpoints/auth';
-import { getProfile } from '@/shared/api/endpoints/profile';
+import { forgotPassword, login, logout, refreshSession, register, resetPassword } from '@/app/[locale]/(auth)/_lib/api/auth';
+import { getProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterEach(() => server.resetHandlers());

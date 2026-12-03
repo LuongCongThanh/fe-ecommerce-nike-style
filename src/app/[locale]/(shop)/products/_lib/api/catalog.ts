@@ -1,6 +1,13 @@
+import type {
+  CategoryNode,
+  ColorOption,
+  ProductDetail,
+  ProductPage,
+  ProductQuery,
+  SizeOption,
+} from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
+import { createCatalogApi } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { getBrowserBackendClient } from '@/shared/api/client/browser-client';
-import type { CategoryNode, ColorOption, ProductDetail, ProductPage, ProductQuery, SizeOption } from '@/shared/api/endpoints/catalog.api';
-import { createCatalogApi } from '@/shared/api/endpoints/catalog.api';
 
 /** be-demo public catalog from the browser, through the Next.js `/api/v1` rewrite (next.config.ts). */
 const catalog = () => createCatalogApi(getBrowserBackendClient());

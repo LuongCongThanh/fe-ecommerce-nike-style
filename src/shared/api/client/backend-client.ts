@@ -3,6 +3,7 @@ import createClient from 'openapi-fetch';
 
 import { ApiError } from '@/shared/api/client/api-error';
 import type { SessionStore } from '@/shared/api/client/session-store';
+import { ENDPOINTS } from '@/shared/api/endpoints';
 import type { paths } from '@/shared/api/generated/openapi';
 
 /** The typed `/api/v1` client: paths, query, body and responses checked against the pinned contract. */
@@ -30,7 +31,7 @@ export interface BackendClientOptions {
 }
 
 const AUTH_PATH = '/api/v1/auth/';
-const REFRESH_PATH = '/api/v1/auth/refresh';
+const REFRESH_PATH = ENDPOINTS.contract.authRefresh;
 
 /** Maps a failure with no usable response: timeout (ours or the caller's TimeoutError), cancel, or network. */
 function noResponseError(error: unknown, timedOut: boolean): ApiError {

@@ -1,17 +1,9 @@
 import { apiClient } from '@/shared/api/client/fetcher';
+import { ENDPOINTS } from '@/shared/api/endpoints';
 import type { AuthSessionResponse, RefreshSessionResponse } from '@/shared/api/schemas/auth/auth.schema';
 import { AuthSessionResponseSchema, RefreshSessionResponseSchema } from '@/shared/api/schemas/auth/auth.schema';
 import type { Profile } from '@/shared/api/schemas/profile/profile.schema';
 import { API_BASE_URL } from '@/shared/lib/env';
-
-const AUTH_API = {
-  LOGIN: `${API_BASE_URL}/api/auth/login/`,
-  REGISTER: `${API_BASE_URL}/api/auth/register/`,
-  REFRESH: `${API_BASE_URL}/api/auth/refresh/`,
-  LOGOUT: `${API_BASE_URL}/api/auth/logout/`,
-  FORGOT_PASSWORD: `${API_BASE_URL}/api/auth/password/reset/`,
-  RESET_PASSWORD: `${API_BASE_URL}/api/auth/password/reset/confirm/`,
-} as const;
 
 // Domain type lives once in `@/shared/api/schemas/profile`; re-exported under the storefront's existing
 // `AuthUser` name — a login/register response's `user` is the same account Profile `GET /api/auth/me/`
@@ -42,14 +34,14 @@ export interface ForgotPasswordPayload {
 }
 
 export async function login(payload: LoginPayload): Promise<AuthSessionResponse> {
-  return apiClient.post<AuthSessionResponse>(AUTH_API.LOGIN, payload, {
+  return apiClient.post<AuthSessionResponse>(`${API_BASE_URL}${ENDPOINTS.auth.login}`, payload, {
     skipRefresh: true,
     schema: AuthSessionResponseSchema,
   });
 }
 
 export async function register(payload: RegisterPayload): Promise<AuthSessionResponse> {
-  return apiClient.post<AuthSessionResponse>(AUTH_API.REGISTER, payload, {
+  return apiClient.post<AuthSessionResponse>(`${API_BASE_URL}${ENDPOINTS.auth.register}`, payload, {
     skipRefresh: true,
     schema: AuthSessionResponseSchema,
   });
@@ -61,7 +53,7 @@ export async function register(payload: RegisterPayload): Promise<AuthSessionRes
  */
 export async function refreshSession(refreshToken: string): Promise<RefreshSessionResponse> {
   return apiClient.post<RefreshSessionResponse>(
-    AUTH_API.REFRESH,
+    `${API_BASE_URL}${ENDPOINTS.auth.refresh}`,
     { refreshToken },
     {
       skipRefresh: true,
@@ -71,14 +63,14 @@ export async function refreshSession(refreshToken: string): Promise<RefreshSessi
 }
 
 export async function forgotPassword(payload: ForgotPasswordPayload): Promise<void> {
-  await apiClient.post<unknown>(AUTH_API.FORGOT_PASSWORD, payload, {
+  await apiClient.post<unknown>(`${API_BASE_URL}${ENDPOINTS.auth.forgotPassword}`, payload, {
     skipRefresh: true,
   });
 }
 
 export async function resetPassword(payload: ResetPasswordPayload): Promise<void> {
   await apiClient.post<unknown>(
-    AUTH_API.RESET_PASSWORD,
+    `${API_BASE_URL}${ENDPOINTS.auth.resetPassword}`,
     {
       token: payload.token,
       uid: payload.uid,
@@ -93,7 +85,7 @@ export async function resetPassword(payload: ResetPasswordPayload): Promise<void
 
 export async function logout(refreshToken: string): Promise<void> {
   await apiClient.post<unknown>(
-    AUTH_API.LOGOUT,
+    `${API_BASE_URL}${ENDPOINTS.auth.logout}`,
     { refreshToken },
     {
       skipRefresh: true,

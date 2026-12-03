@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetAuthRuntime } from '@/shared/api/client/fetcher';
-import { getSkusByIds } from '@/shared/api/endpoints/cart';
+import { getSkusByIds } from '@/app/[locale]/(shop)/cart/_lib/api/cart';
 import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
 import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
 import { resetMockCatalogStockForTesting } from '@/testing/msw/mocks/catalog-fixtures';
@@ -8,8 +8,8 @@ import { resetMockOrderDbForTesting } from '@/testing/msw/mocks/order-fixtures';
 import { resetMockReservationsForTesting } from '@/testing/msw/mocks/reservation-fixtures';
 import { server } from '@/testing/msw/msw-server';
 
-import { createReservation } from '@/shared/api/endpoints/checkout';
-import { getOrders, createOrder } from '@/shared/api/endpoints/orders';
+import { createReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/api/checkout';
+import { getOrders, createOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
 import { ApiError } from '@/shared/api/client/api-error';
 
 // Real seeded SKUs from `src/testing/msw/mocks/catalog-fixtures.ts`.

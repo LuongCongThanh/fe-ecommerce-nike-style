@@ -5,7 +5,7 @@ import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
 import { resetMockOrderDbForTesting, setOrderStatusForTesting } from '@/testing/msw/mocks/order-fixtures';
 import { server } from '@/testing/msw/msw-server';
 
-import { cancelOrder, requestReturn } from '@/shared/api/endpoints/orders';
+import { cancelOrder, requestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
 import { ApiError } from '@/shared/api/client/api-error';
 
 // Demo account (user id 1), order 1001 is DELIVERED, order 1002 is PENDING (order-fixtures.ts seed).

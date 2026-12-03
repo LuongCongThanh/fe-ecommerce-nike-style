@@ -1,6 +1,7 @@
+import { toCategory, toColors, toDetail, toProductListParams, toProductPage, toSizes } from '@/app/[locale]/(shop)/products/_lib/api/catalog.mapper';
 import type { BackendClient } from '@/shared/api/client/backend-client';
 import { unwrap } from '@/shared/api/client/backend-client';
-import { toCategory, toColors, toDetail, toProductListParams, toProductPage, toSizes } from '@/shared/api/endpoints/catalog.mapper';
+import { ENDPOINTS } from '@/shared/api/endpoints';
 
 /*
  * Storefront view of the be-demo catalog. `catalog.mapper.ts` maps the generated OpenAPI DTOs into
@@ -117,19 +118,19 @@ export interface CatalogApi {
 export function createCatalogApi(client: BackendClient): CatalogApi {
   return {
     async getProducts(query = {}) {
-      return toProductPage(unwrap(await client.GET('/api/v1/products', { params: { query: toProductListParams(query) } })));
+      return toProductPage(unwrap(await client.GET(ENDPOINTS.contract.products, { params: { query: toProductListParams(query) } })));
     },
     async getProductBySlug(slug) {
-      return toDetail(unwrap(await client.GET('/api/v1/products/slug/{slug}', { params: { path: { slug } } })));
+      return toDetail(unwrap(await client.GET(ENDPOINTS.contract.productBySlug, { params: { path: { slug } } })));
     },
     async getCategoryTree() {
-      return unwrap(await client.GET('/api/v1/categories')).map(toCategory);
+      return unwrap(await client.GET(ENDPOINTS.contract.categories)).map(toCategory);
     },
     async getSizes() {
-      return toSizes(unwrap(await client.GET('/api/v1/sizes')));
+      return toSizes(unwrap(await client.GET(ENDPOINTS.contract.sizes)));
     },
     async getColors() {
-      return toColors(unwrap(await client.GET('/api/v1/colors')));
+      return toColors(unwrap(await client.GET(ENDPOINTS.contract.colors)));
     },
   };
 }

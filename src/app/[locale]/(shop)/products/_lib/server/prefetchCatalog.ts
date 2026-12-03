@@ -4,6 +4,7 @@ import 'server-only';
 
 import { dehydrate, type DehydratedState, noop, QueryClient } from '@tanstack/react-query';
 
+import type { ProductDetail, ProductPage, ProductQuery } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import {
   buildProductListQuery,
@@ -29,7 +30,6 @@ import {
   parsePageParam,
 } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
 import { ApiError } from '@/shared/api/client/api-error';
-import type { ProductDetail, ProductPage, ProductQuery } from '@/shared/api/endpoints/catalog.api';
 import { QUERY_CLIENT_DEFAULTS } from '@/shared/queries/queryClientDefaults';
 
 /**

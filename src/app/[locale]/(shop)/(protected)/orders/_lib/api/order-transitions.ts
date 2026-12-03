@@ -11,7 +11,7 @@
  * independently, connected only by a "Mirrors ..." comment; a rule change (e.g. a new carve-out) had to
  * be made and tested in both places, with nothing enforcing they stayed in sync.
  */
-import type { StorefrontOrderStatus } from '@/shared/api/endpoints/orders';
+import type { StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
 
 /** Return window per glossary.md — Return & Refund: 7 days from the moment an Order became DELIVERED. */
 export const RETURN_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;

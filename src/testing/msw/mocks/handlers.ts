@@ -1,3 +1,4 @@
+import { ENDPOINTS } from '@/shared/api/endpoints';
 import { http, HttpResponse } from 'msw';
 
 import { createAddress, deleteAddress, getAddresses, setDefaultAddress, updateAddress } from '@/testing/msw/mocks/address-fixtures';
@@ -41,7 +42,7 @@ export const handlers = [
   // Public catalog reads (`/api/v1/products`, `/categories`, `/sizes`, `/colors`) go to the real API
   // through the Next.js rewrite; no mock handlers for them (slice B1).
 
-  http.post('*/api/auth/register/', async ({ request }) => {
+  http.post(`*${ENDPOINTS.auth.register}`, async ({ request }) => {
     const body = (await request.json()) as { email: string; password: string; firstName: string; lastName: string };
 
     if (findUserByEmail(body.email) !== undefined) {
@@ -53,7 +54,7 @@ export const handlers = [
     return HttpResponse.json({ user: toPublicUser(user), access, refresh }, { status: 201 });
   }),
 
-  http.post('*/api/auth/login/', async ({ request }) => {
+  http.post(`*${ENDPOINTS.auth.login}`, async ({ request }) => {
     const body = (await request.json()) as { email: string; password: string };
     const user = findUserByEmail(body.email);
 
@@ -65,7 +66,7 @@ export const handlers = [
     return HttpResponse.json({ user: toPublicUser(user), access, refresh });
   }),
 
-  http.post('*/api/auth/refresh/', async ({ request }) => {
+  http.post(`*${ENDPOINTS.auth.refresh}`, async ({ request }) => {
     const body = (await request.json()) as { refreshToken: string };
     const result = rotateRefreshToken(body.refreshToken);
 
@@ -76,7 +77,7 @@ export const handlers = [
     return HttpResponse.json({ access: result.access, refresh: result.refresh });
   }),
 
-  http.post('*/api/auth/logout/', async ({ request }) => {
+  http.post(`*${ENDPOINTS.auth.logout}`, async ({ request }) => {
     const body = (await request.json().catch(() => null)) as { refreshToken?: string } | null;
     if (body?.refreshToken !== undefined) revokeByRefreshToken(body.refreshToken);
     return HttpResponse.json({});
@@ -85,7 +86,7 @@ export const handlers = [
   // Always 200 regardless of whether the email exists — no account-enumeration signal. `devResetToken`/
   // `devUid` are a mock-only convenience so tests can complete the flow without a real email transport;
   // a real backend would email the link, never return the token in the response body.
-  http.post('*/api/auth/password/reset/', async ({ request }) => {
+  http.post(`*${ENDPOINTS.auth.forgotPassword}`, async ({ request }) => {
     const body = (await request.json()) as { email: string };
     const user = findUserByEmail(body.email);
 
@@ -97,7 +98,7 @@ export const handlers = [
     return HttpResponse.json({ message: 'Nếu email tồn tại, link đặt lại mật khẩu đã được gửi.', devResetToken: token, devUid: uid });
   }),
 
-  http.post('*/api/auth/password/reset/confirm/', async ({ request }) => {
+  http.post(`*${ENDPOINTS.auth.resetPassword}`, async ({ request }) => {
     const body = (await request.json()) as { token: string; uid: string; new_password1: string; new_password2: string };
 
     if (body.new_password1 !== body.new_password2) {
@@ -114,7 +115,7 @@ export const handlers = [
     return HttpResponse.json({});
   }),
 
-  http.get('*/api/auth/me/', ({ request }) => {
+  http.get(`*${ENDPOINTS.profile.me}`, ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
 
     if (user === undefined) {
@@ -125,7 +126,7 @@ export const handlers = [
   }),
 
   // Profile update (issue #15) — email/id/role aren't editable this way.
-  http.patch('*/api/auth/me/update/', async ({ request }) => {
+  http.patch(`*${ENDPOINTS.profile.update}`, async ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -138,7 +139,7 @@ export const handlers = [
   // CartItem is {skuId, quantity} only (glossary.md) — price/stock are never cached client-side, so the
   // Cart hook re-resolves against the live SKU through this endpoint every time it needs to display or
   // total the cart. Unknown ids are silently dropped (SKU no longer exists).
-  http.get('*/api/catalog/skus', ({ request }) => {
+  http.get(`*${ENDPOINTS.cart.skus}`, ({ request }) => {
     const idsParam = new URL(request.url).searchParams.get('ids') ?? '';
     const skuIds = idsParam.split(',').filter((id) => id !== '');
     return HttpResponse.json({ data: resolveSkus(skuIds) });
@@ -146,7 +147,7 @@ export const handlers = [
 
   // Merge-after-login (Decision #36): sums quantity per matching SKU with whatever the account already
   // had, clamps each line to current stock, and returns the merged cart resolved against live SKU data.
-  http.post('*/api/cart/merge', async ({ request }) => {
+  http.post(`*${ENDPOINTS.cart.merge}`, async ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -161,14 +162,14 @@ export const handlers = [
 
   // Wishlist references Product only, no SKU/quantity (glossary.md) — resolves live Product data for
   // display, same never-cache-on-the-client pattern as Cart's `/api/catalog/skus`.
-  http.get('*/api/wishlist/products', ({ request }) => {
+  http.get(`*${ENDPOINTS.wishlist.products}`, ({ request }) => {
     const idsParam = new URL(request.url).searchParams.get('ids') ?? '';
     const productIds = idsParam.split(',').filter((id) => id !== '');
     return HttpResponse.json({ data: resolveProducts(productIds) });
   }),
 
   // Merge-after-login: union + dedupe by Product id, no quantity/conflict concept (glossary.md — Merge Wishlist).
-  http.post('*/api/wishlist/merge', async ({ request }) => {
+  http.post(`*${ENDPOINTS.wishlist.merge}`, async ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -185,7 +186,7 @@ export const handlers = [
   // Order history (issue #15, read side only) — Customer chỉ xem được Order của chính mình
   // (glossary.md — Customer): `getAccountOrder(s)` never looks outside `user.id`'s own orders, so
   // there's no cross-user data path to guard against, not a permission check bolted on afterward.
-  http.get('*/api/orders/', ({ request }) => {
+  http.get(`*${ENDPOINTS.orders.list}`, ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -193,7 +194,7 @@ export const handlers = [
     return HttpResponse.json(getAccountOrders(user.id));
   }),
 
-  http.get('*/api/orders/:id/', ({ request, params }) => {
+  http.get(`*${ENDPOINTS.orders.detail(':id')}`, ({ request, params }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -207,7 +208,7 @@ export const handlers = [
   }),
 
   // Address book (issue #15) — same per-Customer-only shape as Orders above.
-  http.get('*/api/addresses/', ({ request }) => {
+  http.get(`*${ENDPOINTS.addresses.list}`, ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -215,7 +216,7 @@ export const handlers = [
     return HttpResponse.json(getAddresses(user.id));
   }),
 
-  http.post('*/api/addresses/', async ({ request }) => {
+  http.post(`*${ENDPOINTS.addresses.list}`, async ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -225,7 +226,7 @@ export const handlers = [
     return HttpResponse.json(createAddress(user.id, body), { status: 201 });
   }),
 
-  http.patch('*/api/addresses/:id/', async ({ request, params }) => {
+  http.patch(`*${ENDPOINTS.addresses.detail(':id')}`, async ({ request, params }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -239,7 +240,7 @@ export const handlers = [
     return HttpResponse.json(updated);
   }),
 
-  http.delete('*/api/addresses/:id/', ({ request, params }) => {
+  http.delete(`*${ENDPOINTS.addresses.detail(':id')}`, ({ request, params }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -252,7 +253,7 @@ export const handlers = [
     return HttpResponse.json({});
   }),
 
-  http.post('*/api/addresses/:id/default/', ({ request, params }) => {
+  http.post(`*${ENDPOINTS.addresses.setDefault(':id')}`, ({ request, params }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -266,7 +267,7 @@ export const handlers = [
   }),
 
   // Reservation (issue #16, glossary.md) — created only at Checkout start, never at add-to-cart.
-  http.post('*/api/checkout/reservations', async ({ request }) => {
+  http.post(`*${ENDPOINTS.checkout.reservations}`, async ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -285,7 +286,7 @@ export const handlers = [
   // (Decision #38: Reservation → committed stock at the moment Order is created, no gateway/webhook to
   // wait for), and snapshots each OrderItem's name/variant/price/image at commit time (glossary.md —
   // OrderItem) rather than referencing the live Product/SKU.
-  http.post('*/api/orders/', async ({ request }) => {
+  http.post(`*${ENDPOINTS.orders.list}`, async ({ request }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -363,7 +364,7 @@ export const handlers = [
 
   // Cancel (issue #17) — only valid from PENDING/PROCESSING (glossary.md); from PACKED onward this
   // 409s instead of silently no-op'ing, so the FE surfaces a real error rather than a stale UI.
-  http.post('*/api/orders/:id/cancel/', ({ request, params }) => {
+  http.post(`*${ENDPOINTS.orders.cancel(':id')}`, ({ request, params }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
@@ -378,7 +379,7 @@ export const handlers = [
 
   // Return request (issue #17) — only from DELIVERED, only within the 7-day return window (glossary.md
   // — Return window); rejected at validate, same as Cancel above.
-  http.post('*/api/orders/:id/return-request/', ({ request, params }) => {
+  http.post(`*${ENDPOINTS.orders.returnRequest(':id')}`, ({ request, params }) => {
     const user = findUserByAccessToken(request.headers.get('authorization'));
     if (user === undefined) {
       return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');

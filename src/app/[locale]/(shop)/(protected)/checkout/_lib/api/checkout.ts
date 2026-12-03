@@ -1,10 +1,7 @@
 import { apiClient } from '@/shared/api/client/fetcher';
+import { ENDPOINTS } from '@/shared/api/endpoints';
 import type { CartItem } from '@/shared/api/schemas/cart/cart.schema';
 import { API_BASE_URL } from '@/shared/lib/env';
-
-const CHECKOUT_API = {
-  RESERVATIONS: `${API_BASE_URL}/api/checkout/reservations`,
-} as const;
 
 /** Same wire shape as CartItem (glossary.md) — a Reservation holds the exact SKU/quantity pairs the Cart had at Checkout start. */
 export type ReservationItem = CartItem;
@@ -16,5 +13,5 @@ export interface Reservation {
 
 /** Reservation (glossary.md) — created only at Checkout start, not add-to-cart; holds `available` stock until it expires or is committed by a successful Place Order. */
 export async function createReservation(items: ReservationItem[]): Promise<Reservation> {
-  return apiClient.post<Reservation>(CHECKOUT_API.RESERVATIONS, { items });
+  return apiClient.post<Reservation>(`${API_BASE_URL}${ENDPOINTS.checkout.reservations}`, { items });
 }

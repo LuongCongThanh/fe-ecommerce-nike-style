@@ -1,7 +1,7 @@
+import type { AuthUser } from '@/app/[locale]/(auth)/_lib/api/auth';
+import { forgotPassword, login, register, resetPassword } from '@/app/[locale]/(auth)/_lib/api/auth';
 import { setAccessToken, setRefreshToken, setUser } from '@/app/[locale]/(auth)/_lib/stores/auth.store';
 import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
-import type { AuthUser } from '@/shared/api/endpoints/auth';
-import { forgotPassword, login, register, resetPassword } from '@/shared/api/endpoints/auth';
 
 interface LoginPayload {
   email: string;

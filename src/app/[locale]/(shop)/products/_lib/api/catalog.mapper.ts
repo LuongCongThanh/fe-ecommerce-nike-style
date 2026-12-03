@@ -7,7 +7,7 @@ import type {
   ProductQuery,
   ProductSummary,
   SizeOption,
-} from '@/shared/api/endpoints/catalog.api';
+} from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import type { components, paths } from '@/shared/api/generated/openapi';
 
 /**

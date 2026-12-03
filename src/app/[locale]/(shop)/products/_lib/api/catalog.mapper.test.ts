@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { toCategory, toColors, toDetail, toProductListParams, toProductPage, toSizes } from '@/shared/api/endpoints/catalog.mapper';
+import { toCategory, toColors, toDetail, toProductListParams, toProductPage, toSizes } from '@/app/[locale]/(shop)/products/_lib/api/catalog.mapper';
 import type { components } from '@/shared/api/generated/openapi';
 
 type Schemas = components['schemas'];

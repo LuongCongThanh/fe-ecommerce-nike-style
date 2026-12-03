@@ -4,6 +4,8 @@ status: accepted
 
 # Backend code follows the same shared-or-module rule as screen code
 
+> Where Endpoints and request functions live is replaced by [ADR 0005](0005-one-endpoint-list-request-functions-in-routes.md): one Endpoint list in `src/shared/api/endpoints.ts`, request functions in the owning route's `_lib/api/`. The rest of this ADR (clients, schemas, MSW, environment readers) stands.
+
 Code the Storefront uses to talk to the Backend is placed by who uses it, like screen code (ADR 0003): what several routes use, or what every call needs, lives in `src/shared/api/`; what one route uses lives in that route's `_lib`. There is no `src/integrations` folder at the end of the migration.
 
 - `src/shared/api/`: the browser and server clients, the session store, `ApiError`, the generated contract (`generated/openapi.ts`), and the endpoints, mappers, schemas and models several routes use (the catalog, orders, profile, the saved address shape).

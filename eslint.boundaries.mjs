@@ -67,3 +67,10 @@ export const boundaryElements = [
   },
   { type: 'shared', pattern: 'src/shared/**' },
 ];
+
+/**
+ * `boundaries/files`: categories for single files, on top of their element. The profile request functions belong to
+ * account (ADR 0005), but the (auth) session store loads the signed-in Customer's profile with them, so every route
+ * group may import this one file.
+ */
+export const boundaryFiles = [{ pattern: 'src/app/*/\\(shop\\)/\\(protected\\)/account/_lib/api/profile.ts', category: 'cross-group-api' }];

@@ -12,7 +12,7 @@ import boundaries from 'eslint-plugin-boundaries';
 import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths';
 import sonarjs from 'eslint-plugin-sonarjs';
 import tseslint from 'typescript-eslint';
-import { boundaryElements, restrictedPathZones } from './eslint.boundaries.mjs';
+import { boundaryElements, boundaryFiles, restrictedPathZones } from './eslint.boundaries.mjs';
 
 const tailwindEntryCss = path.join(import.meta.dirname, 'src/styles/globals.css');
 const disableTypeChecked = tseslint.configs.disableTypeChecked;
@@ -120,6 +120,7 @@ const eslintConfig = tseslint.config(
   {
     settings: {
       'boundaries/elements': boundaryElements,
+      'boundaries/files': boundaryFiles,
       'boundaries/ignore': ['**/*.test.*', '**/*.spec.*', '**/*.d.ts', '.next/**'],
     },
   },
@@ -308,7 +309,8 @@ const eslintConfig = tseslint.config(
       'jsx-a11y/no-static-element-interactions': 'error',
       'jsx-a11y/tabindex-no-positive': 'error',
 
-      // Cross-route-group isolation: (shop) cannot import from (auth) and vice versa, except the (auth)/_lib/guard session.
+      // Cross-route-group isolation: (shop) cannot import from (auth) and vice versa, except the (auth)/_lib/guard session
+      // and the account profile request functions (ADR 0005).
       // New route groups are auto-detected via the capture pattern — no config update needed.
       'boundaries/dependencies': [
         'error',
@@ -326,6 +328,7 @@ const eslintConfig = tseslint.config(
                 to: [
                   { element: { type: 'shared' } },
                   { element: { type: 'core-guard' } },
+                  { file: { categories: 'cross-group-api' } },
                   { element: { type: 'app-feature', captured: { group: '{{from.captured.group}}' } } },
                 ],
               },

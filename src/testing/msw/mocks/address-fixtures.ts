@@ -5,7 +5,7 @@
  * `order-fixtures.ts` and `cart-fixtures.ts`'s account cart. Persisted via `sessionStorage`.
  */
 
-import type { StorefrontAddress, StorefrontAddressInput } from '@/shared/api/endpoints/address';
+import type { StorefrontAddress, StorefrontAddressInput } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/address';
 
 interface PersistedAddressDb {
   addresses: Array<[number, StorefrontAddress[]]>;

@@ -2,11 +2,11 @@
 
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
+import { getProducts } from '@/app/[locale]/(shop)/products/_lib/api/catalog';
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { buildProductListQuery, NO_OPTION_FILTERS, resolveCategoryId } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 import { useCategoryTree } from '@/app/[locale]/(shop)/products/_lib/queries/useCategoryTree';
 import type { CatalogFilters, CatalogOptionFilters } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
-import { getProducts } from '@/shared/api/endpoints/catalog';
 
 /**
  * PLP/Category product list from the API. A category slug resolves to its id through the Category
