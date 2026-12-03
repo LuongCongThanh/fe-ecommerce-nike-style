@@ -148,6 +148,36 @@ function checkLinks(root: string, markdown: string[]): string[] {
   return problems;
 }
 
+// A repository file named in inline code, e.g. `src/shared/api/legacy/http.ts`. Globs and
+// placeholders (`*`, `<NN>`, `{a,b}`) are patterns, not files, so they are not matched.
+const CODE_PATH = /^(?:src|scripts|e2e|\.claude)\/[\w.@()[\]/-]+\.(?:ts|tsx|mjs|js|json|css|md)$/;
+// ADRs and research notes record the past, so they may name files that are gone.
+const HISTORY_DOCS = ['docs/adr/', 'docs/research/'];
+
+function inlineCode(text: string): { value: string; line: number }[] {
+  const found: { value: string; line: number }[] = [];
+  withoutFencedCode(text)
+    .split(/\r?\n/)
+    .forEach((line, index) => {
+      for (const match of line.matchAll(/`([^`\n]+)`/g)) if (match[1]) found.push({ value: match[1].trim(), line: index + 1 });
+    });
+  return found;
+}
+
+/** Maintained docs must not name a file that no longer exists: moving code leaves them stale otherwise. */
+function checkCodePaths(root: string, markdown: string[]): string[] {
+  const problems: string[] = [];
+  for (const source of markdown) {
+    const name = display(root, source);
+    if (!isMaintainedMarkdown(root, source) || HISTORY_DOCS.some((prefix) => name.startsWith(prefix))) continue;
+    for (const { value, line } of inlineCode(readFileSync(source, 'utf8'))) {
+      if (!CODE_PATH.test(value)) continue;
+      if (!existsSync(join(root, value))) problems.push(`${name}:${line}: names missing file ${value}`);
+    }
+  }
+  return problems;
+}
+
 function checkTasks(root: string): string[] {
   const problems: string[] = [];
   const records = new Map<string, { blockers: string[]; text: string; spec: string }>();
@@ -247,6 +277,7 @@ export async function checkDocs(root: string, options: CheckDocsOptions = {}): P
   return [
     ...(options.format === false ? [] : await checkFormatting(absoluteRoot, files)),
     ...checkLinks(absoluteRoot, markdown),
+    ...checkCodePaths(absoluteRoot, markdown),
     ...checkTasks(absoluteRoot),
     ...checkRemovedConsumers(absoluteRoot, files),
   ];

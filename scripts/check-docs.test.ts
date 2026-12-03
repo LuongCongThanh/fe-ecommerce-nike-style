@@ -71,6 +71,23 @@ describe('checkDocs local links and anchors', () => {
   });
 });
 
+describe('checkDocs file paths in inline code', () => {
+  it('reports a maintained doc that names a missing repository file', async () => {
+    write('src/shared/api/http.ts', '');
+    write('docs/architecture/README.md', 'Transport: `src/shared/api/http.ts`, old: `src/shared/api/fetcher.ts`.\n');
+
+    expect(await checkDocs(root, { format: false })).toEqual(['docs/architecture/README.md:1: names missing file src/shared/api/fetcher.ts']);
+  });
+
+  it('ignores globs, placeholders, fenced code and history docs', async () => {
+    write('docs/architecture/README.md', 'Globs `src/**/*.test.ts` and `src/app/<route>/_lib/api.ts`.\n\n```\nsrc/gone.ts\n```\n');
+    write('docs/adr/0001-x.md', 'Moved `src/old/env.ts` away.\n');
+    write('docs/research/notes.md', 'Was `src/features/catalog.ts`.\n');
+
+    expect(await checkDocs(root, { format: false })).toEqual([]);
+  });
+});
+
 describe('checkDocs task graph', () => {
   it('rejects invalid metadata, missing blockers, cycles and mismatched task identity', async () => {
     task('01-one', 'status: made-up\nblocked-by: [02-missing]\nkind: nope', '# Spec 99: wrong');
