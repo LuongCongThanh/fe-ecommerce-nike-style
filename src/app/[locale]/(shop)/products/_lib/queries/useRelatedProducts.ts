@@ -2,10 +2,10 @@
 
 import { skipToken, useQuery } from '@tanstack/react-query';
 
+import { getProducts } from '@/app/[locale]/(shop)/products/_lib/api/catalog';
+import type { ProductSummary } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { buildRelatedQuery, selectRelated } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
-import { getProducts } from '@/shared/api/endpoints/catalog';
-import type { ProductSummary } from '@/shared/api/models/catalog';
 
 /**
  * Other Products in the same Category, newest first, excluding the current one. Without a Category the

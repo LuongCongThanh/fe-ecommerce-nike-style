@@ -1,8 +1,7 @@
-import { describe, expect, it } from 'vitest';
-
-import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
-
 import { getProductPriceRange } from '@/app/[locale]/(shop)/wishlist/_lib/utils/priceRange';
+
+import type { Product } from '@/shared/api/legacy/mock-product';
+import { describe, expect, it } from 'vitest';
 
 function product(skus: Product['skus']): Product {
   return {

@@ -5,10 +5,10 @@
  * `order-fixtures.ts` and `cart-fixtures.ts`'s account cart. Persisted via `sessionStorage`.
  */
 
-import type { StorefrontAddress, StorefrontAddressInput } from '@/shared/api/endpoints/address';
+import type { Address, AddressInput } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address-contract.schema';
 
 interface PersistedAddressDb {
-  addresses: Array<[number, StorefrontAddress[]]>;
+  addresses: Array<[number, Address[]]>;
 }
 
 const STORAGE_KEY = '__mock_address_db__';
@@ -32,7 +32,7 @@ const persisted = loadPersisted();
 
 // Seed: demo account (user id 1) starts with one default address, so Checkout/Account both have
 // something real to prefill from out of the box.
-const SEED_ADDRESSES: StorefrontAddress[] = [
+const SEED_ADDRESSES: Address[] = [
   {
     id: 'addr-1',
     fullName: 'Nguyễn Văn A',
@@ -45,12 +45,12 @@ const SEED_ADDRESSES: StorefrontAddress[] = [
   },
 ];
 
-let accountAddresses = new Map<number, StorefrontAddress[]>(persisted?.addresses ?? [[1, SEED_ADDRESSES]]);
+let accountAddresses = new Map<number, Address[]>(persisted?.addresses ?? [[1, SEED_ADDRESSES]]);
 let nextId = 2;
 
 /** Test-only — resets the mock "DB" back to its seed state between FE-INT tests that mutate it. */
 export function resetMockAddressDbForTesting(): void {
-  accountAddresses = new Map<number, StorefrontAddress[]>([[1, SEED_ADDRESSES.map((a) => ({ ...a }))]]);
+  accountAddresses = new Map<number, Address[]>([[1, SEED_ADDRESSES.map((a) => ({ ...a }))]]);
   nextId = 2;
   if (hasSessionStorage()) sessionStorage.removeItem(STORAGE_KEY);
 }
@@ -60,13 +60,13 @@ function persist(): void {
   sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ addresses: Array.from(accountAddresses.entries()) }));
 }
 
-export function getAddresses(userId: number): StorefrontAddress[] {
+export function getAddresses(userId: number): Address[] {
   return accountAddresses.get(userId) ?? [];
 }
 
-export function createAddress(userId: number, input: StorefrontAddressInput): StorefrontAddress {
+export function createAddress(userId: number, input: AddressInput): Address {
   const list = getAddresses(userId);
-  const address: StorefrontAddress = { ...input, id: `addr-${String(nextId)}`, isDefault: list.length === 0 || input.isDefault };
+  const address: Address = { ...input, id: `addr-${String(nextId)}`, isDefault: list.length === 0 || input.isDefault };
   nextId += 1;
 
   const next = input.isDefault || list.length === 0 ? list.map((a) => ({ ...a, isDefault: false })) : list;
@@ -76,7 +76,7 @@ export function createAddress(userId: number, input: StorefrontAddressInput): St
 }
 
 /** Returns `undefined` when `addressId` doesn't exist or isn't `userId`'s — same no-existence-leak shape as `order-fixtures.ts`. */
-export function updateAddress(userId: number, addressId: string, input: StorefrontAddressInput): StorefrontAddress | undefined {
+export function updateAddress(userId: number, addressId: string, input: AddressInput): Address | undefined {
   const list = getAddresses(userId);
   if (!list.some((a) => a.id === addressId)) return undefined;
 
@@ -109,7 +109,7 @@ export function deleteAddress(userId: number, addressId: string): boolean {
   return true;
 }
 
-export function setDefaultAddress(userId: number, addressId: string): StorefrontAddress[] | undefined {
+export function setDefaultAddress(userId: number, addressId: string): Address[] | undefined {
   const list = getAddresses(userId);
   if (!list.some((a) => a.id === addressId)) return undefined;
 

@@ -2,8 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import { getAddresses } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/address';
 import { addressKeys } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/addressKeys';
-import { getAddresses } from '@/shared/api/endpoints/address';
 
 export const useAddresses = () =>
   useQuery({

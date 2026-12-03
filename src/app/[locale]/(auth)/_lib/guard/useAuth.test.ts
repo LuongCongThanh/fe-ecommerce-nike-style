@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { logout as revokeSession } from '@/shared/api/endpoints/auth';
+import { logout as revokeSession } from '@/app/[locale]/(auth)/_lib/api/auth';
 
 import { clearAuth, setAccessToken, setRefreshToken } from '@/app/[locale]/(auth)/_lib/stores/auth.store';
 import { login, useAuth, useIsLoggedIn } from '@/app/[locale]/(auth)/_lib/guard/useAuth';
@@ -9,7 +9,7 @@ const mockPush = vi.fn();
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: mockPush }) }));
 vi.mock('next-intl', () => ({ useLocale: () => 'vi' }));
 
-vi.mock('@/shared/api/endpoints/auth', () => ({
+vi.mock('@/app/[locale]/(auth)/_lib/api/auth', () => ({
   logout: vi.fn().mockResolvedValue(undefined),
 }));
 

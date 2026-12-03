@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { flattenCategories, getCategoryTrail } from '@/app/[locale]/(shop)/products/_lib/utils/categoryTree';
-import type { CategoryEntry, CategoryNode } from '@/shared/api/models/catalog';
+import type { CategoryEntry, CategoryNode } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 
 function node(id: string, slug: string, children: readonly CategoryNode[] = []): CategoryNode {
   return { id, slug, name: slug, children };

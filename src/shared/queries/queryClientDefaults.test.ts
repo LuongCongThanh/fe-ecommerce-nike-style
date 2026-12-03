@@ -1,7 +1,6 @@
-import { describe, expect, it } from 'vitest';
-
-import { ApiError } from '@/shared/api/client/api-error';
+import { ApiError } from '@/shared/api/errors/api-error';
 import { QUERY_CLIENT_DEFAULTS } from '@/shared/queries/queryClientDefaults';
+import { describe, expect, it } from 'vitest';
 
 describe('QUERY_CLIENT_DEFAULTS', () => {
   const retry = QUERY_CLIENT_DEFAULTS.queries?.retry as (count: number, error: unknown) => boolean;

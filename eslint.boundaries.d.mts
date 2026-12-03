@@ -9,8 +9,11 @@ export interface BoundaryElement {
   readonly type: string;
   readonly pattern: string | readonly string[];
   readonly capture?: readonly string[];
+  readonly mode?: string;
 }
 
 export declare const DOMAIN_MODULES: readonly string[];
 export declare const restrictedPathZones: readonly RestrictedPathZone[];
 export declare const boundaryElements: readonly BoundaryElement[];
+export declare const SHOP_CHROME_FILES: readonly string[];
+export declare const shopChromeRestrictedPathZones: readonly RestrictedPathZone[];

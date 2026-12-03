@@ -1,7 +1,7 @@
+import type { AuthUser } from '@/app/[locale]/(auth)/_lib/api/auth';
+import { forgotPassword, login, register, resetPassword } from '@/app/[locale]/(auth)/_lib/api/auth';
 import { setAccessToken, setRefreshToken, setUser } from '@/app/[locale]/(auth)/_lib/stores/auth.store';
-import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
-import { forgotPassword, login, register, resetPassword } from '@/shared/api/endpoints/auth';
-import type { User } from '@/shared/api/models/user.types';
+import { ensureApiMockingReady } from '@/testing/msw/adapters/browser';
 
 interface LoginPayload {
   email: string;
@@ -16,8 +16,8 @@ interface RegisterPayload {
 }
 
 // No `toStorefrontUser` mapper here — `AuthSessionResponse['user']` (api-sdk's `AuthUser`) and the
-// storefront's `User` are the same `@/shared/api/schemas/profile` type, not two shapes that happen to match.
-export async function loginAction(payload: LoginPayload): Promise<User> {
+// storefront's `AuthUser` are the same `@/shared/api/schemas/profile.schema` type, not two shapes that happen to match.
+export async function loginAction(payload: LoginPayload): Promise<AuthUser> {
   await ensureApiMockingReady();
   const data = await login(payload);
   setAccessToken(data.access);
@@ -26,7 +26,7 @@ export async function loginAction(payload: LoginPayload): Promise<User> {
   return data.user;
 }
 
-export async function registerAction(payload: RegisterPayload): Promise<User> {
+export async function registerAction(payload: RegisterPayload): Promise<AuthUser> {
   await ensureApiMockingReady();
   const data = await register(payload);
   setAccessToken(data.access);

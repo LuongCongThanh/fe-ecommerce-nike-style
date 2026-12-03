@@ -1,8 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { renderHook, waitFor } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { resetAuthRuntime } from '@/shared/api/client/fetcher';
-import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
+import { resetAuthRuntime, registerAuthRuntimeAdapter } from '@/shared/api/legacy/http';
 import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
 import { resetMockCatalogStockForTesting } from '@/testing/msw/mocks/catalog-fixtures';
 import { resetMockReservationsForTesting } from '@/testing/msw/mocks/reservation-fixtures';

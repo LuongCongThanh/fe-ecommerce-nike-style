@@ -12,7 +12,7 @@
 
 import { mockProducts } from '@/testing/msw/mocks/catalog-fixtures';
 import { getAvailableStock } from '@/testing/msw/mocks/reservation-fixtures';
-import type { Product, Sku } from '@/shared/api/schemas/catalog/catalog.schema';
+import type { Product, Sku } from '@/shared/api/legacy/mock-product';
 
 export interface ResolvedSku {
   skuId: string;

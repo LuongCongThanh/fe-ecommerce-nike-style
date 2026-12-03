@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 
-import { createPersistedListStore } from '@/shared/utils/createPersistedListStore';
+import { createPersistedListStore } from '@/shared/hooks/createPersistedListStore';
 
 export interface WishlistItem {
   productId: string;

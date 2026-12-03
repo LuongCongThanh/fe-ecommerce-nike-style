@@ -1,4 +1,4 @@
-import type { Gender as ApiGender } from '@/shared/api/models/catalog';
+import type { Gender as ApiGender } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 
 /** URL spelling of a Gender (`?gender=men`); `toApiGender` maps it to the API value. */
 export type Gender = 'men' | 'women' | 'kids' | 'unisex';

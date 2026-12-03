@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import type { ProductDetail } from '@/shared/api/models/catalog';
+import type { ProductDetail } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { useVariantSelection } from '@/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection';
 
 const white = { id: 'c-w', code: 'WHT', name: 'White', hex: '#fff' };

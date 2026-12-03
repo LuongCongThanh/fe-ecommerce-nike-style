@@ -1,4 +1,4 @@
-import type { ProductQuery } from '@/shared/api/models/catalog';
+import type { ProductQuery } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 
 export const catalogKeys = {
   all: ['catalog'] as const,

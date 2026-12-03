@@ -1,7 +1,7 @@
+import type { CategoryNode, ProductPage, ProductQuery, ProductSummary } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import type { CatalogFilters, CatalogOptionFilters } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
 import { toApiGender } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
 import { flattenCategories } from '@/app/[locale]/(shop)/products/_lib/utils/categoryTree';
-import type { CategoryNode, ProductPage, ProductQuery, ProductSummary } from '@/shared/api/models/catalog';
 
 /**
  * Query policy shared by the browser hooks and the server prefetch, so both write the same key with

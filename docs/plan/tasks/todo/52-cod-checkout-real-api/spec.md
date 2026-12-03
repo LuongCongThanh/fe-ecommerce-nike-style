@@ -36,7 +36,7 @@ Chuyển module `checkout` sang endpoint thật: form địa chỉ 2 cấp, Vouc
 - [ ] Tổng bằng 0 bị từ chối theo lỗi Backend (BR-ORD-09).
 - [ ] Đặt đơn thành công hiện Mã đơn; Khách vãng lai xem được đơn vừa đặt trong cửa sổ Backend cho phép.
 - [ ] Không còn MSW trong luồng checkout COD khi chạy build production. Thanh toán online vẫn ẩn tới Phase 3.
-- [ ] Endpoint, mapper và schema response mới của luồng này nằm trong `_lib` của route nếu chỉ route đó gọi, hoặc trong `src/shared/api/` nếu nhiều route gọi; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md)). Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
+- [ ] Path của Endpoint mới thêm vào `ENDPOINTS.contract` trong `src/shared/api/endpoints.ts`; hàm gọi API và mapper nằm trong `_lib/api/` của route sở hữu domain; schema response nằm trong `_lib/schemas/` của owner, schema dùng chung ở `src/shared/api/schemas/`; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md), [ADR 0005](../../../../adr/0005-one-endpoint-list-request-functions-in-routes.md)). Nhóm path cũ của luồng trong `ENDPOINTS` và handler MSW của nó bị xoá khi không còn caller. Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `src/shared/api/legacy/http.ts`.
 
 ## Kiểm tra
 

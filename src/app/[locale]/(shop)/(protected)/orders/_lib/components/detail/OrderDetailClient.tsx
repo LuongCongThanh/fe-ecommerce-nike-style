@@ -6,13 +6,13 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { canCancelOrder, canRequestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
 import { OrderStatusBadge } from '@/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge';
 import { useCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder';
 import { useOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useOrder';
 import { useRequestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn';
 import { formatOrderDate } from '@/app/[locale]/(shop)/(protected)/orders/_lib/utils/formatOrderDate';
-import { ApiError } from '@/shared/api/client/api-error';
-import { canCancelOrder, canRequestReturn } from '@/shared/api/endpoints/order-transitions';
+import { ApiError } from '@/shared/api/errors/api-error';
 import { Button } from '@/shared/components/Button';
 import { QueryState } from '@/shared/components/QueryState';
 import { Separator } from '@/shared/components/Separator';

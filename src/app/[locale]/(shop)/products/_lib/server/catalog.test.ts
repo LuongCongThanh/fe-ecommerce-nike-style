@@ -1,7 +1,4 @@
 // @vitest-environment node
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { ApiError } from '@/shared/api/client/api-error';
 import {
   getCategoryTreeServer,
   getColorsServer,
@@ -9,7 +6,10 @@ import {
   getProductsServer,
   getSizesServer,
 } from '@/app/[locale]/(shop)/products/_lib/server/catalog';
-import { SERVER_REQUEST_TIMEOUT_MS } from '@/shared/api/server/backend-client';
+
+import { ApiError } from '@/shared/api/errors/api-error';
+import { SERVER_REQUEST_TIMEOUT_MS } from '@/shared/api/server-backend-client';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 

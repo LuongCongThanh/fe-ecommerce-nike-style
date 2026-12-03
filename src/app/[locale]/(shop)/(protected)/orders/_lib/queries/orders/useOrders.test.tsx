@@ -1,14 +1,12 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { renderHook, waitFor } from '@testing-library/react';
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { resetAuthRuntime } from '@/shared/api/client/fetcher';
-import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
-import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
-import { server } from '@/testing/msw/msw-server';
-
 import { useOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useOrder';
 import { useOrders } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/orders/useOrders';
-import { ApiError } from '@/shared/api/client/api-error';
+import { ApiError } from '@/shared/api/errors/api-error';
+import { resetAuthRuntime, registerAuthRuntimeAdapter } from '@/shared/api/legacy/http';
+import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
+import { server } from '@/testing/msw/msw-server';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { renderHook, waitFor } from '@testing-library/react';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 
 // Demo account (user id 1) seeded in `src/testing/msw/mocks/order-fixtures.ts` with orders 1001/1002.
 const ACCOUNT_USER_ID = 1;

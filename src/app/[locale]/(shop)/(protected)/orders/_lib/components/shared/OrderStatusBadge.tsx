@@ -1,4 +1,4 @@
-import type { StorefrontOrderStatus } from '@/shared/api/endpoints/orders';
+import type { StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
 import { Badge } from '@/shared/components/Badge';
 
 // Mỗi trạng thái trong luồng chính (PENDING→PROCESSING→PACKED→SHIPPED→DELIVERED/CANCELLED) có màu badge

@@ -1,8 +1,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { resetAuthRuntime } from '@/shared/api/client/fetcher';
+import { resetAuthRuntime, registerAuthRuntimeAdapter } from '@/shared/api/legacy/http';
 import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
-import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
 import { server } from '@/testing/msw/msw-server';
 
 import { renderWithProviders } from '@/testing/render';

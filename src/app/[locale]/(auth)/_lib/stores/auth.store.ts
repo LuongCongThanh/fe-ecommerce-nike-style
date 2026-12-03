@@ -1,15 +1,15 @@
 import { create } from 'zustand';
 
-import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
-import { logout, refreshSession } from '@/shared/api/endpoints/auth';
-import { getProfile } from '@/shared/api/endpoints/profile';
-import type { User } from '@/shared/api/models/user.types';
+import type { AuthUser } from '@/app/[locale]/(auth)/_lib/api/auth';
+import { logout, refreshSession } from '@/app/[locale]/(auth)/_lib/api/auth';
+import { getProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
+import { ensureApiMockingReady } from '@/testing/msw/adapters/browser';
 
 export type AuthStatus = 'initializing' | 'authenticated' | 'anonymous';
 
 export interface AuthSnapshot {
   token: string | null;
-  user: User | null;
+  user: AuthUser | null;
   status: AuthStatus;
 }
 
@@ -17,7 +17,7 @@ interface AuthState extends AuthSnapshot {
   refreshToken: string | null;
   setAccessToken: (token: string | null) => void;
   setRefreshToken: (token: string | null) => void;
-  setUser: (user: User) => void;
+  setUser: (user: AuthUser) => void;
   clearAuth: () => void;
 }
 
@@ -65,7 +65,7 @@ export function setRefreshToken(token: string | null): void {
   useAuthStore.getState().setRefreshToken(token);
 }
 
-export function setUser(user: User): void {
+export function setUser(user: AuthUser): void {
   useAuthStore.getState().setUser(user);
 }
 

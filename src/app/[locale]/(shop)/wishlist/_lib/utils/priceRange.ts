@@ -1,4 +1,4 @@
-import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
+import type { Product } from '@/shared/api/legacy/mock-product';
 
 export interface PriceRange {
   readonly min: number;

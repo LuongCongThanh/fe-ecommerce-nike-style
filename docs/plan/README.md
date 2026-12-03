@@ -46,6 +46,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 63  | [Test tạo repo git tạm không bị biến `GIT_*` của hook làm lệch](tasks/todo/63-git-tests-ignore-hook-env/spec.md)              | `todo`            | —                                                                                                             |
 | 64  | [Code màn hình đăng nhập nằm trong một `_lib` chung của `(auth)`](tasks/done/64-auth-route-group-lib/spec.md)                 | `done`            | [59](tasks/done/59-shop-route-structure/spec.md)                                                              |
 | 65  | [Code gọi Backend đặt theo ai dùng](tasks/done/65-backend-code-shared-or-module/spec.md)                                      | `done`            | [64](tasks/done/64-auth-route-group-lib/spec.md)                                                              |
+| 66  | [Một danh sách Endpoint, hàm gọi API về route sở hữu](tasks/todo/66-endpoint-list-route-request-functions/spec.md)            | `review`          | [65](tasks/done/65-backend-code-shared-or-module/spec.md)                                                     |
 
 ## done — Đã hoàn tất
 

@@ -12,8 +12,8 @@
  * snapshot, not a live reference); left as a known gap rather than widening that shape for this issue.
  */
 
-import { canCancelOrder, isWithinReturnWindow } from '@/shared/api/endpoints/order-transitions';
-import type { StorefrontOrder, StorefrontOrderStatus } from '@/shared/api/endpoints/orders';
+import { canCancelOrder, isWithinReturnWindow } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
+import type { StorefrontOrder, StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
 
 type MockOrder = StorefrontOrder & { userId: number };
 

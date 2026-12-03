@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { refreshSession } from '@/shared/api/endpoints/auth';
-import { getProfile } from '@/shared/api/endpoints/profile';
+import { refreshSession } from '@/app/[locale]/(auth)/_lib/api/auth';
+import { getProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
 
 import { bootstrapAuth, clearAuth, getAuthSnapshot, setRefreshToken } from '@/app/[locale]/(auth)/_lib/stores/auth.store';
 
-vi.mock('@/shared/api/endpoints/auth', () => ({
+vi.mock('@/app/[locale]/(auth)/_lib/api/auth', () => ({
   refreshSession: vi.fn(),
 }));
 
-vi.mock('@/shared/api/endpoints/profile', () => ({
+vi.mock('@/app/[locale]/(shop)/(protected)/account/_lib/api/profile', () => ({
   getProfile: vi.fn(),
 }));
 

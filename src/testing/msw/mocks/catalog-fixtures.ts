@@ -1,4 +1,14 @@
-import type { Category, Gender, Product } from '@/shared/api/schemas/catalog/catalog.schema';
+import type { Product } from '@/shared/api/legacy/mock-product';
+
+type Gender = Product['gender'];
+
+/** Flat mock Category row; `parentId: null` is a top-level Category. */
+interface Category {
+  id: string;
+  slug: string;
+  name: string;
+  parentId: string | null;
+}
 
 /**
  * Mock catalog per Decision #95/#96 (historical fixture decision; supersedes Decision #50's 3-top-level shape): 6

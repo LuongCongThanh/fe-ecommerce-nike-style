@@ -1,4 +1,4 @@
-import type { CategoryEntry, CategoryNode } from '@/shared/api/models/catalog';
+import type { CategoryEntry, CategoryNode } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 
 /** Flattens the API Category tree depth-first so pages can look a Category up by slug or id. */
 export function flattenCategories(tree: readonly CategoryNode[], parentId: string | null = null): CategoryEntry[] {

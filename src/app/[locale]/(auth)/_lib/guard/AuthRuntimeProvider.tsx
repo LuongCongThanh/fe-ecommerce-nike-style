@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 
 import { bootstrapAuth, clearAuth, getAccessToken, refreshAccessToken } from '@/app/[locale]/(auth)/_lib/stores/auth.store';
-import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
+import { registerAuthRuntimeAdapter } from '@/shared/api/legacy/http';
 
 export function AuthRuntimeProvider({ children }: { readonly children: React.ReactNode }): React.JSX.Element {
   useEffect(() => {

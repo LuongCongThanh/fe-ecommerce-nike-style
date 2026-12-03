@@ -1,6 +1,6 @@
 import type { DefaultOptions } from '@tanstack/react-query';
 
-import { ApiError } from '@/shared/api/client/api-error';
+import { ApiError } from '@/shared/api/errors/api-error';
 
 /**
  * Default options shared by the browser QueryClient (`providers/query-client.ts`) and the per-request

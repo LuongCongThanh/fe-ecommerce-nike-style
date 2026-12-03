@@ -12,10 +12,43 @@ import boundaries from 'eslint-plugin-boundaries';
 import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths';
 import sonarjs from 'eslint-plugin-sonarjs';
 import tseslint from 'typescript-eslint';
-import { boundaryElements, restrictedPathZones } from './eslint.boundaries.mjs';
+import { boundaryElements, boundaryFiles, restrictedPathZones, SHOP_CHROME_FILES, shopChromeRestrictedPathZones } from './eslint.boundaries.mjs';
 
 const tailwindEntryCss = path.join(import.meta.dirname, 'src/styles/globals.css');
 const disableTypeChecked = tseslint.configs.disableTypeChecked;
+
+const PRODUCTION_RESTRICTED_PATHS = [
+  { name: 'next/router', message: 'App Router projects must use next/navigation instead of next/router.' },
+  { name: 'next/head', message: 'Prefer the Metadata API in the App Router instead of next/head.' },
+  { name: 'msw', message: 'MSW is for development and tests only; production code must not import it.' },
+];
+
+const MSW_PATTERN = {
+  group: ['msw/*', '@/testing/msw/mocks/*', '@/testing/msw/mocks/**', '@/testing/msw/msw-browser', '@/testing/msw/msw-server'],
+  message: 'MSW handlers, fixtures and workers are for development and tests only; production code must not import them.',
+};
+
+const LEGACY_TRANSPORT_PATTERN = {
+  group: ['@/shared/api/legacy/*'],
+  message: 'The axios transport is deleted by tickets 50–53; call the Backend through src/shared/api/backend-client.ts instead.',
+};
+
+/** Production files that use the legacy transport today. Each of tickets 50–53 removes its own files from this list. */
+const LEGACY_TRANSPORT_CONSUMERS = [
+  'src/shared/api/legacy/**',
+  'src/app/*/\\(auth\\)/_lib/api/auth.ts',
+  'src/app/*/\\(auth\\)/_lib/guard/AuthRuntimeProvider.tsx',
+  'src/app/*/\\(shop\\)/\\(protected\\)/account/_lib/api/address.ts',
+  'src/app/*/\\(shop\\)/\\(protected\\)/account/_lib/api/profile.ts',
+  'src/app/*/\\(shop\\)/\\(protected\\)/checkout/_lib/api/checkout.ts',
+  'src/app/*/\\(shop\\)/\\(protected\\)/orders/_lib/api/orders.ts',
+  'src/app/*/\\(shop\\)/cart/_lib/api/cart.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/api/wishlist.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/hooks/useMoveToCart.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/hooks/useWishlist.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/utils/priceRange.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/utils/variantResolution.ts',
+];
 
 const eslintConfig = tseslint.config(
   js.configs.recommended,
@@ -120,6 +153,7 @@ const eslintConfig = tseslint.config(
   {
     settings: {
       'boundaries/elements': boundaryElements,
+      'boundaries/files': boundaryFiles,
       'boundaries/ignore': ['**/*.test.*', '**/*.spec.*', '**/*.d.ts', '.next/**'],
     },
   },
@@ -308,7 +342,8 @@ const eslintConfig = tseslint.config(
       'jsx-a11y/no-static-element-interactions': 'error',
       'jsx-a11y/tabindex-no-positive': 'error',
 
-      // Cross-route-group isolation: (shop) cannot import from (auth) and vice versa, except the (auth)/_lib/guard session.
+      // Cross-route-group isolation: (shop) cannot import from (auth) and vice versa, except the (auth)/_lib/guard session
+      // and the account profile request functions (ADR 0005).
       // New route groups are auto-detected via the capture pattern — no config update needed.
       'boundaries/dependencies': [
         'error',
@@ -316,6 +351,19 @@ const eslintConfig = tseslint.config(
           default: 'disallow',
           policies: [
             { from: { element: { type: 'shared' } }, allow: { to: { element: { type: 'shared' } } } },
+            {
+              // The shop header in src/shared (ADR 0003, known exception).
+              from: { element: { type: 'shop-chrome' } },
+              allow: {
+                to: [
+                  { element: { type: 'shared' } },
+                  { element: { type: 'shop-chrome' } },
+                  { element: { type: 'core-guard' } },
+                  { file: { categories: 'cross-group-api' } },
+                  { element: { type: 'app-feature', captured: { group: '(shop)' } } },
+                ],
+              },
+            },
             {
               from: { element: { type: 'core-guard' } },
               allow: { to: [{ element: { type: 'shared' } }, { element: { type: 'app-feature', captured: { group: '(auth)' } } }] },
@@ -325,7 +373,9 @@ const eslintConfig = tseslint.config(
               allow: {
                 to: [
                   { element: { type: 'shared' } },
+                  { element: { type: 'shop-chrome' } },
                   { element: { type: 'core-guard' } },
+                  { file: { categories: 'cross-group-api' } },
                   { element: { type: 'app-feature', captured: { group: '{{from.captured.group}}' } } },
                 ],
               },
@@ -366,27 +416,29 @@ const eslintConfig = tseslint.config(
   // MSW is a development/test tool: production code must not reach it (ticket 55). It lives in src/testing/msw
   // (ADR 0004); production code may import only the two adapters there, which `import()` the workers behind a
   // literal env check. The handlers, fixtures and workers stay out of reach.
+  // The axios transport in src/shared/api/legacy/ is deleted by tickets 50–53: only the files that use it today
+  // (LEGACY_TRANSPORT_CONSUMERS) may import it, and each ticket removes its files from that list.
   // This block repeats the base `paths`, because a later `no-restricted-imports` replaces the earlier one.
   {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/testing/**', '**/*.test.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          paths: [
-            { name: 'next/router', message: 'App Router projects must use next/navigation instead of next/router.' },
-            { name: 'next/head', message: 'Prefer the Metadata API in the App Router instead of next/head.' },
-            { name: 'msw', message: 'MSW is for development and tests only; production code must not import it.' },
-          ],
-          patterns: [
-            {
-              group: ['msw/*', '@/testing/msw/mocks/*', '@/testing/msw/mocks/**', '@/testing/msw/msw-browser', '@/testing/msw/msw-server'],
-              message: 'MSW handlers, fixtures and workers are for development and tests only; production code must not import them.',
-            },
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', { paths: PRODUCTION_RESTRICTED_PATHS, patterns: [MSW_PATTERN, LEGACY_TRANSPORT_PATTERN] }],
+    },
+  },
+  {
+    files: LEGACY_TRANSPORT_CONSUMERS,
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: PRODUCTION_RESTRICTED_PATHS, patterns: [MSW_PATTERN] }],
+    },
+  },
+
+  // The shop header in src/shared may import the (shop) routes and the (auth) guard (ADR 0003, known exception).
+  {
+    files: SHOP_CHROME_FILES,
+    rules: {
+      'import-x/no-restricted-paths': ['error', { zones: shopChromeRestrictedPathZones }],
     },
   },
 

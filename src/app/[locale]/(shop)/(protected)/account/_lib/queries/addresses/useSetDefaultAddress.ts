@@ -2,8 +2,8 @@
 
 import { useQueryClient } from '@tanstack/react-query';
 
+import { setDefaultAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/address';
 import { addressKeys } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/addressKeys';
-import { setDefaultAddress } from '@/shared/api/endpoints/address';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 export const useSetDefaultAddress = () => {

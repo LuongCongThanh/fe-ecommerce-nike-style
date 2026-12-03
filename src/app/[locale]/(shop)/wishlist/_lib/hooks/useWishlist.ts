@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 
+import { getProductsByIds, mergeWishlistAfterLogin } from '@/app/[locale]/(shop)/wishlist/_lib/api/wishlist';
 import {
   getWishlistItems,
   initWishlistFromStorage,
@@ -9,9 +10,8 @@ import {
   useWishlistStore,
   wishlistPersistence,
 } from '@/app/[locale]/(shop)/wishlist/_lib/stores/wishlist.store';
-import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
-import { getProductsByIds, mergeWishlistAfterLogin } from '@/shared/api/endpoints/wishlist';
-import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
+import type { Product } from '@/shared/api/legacy/mock-product';
+import { ensureApiMockingReady } from '@/testing/msw/adapters/browser';
 
 /** Merges the guest wishlist into the account's wishlist after login/register — union+dedupe by Product (glossary.md — Merge Wishlist). */
 export async function mergeWishlistOnLogin(): Promise<void> {

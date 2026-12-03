@@ -9,6 +9,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import type { ProductDetail } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { ProductDetailTabs } from '@/app/[locale]/(shop)/products/_lib/components/detail/ProductDetailTabs';
 import { ProductGallery } from '@/app/[locale]/(shop)/products/_lib/components/detail/ProductGallery';
 import { ProductInfoPanel } from '@/app/[locale]/(shop)/products/_lib/components/detail/ProductInfoPanel';
@@ -17,7 +18,6 @@ import { ProductDetailSkeleton } from '@/app/[locale]/(shop)/products/_lib/compo
 import { useVariantSelection } from '@/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection';
 import { useProduct } from '@/app/[locale]/(shop)/products/_lib/queries/useProduct';
 import { useRelatedProducts } from '@/app/[locale]/(shop)/products/_lib/queries/useRelatedProducts';
-import type { ProductDetail } from '@/shared/api/models/catalog';
 import { PageShell } from '@/shared/components/PageShell';
 import { QueryState } from '@/shared/components/QueryState';
 import { SectionHeading } from '@/shared/components/SectionHeading';

@@ -36,7 +36,7 @@ Sau khi be-demo task 30 merge và có Contract Version chứa nó, pin version �
 - [ ] Nhãn trạng thái đơn theo locale (dùng kết quả của [04](../04-order-status-badge-i18n/spec.md) nếu đã có).
 - [ ] Huỷ đơn chưa bật (chờ be-demo task 31 ở Phase 3).
 - [ ] Không còn MSW trong luồng đơn hàng khi chạy build production.
-- [ ] Endpoint, mapper và schema response mới của luồng này nằm trong `_lib` của route nếu chỉ route đó gọi, hoặc trong `src/shared/api/` nếu nhiều route gọi; form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md)). Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `client/fetcher.ts` và `client/runtime.ts`.
+- [ ] Path của Endpoint mới thêm vào `ENDPOINTS.contract` trong `src/shared/api/endpoints.ts`; hàm gọi API, mapper và schema response thuộc orders nằm trong `orders/_lib/`; schema dùng chung nhiều route ở `src/shared/api/schemas/`. Form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../adr/0004-backend-code-shared-or-module.md), [ADR 0005](../../../../adr/0005-one-endpoint-list-request-functions-in-routes.md)). Nhóm path cũ của luồng trong `ENDPOINTS` và handler MSW của nó bị xoá khi không còn caller. Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `src/shared/api/legacy/http.ts`.
 
 ## Kiểm tra
 

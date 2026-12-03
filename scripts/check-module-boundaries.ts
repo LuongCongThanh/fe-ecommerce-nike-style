@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 
 // One module registry for ESLint zones and this checker.
-import { DOMAIN_MODULES } from '../eslint.boundaries.mjs';
+import { DOMAIN_MODULES, SHOP_CHROME_FILES } from '../eslint.boundaries.mjs';
 
 /** Composition units may wire domain modules together through public entries. */
 const COMPOSITION_UNITS = new Set(['app', 'layouts', 'providers']);
@@ -94,16 +94,18 @@ export const DEFAULT_POLICY: BoundaryPolicy = {
  * file stays in place.
  */
 export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null>> = {
-  'src/integrations/backend/adapters/browser-bootstrap.ts': ['src/shared/api/adapters/browser-bootstrap.ts'],
-  'src/integrations/backend/client/api-error.ts': ['src/shared/api/client/api-error.ts'],
-  'src/integrations/backend/client/backend-client.ts': ['src/shared/api/client/backend-client.ts'],
-  'src/integrations/backend/client/session-store.ts': ['src/shared/api/client/session-store.ts'],
-  'src/integrations/backend/endpoints/catalog.api.ts': ['src/shared/api/endpoints/catalog.api.ts'],
-  'src/integrations/backend/endpoints/catalog.mapper.ts': ['src/shared/api/endpoints/catalog.mapper.ts'],
+  'src/integrations/backend/adapters/browser-bootstrap.ts': ['src/testing/msw/adapters/browser.ts'],
+  'src/integrations/backend/client/api-error.ts': ['src/shared/api/errors/api-error.ts'],
+  'src/integrations/backend/client/backend-client.ts': ['src/shared/api/backend-client.ts'],
+  'src/integrations/backend/client/session-store.ts': ['src/shared/api/session-store.ts'],
+  'src/integrations/backend/endpoints/catalog.api.ts': ['src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts'],
+  'src/integrations/backend/endpoints/catalog.mapper.ts': ['src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.ts'],
+  // ADR 0005: the one list of Backend Endpoints, new with the request functions' move to route `_lib/api`.
+  'src/shared/api/endpoints.ts': null,
   'src/integrations/backend/server/catalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/catalog.ts'],
-  'src/integrations/backend/server/backend-client.ts': ['src/shared/api/server/backend-client.ts'],
+  'src/integrations/backend/server/backend-client.ts': ['src/shared/api/server-backend-client.ts'],
   // Task 54: the anonymous SSR reader became the server backend client.
-  'src/integrations/backend/server/http.ts': ['src/shared/api/server/backend-client.ts'],
+  'src/integrations/backend/server/http.ts': ['src/shared/api/server-backend-client.ts'],
   'src/modules/catalog/mock-content.ts': ['src/app/[locale]/(shop)/products/_lib/utils/mock-content.ts'],
   'src/modules/catalog/queries/catalogQuery.ts': ['src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts'],
   'src/modules/catalog/server/prefetchCatalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/prefetchCatalog.ts'],
@@ -114,14 +116,12 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   'src/shared/components/QueryState.tsx': null,
   'src/shared/feedback/notification.ts': ['src/shared/utils/notification.ts'],
   'src/shared/formatting/currency.ts': ['src/shared/utils/currency.ts'],
-  'src/shared/hooks/useLocalStorage.ts': null,
+  'src/shared/hooks/useHeaderSearch.ts': null,
   'src/shared/hooks/useMediaQuery.ts': null,
-  'src/shared/hooks/usePagination.ts': null,
-  'src/shared/lib/cloudinary.ts': null,
-  'src/shared/lib/next-policy.ts': null,
-  'src/shared/lib/seo.ts': null,
-  'src/shared/pagination/pagination.ts': ['src/shared/utils/pagination.ts'],
-  'src/shared/persistence/createPersistedListStore.ts': ['src/shared/utils/createPersistedListStore.ts'],
+  'src/shared/hooks/useMergeGuestDataOnLogin.ts': null,
+  'src/shared/lib/next-policy.ts': ['src/shared/config/next-policy.ts'],
+  'src/shared/pagination/pagination.ts': ['src/shared/components/page-items.ts'],
+  'src/shared/persistence/createPersistedListStore.ts': ['src/shared/hooks/createPersistedListStore.ts'],
   'src/shared/queries/queryClientDefaults.ts': null,
   'src/shared/queries/useApiMutation.ts': null,
   'src/shared/styles/cn.ts': null,
@@ -285,7 +285,21 @@ function checkPublicAccess(context: EdgeContext, policy: BoundaryPolicy): Violat
   return null;
 }
 
+const stem = (file: string): string => file.replace(/(\.(test|spec))?\.[jt]sx?$/, '');
+const SHOP_CHROME_STEMS = new Set(SHOP_CHROME_FILES.map(stem));
+
+/**
+ * ADR 0003 exception: the shop header in src/shared (SHOP_CHROME_FILES) may import the (shop) routes and the (auth)
+ * guard. Its tests may also reach the (auth) request functions they mock.
+ */
+export function isShopChromeEdge(edge: Pick<Edge, 'file' | 'isTest'>, to: Location): boolean {
+  if (!SHOP_CHROME_STEMS.has(stem(edge.file))) return false;
+  const allowed = ['app:[locale]/(shop)/', edge.isTest ? 'app:[locale]/(auth)/_lib/' : 'app:[locale]/(auth)/_lib/guard/'];
+  return allowed.some((prefix) => to.key.startsWith(prefix));
+}
+
 function checkLayer(from: Location, to: Location, edge: Edge): Violation | null {
+  if (isShopChromeEdge(edge, to)) return null;
   const toDomainOrComposition = !COMPOSITION_UNITS.has(to.unit) && !FOUNDATION_UNITS.has(to.unit) && to.unit !== 'testing';
   if (FOUNDATION_UNITS.has(from.unit) && (toDomainOrComposition || COMPOSITION_UNITS.has(to.unit))) {
     return { file: edge.file, line: edge.line, rule: 'layer', message: `${from.unit} must not depend on ${to.unit} (${to.key}).` };
