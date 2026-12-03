@@ -65,6 +65,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run lint
+      - run: pnpm run lint:tooling
       - run: pnpm run format:check
 
   openapi-contract:
@@ -110,6 +111,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run test
+      - run: pnpm run test:tooling
 
   # Task 56: the agent tooling (hooks, agent-run, token-usage) must pass on Windows too, where the
   # pre-push hook runs the same tests. The runner has no Developer Mode, so symlink cases skip.
@@ -125,7 +127,7 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec vitest run .claude/hooks scripts
+      - run: pnpm run test:tooling
 
   coverage:
     name: Unit coverage
