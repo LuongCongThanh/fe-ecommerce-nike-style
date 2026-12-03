@@ -8,7 +8,7 @@ description: Git and Pull Request governance — permissions, branch/commit nami
 
 ## Permission to act
 
-- Working a `ready-for-agent` task: any agent may create the task branch from `dev`, commit, push it, open a PR into `dev`, squash-merge it once CI is green, and move the task's `status` through `in-progress`, `review` and `done` (after merge) without asking again. Never merge into `main`, never force-push.
+- Working a `ready-for-agent` task: any agent may create the task branch from `dev`, commit, push it, open a PR into `dev`, squash-merge it once CI is green and the user has reviewed the PR and asked for the merge (`docs/agents/git-flow.md` section 7), and move the task's `status` through `in-progress`, `review` and `done` (after merge) without asking again. Never merge into `main`, never force-push.
 - Outside a task, only create/switch a branch, commit, amend, rebase, merge, push, open a PR, or change a `status` when the user explicitly requested that action.
 - `agent-run`: the script performs branch, commit, push and PR for the task's own branch; it does not merge.
 - Read-only commands like `git status`, `git diff`, `git log`, `git show`, `git branch --show-current` are fine for understanding repository state.
@@ -109,7 +109,7 @@ Do not treat a hook failure as something to bypass; fix the underlying lint/type
 - The PR title/body must never contain the name of an AI tool, model, agent or assistant, and must never carry AI attribution in any form; CI checks the title and body against the list in `scripts/git-policy.mjs` (workspace reusable workflows `pr-title.yml` and `pr-body.yml`).
 - PR comments, review comments, review summaries, release notes and GitHub discussions must also never mention an agent/assistant or describe content as AI-generated. Describe only the technical change, the decisions, the test evidence, and the actual person responsible.
 - A PR must be small, focused and reviewable. If a diff bundles several independent concerns, split it into separate branches/PRs before opening.
-- Squash-merge a task PR into `dev` once CI is green and the target is correct. Never merge into `main` outside a release PR.
+- Squash-merge a task PR into `dev` once CI is green, the target is correct and the user has asked for the merge after reviewing it; until then, report the PR link and wait. Never merge into `main` outside a release PR.
 
 ## Task and traceability
 
