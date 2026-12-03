@@ -4,7 +4,7 @@ import type { Profile, ProfileUpdateInput } from '@/shared/api/schemas/profile.s
 import { ProfileSchema, ProfileUpdateInputSchema } from '@/shared/api/schemas/profile.schema';
 import { API_BASE_URL } from '@/shared/config/env';
 
-// Domain type lives once in `@/shared/api/schemas/common`; re-exported under the storefront's existing
+// Domain type lives once in `@/shared/api/schemas/profile.schema`; re-exported under the storefront's existing
 // `StorefrontProfile` name. See `orders.ts` for why (same convention, same reasoning).
 export type StorefrontProfile = Profile;
 

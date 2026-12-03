@@ -56,7 +56,7 @@ describe('locate', () => {
     ['src/modules/catalog/priceRange.ts', 'catalog:priceRange'],
     ['src/layouts/components/Header.tsx', 'layouts:components/Header'],
     ['src/providers/AppProviders.tsx', 'providers:AppProviders'],
-    ['src/shared/api/schemas/common/cart.schema.ts', 'shared:api/schemas/common/cart.schema'],
+    ['src/shared/api/schemas/cart.schema.ts', 'shared:api/schemas/cart.schema'],
     ['src/app/[locale]/(shop)/cart/page.tsx', 'app:[locale]/(shop)/cart/page'],
     ['src/i18n/request.ts', 'platform:i18n/request'],
   ])('maps %s to the logical owner %s', (path, key) => {

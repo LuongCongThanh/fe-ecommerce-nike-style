@@ -16,7 +16,7 @@ interface RegisterPayload {
 }
 
 // No `toStorefrontUser` mapper here — `AuthSessionResponse['user']` (api-sdk's `AuthUser`) and the
-// storefront's `AuthUser` are the same `@/shared/api/schemas/common/profile` type, not two shapes that happen to match.
+// storefront's `AuthUser` are the same `@/shared/api/schemas/profile.schema` type, not two shapes that happen to match.
 export async function loginAction(payload: LoginPayload): Promise<AuthUser> {
   await ensureApiMockingReady();
   const data = await login(payload);

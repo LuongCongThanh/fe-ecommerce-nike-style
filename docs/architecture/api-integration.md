@@ -22,7 +22,7 @@ Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body,
 
 `contract-bump.yml` và `scripts/contract-bump.sh` dùng `CONTRACT_BUMP_TOKEN` (Contents + Pull requests read/write), thiếu token thì bỏ qua. Workflow mở PR vào `dev`: patch tự squash merge khi CI xanh; minor được xử lý là breaking change và chờ sửa caller. Chỉ giữ một PR bump mở.
 
-Generated contract luôn ở `src/shared/api/generated/`. Schema Zod dùng chung nhiều route hoặc cần bởi shared client nằm trong `src/shared/api/schemas/`; schema chỉ phục vụ endpoint của một route nằm cạnh endpoint trong `_lib/schemas/` của route đó. Form schema vẫn tách riêng khỏi transport schema. Mock `Product`/`Sku` types được dùng bởi wishlist, cart và MSW fixtures nên nằm trong `common/`.
+Generated contract luôn ở `src/shared/api/generated/`. Schema Zod dùng chung nhiều route hoặc cần bởi shared client nằm trong `src/shared/api/schemas/`; schema chỉ phục vụ endpoint của một route nằm cạnh endpoint trong `_lib/schemas/` của route đó. Form schema vẫn tách riêng khỏi transport schema. Mock `Product`/`Sku` types được dùng bởi wishlist, cart và MSW fixtures nên nằm trong `src/shared/api/schemas/mock-wishlist-product.types.ts`.
 
 Khi bump: xác minh release → cập nhật pin → gen:api → typecheck/focused tests → sửa caller → lint/build. Thay đổi UI/domain cần quyết định trước; quy tắc Git theo [CONTRIBUTING](../../CONTRIBUTING.md).
 
