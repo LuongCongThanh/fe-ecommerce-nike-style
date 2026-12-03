@@ -12,7 +12,7 @@ Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữ
 
 `API_ORIGIN` mặc định `http://localhost:8080`. Khai báo local theo `.env.example`, giữ origin nhất quán. `NEXT_PUBLIC_SITE_URL` là origin Storefront duy nhất. Schema `src/shared/config/env.ts` được `next.config.ts` gọi khi khởi động: thiếu `NEXT_PUBLIC_SITE_URL`, hoặc thiếu `API_ORIGIN` khi `NODE_ENV=production`, thì `next dev/build/start` dừng và nêu tên biến. Code app không gọi `parseEnv`; nó import các hàm đọc lúc chạy cùng file (`API_BASE_URL`, `readServerApiOrigin`). Same-origin proxy không chứng minh cookie auth thật đã hoạt động; không đặt secret trong biến `NEXT_PUBLIC_*`.
 
-`next.config.ts` đặt header bảo mật cho mọi route (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; thêm HSTS khi `NODE_ENV=production`) và giới hạn host ảnh của `/_next/image` (`src/shared/config/next-policy.ts`): `i.pravatar.cc`, `placehold.co`, `res.cloudinary.com`, `localhost` chỉ ngoài production, và host storage của Backend nếu đặt `IMAGE_STORAGE_HOST` (hostname trần, ví dụ `bucket.s3.amazonaws.com`). Không đặt biến này thì không có host storage nào được phép. Content-Security-Policy chưa có (task riêng).
+`next.config.ts` đặt header bảo mật cho mọi route (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; thêm HSTS khi `NODE_ENV=production`) và giới hạn host ảnh của `/_next/image` (`src/shared/config/next-policy.ts`): `i.pravatar.cc`, `placehold.co`, `localhost` chỉ ngoài production, và host storage của Backend nếu đặt `IMAGE_STORAGE_HOST` (hostname trần, ví dụ `bucket.s3.amazonaws.com`). Không đặt biến này thì không có host storage nào được phép. Content-Security-Policy chưa có (task riêng).
 
 ## Contract pin và mapper
 
@@ -22,7 +22,7 @@ Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body,
 
 `contract-bump.yml` và `scripts/contract-bump.sh` dùng `CONTRACT_BUMP_TOKEN` (Contents + Pull requests read/write), thiếu token thì bỏ qua. Workflow mở PR vào `dev`: patch tự squash merge khi CI xanh; minor được xử lý là breaking change và chờ sửa caller. Chỉ giữ một PR bump mở.
 
-Generated contract luôn ở `src/shared/api/generated/`. Schema Zod dùng chung nhiều route hoặc cần bởi shared client nằm trong `src/shared/api/schemas/`; schema chỉ phục vụ endpoint của một route nằm cạnh endpoint trong `_lib/schemas/` của route đó. Form schema vẫn tách riêng khỏi transport schema. Mock `Product`/`Sku` types được dùng bởi wishlist, cart và MSW fixtures nên nằm trong `src/shared/api/schemas/mock-wishlist-product.types.ts`.
+Generated contract luôn ở `src/shared/api/generated/`. Schema Zod dùng chung nhiều route hoặc cần bởi shared client nằm trong `src/shared/api/schemas/`; schema chỉ phục vụ endpoint của một route nằm cạnh endpoint trong `_lib/schemas/` của route đó. Form schema vẫn tách riêng khỏi transport schema. Type `Product`/`Sku` của mock API (wishlist, cart, MSW fixtures) không phải schema nên nằm cùng transport cũ ở `src/shared/api/legacy/mock-product.ts` và bị xoá cùng `legacy/` ở ticket 50–53.
 
 Khi bump: xác minh release → cập nhật pin → gen:api → typecheck/focused tests → sửa caller → lint/build. Thay đổi UI/domain cần quyết định trước; quy tắc Git theo [CONTRIBUTING](../../CONTRIBUTING.md).
 

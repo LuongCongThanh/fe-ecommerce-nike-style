@@ -8,7 +8,7 @@ import { z } from 'zod';
  * variable's name instead of failing later at runtime. App code must not call it, because a client bundle
  * holds only the inlined `NEXT_PUBLIC_*` values.
  *
- * `API_BASE_URL` and `readServerApiOrigin` below are the runtime readers app code imports.
+ * `readServerApiOrigin` below is the runtime reader app code imports.
  * Add a new variable here, to `.env.example` and to the CI env blocks together.
  */
 const DEFAULT_API_ORIGIN = 'http://localhost:8080';
@@ -34,7 +34,6 @@ const envSchema = z.object({
 
   NEXT_PUBLIC_API_MOCKING: z.enum(['true', 'false']).optional(),
   NEXT_PUBLIC_APP_NAME: z.string().min(1).optional(),
-  NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),
 });
 
 export type Env = Omit<z.output<typeof envSchema>, 'API_ORIGIN'> & { API_ORIGIN: string };
@@ -69,13 +68,6 @@ export function parseEnv(input: Record<string, string | undefined> = process.env
 }
 
 const hasProcess = typeof process !== 'undefined';
-
-/**
- * Absolute Storefront origin for the Node-side client of the not-yet-cutover flows: Node's `fetch`, unlike a
- * browser, cannot resolve a path-only URL. Next.js inlines `NEXT_PUBLIC_*` only where the code names the
- * variable literally, so it is read as `process.env.NEXT_PUBLIC_SITE_URL`, never through a dynamic key.
- */
-export const API_BASE_URL = (hasProcess ? process.env.NEXT_PUBLIC_SITE_URL : undefined) ?? 'http://localhost:3000';
 
 let warnedMissingServerOrigin = false;
 

@@ -1,9 +1,9 @@
 import type { AuthSessionResponse, RefreshSessionResponse } from '@/app/[locale]/(auth)/_lib/schemas/auth-response.schema';
 import { AuthSessionResponseSchema, RefreshSessionResponseSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth-response.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
+import { API_BASE_URL } from '@/shared/api/legacy/base-url';
 import { apiClient } from '@/shared/api/legacy/fetcher';
 import type { Profile } from '@/shared/api/schemas/profile.schema';
-import { API_BASE_URL } from '@/shared/config/env';
 
 // Domain type lives once in `@/shared/api/schemas/common`; re-exported under the storefront's existing
 // `AuthUser` name — a login/register response's `user` is the same account Profile `GET /api/auth/me/`

@@ -1,6 +1,6 @@
 import { getProductPriceRange } from '@/app/[locale]/(shop)/wishlist/_lib/utils/priceRange';
 
-import type { Product } from '@/shared/api/schemas/mock-wishlist-product.types';
+import type { Product } from '@/shared/api/legacy/mock-product';
 import { describe, expect, it } from 'vitest';
 
 function product(skus: Product['skus']): Product {

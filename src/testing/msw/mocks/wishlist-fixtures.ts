@@ -9,7 +9,7 @@
  * its account carts.
  */
 
-import type { Product } from '@/shared/api/schemas/mock-wishlist-product.types';
+import type { Product } from '@/shared/api/legacy/mock-product';
 import { mockProducts } from '@/testing/msw/mocks/catalog-fixtures';
 
 /** Resolves each requested Product id against the live catalog — unknown ids are silently dropped (Product no longer exists), mirroring `cart-fixtures.ts`'s `resolveSkus`. */

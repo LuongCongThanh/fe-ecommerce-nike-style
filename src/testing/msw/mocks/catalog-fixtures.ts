@@ -1,4 +1,4 @@
-import type { Product } from '@/shared/api/schemas/mock-wishlist-product.types';
+import type { Product } from '@/shared/api/legacy/mock-product';
 
 type Gender = Product['gender'];
 

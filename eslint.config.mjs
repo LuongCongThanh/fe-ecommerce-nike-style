@@ -17,6 +17,39 @@ import { boundaryElements, boundaryFiles, restrictedPathZones } from './eslint.b
 const tailwindEntryCss = path.join(import.meta.dirname, 'src/styles/globals.css');
 const disableTypeChecked = tseslint.configs.disableTypeChecked;
 
+const PRODUCTION_RESTRICTED_PATHS = [
+  { name: 'next/router', message: 'App Router projects must use next/navigation instead of next/router.' },
+  { name: 'next/head', message: 'Prefer the Metadata API in the App Router instead of next/head.' },
+  { name: 'msw', message: 'MSW is for development and tests only; production code must not import it.' },
+];
+
+const MSW_PATTERN = {
+  group: ['msw/*', '@/testing/msw/mocks/*', '@/testing/msw/mocks/**', '@/testing/msw/msw-browser', '@/testing/msw/msw-server'],
+  message: 'MSW handlers, fixtures and workers are for development and tests only; production code must not import them.',
+};
+
+const LEGACY_TRANSPORT_PATTERN = {
+  group: ['@/shared/api/legacy/*'],
+  message: 'The axios transport is deleted by tickets 50–53; call the Backend through src/shared/api/backend-client.ts instead.',
+};
+
+/** Production files that use the legacy transport today. Each of tickets 50–53 removes its own files from this list. */
+const LEGACY_TRANSPORT_CONSUMERS = [
+  'src/shared/api/legacy/**',
+  'src/app/*/\\(auth\\)/_lib/api/auth.ts',
+  'src/app/*/\\(auth\\)/_lib/guard/AuthRuntimeProvider.tsx',
+  'src/app/*/\\(shop\\)/\\(protected\\)/account/_lib/api/address.ts',
+  'src/app/*/\\(shop\\)/\\(protected\\)/account/_lib/api/profile.ts',
+  'src/app/*/\\(shop\\)/\\(protected\\)/checkout/_lib/api/checkout.ts',
+  'src/app/*/\\(shop\\)/\\(protected\\)/orders/_lib/api/orders.ts',
+  'src/app/*/\\(shop\\)/cart/_lib/api/cart.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/api/wishlist.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/hooks/useMoveToCart.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/hooks/useWishlist.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/utils/priceRange.ts',
+  'src/app/*/\\(shop\\)/wishlist/_lib/utils/variantResolution.ts',
+];
+
 const eslintConfig = tseslint.config(
   js.configs.recommended,
 
@@ -369,27 +402,21 @@ const eslintConfig = tseslint.config(
   // MSW is a development/test tool: production code must not reach it (ticket 55). It lives in src/testing/msw
   // (ADR 0004); production code may import only the two adapters there, which `import()` the workers behind a
   // literal env check. The handlers, fixtures and workers stay out of reach.
+  // The axios transport in src/shared/api/legacy/ is deleted by tickets 50–53: only the files that use it today
+  // (LEGACY_TRANSPORT_CONSUMERS) may import it, and each ticket removes its files from that list.
   // This block repeats the base `paths`, because a later `no-restricted-imports` replaces the earlier one.
   {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/testing/**', '**/*.test.{ts,tsx}'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          paths: [
-            { name: 'next/router', message: 'App Router projects must use next/navigation instead of next/router.' },
-            { name: 'next/head', message: 'Prefer the Metadata API in the App Router instead of next/head.' },
-            { name: 'msw', message: 'MSW is for development and tests only; production code must not import it.' },
-          ],
-          patterns: [
-            {
-              group: ['msw/*', '@/testing/msw/mocks/*', '@/testing/msw/mocks/**', '@/testing/msw/msw-browser', '@/testing/msw/msw-server'],
-              message: 'MSW handlers, fixtures and workers are for development and tests only; production code must not import them.',
-            },
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', { paths: PRODUCTION_RESTRICTED_PATHS, patterns: [MSW_PATTERN, LEGACY_TRANSPORT_PATTERN] }],
+    },
+  },
+  {
+    files: LEGACY_TRANSPORT_CONSUMERS,
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: PRODUCTION_RESTRICTED_PATHS, patterns: [MSW_PATTERN] }],
     },
   },
 

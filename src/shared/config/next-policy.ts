@@ -32,7 +32,6 @@ export function imageRemotePatterns(options: { isProduction: boolean; storageHos
   const patterns: ImagePattern[] = [
     { protocol: 'https', hostname: 'i.pravatar.cc' },
     { protocol: 'https', hostname: 'placehold.co' },
-    { protocol: 'https', hostname: 'res.cloudinary.com' },
   ];
   if (!options.isProduction) patterns.unshift({ protocol: 'http', hostname: 'localhost' });
   if (options.storageHost !== undefined) patterns.push({ protocol: 'https', hostname: options.storageHost });

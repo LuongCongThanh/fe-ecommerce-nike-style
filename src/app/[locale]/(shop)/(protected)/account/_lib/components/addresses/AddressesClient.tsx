@@ -7,12 +7,12 @@ import { Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Controller } from 'react-hook-form';
 
-import type { StorefrontAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/address';
 import { useAddressForm } from '@/app/[locale]/(shop)/(protected)/account/_lib/hooks/addresses/useAddressForm';
 import { useAddresses } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useAddresses';
 import { useDeleteAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useDeleteAddress';
 import { useSetDefaultAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSetDefaultAddress';
 import type { AddressFormInput } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address.schema';
+import type { Address } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address-contract.schema';
 import { Badge } from '@/shared/components/Badge';
 import { Button } from '@/shared/components/Button';
 import { Checkbox } from '@/shared/components/Checkbox';
@@ -139,7 +139,7 @@ function AddressForm({ initial, id, onDone }: { readonly initial: AddressFormInp
   );
 }
 
-function AddressCard({ address }: { readonly address: StorefrontAddress }) {
+function AddressCard({ address }: { readonly address: Address }) {
   const [editing, setEditing] = useState(false);
   const deleteAddress = useDeleteAddress();
   const setDefaultAddress = useSetDefaultAddress();

@@ -25,7 +25,7 @@ describe('imageRemotePatterns', () => {
 
   it('keeps the hosts that have a consumer and drops unsplash and the amazonaws wildcard', () => {
     const list = hosts(imageRemotePatterns({ isProduction: true }));
-    expect(list).toEqual(['i.pravatar.cc', 'placehold.co', 'res.cloudinary.com']);
+    expect(list).toEqual(['i.pravatar.cc', 'placehold.co']);
   });
 
   it('allows localhost only outside production', () => {

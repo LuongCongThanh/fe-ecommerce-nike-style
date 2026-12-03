@@ -63,7 +63,6 @@ describe('parseEnv', () => {
       ...validDev,
       NEXT_PUBLIC_API_MOCKING: 'true',
       NEXT_PUBLIC_APP_NAME: 'Shop',
-      NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: 'demo',
     });
     expect(env.NEXT_PUBLIC_API_MOCKING).toBe('true');
   });
@@ -110,22 +109,6 @@ async function loadFresh(): Promise<typeof import('@/shared/config/env')> {
 
 afterEach(() => {
   vi.resetModules();
-});
-
-describe('API_BASE_URL', () => {
-  it('is the configured Storefront origin', async () => {
-    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://shop.example');
-    const { API_BASE_URL } = await loadFresh();
-
-    expect(API_BASE_URL).toBe('https://shop.example');
-  });
-
-  it('falls back to the local Storefront when the origin is unset', async () => {
-    vi.stubEnv('NEXT_PUBLIC_SITE_URL', undefined);
-    const { API_BASE_URL } = await loadFresh();
-
-    expect(API_BASE_URL).toBe('http://localhost:3000');
-  });
 });
 
 describe('readServerApiOrigin', () => {

@@ -1,6 +1,6 @@
 import { getVariantAxes, resolveSku } from '@/app/[locale]/(shop)/wishlist/_lib/utils/variantResolution';
 
-import type { Sku } from '@/shared/api/schemas/mock-wishlist-product.types';
+import type { Sku } from '@/shared/api/legacy/mock-product';
 import { describe, expect, it } from 'vitest';
 
 const noVariantSku: Sku[] = [{ id: 'sku-1', price: 100, stock: 10, color: null, size: null }];
