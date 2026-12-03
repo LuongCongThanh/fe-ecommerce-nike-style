@@ -17,7 +17,7 @@ Route/layout phối hợp module; code chỉ dùng cho một route nằm trong `
 
 `pnpm lint` chạy ESLint boundary và `scripts/check-module-boundaries.ts`: kiểm entry theo consumer/file/symbol, dependency cycle, coverage manifest và ngoại lệ hết hạn. Ma trận chi tiết ở [ticket 18](../plan/tasks/done/18-storefront-module-boundaries/boundaries.md), convention tại [rule map](../conventions/code-conventions.md).
 
-Header và navigation của layout shop nằm trong `(shop)/_lib/` vì chúng import cart, wishlist và session từ `_lib` của route; footer và các trang lỗi, not-found, offline không phụ thuộc `src/app` nên nằm trong `src/shared/components`. Test dùng private source cùng owner; test khác module phải theo public/test entry cho phép.
+Theo ADR 0003, header và navigation của layout shop thuộc về `(shop)/_lib/` vì chúng import cart, wishlist và session từ `_lib` của route. Hiện tại chúng tạm nằm ở `src/shared/components` (`Header`, `MobileNav`, `DesktopMegaMenu`) và `src/shared/hooks` (`useHeaderSearch`, `useMergeGuestDataOnLogin`), là ngoại lệ ESLint vẫn báo cho tới khi chuyển về `(shop)/_lib/`; footer và các trang lỗi, not-found, offline không phụ thuộc `src/app` nên nằm trong `src/shared/components`. Test dùng private source cùng owner; test khác module phải theo public/test entry cho phép.
 
 ## State và provider
 

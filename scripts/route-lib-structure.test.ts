@@ -37,8 +37,10 @@ it('a route inside a group that has its own shared _lib has no _lib of its own (
   expect(routeLibs.map((lib) => lib.slice(APP.length))).toEqual([]);
 });
 
-it('(shop)/_lib only holds the shop layout chrome: components and hooks (ADR 0003)', () => {
-  const categories = dirs(join(APP, '(shop)', '_lib'));
+it('(shop)/_lib, when present, only holds the shop layout chrome: components and hooks (ADR 0003)', () => {
+  // The header and navigation sit in src/shared/components today, so the folder may not exist.
+  const shopLib = join(APP, '(shop)', '_lib');
+  const categories = existsSync(shopLib) ? dirs(shopLib) : [];
 
   expect(categories.filter((category) => category !== 'components' && category !== 'hooks')).toEqual([]);
 });
