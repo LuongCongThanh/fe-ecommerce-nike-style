@@ -1,10 +1,10 @@
-import { apiClient } from '@/shared/api/client/fetcher';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import type { Profile, ProfileUpdateInput } from '@/shared/api/schemas/profile/profile.schema';
-import { ProfileSchema, ProfileUpdateInputSchema } from '@/shared/api/schemas/profile/profile.schema';
-import { API_BASE_URL } from '@/shared/lib/env';
+import { apiClient } from '@/shared/api/legacy/fetcher';
+import type { Profile, ProfileUpdateInput } from '@/shared/api/schemas/profile.schema';
+import { ProfileSchema, ProfileUpdateInputSchema } from '@/shared/api/schemas/profile.schema';
+import { API_BASE_URL } from '@/shared/config/env';
 
-// Domain type lives once in `@/shared/api/schemas/profile`; re-exported under the storefront's existing
+// Domain type lives once in `@/shared/api/schemas/common`; re-exported under the storefront's existing
 // `StorefrontProfile` name. See `orders.ts` for why (same convention, same reasoning).
 export type StorefrontProfile = Profile;
 

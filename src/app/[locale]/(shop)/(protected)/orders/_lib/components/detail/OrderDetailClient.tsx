@@ -12,7 +12,7 @@ import { useCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/qu
 import { useOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useOrder';
 import { useRequestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn';
 import { formatOrderDate } from '@/app/[locale]/(shop)/(protected)/orders/_lib/utils/formatOrderDate';
-import { ApiError } from '@/shared/api/client/api-error';
+import { ApiError } from '@/shared/api/api-error';
 import { Button } from '@/shared/components/Button';
 import { QueryState } from '@/shared/components/QueryState';
 import { Separator } from '@/shared/components/Separator';

@@ -1,7 +1,8 @@
-import { apiClient } from '@/shared/api/client/fetcher';
+import type { WishlistItem } from '@/app/[locale]/(shop)/wishlist/_lib/schemas/wishlist-item.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import type { Product, WishlistItem } from '@/shared/api/schemas/wishlist/wishlist.schema';
-import { API_BASE_URL } from '@/shared/lib/env';
+import { apiClient } from '@/shared/api/legacy/fetcher';
+import type { Product } from '@/shared/api/schemas/mock-wishlist-product.types';
+import { API_BASE_URL } from '@/shared/config/env';
 
 /** Resolves live Product data for a set of wishlist productIds — WishlistItem never caches display fields (mirrors Cart's `getSkusByIds`). */
 export async function getProductsByIds(productIds: string[]): Promise<Product[]> {

@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import type { AuthUser } from '@/app/[locale]/(auth)/_lib/api/auth';
 import { logout, refreshSession } from '@/app/[locale]/(auth)/_lib/api/auth';
 import { getProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
-import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
+import { ensureApiMockingReady } from '@/testing/msw/adapters/browser';
 
 export type AuthStatus = 'initializing' | 'authenticated' | 'anonymous';
 

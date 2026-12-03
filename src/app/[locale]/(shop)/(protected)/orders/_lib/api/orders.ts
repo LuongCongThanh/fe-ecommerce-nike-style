@@ -1,8 +1,14 @@
-import { apiClient } from '@/shared/api/client/fetcher';
+import type {
+  CreateOrderPayload,
+  Order,
+  OrderPaymentMethod,
+  OrderPaymentStatus,
+  OrderStatus,
+} from '@/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema';
+import { CreateOrderPayloadSchema, OrderListSchema, OrderSchema } from '@/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import type { CreateOrderPayload, Order, OrderPaymentMethod, OrderPaymentStatus, OrderStatus } from '@/shared/api/schemas/order/order.schema';
-import { CreateOrderPayloadSchema, OrderListSchema, OrderSchema } from '@/shared/api/schemas/order/order.schema';
-import { API_BASE_URL } from '@/shared/lib/env';
+import { apiClient } from '@/shared/api/legacy/fetcher';
+import { API_BASE_URL } from '@/shared/config/env';
 
 // Order schemas own the domain type; these aliases preserve storefront endpoint names.
 // Responses are validated through OrderSchema by the API client.

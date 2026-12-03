@@ -1,5 +1,5 @@
-import { Header } from '@/app/[locale]/(shop)/_lib/components/Header';
 import { Footer } from '@/shared/components/Footer';
+import { Header } from '@/shared/components/Header';
 
 interface ShopLayoutProps {
   readonly children: React.ReactNode;

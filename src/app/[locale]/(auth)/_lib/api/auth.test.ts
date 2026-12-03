@@ -1,9 +1,9 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { ApiError } from '@/shared/api/client/api-error';
-import { apiClient, resetAuthRuntime } from '@/shared/api/client/fetcher';
-import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
-import { API_BASE_URL } from '@/shared/lib/env';
+import { ApiError } from '@/shared/api/api-error';
+import { apiClient, resetAuthRuntime } from '@/shared/api/legacy/fetcher';
+import { registerAuthRuntimeAdapter } from '@/shared/api/legacy/runtime';
+import { API_BASE_URL } from '@/shared/config/env';
 import { ACCESS_TOKEN_TTL_MS } from '@/testing/msw/mocks/auth-fixtures';
 import { server } from '@/testing/msw/msw-server';
 import { forgotPassword, login, logout, refreshSession, register, resetPassword } from '@/app/[locale]/(auth)/_lib/api/auth';

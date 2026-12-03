@@ -79,17 +79,17 @@ Never copy-paste and rename variables, CSS classes or wording to create a new im
 
 ## Where shared code belongs
 
-| Kind of duplication                                       | Where it belongs                                                   |
-| --------------------------------------------------------- | ------------------------------------------------------------------ |
-| UI primitive with no business logic                       | `src/shared/components`                                            |
-| Component/hook/helper used by several features, no domain | `src/shared`                                                       |
-| Schema/transport type                                     | The matching domain in `src/shared/api/schemas`                    |
-| Endpoint/API transport                                    | `src/shared/api`                                                   |
-| Locale config and request setup                           | `src/i18n`                                                         |
-| Logic used by multiple features                           | The owning feature for domain logic; `src/shared` for generic code |
-| Logic used by one Storefront page                         | That route's private `_lib/` (ADR 0003)                            |
-| Domain logic used by several Storefront routes            | The owning route's `_lib/` (catalog in `products/_lib/`)           |
-| Design tokens/theme                                       | `src/styles` (Tailwind entry CSS)                                  |
+| Kind of duplication                                       | Where it belongs                                                                       |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| UI primitive with no business logic                       | `src/shared/components`                                                                |
+| Component/hook/helper used by several features, no domain | `src/shared`                                                                           |
+| Schema/transport type                                     | The owning route's `_lib/schemas/` if route-local; otherwise `src/shared/api/schemas/` |
+| Endpoint/API transport                                    | `src/shared/api`                                                                       |
+| Locale config and request setup                           | `src/i18n`                                                                             |
+| Logic used by multiple features                           | The owning feature for domain logic; `src/shared` for generic code                     |
+| Logic used by one Storefront page                         | That route's private `_lib/` (ADR 0003)                                                |
+| Domain logic used by several Storefront routes            | The owning route's `_lib/` (catalog in `products/_lib/`)                               |
+| Design tokens/theme                                       | `src/styles` (Tailwind entry CSS)                                                      |
 
 - Move an abstraction to the smallest common scope that contains every consumer; do not jump straight to `src/shared` if it is only used in one feature today.
 - Reuse the contract/behavior, not by letting a consumer import a private file.

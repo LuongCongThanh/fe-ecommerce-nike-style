@@ -3,7 +3,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 
 import { updateProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
-import type { Profile } from '@/shared/api/schemas/profile/profile.schema';
+import type { Profile } from '@/shared/api/schemas/profile.schema';
 import { useApiMutation } from '@/shared/queries/useApiMutation';
 
 const profileKey = ['profile'] as const;

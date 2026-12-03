@@ -1,7 +1,7 @@
-import { apiClient } from '@/shared/api/client/fetcher';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import type { CartItem } from '@/shared/api/schemas/cart/cart.schema';
-import { API_BASE_URL } from '@/shared/lib/env';
+import { apiClient } from '@/shared/api/legacy/fetcher';
+import type { CartItem } from '@/shared/api/schemas/cart.schema';
+import { API_BASE_URL } from '@/shared/config/env';
 
 export interface ResolvedCartLine {
   skuId: string;

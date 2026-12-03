@@ -18,7 +18,7 @@ Work Item: `P0-FND-SF-FLAKY` trong Phase 0 (workspace `docs/business-implementat
 
 ## Problem Statement
 
-`src/shared/api/client/backend-client.test.ts` > "backend client: failures without a response" > "maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED" thỉnh thoảng chạy quá 10 000 ms và thất bại (CI của PR #194 ngày 2026-12-02, chạy lại thì đạt). PR đó chỉ đổi tài liệu, nên lỗi không do thay đổi code.
+`src/shared/api/backend-client.test.ts` > "backend client: failures without a response" > "maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED" thỉnh thoảng chạy quá 10 000 ms và thất bại (CI của PR #194 ngày 2026-12-02, chạy lại thì đạt). PR đó chỉ đổi tài liệu, nên lỗi không do thay đổi code.
 
 Handler MSW trong test trả `new Promise<never>(() => undefined)`, không bao giờ xong. Request thứ hai không có `timeoutMs`, nên chỉ kết thúc nếu việc huỷ qua `controller.abort()` tới được fetch đang chờ handler. `controller.abort()` chạy ngay sau `api.GET(...)`, trước khi middleware async của `openapi-fetch` gọi `fetch`; khi thứ tự đó lệch dưới tải, request treo tới timeout của Vitest.
 
@@ -38,5 +38,5 @@ Tìm thứ tự gây treo trước khi sửa (chạy test lặp nhiều lần, v
 
 ## Kiểm tra
 
-- `pnpm exec vitest run src/shared/api/client/backend-client.test.ts --repeat=200` (hoặc lặp bằng script).
+- `pnpm exec vitest run src/shared/api/backend-client.test.ts --repeat=200` (hoặc lặp bằng script).
 - `pnpm typecheck`, `pnpm test`.

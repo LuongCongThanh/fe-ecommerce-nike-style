@@ -1,9 +1,9 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { resetAuthRuntime } from '@/shared/api/client/fetcher';
+import { resetAuthRuntime } from '@/shared/api/legacy/fetcher';
 import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
-import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
+import { registerAuthRuntimeAdapter } from '@/shared/api/legacy/runtime';
 import { server } from '@/testing/msw/msw-server';
 
 import { mergeWishlistOnLogin, useIsWishlisted, useWishlist } from '@/app/[locale]/(shop)/wishlist/_lib/hooks/useWishlist';

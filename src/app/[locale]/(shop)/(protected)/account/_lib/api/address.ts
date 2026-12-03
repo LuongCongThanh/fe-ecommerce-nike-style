@@ -1,11 +1,10 @@
-import { apiClient } from '@/shared/api/client/fetcher';
+import type { Address, AddressInput } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address-contract.schema';
+import { AddressListSchema, AddressSchema } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address-contract.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import type { Address, AddressInput } from '@/shared/api/schemas/address/address.schema';
-import { AddressListSchema, AddressSchema } from '@/shared/api/schemas/address/address.schema';
-import { API_BASE_URL } from '@/shared/lib/env';
+import { apiClient } from '@/shared/api/legacy/fetcher';
+import { API_BASE_URL } from '@/shared/config/env';
 
-// Domain type lives once in `@/shared/api/schemas/address`; re-exported under the storefront's existing
-// `StorefrontAddress*` names. See `orders.ts` for why (same convention, same reasoning).
+// Re-export the account transport types under the storefront's existing names.
 export type StorefrontAddress = Address;
 export type StorefrontAddressInput = AddressInput;
 

@@ -1,7 +1,7 @@
-import { apiClient } from '@/shared/api/client/fetcher';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import type { CartItem } from '@/shared/api/schemas/cart/cart.schema';
-import { API_BASE_URL } from '@/shared/lib/env';
+import { apiClient } from '@/shared/api/legacy/fetcher';
+import type { CartItem } from '@/shared/api/schemas/cart.schema';
+import { API_BASE_URL } from '@/shared/config/env';
 
 /** Same wire shape as CartItem (glossary.md) — a Reservation holds the exact SKU/quantity pairs the Cart had at Checkout start. */
 export type ReservationItem = CartItem;

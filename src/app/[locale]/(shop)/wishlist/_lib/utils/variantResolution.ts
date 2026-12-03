@@ -1,4 +1,4 @@
-import type { Sku } from '@/shared/api/schemas/wishlist/wishlist.schema';
+import type { Sku } from '@/shared/api/schemas/mock-wishlist-product.types';
 
 export interface VariantAxes {
   /** Distinct Color values across a Product's SKUs, in first-seen order — empty when Color isn't a Variant axis for this Product. */

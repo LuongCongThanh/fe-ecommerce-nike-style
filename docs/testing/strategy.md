@@ -30,7 +30,7 @@ MSW là lớp giả HTTP cho test và cho flow chuyển tiếp chưa nối API. 
 
 Cách viết test (đặt file, đặt tên, AAA, mock, chống flaky) theo [testing rule](../../.claude/rules/process/testing.md). File này chỉ bổ sung:
 
-- Kiểu dữ liệu fake lấy từ schema sinh trong `src/shared/api`, không viết tay.
+- Kiểu dữ liệu test lấy từ contract/schema của đúng owner (generated hoặc route-local); mock fixtures dùng kiểu shared khi có nhiều consumer, không định nghĩa lại payload types.
 - Không tính lại tiền trong test của Storefront: expected là số lấy từ payload Backend giả, test chỉ kiểm hiển thị và định dạng.
 - Mã kịch bản (quy ước chung ở README `docs/testing/` của repo workspace) là tiền tố đặt trước mô tả hành vi theo testing rule, ví dụ `it('SF-CHK-03: sends one request when Place order is clicked twice')`.
 - Test khác module chỉ dùng public hoặc test entry được cho phép (theo [kiến trúc](../architecture/README.md)).

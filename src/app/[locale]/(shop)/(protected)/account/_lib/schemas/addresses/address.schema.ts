@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import type { AddressInput } from '@/shared/api/schemas/address/address.schema';
+import type { AddressInput } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address-contract.schema';
 import { VIETNAM_PHONE_REGEX } from '@/shared/utils/phone';
 
 /**

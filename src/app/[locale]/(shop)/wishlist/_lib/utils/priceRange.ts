@@ -1,4 +1,4 @@
-import type { Product } from '@/shared/api/schemas/wishlist/wishlist.schema';
+import type { Product } from '@/shared/api/schemas/mock-wishlist-product.types';
 
 export interface PriceRange {
   readonly min: number;

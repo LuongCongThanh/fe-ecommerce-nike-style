@@ -11,8 +11,8 @@ import {
   replaceCartItems,
   useCartStore,
 } from '@/app/[locale]/(shop)/cart/_lib/stores/cart.store';
-import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
 import { notify } from '@/shared/utils/notification';
+import { ensureApiMockingReady } from '@/testing/msw/adapters/browser';
 
 /** Live-resolved line for display/totals — price/stock are never cached, always read from the SKU (glossary.md). */
 export interface CartLine extends CartItem {

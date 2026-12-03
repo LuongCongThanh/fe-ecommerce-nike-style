@@ -8,7 +8,7 @@ The Storefront keeps every Backend Endpoint (method path, without the origin) in
 
 - `src/shared/api/endpoints.ts`: `ENDPOINTS`, grouped by domain. `ENDPOINTS.contract` holds the paths of the pinned contract and is checked with `satisfies Record<string, keyof paths>`, so a Contract Version that drops a path fails `tsc`. The other groups are the legacy mock API that tickets 50–53 replace. The typed client (refresh path) and the MSW handlers read the same object.
 - A route's `_lib/api/`: request functions and their DTO mappers. One route uses them: that route. Several routes: the route that owns the domain (catalog in `products`, orders in `orders`, profile and addresses in `account`, auth in `(auth)`); the other routes of the same group import them directly (ADR 0003).
-- `src/shared/api/` keeps the clients, `ApiError`, the session store, the generated contract, `endpoints.ts` and the transport schemas. It holds no request function.
+- `src/shared/api/` keeps the clients, `ApiError`, the session store, the generated contract, and `endpoints.ts`. Transport schemas shared by multiple routes or required by shared clients live in `src/shared/api/schemas/`; a route-owned schema lives in that route's `_lib/schemas/` as described by ADR 0004. It holds no request function.
 
 One edge crosses route groups: the `(auth)` session store loads the signed-in Customer's profile with `account/_lib/api/profile.ts`. ESLint gives that file the `cross-group-api` category (`boundaryFiles` in `eslint.boundaries.mjs`); no other file of one group may be imported by the other.
 

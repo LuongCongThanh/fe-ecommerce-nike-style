@@ -10,8 +10,8 @@ import {
   useWishlistStore,
   wishlistPersistence,
 } from '@/app/[locale]/(shop)/wishlist/_lib/stores/wishlist.store';
-import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
-import type { Product } from '@/shared/api/schemas/wishlist/wishlist.schema';
+import type { Product } from '@/shared/api/schemas/mock-wishlist-product.types';
+import { ensureApiMockingReady } from '@/testing/msw/adapters/browser';
 
 /** Merges the guest wishlist into the account's wishlist after login/register — union+dedupe by Product (glossary.md — Merge Wishlist). */
 export async function mergeWishlistOnLogin(): Promise<void> {

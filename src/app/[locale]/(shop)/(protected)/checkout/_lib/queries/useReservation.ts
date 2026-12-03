@@ -6,7 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { createReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/api/checkout';
 import type { CartLine } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
-import { ApiError } from '@/shared/api/client/api-error';
+import { ApiError } from '@/shared/api/api-error';
 
 interface ReservationState {
   reservationId: string | null;

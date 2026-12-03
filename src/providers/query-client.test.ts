@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { makeQueryClient } from '@/providers/query-client';
-import { ApiError } from '@/shared/api/client/api-error';
+import { ApiError } from '@/shared/api/api-error';
 
 function retryPolicy() {
   const retry = makeQueryClient().getDefaultOptions().queries?.retry;

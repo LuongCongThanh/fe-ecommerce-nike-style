@@ -28,15 +28,15 @@ Presentational component
 
 ## Layer responsibilities
 
-| Layer                         | Allowed                                                                        | Not allowed                                            |
-| ----------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `src/shared/api/schemas`      | Validate the transport contract, infer the transport type                      | Call the API, hold UI state, format labels             |
-| `src/shared/api/endpoints.ts` | Every Endpoint path, grouped by domain; contract paths checked against `paths` | Request logic, base URL, query cache                   |
-| Route `_lib/api/`             | Request functions: method, params/body, response schema, DTO mapper            | Query cache, toast, router, JSX                        |
-| Feature query/mutation hook   | Query key, queryFn, cache policy, invalidation                                 | Render markup, read the DOM, hold layout               |
-| Mapper/selector               | DTO -> domain/view model via a pure function                                   | Side effects, network calls, toast, mutating the cache |
-| View-model/controller hook    | Combine query, mutation, URL/local state into a model + intents for the view   | Contain JSX or styles                                  |
-| Component                     | Render normalized state, accessibility, emit user intent                       | Know status codes, envelopes, cache keys, DTO parsing  |
+| Layer                                              | Allowed                                                                        | Not allowed                                            |
+| -------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| `src/shared/api/schemas/` or route `_lib/schemas/` | Validate a shared or route-owned transport contract and infer its type         | Call the API, hold UI state, format labels             |
+| `src/shared/api/endpoints.ts`                      | Every Endpoint path, grouped by domain; contract paths checked against `paths` | Request logic, base URL, query cache                   |
+| Route `_lib/api/`                                  | Request functions: method, params/body, response schema, DTO mapper            | Query cache, toast, router, JSX                        |
+| Feature query/mutation hook                        | Query key, queryFn, cache policy, invalidation                                 | Render markup, read the DOM, hold layout               |
+| Mapper/selector                                    | DTO -> domain/view model via a pure function                                   | Side effects, network calls, toast, mutating the cache |
+| View-model/controller hook                         | Combine query, mutation, URL/local state into a model + intents for the view   | Contain JSX or styles                                  |
+| Component                                          | Render normalized state, accessibility, emit user intent                       | Know status codes, envelopes, cache keys, DTO parsing  |
 
 ## Structuring a feature with an API connection
 
@@ -81,7 +81,7 @@ Presentational children receive normalized state and callbacks. A container may 
 
 ## Schema and contract
 
-- Catalog uses generated types from the pinned OpenAPI contract and endpoint-owned mapping. Transitional endpoints keep existing Zod transport validation in `src/shared/api/schemas`. Do not force both representations onto one endpoint or cast unknown data in the UI.
+- Catalog uses generated types from the pinned OpenAPI contract and endpoint-owned mapping. Transitional endpoints keep Zod transport validation beside the owning route when route-local, or in `src/shared/api/schemas/` when shared. Do not force both representations onto one endpoint or cast unknown data in the UI.
 - Name schemas `<Domain>Schema`, request/response as `<Action>RequestSchema` and `<Action>ResponseSchema`; the inferred type drops the `Schema` suffix.
 - Clearly distinguish nullable, optional and default per the transport contract; do not convert between them ad hoc in a component.
 - Price and stock belong to the SKU in the current domain; Gender is a Product attribute/filter, not a Category.

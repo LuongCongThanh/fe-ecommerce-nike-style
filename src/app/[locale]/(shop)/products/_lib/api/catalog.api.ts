@@ -1,6 +1,6 @@
 import { toCategory, toColors, toDetail, toProductListParams, toProductPage, toSizes } from '@/app/[locale]/(shop)/products/_lib/api/catalog.mapper';
-import type { BackendClient } from '@/shared/api/client/backend-client';
-import { unwrap } from '@/shared/api/client/backend-client';
+import type { BackendClient } from '@/shared/api/backend-client';
+import { unwrap } from '@/shared/api/backend-client';
 import { ENDPOINTS } from '@/shared/api/endpoints';
 
 /*

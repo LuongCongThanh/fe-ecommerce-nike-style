@@ -11,7 +11,7 @@ description: High-level dependency direction and state-ownership rules for the s
 - Use `@/*` (mapped to `src/*`) for cross-folder imports. The repo is one app at the root; `apps/admin`, `apps/cms` and `packages/*` have been removed and must not be imported.
 - Do not create barrel `index.ts` files or deep-import another module's private files.
 - Use TanStack Query for server state, Zustand for shared client state, React Hook Form for forms, and the URL for shareable filter/sort/pagination state.
-- Put transport validation in `src/shared/api/schemas`, every Endpoint path in `src/shared/api/endpoints.ts`, and request functions in the owning route's `_lib/api/` (ADR 0005).
+- Put transport validation in the owning route's `_lib/schemas/` when only that route uses it, or in `src/shared/api/schemas/` when it is shared across routes or needed by shared clients. Keep every Endpoint path in `src/shared/api/endpoints.ts` and request functions in the owning route's `_lib/api/` (ADR 0004 and ADR 0005).
 - Client-side auth guards exist for UX only. The backend must enforce authorization.
 - Do not hand-edit `src/shared/api/generated/openapi.ts`; use `pnpm gen:api`.
 - Cross-module imports go through the public entry matrix only: one consumer, one owner file, named symbols. `pnpm lint:boundaries` (`scripts/check-module-boundaries.ts`) rejects private files, unlisted symbols, namespace/side-effect/dynamic imports, cross-module `vi.mock` strings, re-exports and module cycles; `eslint.boundaries.mjs` holds the layer zones.

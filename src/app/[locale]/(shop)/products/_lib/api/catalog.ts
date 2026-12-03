@@ -7,7 +7,7 @@ import type {
   SizeOption,
 } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { createCatalogApi } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
-import { getBrowserBackendClient } from '@/shared/api/client/browser-client';
+import { getBrowserBackendClient } from '@/shared/api/browser-client';
 
 /** be-demo public catalog from the browser, through the Next.js `/api/v1` rewrite (next.config.ts). */
 const catalog = () => createCatalogApi(getBrowserBackendClient());

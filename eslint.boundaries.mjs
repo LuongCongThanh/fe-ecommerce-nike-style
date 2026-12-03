@@ -26,13 +26,13 @@ export const restrictedPathZones = [
   },
   {
     target: './src/shared/constants/**/*',
-    from: ['./src/shared/components/**/*', './src/shared/hooks/**/*', './src/shared/lib/**/*'],
-    message: 'Shared constants must stay foundational and cannot depend on UI, hooks, or lib code.',
+    from: ['./src/shared/components/**/*', './src/shared/hooks/**/*', './src/shared/config/**/*'],
+    message: 'Shared constants must stay foundational and cannot depend on UI, hooks, or config.',
   },
   {
     target: './src/shared/types/**/*',
-    from: ['./src/shared/components/**/*', './src/shared/hooks/**/*', './src/shared/lib/**/*'],
-    message: 'Shared types must remain dependency-light and cannot import UI, hooks, or lib code.',
+    from: ['./src/shared/components/**/*', './src/shared/hooks/**/*', './src/shared/config/**/*'],
+    message: 'Shared types must remain dependency-light and cannot import UI, hooks, or config.',
   },
   {
     target: './src/shared/hooks/**/*',
@@ -40,9 +40,9 @@ export const restrictedPathZones = [
     message: 'Hooks must not depend on shared UI components.',
   },
   {
-    target: './src/shared/lib/**/*',
+    target: './src/shared/config/**/*',
     from: './src/shared/components/**/*',
-    message: 'Shared lib code must not depend on shared UI components.',
+    message: 'Shared config must not depend on shared UI components.',
   },
   {
     target: './src/shared/components/base/**/*',

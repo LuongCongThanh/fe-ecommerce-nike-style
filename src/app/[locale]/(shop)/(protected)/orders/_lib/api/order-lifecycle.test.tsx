@@ -1,12 +1,12 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { resetAuthRuntime } from '@/shared/api/client/fetcher';
-import { registerAuthRuntimeAdapter } from '@/shared/api/client/runtime';
+import { resetAuthRuntime } from '@/shared/api/legacy/fetcher';
+import { registerAuthRuntimeAdapter } from '@/shared/api/legacy/runtime';
 import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
 import { resetMockOrderDbForTesting, setOrderStatusForTesting } from '@/testing/msw/mocks/order-fixtures';
 import { server } from '@/testing/msw/msw-server';
 
 import { cancelOrder, requestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
-import { ApiError } from '@/shared/api/client/api-error';
+import { ApiError } from '@/shared/api/api-error';
 
 // Demo account (user id 1), order 1001 is DELIVERED, order 1002 is PENDING (order-fixtures.ts seed).
 const ACCOUNT_USER_ID = 1;

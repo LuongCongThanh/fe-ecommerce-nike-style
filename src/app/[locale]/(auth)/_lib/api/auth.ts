@@ -1,11 +1,11 @@
-import { apiClient } from '@/shared/api/client/fetcher';
+import type { AuthSessionResponse, RefreshSessionResponse } from '@/app/[locale]/(auth)/_lib/schemas/auth-response.schema';
+import { AuthSessionResponseSchema, RefreshSessionResponseSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth-response.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import type { AuthSessionResponse, RefreshSessionResponse } from '@/shared/api/schemas/auth/auth.schema';
-import { AuthSessionResponseSchema, RefreshSessionResponseSchema } from '@/shared/api/schemas/auth/auth.schema';
-import type { Profile } from '@/shared/api/schemas/profile/profile.schema';
-import { API_BASE_URL } from '@/shared/lib/env';
+import { apiClient } from '@/shared/api/legacy/fetcher';
+import type { Profile } from '@/shared/api/schemas/profile.schema';
+import { API_BASE_URL } from '@/shared/config/env';
 
-// Domain type lives once in `@/shared/api/schemas/profile`; re-exported under the storefront's existing
+// Domain type lives once in `@/shared/api/schemas/common`; re-exported under the storefront's existing
 // `AuthUser` name — a login/register response's `user` is the same account Profile `GET /api/auth/me/`
 // returns, so it's the same schema, not a fourth hand-typed shape. See `orders.ts` for the convention.
 export type AuthUser = Profile;
