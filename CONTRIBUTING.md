@@ -8,7 +8,7 @@ This repository follows **one Git flow shared with the Backend and the CMS**: [d
 
 Storefront specifics:
 
-- Hooks: `pre-commit` runs `pnpm run git-policy:test` and `pnpm exec lint-staged` (Prettier on staged files); `pre-push` runs `pnpm run typecheck` and `pnpm run test`.
+- Hooks: `pre-commit` runs `pnpm run git-policy:test` and `pnpm exec lint-staged` (Prettier on staged files); `pre-push` runs `pnpm run typecheck`; tests run in CI.
 - The task runner (`pnpm agent-run`) names branches from the task `kind`: `ui` and `logic` → `feature/<NN>-<slug>`, `refactor` → `chore/<NN>-<slug>`, `docs` → `docs/<NN>-<slug>`.
 
 ## CI

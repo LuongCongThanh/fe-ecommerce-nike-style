@@ -26,7 +26,6 @@
     "verify-gates": "tsx scripts/verify-gates.ts",
     "gen:api": "node scripts/gen-api.mjs && prettier --write src/shared/api/generated/openapi.ts",
     "test": "vitest run src",
-    "test:push": "vitest run src --changed origin/dev --passWithNoTests",
     "test:tooling": "vitest run scripts .claude/hooks e2e",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

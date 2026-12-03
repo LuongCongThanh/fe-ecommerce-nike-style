@@ -80,11 +80,11 @@ test(schemas): cover invalid order transitions
 
 ## Pre-commit checks
 
-The `.husky/pre-commit` hook runs `git-policy:test` and `lint-staged` (Prettier on staged files) and blocks the commit on failure. `.husky/pre-push` runs `typecheck` and the unit tests; lint and the production build run in CI.
+The `.husky/pre-commit` hook runs `git-policy:test` and `lint-staged` (Prettier on staged files) and blocks the commit on failure. `.husky/pre-push` runs `typecheck`; unit tests, lint and the production build run in CI.
 
 1. `git status --short` — scope is correct, no stray files.
 2. `git diff --check` — no whitespace errors/conflict markers.
-3. Run the focused test for the changed behavior before committing (pre-push runs the whole unit suite later). Remember that `pnpm build` runs only in CI: run it by hand when you change `next.config.ts`, a dependency or a route.
+3. Run the focused test for the changed behavior before committing (CI runs the whole unit suite). Remember that `pnpm build` runs only in CI: run it by hand when you change `next.config.ts`, a dependency or a route.
 4. Review `git diff` for debug code, secrets, vague TODOs, generated noise, and out-of-scope changes.
 5. Stage specific paths; re-review `git diff --cached`.
 
