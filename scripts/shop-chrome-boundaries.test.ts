@@ -1,7 +1,7 @@
 // @vitest-environment node
 // ADR 0003 exception: only SHOP_CHROME_FILES in src/shared may import the (shop) routes and the (auth) guard.
 // Lints real files with the repository ESLint config, so both boundaries/dependencies and import-x/no-restricted-paths
-// are covered.
+// are covered. Only those two rules run, without type information, so the test stays fast.
 import { ESLint } from 'eslint';
 import { beforeAll, describe, expect, it } from 'vitest';
 
@@ -12,7 +12,11 @@ const BOUNDARY_RULES = new Set(['boundaries/dependencies', 'import-x/no-restrict
 let eslint: ESLint;
 
 beforeAll(() => {
-  eslint = new ESLint({ cwd: process.cwd() });
+  eslint = new ESLint({
+    cwd: process.cwd(),
+    ruleFilter: ({ ruleId }) => BOUNDARY_RULES.has(ruleId),
+    overrideConfig: { files: ['**/*.{ts,tsx}'], languageOptions: { parserOptions: { projectService: false, project: null } } },
+  });
 });
 
 async function boundaryErrors(filePath: string, specifier: string): Promise<string[]> {
