@@ -12,6 +12,19 @@ const compositionRoots = ['./src/app/**/*', './src/layouts/**/*', './src/provide
 
 const foundationRoots = ['./src/shared/**/*'];
 
+/**
+ * The shop layout's header and navigation (ADR 0003, known exception). They live in src/shared but import the cart, the
+ * wishlist, the category tree and the session from route `_lib` folders. Only these files may do that; any other shared
+ * file importing src/app is still an error.
+ */
+export const SHOP_CHROME_FILES = [
+  'src/shared/components/Header.tsx',
+  'src/shared/components/MobileNav.tsx',
+  'src/shared/components/DesktopMegaMenu.tsx',
+  'src/shared/hooks/useHeaderSearch.ts',
+  'src/shared/hooks/useMergeGuestDataOnLogin.ts',
+];
+
 /** Zones for `import/no-restricted-paths`: `target` is the importing file, `from` the imported one. */
 export const restrictedPathZones = [
   {
@@ -65,7 +78,25 @@ export const boundaryElements = [
     pattern: 'src/app/*/(*)/**',
     capture: ['_locale', 'group'],
   },
+  // Before `shared`, so these files take this element instead (ADR 0003, known exception).
+  { type: 'shop-chrome', pattern: SHOP_CHROME_FILES, mode: 'full' },
   { type: 'shared', pattern: 'src/shared/**' },
+];
+
+/** `import/no-restricted-paths` zones for SHOP_CHROME_FILES: every shared zone, but the (shop) routes and the guard are allowed. */
+export const shopChromeRestrictedPathZones = [
+  {
+    target: SHOP_CHROME_FILES.map((file) => `./${file}`),
+    from: [
+      './src/modules/**/*',
+      './src/layouts/**/*',
+      './src/providers/**/*',
+      './src/app/*/(auth)/!(_lib)/**/*',
+      './src/app/*/(auth)/_lib/!(guard)/**/*',
+    ],
+    message: 'The shop header may import only the (shop) routes and the (auth) guard from src/app (ADR 0003).',
+  },
+  ...restrictedPathZones.slice(1),
 ];
 
 /**

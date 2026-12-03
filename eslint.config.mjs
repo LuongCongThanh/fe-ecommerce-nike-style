@@ -12,7 +12,7 @@ import boundaries from 'eslint-plugin-boundaries';
 import noRelativeImportPaths from 'eslint-plugin-no-relative-import-paths';
 import sonarjs from 'eslint-plugin-sonarjs';
 import tseslint from 'typescript-eslint';
-import { boundaryElements, boundaryFiles, restrictedPathZones } from './eslint.boundaries.mjs';
+import { boundaryElements, boundaryFiles, restrictedPathZones, SHOP_CHROME_FILES, shopChromeRestrictedPathZones } from './eslint.boundaries.mjs';
 
 const tailwindEntryCss = path.join(import.meta.dirname, 'src/styles/globals.css');
 const disableTypeChecked = tseslint.configs.disableTypeChecked;
@@ -352,6 +352,19 @@ const eslintConfig = tseslint.config(
           policies: [
             { from: { element: { type: 'shared' } }, allow: { to: { element: { type: 'shared' } } } },
             {
+              // The shop header in src/shared (ADR 0003, known exception).
+              from: { element: { type: 'shop-chrome' } },
+              allow: {
+                to: [
+                  { element: { type: 'shared' } },
+                  { element: { type: 'shop-chrome' } },
+                  { element: { type: 'core-guard' } },
+                  { file: { categories: 'cross-group-api' } },
+                  { element: { type: 'app-feature', captured: { group: '(shop)' } } },
+                ],
+              },
+            },
+            {
               from: { element: { type: 'core-guard' } },
               allow: { to: [{ element: { type: 'shared' } }, { element: { type: 'app-feature', captured: { group: '(auth)' } } }] },
             },
@@ -360,6 +373,7 @@ const eslintConfig = tseslint.config(
               allow: {
                 to: [
                   { element: { type: 'shared' } },
+                  { element: { type: 'shop-chrome' } },
                   { element: { type: 'core-guard' } },
                   { file: { categories: 'cross-group-api' } },
                   { element: { type: 'app-feature', captured: { group: '{{from.captured.group}}' } } },
@@ -417,6 +431,14 @@ const eslintConfig = tseslint.config(
     ignores: ['**/*.test.{ts,tsx}'],
     rules: {
       'no-restricted-imports': ['error', { paths: PRODUCTION_RESTRICTED_PATHS, patterns: [MSW_PATTERN] }],
+    },
+  },
+
+  // The shop header in src/shared may import the (shop) routes and the (auth) guard (ADR 0003, known exception).
+  {
+    files: SHOP_CHROME_FILES,
+    rules: {
+      'import-x/no-restricted-paths': ['error', { zones: shopChromeRestrictedPathZones }],
     },
   },
 
