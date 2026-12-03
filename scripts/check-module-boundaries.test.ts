@@ -13,6 +13,7 @@ import {
   COVERAGE_MANIFEST,
   DEFAULT_POLICY,
   findCycles,
+  isShopChromeEdge,
   locate,
 } from './check-module-boundaries';
 
@@ -296,5 +297,25 @@ describe('repository policy', () => {
       expect(oldPath).toMatch(/^src\//);
       for (const path of newPaths ?? []) expect(path).toMatch(/^src\//);
     }
+  });
+});
+
+describe('isShopChromeEdge (ADR 0003 exception)', () => {
+  const to = (path: string) => locate(path);
+
+  it.each([
+    ['src/shared/components/Header.tsx', false, 'src/app/[locale]/(shop)/cart/_lib/hooks/useCart.ts'],
+    ['src/shared/hooks/useMergeGuestDataOnLogin.ts', false, 'src/app/[locale]/(auth)/_lib/guard/useAuth.ts'],
+    ['src/shared/hooks/useMergeGuestDataOnLogin.test.tsx', true, 'src/app/[locale]/(auth)/_lib/api/auth.ts'],
+  ])('allows %s (test: %s) to reach %s', (file, isTest, target) => {
+    expect(isShopChromeEdge({ file, isTest }, to(target))).toBe(true);
+  });
+
+  it.each([
+    ['src/shared/components/Header.tsx', false, 'src/app/[locale]/(auth)/_lib/api/auth.ts'],
+    ['src/shared/components/Footer.tsx', false, 'src/app/[locale]/(shop)/cart/_lib/hooks/useCart.ts'],
+    ['src/shared/hooks/useMediaQuery.test.ts', true, 'src/app/[locale]/(shop)/cart/_lib/hooks/useCart.ts'],
+  ])('rejects %s (test: %s) reaching %s', (file, isTest, target) => {
+    expect(isShopChromeEdge({ file, isTest }, to(target))).toBe(false);
   });
 });

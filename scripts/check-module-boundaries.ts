@@ -15,7 +15,7 @@ import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 
 // One module registry for ESLint zones and this checker.
-import { DOMAIN_MODULES } from '../eslint.boundaries.mjs';
+import { DOMAIN_MODULES, SHOP_CHROME_FILES } from '../eslint.boundaries.mjs';
 
 /** Composition units may wire domain modules together through public entries. */
 const COMPOSITION_UNITS = new Set(['app', 'layouts', 'providers']);
@@ -116,7 +116,9 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   'src/shared/components/QueryState.tsx': null,
   'src/shared/feedback/notification.ts': ['src/shared/utils/notification.ts'],
   'src/shared/formatting/currency.ts': ['src/shared/utils/currency.ts'],
+  'src/shared/hooks/useHeaderSearch.ts': null,
   'src/shared/hooks/useMediaQuery.ts': null,
+  'src/shared/hooks/useMergeGuestDataOnLogin.ts': null,
   'src/shared/lib/next-policy.ts': ['src/shared/config/next-policy.ts'],
   'src/shared/pagination/pagination.ts': ['src/shared/components/page-items.ts'],
   'src/shared/persistence/createPersistedListStore.ts': ['src/shared/hooks/createPersistedListStore.ts'],
@@ -283,7 +285,21 @@ function checkPublicAccess(context: EdgeContext, policy: BoundaryPolicy): Violat
   return null;
 }
 
+const stem = (file: string): string => file.replace(/(\.(test|spec))?\.[jt]sx?$/, '');
+const SHOP_CHROME_STEMS = new Set(SHOP_CHROME_FILES.map(stem));
+
+/**
+ * ADR 0003 exception: the shop header in src/shared (SHOP_CHROME_FILES) may import the (shop) routes and the (auth)
+ * guard. Its tests may also reach the (auth) request functions they mock.
+ */
+export function isShopChromeEdge(edge: Pick<Edge, 'file' | 'isTest'>, to: Location): boolean {
+  if (!SHOP_CHROME_STEMS.has(stem(edge.file))) return false;
+  const allowed = ['app:[locale]/(shop)/', edge.isTest ? 'app:[locale]/(auth)/_lib/' : 'app:[locale]/(auth)/_lib/guard/'];
+  return allowed.some((prefix) => to.key.startsWith(prefix));
+}
+
 function checkLayer(from: Location, to: Location, edge: Edge): Violation | null {
+  if (isShopChromeEdge(edge, to)) return null;
   const toDomainOrComposition = !COMPOSITION_UNITS.has(to.unit) && !FOUNDATION_UNITS.has(to.unit) && to.unit !== 'testing';
   if (FOUNDATION_UNITS.has(from.unit) && (toDomainOrComposition || COMPOSITION_UNITS.has(to.unit))) {
     return { file: edge.file, line: edge.line, rule: 'layer', message: `${from.unit} must not depend on ${to.unit} (${to.key}).` };
