@@ -14,14 +14,14 @@ describe('AuthGuard', () => {
     replace.mockClear();
   });
 
-  it('renders nothing and redirects to login when there is no guard', () => {
+  it('renders nothing and redirects to login when there is no session', () => {
     render(<AuthGuard>secret</AuthGuard>);
 
     expect(screen.queryByText('secret')).not.toBeInTheDocument();
     expect(replace).toHaveBeenCalledWith('/vi/login');
   });
 
-  it('renders children when a guard token exists', () => {
+  it('renders children when a session token exists', () => {
     setAccessToken('token');
     render(<AuthGuard>secret</AuthGuard>);
 

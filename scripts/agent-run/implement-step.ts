@@ -58,7 +58,7 @@ export async function implementStep(ctx: RunContext, resumed: boolean): Promise<
   markStepDone(ctx.worktree, 'implement');
 }
 
-/** Spend one of the shared fixes (or stop with situation 7) and resume the implementer guard. */
+/** Spend one of the shared fixes (or stop with situation 7) and resume the implementer session. */
 async function fix(ctx: RunContext, reason: string, details: string): Promise<void> {
   if ((readState(ctx.worktree).fixAttempts ?? 0) >= ctx.cfg.maxFixes) {
     throw new Stop(

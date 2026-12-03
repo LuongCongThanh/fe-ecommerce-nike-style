@@ -158,7 +158,7 @@ test('redirects to signin after session expires', async ({ page, context }) => {
   await expect(page).toHaveURL('/home');
 
   const cookies = await context.cookies();
-  const sessionCookie = cookies.find((c) => c.name.includes('guard'));
+  const sessionCookie = cookies.find((c) => c.name.includes('session'));
 
   if (sessionCookie) {
     await context.clearCookies({ name: sessionCookie.name });
@@ -273,7 +273,7 @@ test('session-only login does not persist across browser restarts', async ({ bro
 
   await expect(page1).toHaveURL('/home');
 
-  // Only keep persistent cookies (filter out guard cookies)
+  // Only keep persistent cookies (filter out session cookies)
   const cookies = await ctx1.cookies();
   await ctx1.close();
 
@@ -284,7 +284,7 @@ test('session-only login does not persist across browser restarts', async ({ bro
 
   await page2.goto('/home');
 
-  // Should redirect to login since guard was not persisted
+  // Should redirect to login since session was not persisted
   await expect(page2).toHaveURL(/\/signin/);
 
   await ctx2.close();
@@ -309,7 +309,7 @@ test('logs out and clears session', async ({ page, context }) => {
   await expect(page).toHaveURL('/signin');
 
   const cookies = await context.cookies();
-  const sessionCookies = cookies.filter((c) => c.name.includes('guard') || c.name.includes('token'));
+  const sessionCookies = cookies.filter((c) => c.name.includes('session') || c.name.includes('token'));
   expect(sessionCookies).toHaveLength(0);
 
   await page.goto('/home');

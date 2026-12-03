@@ -36,7 +36,7 @@ import { QUERY_CLIENT_DEFAULTS } from '@/shared/queries/queryClientDefaults';
  * Server prefetch for public catalog pages. Writes the same keys, shapes and normalization as the
  * browser hooks (`queries/use*.ts`) into a QueryClient that lives for one request. Only successful
  * queries are dehydrated: a timeout, network error or 5xx leaves the key out so the browser hook
- * fetches it again and shows its own error/retry. Nothing here reads a cookie, token or guard.
+ * fetches it again and shows its own error/retry. Nothing here reads a cookie, token or session.
  */
 export interface CatalogPrefetcher {
   /** `{tree, flat}` under `catalogKeys.categories()`; `undefined` when the read failed. */

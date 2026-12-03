@@ -12,14 +12,14 @@ import { readServerApiOrigin } from '@/shared/lib/env';
 export const SERVER_REQUEST_TIMEOUT_MS = 5_000;
 
 export interface ServerBackendClientOptions {
-  /** A guard for this request only; anonymous by default. */
+  /** A session for this request only; anonymous by default. */
   readonly session?: SessionStore;
   /** Injected in tests; defaults to globalThis.fetch. */
   readonly fetch?: typeof fetch;
 }
 
 /**
- * A new client for each call, so no guard or refresh promise is shared between requests. Uncached,
+ * A new client for each call, so no session or refresh promise is shared between requests. Uncached,
  * no cookie, 5 s timeout, never refreshes. Next's control-flow errors reach the framework.
  */
 export function createServerBackendClient(options: ServerBackendClientOptions = {}): BackendClient {

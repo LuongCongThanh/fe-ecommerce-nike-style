@@ -18,7 +18,7 @@ function uniqueEmail(): string {
 }
 
 describe('register', () => {
-  it('creates a guard for a new email', async () => {
+  it('creates a session for a new email', async () => {
     const result = await register({ email: uniqueEmail(), password: 'Password123', firstName: 'Nguyễn', lastName: 'Văn A' });
 
     expect(result.user.email).toBeDefined();
@@ -35,7 +35,7 @@ describe('register', () => {
 });
 
 describe('login', () => {
-  it('resolves with a guard for the seeded mock user', async () => {
+  it('resolves with a session for the seeded mock user', async () => {
     const result = await login({ email: 'customer@example.com', password: 'Password123' });
 
     expect(result.user.email).toBe('customer@example.com');
@@ -82,7 +82,7 @@ describe('refreshSession', () => {
 });
 
 describe('logout', () => {
-  it('revokes the guard so the refresh token can no longer be used', async () => {
+  it('revokes the session so the refresh token can no longer be used', async () => {
     const session = await login({ email: 'customer@example.com', password: 'Password123' });
 
     await logout(session.refresh);
@@ -108,7 +108,7 @@ describe('forgotPassword / resetPassword', () => {
     await expect(login({ email, password: 'OldPassword1' })).rejects.toMatchObject({ status: 401 });
     await expect(login({ email, password: 'NewPassword1' })).resolves.toMatchObject({});
 
-    // Resetting the password revoked the pre-reset guard's refresh token.
+    // Resetting the password revoked the pre-reset session's refresh token.
     await expect(refreshSession(session.refresh)).rejects.toMatchObject({ status: 401 });
   });
 

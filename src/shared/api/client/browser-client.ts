@@ -5,7 +5,7 @@ import { createBackendClient } from '@/shared/api/client/backend-client';
 import type { SessionStore } from '@/shared/api/client/session-store';
 import { createMemorySessionStore } from '@/shared/api/client/session-store';
 
-// Một instance cho mỗi tab, tạo khi dùng lần đầu: guard và promise refresh thuộc về tab đó.
+// Một instance cho mỗi tab, tạo khi dùng lần đầu: session và promise refresh thuộc về tab đó.
 let browserSession: SessionStore | null = null;
 let browserClient: BackendClient | null = null;
 

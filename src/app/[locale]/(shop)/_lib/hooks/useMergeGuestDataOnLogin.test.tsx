@@ -43,7 +43,7 @@ afterEach(() => {
 });
 
 describe('useMergeGuestDataOnLogin', () => {
-  it('merges the guest cart and wishlist once when the guard becomes authenticated, not before', async () => {
+  it('merges the guest cart and wishlist once when the session becomes authenticated, not before', async () => {
     const { result, rerender } = renderHook(useProbe);
 
     expect(mergeCartAfterLogin).not.toHaveBeenCalled();

@@ -112,7 +112,7 @@ async function runTask(deps: Deps, cfg: Config, track: Track): Promise<string> {
   let bundleNote = '';
 
   if (resume.retroOnly) {
-    // D43 exception: the human granted retro-turns; resume the old guard, then commit and open the PR.
+    // D43 exception: the human granted retro-turns; resume the old session, then commit and open the PR.
     const turns = Number(parseFrontmatter(readFileSync(task.specPath, 'utf8'))['retro-turns']);
     if (!(turns > 0))
       throw new Stop(SITUATION.retroTurns, `Task ${task.name} đang chờ retro-turns: thêm retro-turns: X vào spec rồi đặt lại ready-for-agent.`);

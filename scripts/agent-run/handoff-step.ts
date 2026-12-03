@@ -1,4 +1,4 @@
-/** Handoff (skill table, situations 7 and 8): the implementer guard writes down where it stopped. Never throws. */
+/** Handoff (skill table, situations 7 and 8): the implementer session writes down where it stopped. Never throws. */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -14,7 +14,7 @@ const HANDOFF_SITUATIONS: readonly SituationNumber[] = [SITUATION.gatesRed, SITU
 export const wantsHandoff = (situation: SituationNumber): boolean => HANDOFF_SITUATIONS.includes(situation);
 
 /**
- * Resumes the implementer guard with a small allowance that is not counted against the task budget and
+ * Resumes the implementer session with a small allowance that is not counted against the task budget and
  * writes the reply to `<taskDir>/handoff.md`. A failure is only logged: it must never hide the original stop.
  */
 export async function writeHandoff(ctx: RunContext): Promise<void> {

@@ -105,7 +105,7 @@ describe('unparseable commands', () => {
   it('fails closed under AGENT_RUN=1', () => {
     expect(findDangerousGit("git push 'unterminated", { failClosed: true })).toContain('unparseable');
   });
-  it('fails open for humans (never wedge an interactive guard)', () => {
+  it('fails open for humans (never wedge an interactive session)', () => {
     expect(findDangerousGit("git push 'unterminated")).toBeNull();
   });
 });

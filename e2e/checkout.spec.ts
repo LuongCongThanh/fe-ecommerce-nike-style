@@ -15,7 +15,7 @@ test.describe('Checkout COD (reservation + idempotent place order + success) —
     await expect(page.getByText('Backpack Commuter')).toBeVisible();
 
     // Checkout is gated by the proxy's cookie hint. Sign in with a `returnUrl` so the login form's
-    // own client-side redirect lands on Checkout while the in-memory mock guard is still alive.
+    // own client-side redirect lands on Checkout while the in-memory mock session is still alive.
     await page.goto('/vi/login?returnUrl=%2Fvi%2Fcheckout');
     await addMiddlewareLoginHint(page);
     const loginResponse = page.waitForResponse((response) => response.url().endsWith('/api/auth/login/'));
