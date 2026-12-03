@@ -1,11 +1,11 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, stagger, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import type React from 'react';
 
 import { HeroCarousel } from '@/app/[locale]/(shop)/home/_lib/components/HeroCarousel';
 import { EASE_OUT } from '@/app/[locale]/(shop)/home/_lib/components/motion';
@@ -35,7 +35,7 @@ export function SectionHero(): React.JSX.Element {
         <motion.div
           initial="hidden"
           animate="show"
-          transition={{ staggerChildren: prefersReducedMotion ? 0 : 0.07 }}
+          transition={{ delayChildren: stagger(prefersReducedMotion ? 0 : 0.07) }}
           className="flex flex-col items-start"
         >
           <motion.span
