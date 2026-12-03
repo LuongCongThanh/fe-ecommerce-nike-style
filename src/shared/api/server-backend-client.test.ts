@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/shared/api/api-error';
 import { unwrap } from '@/shared/api/backend-client';
 import { createMemorySessionStore } from '@/shared/api/session-store';
-import { createServerBackendClient, SERVER_REQUEST_TIMEOUT_MS } from '@/shared/api/server-client';
+import { createServerBackendClient, SERVER_REQUEST_TIMEOUT_MS } from '@/shared/api/server-backend-client';
 
 vi.mock('server-only', () => ({}));
 

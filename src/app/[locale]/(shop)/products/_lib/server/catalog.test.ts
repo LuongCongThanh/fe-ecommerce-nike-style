@@ -9,7 +9,7 @@ import {
   getProductsServer,
   getSizesServer,
 } from '@/app/[locale]/(shop)/products/_lib/server/catalog';
-import { SERVER_REQUEST_TIMEOUT_MS } from '@/shared/api/server-client';
+import { SERVER_REQUEST_TIMEOUT_MS } from '@/shared/api/server-backend-client';
 
 vi.mock('server-only', () => ({}));
 

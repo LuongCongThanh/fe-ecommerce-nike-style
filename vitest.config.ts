@@ -28,7 +28,7 @@ export default defineConfig({
         'src/app/**/products/_lib/utils/mock-content.ts',
         'src/app/**/home/_lib/hooks/useCanRender3D.ts',
         'src/testing/msw/adapters/browser.ts',
-        'src/shared/api/{api-error,backend-client,session-store,server-client}.ts',
+        'src/shared/api/{api-error,backend-client,session-store,server-backend-client}.ts',
         'src/shared/api/endpoints.ts',
         'src/app/**/products/_lib/api/{catalog.mapper,catalog.api}.ts',
         'src/app/**/products/_lib/queries/catalogQuery.ts',

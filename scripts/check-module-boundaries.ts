@@ -103,9 +103,9 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   // ADR 0005: the one list of Backend Endpoints, new with the request functions' move to route `_lib/api`.
   'src/shared/api/endpoints.ts': null,
   'src/integrations/backend/server/catalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/catalog.ts'],
-  'src/integrations/backend/server/backend-client.ts': ['src/shared/api/server-client.ts'],
+  'src/integrations/backend/server/backend-client.ts': ['src/shared/api/server-backend-client.ts'],
   // Task 54: the anonymous SSR reader became the server backend client.
-  'src/integrations/backend/server/http.ts': ['src/shared/api/server-client.ts'],
+  'src/integrations/backend/server/http.ts': ['src/shared/api/server-backend-client.ts'],
   'src/modules/catalog/mock-content.ts': ['src/app/[locale]/(shop)/products/_lib/utils/mock-content.ts'],
   'src/modules/catalog/queries/catalogQuery.ts': ['src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts'],
   'src/modules/catalog/server/prefetchCatalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/prefetchCatalog.ts'],

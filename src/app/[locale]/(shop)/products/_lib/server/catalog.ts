@@ -9,7 +9,7 @@ import type {
   SizeOption,
 } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { createCatalogApi } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
-import { createServerBackendClient } from '@/shared/api/server-client';
+import { createServerBackendClient } from '@/shared/api/server-backend-client';
 
 /**
  * Public catalog reader for Server Components: the same implementation as `endpoints/catalog.ts`, bound
