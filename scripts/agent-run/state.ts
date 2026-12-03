@@ -220,10 +220,14 @@ export function resetStepsFrom(worktreeRoot: string, step: StepName): void {
   });
 }
 
-export function recordBlock(worktreeRoot: string, block: Omit<BlockRecord, 'at'> & { at?: string }): AgentRunState {
-  return updateState(worktreeRoot, (s) => {
-    s.blocks.push({ ...block, at: block.at ?? new Date().toISOString() });
-  });
+export function recordBlock(worktreeRoot: string, block: Omit<BlockRecord, 'at'> & { at?: string }, options?: UpdateOptions): AgentRunState {
+  return updateState(
+    worktreeRoot,
+    (s) => {
+      s.blocks.push({ ...block, at: block.at ?? new Date().toISOString() });
+    },
+    options,
+  );
 }
 
 export function countBlocks(state: AgentRunState, tool: string, target: string): number {

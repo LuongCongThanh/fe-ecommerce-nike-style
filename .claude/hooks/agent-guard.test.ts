@@ -96,6 +96,22 @@ describe('agent-guard hook (process level)', () => {
     }
   });
 
+  it('fails closed when it cannot resolve the main repository root', () => {
+    const r = run({ tool_name: 'Read', tool_input: { file_path: join(wt, 'src/a.ts') } }, { ...AGENT, PATH: '' });
+    expect(r.code).toBe(2);
+    expect(r.stderr).toContain('unable to resolve the main repository root');
+  });
+
+  it('returns a block without waiting on a busy state lock', () => {
+    const stateDir = join(wt, '.agent-run');
+    mkdirSync(stateDir, { recursive: true });
+    writeFileSync(join(stateDir, 'state.json.lock'), '');
+    const started = Date.now();
+    const r = run(edit('commitlint.config.mjs'), AGENT);
+    expect(r.code).toBe(2);
+    expect(Date.now() - started).toBeLessThan(5_000);
+  });
+
   it('fails closed under AGENT_RUN on garbage input, open otherwise', () => {
     const bad = (env: Record<string, string>) =>
       spawnSync(process.execPath, [TSX_CLI, HOOK], {

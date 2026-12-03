@@ -22,10 +22,15 @@ function readStdin(): string {
 /** Root of the MAIN checkout (not the worktree) via the shared git dir. */
 export function mainRepoRoot(cwd: string): string | null {
   try {
-    const out = execFileSync('git', ['rev-parse', '--git-common-dir'], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    const out = execFileSync('git', ['rev-parse', '--git-common-dir'], {
+      cwd,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 5_000,
+    }).trim();
     return dirname(resolve(cwd, out));
   } catch {
-    return null; // not a git checkout: the caller falls back to the project root
+    return null;
   }
 }
 
@@ -50,7 +55,8 @@ function main(): number {
     input = hookInputSchema.parse(JSON.parse(readStdin()));
     if (!process.env.CLAUDE_PROJECT_DIR && input.cwd) root = input.cwd;
     const config = guardConfigSchema.parse(JSON.parse(readFileSync(join(root, '.claude/agent-guard.json'), 'utf8')));
-    const mainRoot = agentRun ? (mainRepoRoot(root) ?? root) : root;
+    const mainRoot = agentRun ? mainRepoRoot(root) : root;
+    if (mainRoot === null) throw new Error('unable to resolve the main repository root for the emergency-stop check');
     const decision = decide(input, {
       config,
       agentRun,
@@ -63,7 +69,7 @@ function main(): number {
     if (decision.allow) return 0;
     if (agentRun) {
       try {
-        recordBlock(root, { tool: input.tool_name, target: decision.target, kind: decision.kind });
+        recordBlock(root, { tool: input.tool_name, target: decision.target, kind: decision.kind }, { timeoutMs: 500 });
       } catch {
         // counting must never change the decision
       }
