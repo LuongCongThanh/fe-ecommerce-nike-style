@@ -11,7 +11,7 @@ import {
 } from '@/app/[locale]/(shop)/wishlist/_lib/stores/wishlist.store';
 import { ensureApiMockingReady } from '@/shared/api/adapters/browser-bootstrap';
 import { getProductsByIds, mergeWishlistAfterLogin } from '@/shared/api/endpoints/wishlist';
-import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
+import type { Product } from '@/shared/api/schemas/wishlist/wishlist.schema';
 
 /** Merges the guest wishlist into the account's wishlist after login/register — union+dedupe by Product (glossary.md — Merge Wishlist). */
 export async function mergeWishlistOnLogin(): Promise<void> {

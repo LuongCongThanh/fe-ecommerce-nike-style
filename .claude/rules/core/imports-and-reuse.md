@@ -21,7 +21,7 @@ Example:
 ```ts
 import { Button } from '@/shared/components/Button';
 import { getProducts } from '@/shared/api/endpoints/catalog';
-import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
+import type { ProductDetail } from '@/shared/api/endpoints/catalog.api';
 import { ROUTES } from '@/shared/routing/routes';
 
 import { ProductCard } from './ProductCard';

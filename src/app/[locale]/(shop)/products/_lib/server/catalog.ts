@@ -1,7 +1,7 @@
 import 'server-only';
 
+import type { CategoryNode, ColorOption, ProductDetail, ProductPage, ProductQuery, SizeOption } from '@/shared/api/endpoints/catalog.api';
 import { createCatalogApi } from '@/shared/api/endpoints/catalog.api';
-import type { CategoryNode, ColorOption, ProductDetail, ProductPage, ProductQuery, SizeOption } from '@/shared/api/models/catalog';
 import { createServerBackendClient } from '@/shared/api/server/backend-client';
 
 /**

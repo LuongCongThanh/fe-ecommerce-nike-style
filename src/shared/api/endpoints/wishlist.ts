@@ -1,6 +1,5 @@
 import { apiClient } from '@/shared/api/client/fetcher';
-import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
-import type { WishlistItem } from '@/shared/api/schemas/wishlist/wishlist.schema';
+import type { Product, WishlistItem } from '@/shared/api/schemas/wishlist/wishlist.schema';
 import { API_BASE_URL } from '@/shared/lib/env';
 
 const WISHLIST_API = {

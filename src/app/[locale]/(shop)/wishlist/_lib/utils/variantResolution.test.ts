@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Sku } from '@/shared/api/schemas/catalog/catalog.schema';
+import type { Sku } from '@/shared/api/schemas/wishlist/wishlist.schema';
 
 import { getVariantAxes, resolveSku } from '@/app/[locale]/(shop)/wishlist/_lib/utils/variantResolution';
 

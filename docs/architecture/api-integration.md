@@ -18,7 +18,7 @@ Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữ
 
 `scripts/gen-api.mjs` pin `be-demo/openapi-v0.9.0/openapi.json` (Contract Version mới nhất lúc bắt đầu Ticket; không ghi cứng số ở chỗ khác). `pnpm gen:api` sinh `src/shared/api/generated/openapi.ts`; `OPENAPI_URL` cho phép thử URL/local path khác. Không sửa generated file bằng tay. CI regenerate và kiểm diff.
 
-Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body, response có kiểu theo `paths`); mapper thuần ở `endpoints/catalog.mapper.ts`, model ở `models/catalog.ts`. Một cài đặt `createCatalogApi(client)` (`endpoints/catalog.api.ts`) dùng cho cả browser (`endpoints/catalog.ts`) và server (`server/catalog.ts`). Component dùng model, không đoán DTO từ contract mới hơn. Pin catalog không chứng minh checkout/auth đã cutover.
+Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body, response có kiểu theo `paths`); mapper thuần ở `endpoints/catalog.mapper.ts`, model nằm cùng `CatalogApi` trong `endpoints/catalog.api.ts`. Một cài đặt `createCatalogApi(client)` (`endpoints/catalog.api.ts`) dùng cho cả browser (`endpoints/catalog.ts`) và server (`server/catalog.ts`). Component dùng model, không đoán DTO từ contract mới hơn. Pin catalog không chứng minh checkout/auth đã cutover.
 
 `contract-bump.yml` và `scripts/contract-bump.sh` dùng `CONTRACT_BUMP_TOKEN` (Contents + Pull requests read/write), thiếu token thì bỏ qua. Workflow mở PR vào `dev`: patch tự squash merge khi CI xanh; minor được xử lý là breaking change và chờ sửa caller. Chỉ giữ một PR bump mở.
 

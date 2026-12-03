@@ -6,10 +6,10 @@ import { useLocale } from 'next-intl';
 
 import { isAdminRole } from '@/app/[locale]/(auth)/_lib/guard/roles';
 import { performLogout, setAccessToken, setUser, useAuthStore } from '@/app/[locale]/(auth)/_lib/stores/auth.store';
-import type { User } from '@/shared/api/models/user.types';
+import type { AuthUser } from '@/shared/api/endpoints/auth';
 import { ROUTES } from '@/shared/routing/routes';
 
-export function login(token: string, userData: User): void {
+export function login(token: string, userData: AuthUser): void {
   setAccessToken(token);
   setUser(userData);
 }

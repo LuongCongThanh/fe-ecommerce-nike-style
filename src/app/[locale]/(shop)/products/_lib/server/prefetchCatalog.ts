@@ -29,7 +29,7 @@ import {
   parsePageParam,
 } from '@/app/[locale]/(shop)/products/_lib/utils/catalogUrlState';
 import { ApiError } from '@/shared/api/client/api-error';
-import type { ProductDetail, ProductPage, ProductQuery } from '@/shared/api/models/catalog';
+import type { ProductDetail, ProductPage, ProductQuery } from '@/shared/api/endpoints/catalog.api';
 import { QUERY_CLIENT_DEFAULTS } from '@/shared/queries/queryClientDefaults';
 
 /**

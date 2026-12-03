@@ -7,7 +7,7 @@ import { ProductCard } from '@/app/[locale]/(shop)/products/_lib/components/shar
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { HOME_NEW_ARRIVALS_QUERY as NEWEST } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 import { getProducts } from '@/shared/api/endpoints/catalog';
-import type { ProductSummary } from '@/shared/api/models/catalog';
+import type { ProductSummary } from '@/shared/api/endpoints/catalog.api';
 import { QueryState } from '@/shared/components/QueryState';
 import { Reveal } from '@/shared/components/Reveal';
 import { SectionHeading } from '@/shared/components/SectionHeading';

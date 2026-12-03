@@ -10,7 +10,7 @@
  */
 
 import { mockProducts } from '@/testing/msw/mocks/catalog-fixtures';
-import type { Product } from '@/shared/api/schemas/catalog/catalog.schema';
+import type { Product } from '@/shared/api/schemas/wishlist/wishlist.schema';
 
 /** Resolves each requested Product id against the live catalog — unknown ids are silently dropped (Product no longer exists), mirroring `cart-fixtures.ts`'s `resolveSkus`. */
 export function resolveProducts(productIds: string[]): Product[] {

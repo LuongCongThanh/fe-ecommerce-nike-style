@@ -1,4 +1,3 @@
-import type { components, paths } from '@/shared/api/generated/openapi';
 import type {
   CategoryNode,
   ColorOption,
@@ -8,7 +7,8 @@ import type {
   ProductQuery,
   ProductSummary,
   SizeOption,
-} from '@/shared/api/models/catalog';
+} from '@/shared/api/endpoints/catalog.api';
+import type { components, paths } from '@/shared/api/generated/openapi';
 
 /**
  * Pure DTO -> storefront mappers for the public catalog, shared by the browser endpoints
