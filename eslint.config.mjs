@@ -353,11 +353,11 @@ const eslintConfig = tseslint.config(
             { from: { element: { type: 'shared' } }, allow: { to: { element: { type: 'shared' } } } },
             {
               // The shop header in src/shared (ADR 0003, known exception).
-              from: { element: { type: 'shop-chrome' } },
+              from: { file: { categories: 'shop-chrome' } },
               allow: {
                 to: [
                   { element: { type: 'shared' } },
-                  { element: { type: 'shop-chrome' } },
+                  { file: { categories: 'shop-chrome' } },
                   { element: { type: 'core-guard' } },
                   { file: { categories: 'cross-group-api' } },
                   { element: { type: 'app-feature', captured: { group: '(shop)' } } },
@@ -373,7 +373,7 @@ const eslintConfig = tseslint.config(
               allow: {
                 to: [
                   { element: { type: 'shared' } },
-                  { element: { type: 'shop-chrome' } },
+                  { file: { categories: 'shop-chrome' } },
                   { element: { type: 'core-guard' } },
                   { file: { categories: 'cross-group-api' } },
                   { element: { type: 'app-feature', captured: { group: '{{from.captured.group}}' } } },

@@ -65,8 +65,8 @@ export const restrictedPathZones = [
 ];
 
 /**
- * `boundaries/elements` for route-group isolation and the auth guard element. Order matters: a file takes the first
- * element it matches, so the guard comes before the route-group element that would otherwise claim it as (auth).
+ * `boundaries/elements` for route-group isolation and the auth guard element. Order matters: the guard comes before the
+ * route-group element that would otherwise claim it as (auth).
  */
 export const boundaryElements = [
   // The session (`AuthGuard`, `useAuth`, the runtime provider) lives in (auth)/_lib/guard, but the (shop) protected
@@ -78,8 +78,6 @@ export const boundaryElements = [
     pattern: 'src/app/*/(*)/**',
     capture: ['_locale', 'group'],
   },
-  // Before `shared`, so these files take this element instead (ADR 0003, known exception).
-  { type: 'shop-chrome', pattern: SHOP_CHROME_FILES, mode: 'full' },
   { type: 'shared', pattern: 'src/shared/**' },
 ];
 
@@ -104,4 +102,7 @@ export const shopChromeRestrictedPathZones = [
  * account (ADR 0005), but the (auth) session store loads the signed-in Customer's profile with them, so every route
  * group may import this one file.
  */
-export const boundaryFiles = [{ pattern: 'src/app/*/\\(shop\\)/\\(protected\\)/account/_lib/api/profile.ts', category: 'cross-group-api' }];
+export const boundaryFiles = [
+  ...SHOP_CHROME_FILES.map((pattern) => ({ pattern, category: 'shop-chrome' })),
+  { pattern: 'src/app/*/\\(shop\\)/\\(protected\\)/account/_lib/api/profile.ts', category: 'cross-group-api' },
+];
