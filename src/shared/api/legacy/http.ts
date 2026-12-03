@@ -1,11 +1,22 @@
 import axios, { type AxiosResponse } from 'axios';
 
 import { ApiError } from '@/shared/api/errors/api-error';
-import { type QueryParamValue, withQueryString } from '@/shared/api/legacy/query-string';
-import { type AuthRuntimeAdapter, clearAuthRuntimeAdapter, getAuthRuntimeAdapter } from '@/shared/api/legacy/runtime';
+
+/**
+ * The axios transport of the legacy mock API: base URL, query strings, the auth runtime seam and the
+ * request functions' client. Tickets 50–53 move each flow to `src/shared/api/backend-client.ts` and
+ * delete this file; ESLint lets only today's consumers import it.
+ */
+
+/**
+ * Absolute Storefront origin for the legacy request functions: Node's `fetch`, unlike a browser, cannot
+ * resolve a path-only URL. Next.js inlines `NEXT_PUBLIC_*` only where the code names the variable
+ * literally, so it is read as `process.env.NEXT_PUBLIC_SITE_URL`, never through a dynamic key.
+ */
+export const API_BASE_URL = (typeof process !== 'undefined' ? process.env.NEXT_PUBLIC_SITE_URL : undefined) ?? 'http://localhost:3000';
 
 export type RequestMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
-export type { QueryParamValue };
+export type QueryParamValue = string | number | boolean | null | undefined | readonly string[];
 
 export interface ErrorEnvelope {
   message?: string;
@@ -33,6 +44,52 @@ export interface RequestConfig<TResponse> {
   signal?: AbortSignal;
 }
 
+/** How the transport reads the session: the `(auth)` runtime provider registers it on mount. */
+export interface AuthRuntimeAdapter {
+  getAccessToken(): string | null;
+  refreshSession(): Promise<string>;
+  onAuthFailure?(error: unknown): void;
+}
+
+let runtimeAdapter: AuthRuntimeAdapter | null = null;
+
+/** Registers the session the transport uses; the returned function unregisters it if it is still the current one. */
+export function registerAuthRuntimeAdapter(adapter: AuthRuntimeAdapter): () => void {
+  runtimeAdapter = adapter;
+
+  return () => {
+    if (runtimeAdapter === adapter) {
+      runtimeAdapter = null;
+    }
+  };
+}
+
+/**
+ * Arrays repeat the key (`?size=M&size=L`), the form the API's list filters expect; `undefined`/`null`
+ * are skipped.
+ */
+function withQueryString(url: string, params?: Record<string, QueryParamValue>): string {
+  if (params === undefined) return url;
+
+  const searchParams = new URLSearchParams();
+
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === null) continue;
+
+    if (Array.isArray(value)) {
+      for (const item of value as readonly string[]) searchParams.append(key, item);
+      continue;
+    }
+    searchParams.set(key, String(value));
+  }
+
+  const query = searchParams.toString();
+
+  if (query === '') return url;
+
+  return `${url}${url.includes('?') ? '&' : '?'}${query}`;
+}
+
 const axiosInstance = axios.create({
   withCredentials: true,
   // Tự xử lý status để mọi lỗi HTTP đều được chuẩn hóa thành ApiError.
@@ -42,8 +99,8 @@ const axiosInstance = axios.create({
 // Nhiều request cùng nhận 401 chỉ được dùng chung một lần refresh token.
 let inFlightRefresh: Promise<string> | null = null;
 
-async function refreshSessionOnce(runtimeAdapter: AuthRuntimeAdapter): Promise<string> {
-  inFlightRefresh ??= runtimeAdapter.refreshSession().finally(() => {
+async function refreshSessionOnce(adapter: AuthRuntimeAdapter): Promise<string> {
+  inFlightRefresh ??= adapter.refreshSession().finally(() => {
     inFlightRefresh = null;
   });
   return inFlightRefresh;
@@ -58,8 +115,8 @@ async function executeRequest<TResponse>(
   tokenOverride?: string,
   forceSkipRefresh = false,
 ): Promise<AxiosResponse<unknown>> {
-  const runtimeAdapter = getAuthRuntimeAdapter();
-  const token = tokenOverride ?? runtimeAdapter?.getAccessToken() ?? null;
+  const adapter = runtimeAdapter;
+  const token = tokenOverride ?? adapter?.getAccessToken() ?? null;
   const headers = { ...config.headers };
 
   if (config.data !== undefined && !hasHeader(headers, 'Content-Type')) {
@@ -82,16 +139,16 @@ async function executeRequest<TResponse>(
     return response;
   }
 
-  if (runtimeAdapter === null) {
+  if (adapter === null) {
     return response;
   }
 
   try {
-    const refreshedToken = await refreshSessionOnce(runtimeAdapter);
+    const refreshedToken = await refreshSessionOnce(adapter);
 
     return await executeRequest(config, refreshedToken, true);
   } catch (error) {
-    runtimeAdapter.onAuthFailure?.(error);
+    adapter.onAuthFailure?.(error);
     throw error;
   }
 }
@@ -173,5 +230,5 @@ export const apiClient = {
 /** Chỉ dùng trong test để tránh trạng thái refresh/auth rò rỉ giữa các test case. */
 export function resetAuthRuntime(): void {
   inFlightRefresh = null;
-  clearAuthRuntimeAdapter();
+  runtimeAdapter = null;
 }

@@ -2,8 +2,7 @@ import { createReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_l
 import { createOrder, getOrders } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
 import { getSkusByIds } from '@/app/[locale]/(shop)/cart/_lib/api/cart';
 import { ApiError } from '@/shared/api/errors/api-error';
-import { resetAuthRuntime } from '@/shared/api/legacy/fetcher';
-import { registerAuthRuntimeAdapter } from '@/shared/api/legacy/runtime';
+import { resetAuthRuntime, registerAuthRuntimeAdapter } from '@/shared/api/legacy/http';
 import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
 import { resetMockCatalogStockForTesting } from '@/testing/msw/mocks/catalog-fixtures';
 import { resetMockOrderDbForTesting } from '@/testing/msw/mocks/order-fixtures';

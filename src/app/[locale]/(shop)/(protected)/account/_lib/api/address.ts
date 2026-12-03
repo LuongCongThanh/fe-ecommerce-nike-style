@@ -1,8 +1,7 @@
 import type { Address, AddressInput } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address-contract.schema';
 import { AddressListSchema, AddressSchema } from '@/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address-contract.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import { API_BASE_URL } from '@/shared/api/legacy/base-url';
-import { apiClient } from '@/shared/api/legacy/fetcher';
+import { API_BASE_URL, apiClient } from '@/shared/api/legacy/http';
 
 export async function getAddresses(): Promise<Address[]> {
   return apiClient.get<Address[]>(`${API_BASE_URL}${ENDPOINTS.addresses.list}`, undefined, { schema: AddressListSchema });

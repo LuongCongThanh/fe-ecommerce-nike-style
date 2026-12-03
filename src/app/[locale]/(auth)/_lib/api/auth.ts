@@ -1,8 +1,7 @@
 import type { AuthSessionResponse, RefreshSessionResponse } from '@/app/[locale]/(auth)/_lib/schemas/auth-response.schema';
 import { AuthSessionResponseSchema, RefreshSessionResponseSchema } from '@/app/[locale]/(auth)/_lib/schemas/auth-response.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import { API_BASE_URL } from '@/shared/api/legacy/base-url';
-import { apiClient } from '@/shared/api/legacy/fetcher';
+import { API_BASE_URL, apiClient } from '@/shared/api/legacy/http';
 import type { Profile } from '@/shared/api/schemas/profile.schema';
 
 // Domain type lives once in `@/shared/api/schemas/common`; re-exported under the storefront's existing

@@ -7,8 +7,7 @@ import type {
 } from '@/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema';
 import { CreateOrderPayloadSchema, OrderListSchema, OrderSchema } from '@/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import { API_BASE_URL } from '@/shared/api/legacy/base-url';
-import { apiClient } from '@/shared/api/legacy/fetcher';
+import { API_BASE_URL, apiClient } from '@/shared/api/legacy/http';
 
 // Order schemas own the domain type; these aliases preserve storefront endpoint names.
 // Responses are validated through OrderSchema by the API client.

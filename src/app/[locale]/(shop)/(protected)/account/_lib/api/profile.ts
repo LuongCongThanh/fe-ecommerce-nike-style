@@ -1,6 +1,5 @@
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import { API_BASE_URL } from '@/shared/api/legacy/base-url';
-import { apiClient } from '@/shared/api/legacy/fetcher';
+import { API_BASE_URL, apiClient } from '@/shared/api/legacy/http';
 import type { Profile, ProfileUpdateInput } from '@/shared/api/schemas/profile.schema';
 import { ProfileSchema, ProfileUpdateInputSchema } from '@/shared/api/schemas/profile.schema';
 

@@ -1,8 +1,7 @@
 import { useOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useOrder';
 import { useOrders } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/orders/useOrders';
 import { ApiError } from '@/shared/api/errors/api-error';
-import { resetAuthRuntime } from '@/shared/api/legacy/fetcher';
-import { registerAuthRuntimeAdapter } from '@/shared/api/legacy/runtime';
+import { resetAuthRuntime, registerAuthRuntimeAdapter } from '@/shared/api/legacy/http';
 import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
 import { server } from '@/testing/msw/msw-server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

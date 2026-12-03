@@ -1,7 +1,6 @@
 import type { WishlistItem } from '@/app/[locale]/(shop)/wishlist/_lib/schemas/wishlist-item.schema';
 import { ENDPOINTS } from '@/shared/api/endpoints';
-import { API_BASE_URL } from '@/shared/api/legacy/base-url';
-import { apiClient } from '@/shared/api/legacy/fetcher';
+import { API_BASE_URL, apiClient } from '@/shared/api/legacy/http';
 import type { Product } from '@/shared/api/legacy/mock-product';
 
 /** Resolves live Product data for a set of wishlist productIds — WishlistItem never caches display fields (mirrors Cart's `getSkusByIds`). */
