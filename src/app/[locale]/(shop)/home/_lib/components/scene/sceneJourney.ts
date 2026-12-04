@@ -12,27 +12,69 @@ export const SCENE_STOP_SECTION_ID = 'ready-to-wear';
 
 export type Vec3 = readonly [number, number, number];
 
+/** A design-token custom property name, read by the scene in the current theme. */
+export type ColorToken = `--${string}`;
+
 export interface SceneKeyframe {
   readonly cameraPosition: Vec3;
   readonly cameraTarget: Vec3;
   readonly clothRotation: Vec3;
   readonly keyLightIntensity: number;
+  /** Cloth tone of the section (`preset.css`, per theme). */
+  readonly clothToken: ColorToken;
+  /** Page colour behind the cloth, matching the section's DOM background. */
+  readonly backgroundToken: ColorToken;
 }
 
-export const SCENE_KEYFRAMES: readonly [SceneKeyframe, SceneKeyframe, SceneKeyframe, SceneKeyframe] = [
+export type PerSection<T> = readonly [T, T, T, T];
+
+export const SCENE_KEYFRAMES: PerSection<SceneKeyframe> = [
   // 1. Mở màn: vải nằm bên phải, chỗ ảnh mở màn của trang DOM.
-  { cameraPosition: [-2.6, 0.4, 5.2], cameraTarget: [-3.4, 0, 0], clothRotation: [-0.55, 0.25, 0], keyLightIntensity: 2.2 },
+  {
+    cameraPosition: [-2.6, 0.4, 5.2],
+    cameraTarget: [-3.4, 0, 0],
+    clothRotation: [-0.55, 0.25, 0],
+    keyLightIntensity: 2.2,
+    clothToken: '--scene-cloth-opening',
+    backgroundToken: '--color-background',
+  },
   // 2. Vải & màu: lại gần, thấy rõ sheen.
-  { cameraPosition: [-0.2, -0.1, 3.2], cameraTarget: [-0.4, 0, 0], clothRotation: [-0.4, 0, 0.15], keyLightIntensity: 2.6 },
+  {
+    cameraPosition: [-0.2, -0.1, 3.2],
+    cameraTarget: [-0.4, 0, 0],
+    clothRotation: [-0.4, 0, 0.15],
+    keyLightIntensity: 2.6,
+    clothToken: '--scene-cloth-fabrics',
+    backgroundToken: '--color-background',
+  },
   // 3. Phong cách: lùi ra, nghiêng sang trái để chừa chỗ cho chữ.
-  { cameraPosition: [0.9, -0.6, 4.6], cameraTarget: [0.7, 0, 0], clothRotation: [-0.2, -0.25, 0.3], keyLightIntensity: 2.2 },
+  {
+    cameraPosition: [0.9, -0.6, 4.6],
+    cameraTarget: [0.7, 0, 0],
+    clothRotation: [-0.2, -0.25, 0.3],
+    keyLightIntensity: 2.2,
+    clothToken: '--scene-cloth-styles',
+    backgroundToken: '--color-background',
+  },
   // 4. Quy trình may đo: nền tối, vải lùi xa.
-  { cameraPosition: [1.4, -0.2, 6.2], cameraTarget: [1.2, 0, 0], clothRotation: [-0.3, -0.45, 0.4], keyLightIntensity: 1.4 },
+  {
+    cameraPosition: [1.4, -0.2, 6.2],
+    cameraTarget: [1.2, 0, 0],
+    clothRotation: [-0.3, -0.45, 0.4],
+    keyLightIntensity: 1.4,
+    clothToken: '--scene-cloth-tailoring',
+    backgroundToken: '--color-surface-inverse',
+  },
 ];
+
+/** The item of a per-section list for a keyframe index, held at the first and last section. */
+export function atSection<T>(list: PerSection<T>, index: number): T {
+  return list[Math.min(Math.max(index, 0), list.length - 1)] ?? list[0];
+}
 
 export interface SceneBounds {
   /** Document scroll offsets of each scene section's top, in `SCENE_SECTION_IDS` order. */
-  readonly sectionTops: readonly number[];
+  readonly sectionTops: PerSection<number>;
   /** Document scroll offset of the stop section's top. */
   readonly stopAt: number;
 }
@@ -58,7 +100,6 @@ function clamp01(value: number): number {
 export function journeyAt(scrollY: number, bounds: SceneBounds): JourneyPosition {
   const tops = bounds.sectionTops;
   const last = tops.length - 1;
-  if (last < 0) return { from: 0, to: 0, t: 0 };
 
   for (let index = 0; index < last; index += 1) {
     const start = tops[index] ?? 0;

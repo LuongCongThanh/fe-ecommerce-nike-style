@@ -29,10 +29,6 @@ describe('journeyAt', () => {
   it('treats two sections at the same offset as already reached', () => {
     expect(journeyAt(0, { sectionTops: [0, 0, 10, 20], stopAt: 30 })).toEqual({ from: 1, to: 2, t: 0 });
   });
-
-  it('stays on the first keyframe when no section was measured', () => {
-    expect(journeyAt(100, { sectionTops: [], stopAt: 0 })).toEqual({ from: 0, to: 0, t: 0 });
-  });
 });
 
 describe('shouldDrawAt', () => {

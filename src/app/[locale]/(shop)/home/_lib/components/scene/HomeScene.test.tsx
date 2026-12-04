@@ -6,7 +6,11 @@ import type { HomeSceneCanvasProps } from '@/app/[locale]/(shop)/home/_lib/compo
 import { useCanRender3D } from '@/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D';
 import type { CanRender3D } from '@/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D';
 
-vi.mock('@/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D', () => ({ useCanRender3D: vi.fn() }));
+// Only the gate's verdict is replaced; `FULL_TIER_QUERY` stays the real desktop definition.
+vi.mock('@/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D')>()),
+  useCanRender3D: vi.fn(),
+}));
 
 let canvasProps: HomeSceneCanvasProps | null = null;
 
@@ -57,6 +61,7 @@ describe('HomeScene', () => {
 
   afterEach(() => {
     delete document.documentElement.dataset.homeScene;
+    window.sessionStorage.clear();
     vi.unstubAllGlobals();
     vi.clearAllMocks();
   });
@@ -118,18 +123,49 @@ describe('HomeScene', () => {
     expect(document.documentElement.dataset.homeScene).toBe('on');
   });
 
-  it('stays on the DOM page for the rest of the visit after the WebGL context is lost', async () => {
+  it('SF-3D-01: drops back to the DOM page when the WebGL context is lost', async () => {
     setGate({ status: 'ready', tier: 'full' });
-    const { rerender } = render(<HomeScene />);
+    render(<HomeScene />);
     await expectCanvasMounted();
 
     act(() => {
       canvasProps?.onReady();
       canvasProps?.onContextLost();
     });
-    rerender(<HomeScene />);
 
     expect(screen.queryByTestId('home-scene-canvas')).not.toBeInTheDocument();
     expect(document.documentElement.dataset.homeScene).toBeUndefined();
+  });
+
+  it('SF-3D-01: keeps the DOM page after a lost context even when the home page mounts again in the same visit', async () => {
+    setGate({ status: 'ready', tier: 'full' });
+    const { unmount } = render(<HomeScene />);
+    await expectCanvasMounted();
+    act(() => {
+      canvasProps?.onContextLost();
+    });
+    unmount();
+
+    render(<HomeScene />);
+
+    expect(screen.queryByTestId('home-scene-canvas')).not.toBeInTheDocument();
+  });
+
+  it('brings the scene back when the window is widened again after being narrowed', async () => {
+    setGate({ status: 'ready', tier: 'full' });
+    render(<HomeScene />);
+    await expectCanvasMounted();
+
+    act(() => {
+      desktopMatches = false;
+      for (const listener of mediaListeners) listener();
+    });
+    act(() => {
+      desktopMatches = true;
+      for (const listener of mediaListeners) listener();
+    });
+
+    expect(await screen.findByTestId('home-scene-canvas')).toBeInTheDocument();
+    expect(document.documentElement.dataset.homeScene).toBe('loading');
   });
 });

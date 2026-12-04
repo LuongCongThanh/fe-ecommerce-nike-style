@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 export type Render3DStatus = 'off' | 'pending' | 'ready';
 
 /**
- * `'full'` — desktop-class (wide viewport, fine pointer): the home scroll scene may run, dpr up to 2.
+ * `'full'` — desktop-class (`FULL_TIER_QUERY`): the home scroll scene may run.
  * `'lite'` — touch or narrow screens: the home page stays on its DOM version (ADR 0006).
  */
 export type Render3DTier = 'full' | 'lite';
@@ -27,8 +27,11 @@ const IDLE_TIMEOUT_MS = 2_000;
 const MIN_DEVICE_MEMORY_GB = 4;
 const MIN_LOGICAL_CORES = 4;
 
-/** Viewports narrower than this get the `'lite'` tier (matches the `lg` breakpoint). */
-const LITE_TIER_MAX_WIDTH_PX = 1024;
+/**
+ * The one definition of a desktop-class viewport (ADR 0006): at least the `lg` breakpoint wide, with
+ * a fine pointer. The tier reads it once; the home scene re-checks it on every resize.
+ */
+export const FULL_TIER_QUERY = '(min-width: 1024px) and (pointer: fine)';
 
 interface NetworkInformationLike {
   readonly saveData?: boolean;
@@ -77,8 +80,7 @@ function supportsWebGL2(): boolean {
 }
 
 function resolveTier(): Render3DTier {
-  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
-  return coarsePointer || window.innerWidth < LITE_TIER_MAX_WIDTH_PX ? 'lite' : 'full';
+  return window.matchMedia(FULL_TIER_QUERY).matches ? 'full' : 'lite';
 }
 
 /** Schedule `run` for an idle slot, falling back to a timer where `requestIdleCallback` is absent. */

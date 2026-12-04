@@ -6,14 +6,15 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import type { MotionValue } from 'framer-motion';
 import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { useTheme } from 'next-themes';
-import type { DirectionalLight, Mesh } from 'three';
+import type { DirectionalLight, HemisphereLight, Mesh } from 'three';
 import { Color, MathUtils, NeutralToneMapping, PlaneGeometry, Vector2, Vector3 } from 'three';
 
 import type { ClothMaterial } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
 import { createClothMaterial } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
 import { readTokenColor } from '@/app/[locale]/(shop)/home/_lib/components/scene/cssColor';
-import type { SceneBounds, SceneKeyframe, Vec3 } from '@/app/[locale]/(shop)/home/_lib/components/scene/sceneJourney';
+import type { ColorToken, PerSection, SceneBounds, Vec3 } from '@/app/[locale]/(shop)/home/_lib/components/scene/sceneJourney';
 import {
+  atSection,
   journeyAt,
   layerOpacityAt,
   SCENE_KEYFRAMES,
@@ -25,65 +26,65 @@ import {
 export interface HomeSceneCanvasProps {
   /** Fired on the frame after the scene first paints; the page then hides the opening image. */
   readonly onReady: () => void;
-  /** Fired when the GPU takes the context away; the page stays on the DOM version for the visit. */
+  /** Fired when the GPU takes the context away; never when the scene itself is taken down. */
   readonly onContextLost: () => void;
 }
 
-type ThemeName = 'light' | 'dark';
+/** Scene colours outside the per-section keyframes; every one is a design token (`preset.css`). */
+const SHEEN_TOKEN: ColorToken = '--scene-sheen';
+const SKY_LIGHT_TOKEN: ColorToken = '--scene-light-sky';
+const GROUND_LIGHT_TOKEN: ColorToken = '--scene-light-ground';
+const FILL_LIGHT_TOKEN: ColorToken = '--scene-light-fill';
 
-/** Cloth tone per scene section and theme. Abstract brand colours, not fabrics the buyer can order. */
-const CLOTH_TONES: Record<ThemeName, readonly [string, string, string, string]> = {
-  light: ['#d9cbb3', '#9aa6b8', '#c9a99a', '#34405c'],
-  dark: ['#6a5f50', '#4d5868', '#6b5650', '#26304a'],
-};
-
-const SHEEN_TONE: Record<ThemeName, string> = { light: '#fff3dc', dark: '#d8d2c4' };
-
-/** Background token per scene section: the page colour, then the inverse surface of section 4. */
-const BACKGROUND_TOKENS = ['--color-background', '--color-background', '--color-background', '--color-surface-inverse'] as const;
-const BACKGROUND_FALLBACKS = ['#fbf8f6', '#fbf8f6', '#fbf8f6', '#0a0a0a'] as const;
+/** Painted only when a token is missing (stylesheet not loaded yet); a neutral grey, not a brand colour. */
+const MISSING_TOKEN_COLOR = '#808080';
 
 const POINTER_EASING = 0.06;
 const PARALLAX = new Vector2(0.15, 0.1);
 const MAX_FRAME_DELTA_S = 0.05;
 
 interface Palette {
-  readonly cloth: readonly Color[];
+  readonly cloth: PerSection<Color>;
+  readonly background: PerSection<Color>;
   readonly sheen: Color;
-  readonly background: readonly Color[];
+  readonly skyLight: Color;
+  readonly groundLight: Color;
+  readonly fillLight: Color;
 }
 
 function measureBounds(): SceneBounds | null {
-  const tops: number[] = [];
-  for (const id of SCENE_SECTION_IDS) {
-    const section = document.getElementById(id);
-    if (section === null) return null;
-    tops.push(section.getBoundingClientRect().top + window.scrollY);
-  }
+  const tops = SCENE_SECTION_IDS.map((id) => document.getElementById(id)?.getBoundingClientRect().top);
   const stop = document.getElementById(SCENE_STOP_SECTION_ID);
-  if (stop === null) return null;
-  return { sectionTops: tops, stopAt: stop.getBoundingClientRect().top + window.scrollY };
-}
-
-function keyframe(index: number): SceneKeyframe {
-  return SCENE_KEYFRAMES[Math.min(Math.max(index, 0), SCENE_KEYFRAMES.length - 1)] ?? SCENE_KEYFRAMES[0];
-}
-
-function color(list: readonly Color[], index: number): Color {
-  const picked = list[Math.min(Math.max(index, 0), list.length - 1)];
-  if (picked === undefined) throw new Error('Scene palette is empty');
-  return picked;
+  const [opening, fabrics, styles, tailoring] = tops;
+  if (opening === undefined || fabrics === undefined || styles === undefined || tailoring === undefined || stop === null) return null;
+  const toDocument = (top: number): number => top + window.scrollY;
+  return {
+    sectionTops: [toDocument(opening), toDocument(fabrics), toDocument(styles), toDocument(tailoring)],
+    stopAt: toDocument(stop.getBoundingClientRect().top),
+  };
 }
 
 function lerpVec3(target: Vector3, from: Vec3, to: Vec3, t: number): Vector3 {
   return target.set(MathUtils.lerp(from[0], to[0], t), MathUtils.lerp(from[1], to[1], t), MathUtils.lerp(from[2], to[2], t));
 }
 
-function readPalette(theme: ThemeName): Palette {
+function readToken(token: ColorToken): Color {
+  return readTokenColor(token, MISSING_TOKEN_COLOR);
+}
+
+function readSectionTokens(pick: (index: 0 | 1 | 2 | 3) => ColorToken): PerSection<Color> {
+  return [readToken(pick(0)), readToken(pick(1)), readToken(pick(2)), readToken(pick(3))];
+}
+
+/** Every scene colour, read from the tokens of the theme now on `<html>`. */
+function readPalette(): Palette {
   return {
-    cloth: CLOTH_TONES[theme].map((tone) => new Color(tone)),
-    sheen: new Color(SHEEN_TONE[theme]),
-    background: BACKGROUND_TOKENS.map((token, index) => readTokenColor(token, BACKGROUND_FALLBACKS[index] ?? '#ffffff')),
+    cloth: readSectionTokens((index) => SCENE_KEYFRAMES[index].clothToken),
+    background: readSectionTokens((index) => SCENE_KEYFRAMES[index].backgroundToken),
+    sheen: readToken(SHEEN_TOKEN),
+    skyLight: readToken(SKY_LIGHT_TOKEN),
+    groundLight: readToken(GROUND_LIGHT_TOKEN),
+    fillLight: readToken(FILL_LIGHT_TOKEN),
   };
 }
 
@@ -139,6 +140,33 @@ function useIsTabVisible(): boolean {
   return isVisible;
 }
 
+/**
+ * Reports a real WebGL context loss. On unmount React Three Fiber disposes the renderer and then
+ * calls `forceContextLoss()`, which fires `webglcontextlost` too, so taking the scene down must not
+ * read as a loss. React runs a deleted parent's layout-effect cleanup before the cleanups of its
+ * children, and `<Canvas>` starts its teardown from one of those; this cleanup therefore detaches the
+ * listener first, whatever order the two renderers schedule the rest in.
+ */
+function useContextLossListener(onContextLost: () => void): (canvas: HTMLCanvasElement) => void {
+  const detachRef = useRef<(() => void) | null>(null);
+
+  useLayoutEffect(
+    () => () => {
+      detachRef.current?.();
+      detachRef.current = null;
+    },
+    [],
+  );
+
+  return (canvas) => {
+    detachRef.current?.();
+    canvas.addEventListener('webglcontextlost', onContextLost, { once: true });
+    detachRef.current = () => {
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+    };
+  };
+}
+
 interface ClothSceneProps {
   readonly scrollY: MotionValue<number>;
   readonly bounds: React.RefObject<SceneBounds | null>;
@@ -150,10 +178,13 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
   const { invalidate } = useThree();
   const { resolvedTheme } = useTheme();
   const meshRef = useRef<Mesh>(null);
+  const skyLightRef = useRef<HemisphereLight>(null);
   const keyLightRef = useRef<DirectionalLight>(null);
+  const fillLightRef = useRef<DirectionalLight>(null);
   const clothRef = useRef<ClothMaterial | null>(null);
   const paletteRef = useRef<Palette | null>(null);
-  const frame = useRef({
+  // Object dùng lại mỗi frame, để vòng vẽ không tạo rác cho GC.
+  const scratchRef = useRef({
     hasPainted: false,
     easedPointer: new Vector2(),
     position: new Vector3(),
@@ -180,11 +211,14 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
     };
   }, []);
 
-  // Màu nền đọc từ design token, đọc lại mỗi khi đổi theme để vải và nền khớp trang.
+  // Mọi màu của scene đọc từ design token, đọc lại mỗi khi đổi theme để vải, đèn và nền khớp trang.
   useEffect(() => {
-    const palette = readPalette(resolvedTheme === 'dark' ? 'dark' : 'light');
+    const palette = readPalette();
     paletteRef.current = palette;
     clothRef.current?.material.sheenColor.copy(palette.sheen);
+    skyLightRef.current?.color.copy(palette.skyLight);
+    skyLightRef.current?.groundColor.copy(palette.groundLight);
+    fillLightRef.current?.color.copy(palette.fillLight);
     invalidate();
   }, [resolvedTheme, invalidate]);
 
@@ -196,9 +230,9 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
 
     cloth.time.value += Math.min(delta, MAX_FRAME_DELTA_S);
     const { from, to, t } = journeyAt(scrollY.get(), currentBounds);
-    const start = keyframe(from);
-    const end = keyframe(to);
-    const scratch = frame.current;
+    const start = atSection(SCENE_KEYFRAMES, from);
+    const end = atSection(SCENE_KEYFRAMES, to);
+    const scratch = scratchRef.current;
 
     scratch.easedPointer.lerp(pointer.current, POINTER_EASING);
     lerpVec3(scratch.position, start.cameraPosition, end.cameraPosition, t);
@@ -215,9 +249,9 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
     const keyLight = keyLightRef.current;
     if (keyLight !== null) keyLight.intensity = MathUtils.lerp(start.keyLightIntensity, end.keyLightIntensity, t);
 
-    cloth.material.color.copy(scratch.tone.lerpColors(color(palette.cloth, from), color(palette.cloth, to), t));
+    cloth.material.color.copy(scratch.tone.lerpColors(atSection(palette.cloth, from), atSection(palette.cloth, to), t));
     if (state.scene.background instanceof Color) {
-      state.scene.background.lerpColors(color(palette.background, from), color(palette.background, to), t);
+      state.scene.background.lerpColors(atSection(palette.background, from), atSection(palette.background, to), t);
     }
 
     if (!scratch.hasPainted) {
@@ -229,9 +263,9 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
 
   return (
     <>
-      <hemisphereLight args={['#ffffff', '#b8b0a4', 0.9]} />
+      <hemisphereLight ref={skyLightRef} intensity={0.9} />
       <directionalLight ref={keyLightRef} position={[3, 4, 5]} intensity={SCENE_KEYFRAMES[0].keyLightIntensity} />
-      <directionalLight position={[-4, -1, 2]} intensity={0.6} color="#dfe7ff" />
+      <directionalLight ref={fillLightRef} position={[-4, -1, 2]} intensity={0.6} />
       <mesh ref={meshRef} />
     </>
   );
@@ -248,6 +282,7 @@ export function HomeSceneCanvas({ onReady, onContextLost }: HomeSceneCanvasProps
   const bounds = useSceneBounds();
   const pointer = useWindowPointer();
   const isTabVisible = useIsTabVisible();
+  const listenForContextLoss = useContextLossListener(onContextLost);
   const layerRef = useRef<HTMLDivElement>(null);
   // Trang có thể đã cuộn sẵn khi scene mount (quay lại bằng nút Back), nên trạng thái đầu đọc từ vị trí hiện tại.
   const [isInJourney, setIsInJourney] = useState(() => {
@@ -290,8 +325,8 @@ export function HomeSceneCanvas({ onReady, onContextLost }: HomeSceneCanvasProps
         style={{ pointerEvents: 'none' }}
         onCreated={({ gl, scene }) => {
           gl.toneMapping = NeutralToneMapping;
-          scene.background = new Color(BACKGROUND_FALLBACKS[0]);
-          gl.domElement.addEventListener('webglcontextlost', onContextLost, { once: true });
+          scene.background = readToken(SCENE_KEYFRAMES[0].backgroundToken);
+          listenForContextLoss(gl.domElement);
         }}
       >
         <ClothScene scrollY={scrollY} bounds={bounds} pointer={pointer} onFirstFrame={onReady} />

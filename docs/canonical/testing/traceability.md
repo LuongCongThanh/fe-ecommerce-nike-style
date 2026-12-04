@@ -39,6 +39,7 @@ Mức theo nhóm luật của workspace (P0 `ORD`, `VCH`, `PRC`, `PAY`, xác th�
 | SF-UI-02   | Chung                        | Responsive mobile, tablet, desktop cho PDP, giỏ, checkout                                                                                        | E       | P2  | —               | Not assessed |
 | SF-SEC-01  | Bảo mật                      | Tên, mô tả Sản phẩm và nội dung từ Backend hiển thị dạng text, không render HTML thô; token không vào `localStorage` hay URL                     | U, C    | P0  | —               | Not assessed |
 | SF-PERF-01 | Hiệu năng                    | LCP, INP, CLS của trang chủ, danh mục, PDP trên build production theo dõi qua Lighthouse; chưa chặn PR cho tới khi có ngưỡng                     | P       | P2  | —               | Not assessed |
+| SF-3D-01   | ADR 0006                     | Scene 3D trang chủ: không có WebGL2 hoặc GPU mất context thì về trang DOM tới hết lượt truy cập, nút vẫn dẫn tới mua hàng                        | U, P    | P2  | —               | Not assessed |
 
 ## N/A
 

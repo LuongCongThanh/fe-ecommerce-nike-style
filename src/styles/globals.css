@@ -7,7 +7,8 @@
  * Home scroll scene (ADR 0006). The scene layer lives inside `main`; `main` gets a stacking context
  * so the layer's `z-index: -1` paints above the page background and below every section's content.
  * Once the first frame is painted (`on`), the scene sections become see-through and the opening
- * image hands over to the canvas. Without the attribute the page is the plain DOM page.
+ * image hands over to the canvas. Without the attribute the page is the plain DOM page. The values
+ * are `HOME_SCENE_STATE` in `home/_lib/components/scene/HomeScene.tsx`.
  */
 html[data-home-scene] main {
   position: relative;
