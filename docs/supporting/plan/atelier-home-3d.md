@@ -2,7 +2,7 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
 
-Lập ngày 2026-12-04 từ phiên phỏng vấn với người dùng. Quyết định sản phẩm ở [Trang chủ atelier](../../canonical/business/atelier-home.md); quyết định kiến trúc ở [ADR 0006](../../canonical/adr/0006-home-scroll-driven-3d-page.md) (chấp nhận ngày 2026-12-04). Nghiên cứu nền: [Giao diện web 3D](../research/3d-storefront-ui.md), [Tham chiếu mã nguồn](../research/3d-storefront-references.md), [Khảo sát skill](../research/3d-storefront-skills.md), [Nghiệp vụ may bộ vest](../research/suit-tailoring-domain.md).
+Lập ngày 2026-12-04 từ phiên phỏng vấn với người dùng. Quyết định sản phẩm ở [Trang chủ atelier](../../canonical/business/atelier-home.md); quyết định kiến trúc ở [ADR 0006](../../canonical/adr/0006-home-scroll-driven-3d-page.md) (chấp nhận ngày 2026-12-04). Nghiên cứu nền: [Brief Trình xem 3D](../research/3d/viewer-brief.md), [Tham chiếu mã nguồn](../research/3d/references.md), [Khảo sát skill](../research/3d/agent-skills.md), [Nghiệp vụ may bộ vest](../research/atelier/tailoring-domain.md).
 
 ## Đánh giá trang chủ lúc lập kế hoạch
 
@@ -57,4 +57,23 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 
 - Cửa hàng: thông tin liên hệ thật (số điện thoại, địa chỉ, giờ mở cửa), ảnh atelier và ảnh vải chụp chuẩn.
 - `be-demo`: endpoint nhận yêu cầu tư vấn may đo theo API Contract flow (cho ticket 70). Quyết định cho endpoint, màn hình Staff ở CMS và thứ tự phát hành nằm ở map Wayfinder [Yêu cầu tư vấn May đo sẵn để làm](https://github.com/LuongCongThanh/fashion-store/blob/main/docs/plan/initiatives/consultation-request/map.md) của workspace.
-- Nguồn model Người mẫu 3D mặc Bộ vest: thuê dựng, mua hay tự dựng chưa chốt.
+- Nguồn model Người mẫu 3D mặc Bộ vest: chốt ngày 2026-12-05 ưu tiên thuê người dựng theo mẫu thật; người dùng tập trung phát triển web. Chưa chọn người dựng, ngân sách hoặc giao dịch; asset mẫu có quyền sử dụng chỉ dùng thử kỹ thuật.
+
+## Bổ sung sau phỏng vấn 2026-12-05
+
+Các lựa chọn đã chốt, chi tiết ở [Trình xem 3D](../../canonical/business/product-3d-viewer.md):
+
+- Dùng một nhóm nhỏ vải thật có mã, ảnh và trạng thái nguồn hàng khi cửa hàng cung cấp dữ liệu. Trong lúc chờ, được dùng bảng màu minh họa; bảng màu không đại diện danh mục vải bán thật.
+- Viewer sản phẩm nằm trong gallery, thay ảnh sau khi bấm "Xem 3D"; không mở modal. Desktop đặt bảng tùy chọn và CTA cạnh gallery trong DOM; có nút "Quay về ảnh". Mobile mặc định xem ảnh.
+- Bảng màu chỉ phục vụ thiết kế/thử đổi màu, không thay thế thử đổi texture. Prototype kỹ thuật riêng vẫn giữ phạm vi đã chốt, dùng SheenChair có quyền sử dụng, chưa chứng minh hình dáng hoặc chất vải Bộ vest thật.
+
+### Khoảng trống và thứ tự bước tiếp theo (đề xuất, chưa phải ticket được giao)
+
+1. Hoàn tất công việc trang chủ đang dở ở ticket 72; trạng thái và tiêu chí nghiệm thu do spec đó sở hữu.
+2. Viết ticket riêng cho prototype Trình xem 3D theo [phạm vi prototype](../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật). Hiện kế hoạch này mới nhắc prototype như điều kiện chờ của ticket 71, chưa có ticket riêng mô tả việc đó. Đầu ra cần có: báo cáo tải khi bấm, lỗi/thử lại/quay về ảnh, bàn phím/reduced motion, đổi màu và texture A → B → A, đóng/mở nhiều lần và số đo ban đầu. Chọn texture thứ hai có quyền sử dụng trước khi chạy thử. Giới hạn một ngày; không nối Backend/CMS, không AR, không chi tiền.
+3. Dựa trên kết quả thử và mẫu vest thật, chuẩn bị brief asset: hình dáng, các vùng đổi vật liệu, UV/texture, quyền sử dụng và tiêu chí đối chiếu. Hướng ưu tiên đã chốt là thuê người dựng; chọn người dựng và chốt ngân sách trước khi đặt làm.
+4. Khi có model đúng sản phẩm, kiểm chứng viewer với model đó và viết đủ tiêu chí nghiệm thu ticket 71. Prototype bằng ghế không đủ để xác nhận viewer Bộ vest đạt; ticket 71 vẫn là chỗ giữ chỗ.
+
+Ticket 70 là nhánh tích hợp riêng, chờ Contract Version của Backend. Prototype đồ họa không cần chờ endpoint này và không chứng minh luồng gửi tư vấn đã hoạt động.
+
+Các mục trên chưa tạo ticket, đổi trạng thái hoặc xác nhận bắt đầu triển khai. Không cần ADR mới cho vị trí gallery hay bảng màu vì đây là lựa chọn dễ thay đổi; ADR 0006 tiếp tục sở hữu kiến trúc trang chủ.

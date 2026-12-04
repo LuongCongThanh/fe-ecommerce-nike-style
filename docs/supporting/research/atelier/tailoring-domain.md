@@ -1,8 +1,12 @@
 # Nghiệp vụ may bộ vest: số đo, kiểu dáng, vải, chuẩn và dữ liệu cá nhân
 
-Ngày khảo sát: 2026-12-04. Trạng thái: tài liệu nghiên cứu để thiết kế sản phẩm và mô hình dữ liệu sau này. Không phải quyết định, không phải đặc tả. Các quyết định thuộc chủ cửa hàng nằm ở mục [Câu hỏi cho cửa hàng](#việc-còn-lại-cho-cửa-hàng).
+> **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
-Bối cảnh: [brief atelier](3d-storefront-ui.md#brief-giao-diện-atelier--cập-nhật-2026-12-03) và [GLOSSARY.md](../../../GLOSSARY.md) của Storefront. Tài liệu dùng đúng thuật ngữ của GLOSSARY: **Bộ vest**, **Áo vest**, **Gile**, **Quần âu**, **Số đo**, **May đo**, **Hàng có sẵn**. Tên tiếng Anh chỉ ghi trong ngoặc để tra nguồn.
+- Ngày khảo sát: 2026-12-04
+- Trạng thái: Đang mở
+- Quyết định ở: [May đo](../../../canonical/business/tailoring.md)
+
+File này giữ nguồn, thực hành ngành và giới hạn xác minh làm căn cứ cho quyết định May đo. Thuật ngữ theo [GLOSSARY.md](../../../../GLOSSARY.md); tên tiếng Anh chỉ ghi trong ngoặc để tra nguồn.
 
 ## Cách đọc và độ tin cậy
 
@@ -13,7 +17,7 @@ Mỗi khẳng định gắn một mức:
 | **Sự kiện có nguồn**    | Đọc trực tiếp trang nguồn chính thức hoặc nghiên cứu công bố, ngày đọc 2026-12-04                                |
 | **Thực hành (thứ cấp)** | Blog nhà bán lẻ, diễn đàn, bài báo phong cách. Chỉ dùng cho mức thông dụng, không phải quy chuẩn                 |
 | **Qua tóm tắt**         | Chỉ thấy trong tóm tắt kết quả tìm kiếm, chưa đọc toàn trang (nhiều trang ISO, ASTM, ANSI chặn truy cập tự động) |
-| **Chưa xác minh**       | Không tìm được nguồn. Liệt kê lại ở mục [Chưa xác minh](#chưa-xác-minh)                                          |
+| **Chưa xác minh**       | Không tìm được nguồn. Liệt kê lại ở mục [Chưa xác minh](#câu-hỏi-còn-mở-và-chưa-xác-minh)                        |
 
 Giới hạn chung: toàn văn ISO, TCVN, ASTM đều bán hoặc đăng nhập mới đọc được. Phần chuẩn dưới đây chỉ xác minh được trang danh mục và phạm vi, không xác minh được định nghĩa từng số đo bên trong.
 
@@ -30,7 +34,7 @@ Nguồn và mức tin cậy:
 
 - **Sự kiện có nguồn.** [Savile Row Bespoke Association, giới thiệu](https://www.savilerowbespoke.com/about/): quy trình bespoke trung bình khoảng 50 giờ công, 3 lần thử trung gian, khoảng 3 tháng từ lúc đặt đến khi xong. [Yêu cầu thành viên](https://www.savilerowbespoke.com/membership-requirements): hội viên chính thức thường làm bộ hai món với ít nhất 50 giờ làm tay, mọi áo bespoke cắt từ rập giấy riêng do Master Cutter làm và dưới sự giám sát của Master Cutter. Trang này không nêu số lần thử. Đây là chuẩn nội bộ của một hiệp hội, không phải chuẩn chung.
 - **Thực hành (thứ cấp), qua tóm tắt.** Phân biệt rập riêng và rập gốc: [Wikipedia, Bespoke tailoring](https://en.wikipedia.org/wiki/Bespoke_tailoring), [Wikipedia, Made-to-measure](https://en.wikipedia.org/wiki/Made-to-measure), [Gentleman's Gazette, thuật ngữ](https://www.gentlemansgazette.com/ready-to-wear-made-measure-bespoke/). Thời gian 2 đến 3 tháng và 2 đến 3 lần thử cho bespoke, 4 đến 8 tuần cho MTM đều là mức phổ biến từ blog, không phải cam kết. Các nguồn nhấn mạnh ranh giới giữa ba nhóm đang mờ, nhiều nhà MTM nay cũng có lần thử.
-- **Đối chiếu GLOSSARY.** Định nghĩa **May đo** của Storefront ("thợ cắt rập riêng theo số đo, qua các lần thử") gần bespoke hơn MTM, và loại trừ "sửa từ size chuẩn". Cửa hàng có làm MTM bằng rập gốc hay không là câu hỏi cho chủ cửa hàng.
+- **Đối chiếu GLOSSARY.** Định nghĩa **May đo** của Storefront ("thợ cắt rập riêng theo số đo, qua các lần thử") gần bespoke hơn MTM, và loại trừ "sửa từ size chuẩn". Cửa hàng đã chốt bespoke ở [biên bản quyết định](../../../canonical/business/tailoring.md); bảng trên giữ việc phân biệt các mô hình ngành, không mở lại lựa chọn đó.
 
 ### Các bước đo và thử
 
@@ -56,7 +60,7 @@ Không tìm được bảng "khoảng thông thường cho nam trưởng thành"
 - **Giới hạn của nguồn này.** Mẫu chỉ ở TP.HCM, tuổi 30 đến 60, nhóm văn phòng, tình nguyện. Không đại diện cho mọi khách, nhất là người dưới 30 tuổi hoặc ngoài khu vực. Bài không mô tả điểm đo từng kích thước bằng lời trong đoạn đọc được, nên cột "Điểm đo" bên dưới là thực hành chung, không phải định nghĩa của bài.
 - Bài cũng so sánh với bảng cỡ số quốc gia TCVN 5782:2009 và nhận xét nam 30 đến 60 tuổi trong mẫu lớn hơn bảng chuẩn (vòng ngực trong bảng chuẩn 74 đến 95 cm, vòng bụng 64 đến 85 cm, vòng mông 80 đến 97 cm, theo trích dẫn của bài). Số liệu TCVN này là trích dẫn gián tiếp, xem mục [Chuẩn](#6-chuẩn-và-tiêu-chuẩn).
 
-Cột "Khoảng trong mẫu" là min đến max (trung bình) từ Bảng 2 của bài trên, đơn vị cm. Dấu "—" nghĩa là bài không có kích thước tương ứng; khoảng thông dụng không có nguồn, xem [Chưa xác minh](#chưa-xác-minh).
+Cột "Khoảng trong mẫu" là min đến max (trung bình) từ Bảng 2 của bài trên, đơn vị cm. Dấu "—" nghĩa là bài không có kích thước tương ứng; khoảng thông dụng không có nguồn, xem [Chưa xác minh](#câu-hỏi-còn-mở-và-chưa-xác-minh).
 
 ### Áo vest (jacket)
 
@@ -151,11 +155,11 @@ Ba kiểu dáng, cách dùng trong dữ liệu:
 | Vừa (regular)     | Giữa hai kiểu                                   | Chưa xác minh                                                               |
 | Cổ điển (classic) | Rộng ngực và eo, thoải mái, tay và ống rộng hơn | Chưa xác minh                                                               |
 
-Cách biến kiểu dáng thành số cm là quyết định của thợ cắt hoặc cửa hàng, không có chuẩn công khai. Cần cửa hàng cung cấp bảng ease riêng; xem [câu hỏi cho cửa hàng](#việc-còn-lại-cho-cửa-hàng).
+Cách biến kiểu dáng thành số cm là quyết định của thợ cắt hoặc cửa hàng, không có chuẩn công khai. Cần cửa hàng cung cấp bảng ease riêng; xem [câu hỏi cho cửa hàng](../../../canonical/business/tailoring.md#chờ-cửa-hàng).
 
 ## 4. Thông số kiểu dáng
 
-Cột "Ảnh hưởng 3D" là **nhận định của tài liệu này** theo [brief](3d-storefront-ui.md#brief-giao-diện-atelier--cập-nhật-2026-12-03) (đổi vải và màu trên cùng một mesh là bước đầu; phom và ve áo đang minh họa bằng ảnh), không có nguồn ngoài.
+Cột "Ảnh hưởng 3D" là **nhận định của tài liệu này** theo [brief](../3d/viewer-brief.md#bối-cảnh) (đổi vải và màu trên cùng một mesh là bước đầu; phom và ve áo đang minh họa bằng ảnh), không có nguồn ngoài.
 
 Quy ước: **Hình** = đổi hình khối mesh; **Chi tiết** = mesh nhỏ hoặc chi tiết phụ; **Bề mặt** = chỉ texture hoặc màu; **Không thấy** = không nhìn thấy trên model bên ngoài.
 
@@ -212,7 +216,7 @@ Hệ quả cho brief: hiện brief chỉ cho đổi vải và màu, phom và ve 
 | Hoa văn (pattern)           | Trơn (solid), sọc nhỏ (pinstripe), ô (check) và các kiểu khác                         | Cùng ghi chú. Hoa văn ảnh hưởng lượng vải: vải ô và sọc cần ghép hoa nên tốn thêm ([Fedora Lounge, diễn đàn](https://www.thefedoralounge.com/threads/how-much-cloth-is-required-to-make-a-suit.57859/post-1958609), thực hành)                                                                                                                                                                                                                                                                                                                                   |
 | Nhà máy, thương hiệu (mill) | Tên nhà máy, mã vải (cloth code), bộ sưu tập                                          | Chưa lấy mẫu từ trang đặc tả của nhà máy trong lần này. Chưa xác minh                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Mùa (season)                | Xuân hè, thu đông, quanh năm                                                          | Thường suy từ trọng lượng; Moss nêu vải 290 đến 390 gsm mặc được hầu hết trong năm (thực hành)                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| Màu                         | Mã màu, tên màu, ảnh thật của vải                                                     | [Brief](3d-storefront-ui.md) đã nêu sai màu vải là lỗi sản phẩm; cần ảnh tham chiếu thật                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Màu                         | Mã màu, tên màu, ảnh thật của vải                                                     | [Brief](../3d/viewer-brief.md) đã nêu sai màu vải là lỗi sản phẩm; cần ảnh tham chiếu thật                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Khổ vải (width)             | Thường 140 đến 150 cm, có loại 160 cm; nhiều vải lanh khổ đơn                         | Thực hành (diễn đàn, qua tóm tắt); chưa xác minh phân bố khổ phổ biến cho vải bán ở Việt Nam                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Bảo quản (care)             | Giặt khô (dry clean), hơi nước; len pha, lanh khác nhau                               | Chưa tìm nguồn chuẩn; chủ cửa hàng nên ghi theo nhà máy cung cấp                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
@@ -245,7 +249,7 @@ Tất cả số mét ở đây là mức thông dụng từ blog và diễn đà
 
 - Các chuẩn này là chuẩn **kích cỡ và định nghĩa số đo cơ thể**, không phải chuẩn may đo. Không chuẩn nào quy định kiểu dáng, ease, lượng vải hay quy trình thử.
 - Cửa hàng có thể mượn định nghĩa điểm đo của ISO 8559-1 làm gốc cho bảng số đo, nhưng cần mua chuẩn để đọc định nghĩa. Mua chuẩn là quyết định của cửa hàng.
-- Không có yêu cầu pháp lý tìm thấy buộc may đo phải theo các chuẩn trên. Chưa tra quy định ghi nhãn hàng dệt may của Việt Nam; xem [Chưa xác minh](#chưa-xác-minh).
+- Không có yêu cầu pháp lý tìm thấy buộc may đo phải theo các chuẩn trên. Chưa tra quy định ghi nhãn hàng dệt may của Việt Nam; xem [Chưa xác minh](#câu-hỏi-còn-mở-và-chưa-xác-minh).
 
 ## 7. Số đo là dữ liệu cá nhân
 
@@ -280,38 +284,7 @@ Các nhóm thông tin riêng biệt xuất hiện trong nghiệp vụ trên; tá
 - **Vải**: danh mục vải với các trường ở mục 5; một đơn tham chiếu một vải cho cả bộ vest (theo GLOSSARY).
 - **Lần đo và thử**: các lần hẹn, ghi chú sửa, trạng thái đơn qua các bước.
 
-## Quyết định đã chốt (phỏng vấn 2026-12-04)
-
-| Chủ đề              | Quyết định                                                                                                                                                                                                                       |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Phương thức         | Bespoke: cắt rập riêng cho từng người mua, có các lần thử                                                                                                                                                                        |
-| Đối tượng           | Cả nam và nữ. Bộ vest nữ bản đầu là áo vest + quần âu; chân váy để đợt sau                                                                                                                                                       |
-| Món may             | Bộ vest hai món là mặc định, gile là món thêm; nhận may lẻ áo vest, quần âu hoặc gile                                                                                                                                            |
-| 3D                  | Cả bộ vest mặc trên người mẫu 3D dựng sẵn (không theo cơ thể khách), đứng yên; áo vest, quần âu, gile nếu chọn; sơ mi trắng và giày đen cố định. Chỉ đổi vải và màu trên 3D; phom và kiểu ve bằng ảnh. Bản đầu chỉ người mẫu nam |
-| Số đo trên web      | Bản demo: số đo chỉ ở cửa hàng, hệ thống không lưu. Giai đoạn sau lưu trong database: mỗi lần đo là một bản mới, giữ lịch sử; người mua xem được số đo của mình, chỉ thợ được sửa; phải có đồng ý trước khi lưu                  |
-| Tiến độ             | Bản demo không hiện lần thử; khi có database, trang đơn hiện các bước đo, thử, hoàn thiện                                                                                                                                        |
-| Đặt cọc, thanh toán | Bản đầu đặt cọc và thanh toán tại cửa hàng; web không nhận tiền cho may đo                                                                                                                                                       |
-| Lần thử             | Cố định hai lần: thử nháp (áo khâu lược) và thử hoàn thiện; thợ được thêm lần thử khi cần                                                                                                                                        |
-| Sau giao            | Chỉnh miễn phí trong 30 ngày sau giao. Thời gian may do cửa hàng báo khi tư vấn; web không hứa số ngày                                                                                                                           |
-| Hàng có sẵn         | Sửa cơ bản (gấu quần, dài tay) miễn phí tại cửa hàng; không tính là may đo                                                                                                                                                       |
-| Đo                  | Chỉ thợ của cửa hàng đo; không dùng số đo người mua tự đo cho may đo. Ghi bằng cm, làm tròn 0,5 cm                                                                                                                               |
-| Danh sách số đo     | Theo cách thợ của cửa hàng, tên tiếng Việt; ISO 8559-1 chỉ tham khảo. [Phiếu đo nháp](#phiếu-đo-nháp-chờ-thợ-xác-nhận) chờ thợ xác nhận                                                                                          |
-| Dáng người          | Thợ chọn nhãn có sẵn, kèm một ô ghi chú tự do                                                                                                                                                                                    |
-| Phom                | Ba kiểu Ôm, Vừa, Rộng. Người mua chỉ chọn kiểu; thợ cắt quyết định độ cử động, web không hiện                                                                                                                                    |
-| Trọng lượng vải     | Ghi theo g/m; đối chiếu với nhà cung cấp vải của cửa hàng                                                                                                                                                                        |
-| Dữ liệu cá nhân     | Trước khi lưu số đo vào database: chủ cửa hàng là người phụ trách dữ liệu, và xin ý kiến luật sư về việc số đo có là dữ liệu nhạy cảm theo Luật 91/2025 không. Không chụp ảnh hay quét 3D cơ thể                                 |
-| Đặt cọc             | 50% tại cửa hàng sau buổi đo, khi đã chốt vải và kiểu dáng                                                                                                                                                                       |
-| Giữ số đo           | Giữ đến khi người mua yêu cầu xóa; tự xóa nếu 3 năm không đặt may. Thời hạn xử lý yêu cầu xóa theo ý kiến luật sư                                                                                                                |
-| Tuỳ chọn trên web   | Ba nhóm: Vải & màu, Phom, Kiểu ve. Số nút, hàng khuy, xẻ lưng, túi, lót, canvas, ly quần, gấu quần chốt khi tư vấn                                                                                                               |
-| Giá                 | Web hiện "Giá từ …" cho mỗi mẫu; không hiện phụ phí từng tuỳ chọn; giá chính xác báo khi tư vấn                                                                                                                                  |
-| Kết hợp tuỳ chọn    | Bản đầu không có luật chặn trên web; thợ loại kết hợp không may được khi tư vấn                                                                                                                                                  |
-| Thông tin vải       | Thành phần, cấp Super (len), trọng lượng g/m, hoa văn, mùa, nhãn nguồn vải. Lọc theo mùa, hoa văn, màu                                                                                                                           |
-| Lượng vải           | Không hiện trên web; thợ cắt định mức, gồm phần thêm cho vải sọc, ô                                                                                                                                                              |
-| Hết vải             | Cửa hàng gọi đề xuất vải thay thế, người mua quyết định; web không tự đổi                                                                                                                                                        |
-| Bảo quản            | Hướng dẫn chung theo thành phần vải, hiện trên trang vải                                                                                                                                                                         |
-| Vải                 | Có cả vải tại tiệm và vải đặt từ nhà cung cấp; web gắn nhãn "Có tại tiệm" hoặc "Đặt từ nhà cung cấp"; không hiện số mét còn lại; số ngày chờ báo khi tư vấn                                                                      |
-
-### Phiếu đo nháp (chờ thợ xác nhận)
+## Phiếu đo nháp (chờ thợ xác nhận)
 
 Soạn từ các bảng ở [mục 2](#2-số-đo-cơ-thể-số-đo); thợ thêm, bớt hoặc đổi tên. Dấu * là số đo của áo/quần (chốt khi may), không phải số đo cơ thể.
 
@@ -323,16 +296,7 @@ Soạn từ các bảng ở [mục 2](#2-số-đo-cơ-thể-số-đo); thợ th�
 | Gile        | Dùng chung vòng ngực, vòng eo, rộng vai, rộng lưng của áo vest; thêm dài gile*                                                                |
 | Nữ, bổ sung | Chưa có nguồn. Thực hành thường thêm số đo quanh ngực trên, ngực dưới và vị trí đỉnh ngực; cần thợ xác nhận                                   |
 
-## Việc còn lại cho cửa hàng
-
-Các quyết định khác đã chốt ở [bảng trên](#quyết-định-đã-chốt-phỏng-vấn-2026-12-04). Những việc dưới đây cần người của cửa hàng hoặc luật sư:
-
-1. Thợ xác nhận [phiếu đo nháp](#phiếu-đo-nháp-chờ-thợ-xác-nhận), gồm phần số đo bổ sung cho nữ.
-2. Thợ chốt danh sách nhãn dáng người (vai xuôi, vai ngang, lưng gù, bụng, hông, vai lệch, hay khác).
-3. Cửa hàng cho biết nhà cung cấp vải và thông số nhà máy có thể đưa vào dữ liệu.
-4. Luật sư cho ý kiến số đo có là dữ liệu nhạy cảm theo Luật 91/2025 không, và mẫu thông báo, đồng ý tương ứng.
-
-## Chưa xác minh
+## Câu hỏi còn mở và chưa xác minh
 
 Danh sách những gì tài liệu này không thể xác minh, kèm hướng kiểm:
 

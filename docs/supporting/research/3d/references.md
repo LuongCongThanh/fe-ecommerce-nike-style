@@ -1,43 +1,39 @@
 # Tham chiếu mã nguồn mở cho Storefront 3D
 
-Ngày khảo sát: 2026-12-04. Trạng thái: khảo sát nguồn chính (source GitHub và tài liệu chính thức), chưa chạy thử, chưa đo, chưa phải quyết định chọn thư viện hay kế hoạch triển khai.
+> **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
-Phạm vi sản phẩm, viewer và brief atelier nằm ở [Giao diện web 3D](3d-storefront-ui.md); skill hỗ trợ agent nằm ở [Khảo sát skill](3d-storefront-skills.md). Trọng tâm là dự án và ví dụ chính thức trên GitHub làm mẫu cho viewer suit, và source của chúng thực sự làm gì. Mục showcase bổ sung giữ các ứng viên tham khảo trải nghiệm, chưa phải bằng chứng về mã nguồn hoặc hiệu năng.
+- Ngày khảo sát: 2026-12-04
+- Trạng thái: Đang mở. Đọc source GitHub và tài liệu chính thức; chưa chạy thử, chưa đo
+- Quyết định ở: [Trình xem 3D](../../../canonical/business/product-3d-viewer.md)
+
+File này giữ bằng chứng source của dự án và ví dụ chính thức trên GitHub làm mẫu cho Trình xem 3D, kèm khuyến nghị kỹ thuật chưa kiểm chứng. Mục showcase bổ sung giữ ứng viên tham khảo trải nghiệm, chưa phải bằng chứng về mã nguồn hoặc hiệu năng.
 
 ## Cách đọc và giới hạn
 
 - Mỗi mục tách hai phần: **Source làm gì** (đọc trực tiếp file ở commit đã ghi, kèm dòng) và **Khuyến nghị cho Storefront** (nhận định, chưa kiểm chứng trong dự án này).
 - Link trỏ tới commit đã đọc, không trỏ `main`, nên số dòng còn đúng khi upstream đổi. Số sao và hoạt động lấy bằng `gh api` ngày 2026-12-04.
-- Bản dependency của Storefront: `three` 0.187.0, `@react-three/fiber` 9.8.2, `@react-three/drei` 10.7.9, `next` 16.4.6 ([package.json](../../../package.json)). Source R3F/drei/three đọc là nhánh mặc định mới nhất, có thể lệch vài bản nhỏ so với bản đã pin. Chưa đối chiếu từng API với bản pin.
+- Bản dependency của Storefront: `three` 0.187.0, `@react-three/fiber` 9.8.2, `@react-three/drei` 10.7.9, `next` 16.4.6 ([package.json](../../../../package.json)). Source R3F/drei/three đọc là nhánh mặc định mới nhất, có thể lệch vài bản nhỏ so với bản đã pin. Chưa đối chiếu từng API với bản pin.
 - Không dùng blog hay video. Nguồn không đọc được hoặc không xác nhận được ghi ở [Chưa xác minh](#chưa-xác-minh).
-
-### Kết quả đánh giá đã thống nhất 2026-12-04
-
-- Tài liệu đủ làm nguồn nghiên cứu và đầu vào cho prototype, chưa phải hướng dẫn triển khai đã được kiểm nghiệm.
-- Prototype kỹ thuật riêng dùng R3F + drei hiện có và model SheenChair; chỉ đổi màu/texture trên cùng hình dáng, dùng dữ liệu demo có quyền sử dụng, không kết nối CMS/Backend, không AR.
-- Giới hạn một ngày, không mua thư viện/asset hoặc thuê dựng. Đo trên build production bằng Chrome desktop; mobile kiểm tra fallback và thao tác trang. Thu số đo ban đầu trước khi đặt ngưỡng hiệu năng cho bước tiếp theo.
-- Phải kiểm chứng tải sau khi bấm, lỗi/thử lại/quay về ảnh, bàn phím, reduced motion, đổi A → B → A và đóng/mở nhiều lần. Kết quả model mẫu không chứng minh độ trung thực hoặc hiệu năng suit thật.
-- Showcase là nguồn tìm ý tưởng trải nghiệm; source và license vẫn cần kiểm tra riêng. Phạm vi chi tiết và phần việc kỹ thuật còn lại nằm trong [brief](3d-storefront-ui.md#brief-cho-prototype).
 
 ## Các nguồn đã đọc
 
-| Nguồn                                                                                 | Commit đọc                                                                                      | License                                  | Sao / hoạt động                         | Nhận định                                                                                                                         |
-| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [pmndrs/examples](https://github.com/pmndrs/examples)                                 | [`8cbb7f6d04`](https://github.com/pmndrs/examples/tree/8cbb7f6d04)                              | MIT (code); asset chưa rõ                | 137 sao; push 2026-11-30                | Có `shoe-configurator` và `t-shirt-configurator` của chính pmndrs. Nguồn tốt nhất cho cách cấu trúc state đổi màu                 |
-| [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber)               | [`d74622ea8e`](https://github.com/pmndrs/react-three-fiber/tree/d74622ea8e)                     | MIT                                      | 34124 sao; commit 2026-10-14            | Tài liệu Canvas, disposal, on-demand render, fallback WebGL                                                                       |
-| [pmndrs/drei](https://github.com/pmndrs/drei)                                         | [`bf6f4addf4`](https://github.com/pmndrs/drei/tree/bf6f4addf4) (nhánh `master`)                 | MIT                                      | 10229 sao; commit 2026-09-30            | `useGLTF`, `OrbitControls`, `Preload`, `Loader`                                                                                   |
-| [pmndrs/gltfjsx](https://github.com/pmndrs/gltfjsx)                                   | [`f4fbfa2a19`](https://github.com/pmndrs/gltfjsx/tree/f4fbfa2a19ffa7c05b1a93745da7b4a7abd497f4) | MIT                                      | 5904 sao; commit cuối 2024-11-04        | Công cụ sinh component từ GLB. Ít cập nhật gần đây                                                                                |
-| [pmndrs/react-three-next](https://github.com/pmndrs/react-three-next)                 | [`bb29a61949`](https://github.com/pmndrs/react-three-next/tree/bb29a61949)                      | MIT                                      | 2891 sao; commit cuối 2024-04-21        | Starter Next + R3F cũ (Next 14, R3F 8). Dùng làm ví dụ cần tránh, xem [mục 1](#1-tải-viewer-khi-bấm-ảnh-poster-và-tải-trước-code) |
-| [google/model-viewer](https://github.com/google/model-viewer)                         | [`13c3c9821c`](https://github.com/google/model-viewer/tree/13c3c9821c)                          | Apache-2.0                               | 8372 sao; commit 2026-12-01             | Web component có poster, lazy load, AR, variants, a11y. Bản 4.4.0                                                                 |
-| [KhronosGroup/glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) | [`e124e8d8d7`](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7)              | Theo từng model (CC0, CC-BY, vài NC)     | 1189 sao; commit 2026-11-20             | Model mẫu hợp pháp cho prototype kỹ thuật, gồm `MaterialsVariantsShoe`, `SheenChair`, `GlamVelvetSofa`                            |
-| [KhronosGroup/glTF](https://github.com/KhronosGroup/glTF)                             | [`f6925ecaa2`](https://github.com/KhronosGroup/glTF/tree/f6925ecaa2)                            | Spec: Khronos copyright (không phải OSS) | 7911 sao; commit 2026-12-02             | Đặc tả `KHR_materials_variants` (ratified)                                                                                        |
-| [donmccurdy/glTF-Transform](https://github.com/donmccurdy/glTF-Transform)             | [`8e2a94a261`](https://github.com/donmccurdy/glTF-Transform/tree/8e2a94a261)                    | MIT                                      | 2116 sao; commit 2026-10-16; tag v4.5.1 | CLI tối ưu model (Draco, Meshopt, KTX2, WebP)                                                                                     |
-| [mrdoob/three.js](https://github.com/mrdoob/three.js)                                 | [`0e5031993f`](https://github.com/mrdoob/three.js/tree/0e5031993f)                              | MIT                                      | 120176 sao; commit 2026-12-03           | Manual dispose, color management, `OrbitControls`, ví dụ variants/sheen/compressed                                                |
-| [KhronosGroup/ToneMapping](https://github.com/KhronosGroup/ToneMapping)               | [`180b1a7bdd`](https://github.com/KhronosGroup/ToneMapping/tree/180b1a7bdd)                     | Apache-2.0                               | 120 sao; push 2026-10-06                | Đặc tả PBR Neutral, tone mapping thiết kế cho e-commerce                                                                          |
-| [Shopify/hydrogen-react](https://github.com/Shopify/hydrogen-react) (đã lưu trữ)      | [`9cb6123241`](https://github.com/Shopify/hydrogen-react/tree/9cb6123241)                       | MIT                                      | 179 sao; archived, push cuối 2023-03    | Component `ModelViewer` bọc `<model-viewer>` cho `Model3d` của Storefront API                                                     |
-| [Shopify/hydrogen](https://github.com/Shopify/hydrogen)                               | [`ecf7cf839c`](https://github.com/Shopify/hydrogen/tree/ecf7cf839c)                             | MIT                                      | 2188 sao; commit 2026-12-03             | Cây hiện tại không còn `packages/hydrogen-react`, xem [Chưa xác minh](#chưa-xác-minh)                                             |
-| [vercel/next.js](https://github.com/vercel/next.js)                                   | [`99d01dbebd`](https://github.com/vercel/next.js/tree/99d01dbebd)                               | MIT                                      | 143943 sao                              | Tài liệu `lazy-loading` chính thức                                                                                                |
-| [vercel/commerce](https://github.com/vercel/commerce)                                 | [`f7521d57d2`](https://github.com/vercel/commerce/tree/f7521d57d2)                              | MIT                                      | 14306 sao; **archived** 2026-10-19      | Loại: đã lưu trữ và không đọc thấy phần 3D nào trong phạm vi kiểm tra này                                                         |
+| Nguồn                                                                                 | Commit đọc                                                                                      | License                                  | Sao / hoạt động                         | Nhận định                                                                                                                               |
+| ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| [pmndrs/examples](https://github.com/pmndrs/examples)                                 | [`8cbb7f6d04`](https://github.com/pmndrs/examples/tree/8cbb7f6d04)                              | MIT (code); asset chưa rõ                | 137 sao; push 2026-11-30                | Có `shoe-configurator` và `t-shirt-configurator` của chính pmndrs. Nguồn tốt nhất cho cách cấu trúc state đổi màu                       |
+| [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber)               | [`d74622ea8e`](https://github.com/pmndrs/react-three-fiber/tree/d74622ea8e)                     | MIT                                      | 34124 sao; commit 2026-10-14            | Tài liệu Canvas, disposal, on-demand render, fallback WebGL                                                                             |
+| [pmndrs/drei](https://github.com/pmndrs/drei)                                         | [`bf6f4addf4`](https://github.com/pmndrs/drei/tree/bf6f4addf4) (nhánh `master`)                 | MIT                                      | 10229 sao; commit 2026-09-30            | `useGLTF`, `OrbitControls`, `Preload`, `Loader`                                                                                         |
+| [pmndrs/gltfjsx](https://github.com/pmndrs/gltfjsx)                                   | [`f4fbfa2a19`](https://github.com/pmndrs/gltfjsx/tree/f4fbfa2a19ffa7c05b1a93745da7b4a7abd497f4) | MIT                                      | 5904 sao; commit cuối 2024-11-04        | Công cụ sinh component từ GLB. Ít cập nhật gần đây                                                                                      |
+| [pmndrs/react-three-next](https://github.com/pmndrs/react-three-next)                 | [`bb29a61949`](https://github.com/pmndrs/react-three-next/tree/bb29a61949)                      | MIT                                      | 2891 sao; commit cuối 2024-04-21        | Starter Next + R3F cũ (Next 14, R3F 8). Dùng làm ví dụ cần tránh, xem [mục 1](#1-tải-trình-xem-3d-khi-bấm-ảnh-poster-và-tải-trước-code) |
+| [google/model-viewer](https://github.com/google/model-viewer)                         | [`13c3c9821c`](https://github.com/google/model-viewer/tree/13c3c9821c)                          | Apache-2.0                               | 8372 sao; commit 2026-12-01             | Web component có poster, lazy load, AR, variants, a11y. Bản 4.4.0                                                                       |
+| [KhronosGroup/glTF-Sample-Assets](https://github.com/KhronosGroup/glTF-Sample-Assets) | [`e124e8d8d7`](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7)              | Theo từng model (CC0, CC-BY, vài NC)     | 1189 sao; commit 2026-11-20             | Model mẫu hợp pháp cho prototype kỹ thuật, gồm `MaterialsVariantsShoe`, `SheenChair`, `GlamVelvetSofa`                                  |
+| [KhronosGroup/glTF](https://github.com/KhronosGroup/glTF)                             | [`f6925ecaa2`](https://github.com/KhronosGroup/glTF/tree/f6925ecaa2)                            | Spec: Khronos copyright (không phải OSS) | 7911 sao; commit 2026-12-02             | Đặc tả `KHR_materials_variants` (ratified)                                                                                              |
+| [donmccurdy/glTF-Transform](https://github.com/donmccurdy/glTF-Transform)             | [`8e2a94a261`](https://github.com/donmccurdy/glTF-Transform/tree/8e2a94a261)                    | MIT                                      | 2116 sao; commit 2026-10-16; tag v4.5.1 | CLI tối ưu model (Draco, Meshopt, KTX2, WebP)                                                                                           |
+| [mrdoob/three.js](https://github.com/mrdoob/three.js)                                 | [`0e5031993f`](https://github.com/mrdoob/three.js/tree/0e5031993f)                              | MIT                                      | 120176 sao; commit 2026-12-03           | Manual dispose, color management, `OrbitControls`, ví dụ variants/sheen/compressed                                                      |
+| [KhronosGroup/ToneMapping](https://github.com/KhronosGroup/ToneMapping)               | [`180b1a7bdd`](https://github.com/KhronosGroup/ToneMapping/tree/180b1a7bdd)                     | Apache-2.0                               | 120 sao; push 2026-10-06                | Đặc tả PBR Neutral, tone mapping thiết kế cho e-commerce                                                                                |
+| [Shopify/hydrogen-react](https://github.com/Shopify/hydrogen-react) (đã lưu trữ)      | [`9cb6123241`](https://github.com/Shopify/hydrogen-react/tree/9cb6123241)                       | MIT                                      | 179 sao; archived, push cuối 2023-03    | Component `ModelViewer` bọc `<model-viewer>` cho `Model3d` của Storefront API                                                           |
+| [Shopify/hydrogen](https://github.com/Shopify/hydrogen)                               | [`ecf7cf839c`](https://github.com/Shopify/hydrogen/tree/ecf7cf839c)                             | MIT                                      | 2188 sao; commit 2026-12-03             | Cây hiện tại không còn `packages/hydrogen-react`, xem [Chưa xác minh](#chưa-xác-minh)                                                   |
+| [vercel/next.js](https://github.com/vercel/next.js)                                   | [`99d01dbebd`](https://github.com/vercel/next.js/tree/99d01dbebd)                               | MIT                                      | 143943 sao                              | Tài liệu `lazy-loading` chính thức                                                                                                      |
+| [vercel/commerce](https://github.com/vercel/commerce)                                 | [`f7521d57d2`](https://github.com/vercel/commerce/tree/f7521d57d2)                              | MIT                                      | 14306 sao; **archived** 2026-10-19      | Loại: đã lưu trữ và không đọc thấy phần 3D nào trong phạm vi kiểm tra này                                                               |
 
 Các ứng viên đã tìm nhưng loại: `pmndrs/react-three-configurator` (404, không tồn tại). Tìm bằng `gh api search/repositories` không thấy configurator suit hay quần áo nào vừa nhiều sao vừa có license: kết quả cao nhất là [afilahkle/3D-Clothing-Configurator](https://github.com/afilahkle/3D-Clothing-Configurator) (89 sao, không license, push cuối 2024-02), nên **không dùng làm nguồn chép code**. Phần còn lại dưới 15 sao. Kết luận: mẫu đáng tin cho loại sản phẩm này chủ yếu là ví dụ chính thức, không phải dự án cộng đồng.
 
@@ -49,27 +45,27 @@ Người dùng đề nghị tham khảo thêm [nhóm E-commerce](https://threejs
 | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | [SneakerSketch](https://threejsresources.com/showcase/sneakersketch), [trang demo](https://mause.nl/sneakersketch/) | Trang demo công bố các nút Front/Left/Right/Back/Top/Bottom, preset, Panel Colors, Panel Decals, Reset Design và Save as Image. | Ưu tiên khảo sát cách chọn góc, chọn màu và reset. Các tính năng decal/xuất ảnh chưa thuộc phạm vi prototype. |
 | [Garden](https://threejsresources.com/showcase/garden)                                                              | Bài giới thiệu mô tả mini-world cho thương hiệu quần áo, kể chuyện qua môi trường 3D và âm thanh click/hover.                   | Tham khảo cách kể chuyện thương hiệu; chưa chọn mini-world hoặc âm thanh cho brief atelier/PDP.               |
-| [Shopify Spring 2026](https://threejsresources.com/showcase/shopify-spring-2026)                                    | Showcase gắn nhãn 3D, animation và storytelling. Chưa khảo sát tương tác trang đích.                                            | Ứng viên đọc thêm về cách giới thiệu thương hiệu; nhãn E-commerce chưa chứng minh có viewer sản phẩm phù hợp. |
+| [Shopify Spring 2026](https://threejsresources.com/showcase/shopify-spring-2026)                                    | Showcase gắn nhãn 3D, animation và storytelling. Chưa khảo sát tương tác trang đích.                                            | Ứng viên đọc thêm về cách giới thiệu thương hiệu; nhãn E-commerce chưa chứng minh có Trình xem 3D phù hợp.    |
 
 Giới hạn kiểm tra: đã đọc HTML/nội dung giới thiệu và điều khiển được công bố, chưa thao tác WebGL, chưa đánh giá hình ảnh trực tiếp, chưa benchmark, chưa xác minh source hoặc license code/asset của các website. Không suy ra quyền sao chép từ việc được liệt kê trong showcase. Không đổi các quyết định đã chốt: prototype riêng, R3F + drei, tải model sau khi bấm, không AR, giới hạn một ngày.
 
-## 1. Tải viewer khi bấm, ảnh poster và tải trước code
+## 1. Tải Trình xem 3D khi bấm, ảnh poster và tải trước code
 
 ### Source làm gì
 
 - **Next.js chính thức** mô tả đúng mô hình đã chốt trong brief. Mục [Preloading before interaction](https://github.com/vercel/next.js/blob/99d01dbebd/docs/01-app/02-guides/lazy-loading.mdx#L217-L290) dùng một hàm loader chung, `const loadReplyBox = () => import(...)` và `dynamic(loadReplyBox)`, gọi loader ở `onMouseEnter` và `onFocus` của nút, mở bằng `startTransition`. Cùng mục nói loader cũng gọi được từ `setTimeout` hoặc `requestIdleCallback`. [Dòng 118-119](https://github.com/vercel/next.js/blob/99d01dbebd/docs/01-app/02-guides/lazy-loading.mdx#L118-L119): `ssr: false` không được phép trong Server Component, phải đặt trong Client Component. [Dòng 46](https://github.com/vercel/next.js/blob/99d01dbebd/docs/01-app/02-guides/lazy-loading.mdx#L46): với `loading` hoặc `ssr: false`, `next/dynamic` tự bọc `<Suspense>`.
 - **model-viewer** có đúng mẫu poster + nút. Ví dụ [loading/index.html L119-L131](https://github.com/google/model-viewer/blob/13c3c9821c/packages/modelviewer.dev/examples/loading/index.html#L119-L131): `reveal="manual"`, hai phần tử `slot="poster"` (ảnh và nút "Load 3D Model"), nút gọi `dismissPoster()`. Source [loading.ts](https://github.com/google/model-viewer/blob/13c3c9821c/packages/model-viewer/src/features/loading.ts): `RevealAttributeValue = 'auto'|'manual'` ([L24](https://github.com/google/model-viewer/blob/13c3c9821c/packages/model-viewer/src/features/loading.ts#L24)); model chỉ tải khi `$shouldDismissPoster`, hoặc `loading="eager"`, hoặc `reveal="auto"` và phần tử vào viewport ([L391-L395](https://github.com/google/model-viewer/blob/13c3c9821c/packages/model-viewer/src/features/loading.ts#L391-L395)). Khi hiện model, poster được `aria-hidden="true"`, `tabIndex = -1`, focus chuyển sang canvas ([L399-L424](https://github.com/google/model-viewer/blob/13c3c9821c/packages/model-viewer/src/features/loading.ts#L399-L424)). Giá trị `reveal="interaction"` (hay được nhắc trước đây) **không còn trong source này**; chỉ còn `auto` và `manual`.
-- **drei** chỉ cung cấp hook cache, không có poster. `useGLTF.preload(url)` bọc `useLoader.preload` ([Gltf.tsx L40-L41](https://github.com/pmndrs/drei/blob/bf6f4addf4/src/core/Gltf.tsx#L40-L41)), nên preload tải **model**, không phải code viewer. Ví dụ `t-shirt-configurator` gọi `useGLTF.preload` ở cuối module ([Canvas.tsx L137](https://github.com/pmndrs/examples/blob/8cbb7f6d04/examples/t-shirt-configurator/src/Canvas.tsx#L137)); `shoe-configurator` không preload.
+- **drei** chỉ cung cấp hook cache, không có poster. `useGLTF.preload(url)` bọc `useLoader.preload` ([Gltf.tsx L40-L41](https://github.com/pmndrs/drei/blob/bf6f4addf4/src/core/Gltf.tsx#L40-L41)), nên preload tải **model**, không phải code Trình xem 3D. Ví dụ `t-shirt-configurator` gọi `useGLTF.preload` ở cuối module ([Canvas.tsx L137](https://github.com/pmndrs/examples/blob/8cbb7f6d04/examples/t-shirt-configurator/src/Canvas.tsx#L137)); `shoe-configurator` không preload.
 - **react-three-next** làm ngược brief: [Layout.jsx L5-L33](https://github.com/pmndrs/react-three-next/blob/bb29a61949/src/components/dom/Layout.jsx#L5-L33) gắn một `<Canvas>` toàn màn hình `position: fixed` trong layout, dùng `dynamic(..., { ssr: false })`; [page.jsx L6-L24](https://github.com/pmndrs/react-three-next/blob/bb29a61949/app/page.jsx#L6-L24) tải ngay khi vào trang, fallback là spinner. Phù hợp trang trình diễn WebGL, không phải PDP.
 - **Hydrogen `ModelViewer`** tải `<model-viewer>` bằng thẻ `<script type="module">` chèn động từ unpkg khi component render, trả `null` cho tới khi script xong ([ModelViewer.tsx L73-L78, L201-L204](https://github.com/Shopify/hydrogen-react/blob/9cb6123241/packages/react/src/ModelViewer.tsx#L73-L78)). Không có poster hay trạng thái chờ (có `TODO` trong source).
 
 ### Khuyến nghị cho Storefront
 
 - Mô hình đã chốt (ảnh trước, bấm "Xem 3D" mới tải model, preload code khi rảnh hoặc hover/focus) **trùng khớp với mẫu chính thức của Next.js**. Dùng một hàm `loadViewer = () => import(...)` chung cho `dynamic()` và cho `onMouseEnter`/`onFocus`/`requestIdleCallback`. Không cần thư viện ngoài.
-- Hiện [ProductViewer3D](../../../src/app/%5Blocale%5D/%28shop%29/products/_lib/components/detail/ProductViewer3D.tsx) đã được `ProductInfoPanel` nạp bằng `next/dynamic({ ssr: false })` nhưng vẫn mount ngay trên PDP. Cần thêm điều kiện mount sau khi bấm, ảnh poster, trạng thái tải/lỗi/thử lại, quay về ảnh và quản lý focus; dynamic import không tự tạo hành vi tải khi bấm.
+- Hiện [ProductViewer3D](../../../../src/app/%5Blocale%5D/%28shop%29/products/_lib/components/detail/ProductViewer3D.tsx) đã được `ProductInfoPanel` nạp bằng `next/dynamic({ ssr: false })` nhưng vẫn mount ngay trên PDP. Cần thêm điều kiện mount sau khi bấm, ảnh poster, trạng thái tải/lỗi/thử lại, quay về ảnh và quản lý focus; dynamic import không tự tạo hành vi tải khi bấm.
 - Model chỉ được tải sau khi bấm. Không gọi `useGLTF.preload` khi hover/focus/idle hoặc ở cấp module được preload; tải trước code không được kéo theo model hoặc texture sản phẩm.
 - Học từ poster của model-viewer: sau khi viewer sẵn sàng, ẩn ảnh khỏi cây truy cập, chuyển focus vào canvas, và giữ ảnh chụp cùng góc với khung đầu của model để không giật hình.
-- Không dùng cách của react-three-next (Canvas toàn cục trong layout): trái với quy tắc "không import `three` từ layout trên PDP" trong [DESIGN.md](../../../DESIGN.md) và placeholder hiện có.
+- Không dùng cách của react-three-next (Canvas toàn cục trong layout): trái với quy tắc "không import `three` từ layout trên PDP" trong [DESIGN.md](../../../../DESIGN.md) và placeholder hiện có.
 
 ## 2. Đổi vải và màu: đổi material hay `KHR_materials_variants`
 
@@ -85,12 +81,12 @@ Giới hạn kiểm tra: đã đọc HTML/nội dung giới thiệu và điều 
 Điểm cần biết từ nguồn:
 
 - **Đặc tả variants** ([README](https://github.com/KhronosGroup/glTF/blob/f6925ecaa2/extensions/2.0/Khronos/KHR_materials_variants/README.md)): trạng thái "Complete, Ratified". Thiết kế cho biến thể **hữu hạn, dựng sẵn khi làm asset, theo cấp độ cả asset**, ví dụ mỗi biến thể ứng với một SKU. Đặc tả **ghi rõ không nhắm tới configurator** (non-goal: "configuration authorship"). Tức là variants hợp với "N màu vải đã chụp, bán sẵn", ít hợp với tổ hợp tự do vải x ve áo x phom.
-- Model mẫu [`MaterialsVariantsShoe`](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7/Models/MaterialsVariantsShoe) có 3 variant (Beach, Midnight, Street). Mỗi variant có một texture diffuse riêng (~1,2 MB mỗi file JPG); bản `.glb` nặng khoảng 7,8 MB chưa nén. Nghĩa là mỗi vải mới thêm một bộ texture vào file, đúng như bảng chi phí trong [3d-storefront-ui.md](3d-storefront-ui.md#tùy-chọn-may-và-chi-phí-dựng-mô-hình-3d).
+- Model mẫu [`MaterialsVariantsShoe`](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7/Models/MaterialsVariantsShoe) có 3 variant (Beach, Midnight, Street). Mỗi variant có một texture diffuse riêng (~1,2 MB mỗi file JPG); bản `.glb` nặng khoảng 7,8 MB chưa nén. Nghĩa là mỗi vải mới thêm một bộ texture vào file, đúng như bảng chi phí trong [Brief Trình xem 3D](viewer-brief.md#tuỳ-chọn-may-và-chi-phí-dựng-model).
 - Trong `shoe-configurator`, đổi màu chỉ nhân màu base color; không đổi texture. Với vải suit (hoa văn len, tweed), đổi `color` không thay được một texture vải thật. Ví dụ shirt dùng một `<Decal>`, không phải đổi vải.
 
 ### Khuyến nghị cho Storefront
 
-- Chia state thành hai lớp, theo mẫu `store.ts`: **state lựa chọn của người mua** nằm ngoài canvas (React/URL, đã là DOM theo DESIGN.md), viewer chỉ nhận prop `fabricId`. Không để viewer giữ state thương mại.
+- Chia state thành hai lớp, theo mẫu `store.ts`: **state lựa chọn của người mua** nằm ngoài canvas (React/URL, đã là DOM theo DESIGN.md), Trình xem 3D chỉ nhận prop `fabricId`. Không để Trình xem 3D giữ state thương mại.
 - Cho vải: ưu tiên **thay `map` / `normalMap` / `roughnessMap` trên một material** (texture swap có kiểm soát bằng `useTexture`) khi số vải lớn hoặc vải đến từ CMS. Chọn `KHR_materials_variants` khi số vải nhỏ, cố định, đã dựng cùng model và muốn trình viewer khác (model-viewer, Shopify, Quick Look) đọc được cùng file. Hai cách không loại trừ nhau; chưa đo cái nào nhẹ hơn.
 - Danh sách vải từ CMS/Backend (đã chốt trong brief) nghiêng về texture swap: variants phải có sẵn trong file GLB, không thêm vải mà không build lại model.
 - Khi đổi vải mà tải texture mới, giữ hình đang hiển thị hoặc fallback ổn định trong lúc tải. Chỉ dispose texture cũ khi không còn consumer dùng nó và đã xử lý cache theo [mục 6](#6-giải-phóng-tài-nguyên-gpu-trong-r3f); không dispose vô điều kiện sau mỗi lần đổi.
@@ -113,7 +109,7 @@ Giới hạn kiểm tra: đã đọc HTML/nội dung giới thiệu và điều 
 - Làm thử một lệnh `gltf-transform inspect` trước, rồi `optimize` với `--compress meshopt` (mặc định) hoặc `draco`, `--texture-compress ktx2` hoặc `webp`; đo trên mạng chậm theo brief. Số ngân sách phải tự đặt sau khi đo model thật, không có số có thể mượn.
 - **Cảnh báo cho configurator**: `optimize` mặc định có `--palette`, `--join`, `--join-named`, `--prune-solid-textures`, `--flatten`. Các bước này gộp mesh, gộp material và biến texture đơn sắc thành hệ số, có thể làm mất tên mesh/material mà code đổi vải cần, hoặc làm mất slot texture định thay. Với model dùng đổi vải hoặc variants, nên tắt (`--palette false --join false`, `--prune-solid-textures false`) hoặc chạy từng lệnh riêng (`meshopt`, `etc1s`, `uastc`, `resize`) và kiểm tra tên material sau khi tối ưu. Đây là suy luận từ giá trị mặc định trong source, **chưa chạy thử**.
 - Nếu dùng drei mặc định, decoder Draco đến từ `gstatic.com`: Storefront có service worker và trang offline (nêu trong comment của `ProductViewer3D`), nên tự host decoder (đặt ở `public/`) hoặc dùng Meshopt (đóng gói trong bundle, không gọi CDN). Cũng áp dụng cho KTX2 transcoder (chưa có trong drei). Hướng chọn mặc định hợp lý: Meshopt cho hình học, KTX2 hoặc WebP cho texture, tự host mọi decoder; đặt vào danh sách đo.
-- `gltfjsx` dùng được để sinh component có kiểu (`--types`) và giữ tên (`--keepnames`); không bắt buộc, vì viewer này có thể dùng `useGLTF` trực tiếp và tìm material theo tên.
+- `gltfjsx` dùng được để sinh component có kiểu (`--types`) và giữ tên (`--keepnames`); không bắt buộc, vì Trình xem 3D có thể dùng `useGLTF` trực tiếp và tìm material theo tên.
 
 ## 4. Chính xác màu và ánh sáng
 
@@ -147,12 +143,12 @@ Giới hạn kiểm tra: đã đọc HTML/nội dung giới thiệu và điều 
 
 ### Khuyến nghị cho Storefront
 
-- Tự viết xử lý phím cho viewer: hoặc gọi `listenToKeyEvents` trên canvas có `tabIndex={0}` và đổi hành vi mũi tên sang xoay (ví dụ chặn sự kiện rồi tự gọi API xoay), hoặc đọc `SmoothControls.ts` của model-viewer làm mẫu: mũi tên xoay, `PageUp/PageDown` zoom. Canvas cần `role`/`aria-label` mô tả và nút "Quay về ảnh" là phần tử DOM tiêu điểm được.
+- Tự viết xử lý phím cho Trình xem 3D: hoặc gọi `listenToKeyEvents` trên canvas có `tabIndex={0}` và đổi hành vi mũi tên sang xoay (ví dụ chặn sự kiện rồi tự gọi API xoay), hoặc đọc `SmoothControls.ts` của model-viewer làm mẫu: mũi tên xoay, `PageUp/PageDown` zoom. Canvas cần `role`/`aria-label` mô tả và nút "Quay về ảnh" là phần tử DOM tiêu điểm được.
 - Đọc `matchMedia('(prefers-reduced-motion: reduce)')` và theo dõi sự kiện `change` để cập nhật ngay khi cài đặt đổi trong phiên; tắt `autoRotate` và dao động tự động, dọn listener khi unmount. Xem [MediaQueryList change](https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event).
-- Khi đóng hoặc lỗi làm mất canvas, trả focus về nút mở hoặc điều khiển DOM phù hợp; thông báo trạng thái tải/lỗi và bảo đảm người dùng bàn phím rời viewer được.
+- Khi đóng hoặc lỗi làm mất canvas, trả focus về nút mở hoặc điều khiển DOM phù hợp; thông báo trạng thái tải/lỗi và bảo đảm người dùng bàn phím rời Trình xem 3D được.
 - Kiểm tra WebGL **trước khi hiện nút "Xem 3D"** (brief: máy không hỗ trợ thì giữ ảnh, không hiện nút): dùng `WebGL.isWebGL2Available()` hoặc thử tạo context, rồi vẫn đặt error boundary cho lỗi trong lúc chạy. `Canvas fallback` chỉ là lớp thứ hai.
-- Dùng `frameloop="demand"` cho viewer chỉ xoay khi kéo; kết hợp `invalidate` với sự kiện `change` của controls (mẫu trong scaling-performance.mdx).
-- Giữ yêu cầu dừng vòng lặp hoạt ảnh khi ngoài viewport hoặc tab bị ẩn theo [kiến trúc hiện tại](../../canonical/architecture/README.md); demand rendering không thay thế việc kiểm tra các animation còn chạy.
+- Dùng `frameloop="demand"` cho Trình xem 3D chỉ xoay khi kéo; kết hợp `invalidate` với sự kiện `change` của controls (mẫu trong scaling-performance.mdx).
+- Giữ yêu cầu dừng vòng lặp hoạt ảnh khi ngoài viewport hoặc tab bị ẩn theo [kiến trúc hiện tại](../../../canonical/architecture/README.md); demand rendering không thay thế việc kiểm tra các animation còn chạy.
 
 ## 6. Giải phóng tài nguyên GPU trong R3F
 
@@ -168,7 +164,7 @@ Giới hạn kiểm tra: đã đọc HTML/nội dung giới thiệu và điều 
 - Phân biệt unmount scene, dispose tài nguyên GPU và xóa cache loader: đây là ba thao tác khác nhau. `useGLTF.clear`/`useTexture.clear` không thay thế việc dispose; dispose cũng không tự xóa tham chiếu trong cache.
 - `useTexture` dùng cache của `useLoader`; không suy ra texture sẽ tự dispose chỉ vì được truyền qua prop. R3F tự dọn đối tượng được quản lý trong cây khai báo, có ngoại lệ như `primitive` và `dispose={null}`. Xem [R3F disposal](https://r3f.docs.pmnd.rs/api/objects#disposal) và [cảnh báo cache useLoader](https://r3f.docs.pmnd.rs/api/hooks#useloader).
 - Khi viết prototype, xác định owner và vòng đời của từng geometry/material/texture. Chỉ dispose khi consumer cuối cùng đã ngừng dùng; nếu xóa tài nguyên đã cache, đồng thời xử lý cache tương ứng. Tránh dispose hai lần hoặc để lần mở sau dùng lại tham chiếu đã dispose.
-- Đóng viewer unmount Canvas; kiểm chứng việc giải phóng renderer/context theo phiên bản đang cài. Đo cả chuỗi A → B → A và mở/đóng nhiều lần. `renderer.info.memory` là bộ đếm tài nguyên của renderer, không phải số byte GPU hay bằng chứng độc lập rằng mọi cache đã được dọn; không so bộ đếm của renderer mới với cũ rồi kết luận hết rò rỉ.
+- Đóng Trình xem 3D unmount Canvas; kiểm chứng việc giải phóng renderer/context theo phiên bản đang cài. Đo cả chuỗi A → B → A và mở/đóng nhiều lần. `renderer.info.memory` là bộ đếm tài nguyên của renderer, không phải số byte GPU hay bằng chứng độc lập rằng mọi cache đã được dọn; không so bộ đếm của renderer mới với cũ rồi kết luận hết rò rỉ.
 - Không đặt ngưỡng theo số vải khi chưa đo. Báo cáo riêng dung lượng truyền mạng, thời gian tải/giải mã/hiển thị và xu hướng bộ nhớ; số texture, độ phân giải và định dạng đều ảnh hưởng chi phí. Chưa chạy thử trong dự án này.
 
 ## 7. License: cái gì dùng được cho prototype kỹ thuật
@@ -190,7 +186,44 @@ Ghi chú:
 - Model CC-BY-4.0 cần ghi tác giả và license trong giao diện hoặc trang credit, ngay cả ở demo công khai.
 - Cảnh báo phiên bản: `@google/model-viewer` 4.4.0 khai báo peer `three ^0.183.0`, trong khi Storefront dùng `three` 0.187.0. Với bản 0.x, dấu `^` chỉ cho phép `>=0.183.0 <0.184.0`, nên cài thẳng gói npm cạnh `three` hiện tại có thể báo xung đột peer (chưa thử cài). Dùng file bundle `dist/model-viewer.min.js` thì tránh được nhưng thêm một bản three thứ hai vào trang.
 
-## Bảng so sánh model-viewer và R3F cho viewer này
+## 8. Texture vải: UV và brief asset
+
+Các mục dưới là khuyến nghị kỹ thuật để thử, chưa phải cấu hình được kiểm chứng trong Storefront.
+
+### UV, hướng vải và kích thước họa tiết
+
+- Giao artist kích thước vật lý của một chu kỳ họa tiết, chẳng hạn chiều rộng ô caro tính bằng cm từ mẫu thật. Giữ mật độ UV tương ứng giữa thân, tay, ve và quần; đặt cùng số `repeat` trên các mesh không cùng tỷ lệ UV không bảo đảm caro cùng cỡ.
+- Duyệt hướng sọc và điểm nối theo từng mảnh với nhà may. Tách mesh giúp thay hình hoặc material, nhưng không tự bảo đảm khớp sọc qua đường may. UV bị kéo méo cần sửa ở asset.
+- Three.js có `repeat`, `offset`, `rotation`, `center` và wrapping. Với vải có hướng, thử `RepeatWrapping`; mirror có thể đảo mẫu. Đây là ánh xạ bề mặt, không mô phỏng cắt rập hay độ vừa.
+
+Nguồn mới: [Khronos 3D Commerce Asset Creation Guidelines](https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md), [Three Texture API](https://threejs.org/docs/pages/Texture). Hướng dẫn Khronos có bản tóm tắt 2.0; chương UV chi tiết 2.0 còn ghi đang hoàn thiện. Dùng phần đã công bố về tỷ lệ, UV, texel density và mip bleeding, không dẫn như đặc tả UV hoàn chỉnh.
+
+### Wool và bản đồ vật liệu
+
+- Màu nền, normal và roughness phục vụ các vai trò khác nhau. Vải phi kim dùng metalness bằng 0; normal tạo cảm giác vi cấu trúc qua ánh sáng, không thay silhouette hoặc độ rủ hình học.
+- Thử sheen có chọn lọc bằng `MeshPhysicalMaterial` và so mẫu thật; không có thông số wool chung cho mọi loại vải. Đo chi phí trước khi dùng rộng.
+- Thiết lập color-space theo [mục 4](#4-chính-xác-màu-và-ánh-sáng); riêng sheen-color cũng là dữ liệu màu, khác sheen-roughness là dữ liệu phi màu.
+- Sọc nhỏ có thể rung/moiré ở góc xiên và khi thu nhỏ. Thử mipmaps, filtering và `Texture.anisotropy` trong giới hạn thiết bị; thuộc tính này khác phản xạ có hướng của `MeshPhysicalMaterial.anisotropy`.
+
+Nguồn: [MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html), [MeshPhysicalMaterial](https://threejs.org/docs/pages/MeshPhysicalMaterial.html), [Color Management](https://threejs.org/manual/pages/color-management.html), [Textures manual](https://threejs.org/manual/pages/textures.html).
+
+### Texture thử và nén
+
+- **Nguồn mới — ứng viên texture thứ hai:** [Khronos SheenCloth README](https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenCloth/README.md) mô tả vải kỹ thuật với base-color, ORM, normal và sheen; texture 256 × 256 lặp 30 lần mỗi trục. Geometry cố ý nặng, không đưa nguyên mesh vào bản thử khi chưa đo. [License](https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenCloth/LICENSE.md) ghi asset CC0, metadata CC-BY-4.0. Chỉ là ứng viên để thử thay texture trên SheenChair, chưa tải, chọn hoặc áp dụng; không đại diện wool vest thật.
+- **Nguồn mới — nén texture:** [Khronos KTX Developer Guide](https://github.com/KhronosGroup/3D-Formats-Guidelines/blob/main/KTXDeveloperGuide.md). So ETC1S cho bản đồ màu và UASTC cho normal/phi màu, kiểm tra lại hình sau nén; không chọn một codec cho tất cả chỉ vì dung lượng nhỏ. Cần cấu hình loader tương ứng.
+- [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html) không tự tạo UI vải; variants cần logic/plugin phù hợp, KTX2 cần loader. Chọn đổi texture hay variants từ thử nghiệm và nhu cầu dữ liệu, không từ số sao của demo.
+
+### Checklist cho brief thuê dựng model sau prototype
+
+1. Một hình dáng đã chốt, các vùng material có tên ổn định; chưa đặt làm mọi phom/ve.
+2. Kích thước và hướng UV được đối chiếu bằng texture caro kiểm tra, gồm thân, tay, ve, quần và gile nếu có.
+3. Mỗi bộ map có nguồn/quyền sử dụng, kích thước họa tiết tham chiếu và vai trò màu rõ.
+4. Kiểm tra hình trước/cạnh/sau, cận và xa, khi xoay, sau nén và sau đổi A → B → A.
+5. Với vải thật, đối chiếu ảnh/mẫu dưới ánh sáng cố định; báo rõ giới hạn màu màn hình. Chưa đặt ngân sách byte hoặc ngưỡng màu trước khi đo.
+
+Blender glTF manual không truy cập được trong lượt khảo sát bổ sung; không dùng phần chưa đọc để xác nhận pipeline exporter. Chưa có benchmark hay kết luận mô phỏng vải vật lý.
+
+## Bảng so sánh model-viewer và R3F cho Trình xem 3D
 
 | Tiêu chí                                 | `<model-viewer>`                                                            | R3F + drei (đã có trong dự án)                |
 | ---------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------- |
@@ -202,7 +235,7 @@ Ghi chú:
 | Hòa vào stack hiện có (three 0.187, R3F) | Thêm custom element và bản three riêng; peer `three ^0.183`                 | Đã cài                                        |
 | Kiểm soát state thương mại ngoài canvas  | Qua thuộc tính và sự kiện                                                   | Qua prop                                      |
 
-Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng làm **phép đối chiếu** cho a11y, poster, tone mapping và AR, kể cả khi viewer cuối cùng dùng R3F vì đã có sẵn dependency và cần tự do về vải/ve áo.
+Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng làm **phép đối chiếu** cho a11y, poster, tone mapping và AR, kể cả khi Trình xem 3D cuối cùng dùng R3F vì đã có sẵn dependency và cần tự do về vải/ve áo.
 
 ## Danh sách đọc trước (3 đến 5)
 
@@ -212,17 +245,19 @@ Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng
 4. **[glTF-Transform CLI `optimize`](https://github.com/donmccurdy/glTF-Transform/blob/8e2a94a261/packages/cli/src/cli.ts#L226-L360)** cùng **[three.js `webgl_loader_gltf_compressed`](https://github.com/mrdoob/three.js/blob/0e5031993f/examples/webgl_loader_gltf_compressed.html)**: pipeline nén và cách chạy KTX2 + Meshopt ở client; chú ý các bước mặc định gộp material.
 5. **[model-viewer `tone-mapping.html`](https://github.com/google/model-viewer/blob/13c3c9821c/packages/modelviewer.dev/examples/tone-mapping.html)** và **[KhronosGroup/ToneMapping](https://github.com/KhronosGroup/ToneMapping)**: lý do chọn Neutral cho độ chính xác màu vải.
 
-## Câu hỏi còn mở
+## Câu hỏi còn mở và chưa xác minh
+
+### Câu hỏi còn mở
 
 - Đổi vải làm bằng texture swap hay `KHR_materials_variants`? Phụ thuộc số vải, nguồn dữ liệu từ CMS và việc có cần file GLB dùng chung với Quick Look/Scene Viewer hay không. Cần thử trên một model suit thật hoặc model vải mẫu.
-- AR ngoài phạm vi prototype kỹ thuật đầu tiên (người dùng chốt 2026-12-04 trong [brief](3d-storefront-ui.md#brief-cho-prototype)); nhu cầu AR cho các bản sau chưa chốt, không dùng nó làm yêu cầu bắt buộc khi chọn stack bản thử này.
-- Tự host Draco/Meshopt/KTX2 decoder ở đâu (`public/`) và service worker hiện tại có cache chúng không? Source owner là [src/pwa/sw.ts](../../../src/pwa/sw.ts); đối chiếu cấu hình production trong [next.config.ts](../../../next.config.ts), không kết luận offline từ dev server.
+- AR ngoài phạm vi prototype kỹ thuật đầu tiên (người dùng chốt 2026-12-04 trong [brief](../../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật)); nhu cầu AR cho các bản sau chưa chốt, không dùng nó làm yêu cầu bắt buộc khi chọn stack bản thử này.
+- Tự host Draco/Meshopt/KTX2 decoder ở đâu (`public/`) và service worker hiện tại có cache chúng không? Source owner là [src/pwa/sw.ts](../../../../src/pwa/sw.ts); đối chiếu cấu hình production trong [next.config.ts](../../../../next.config.ts), không kết luận offline từ dev server.
 - Ngân sách dung lượng model cho suit là bao nhiêu? Không nguồn nào cho con số; phải đo trên mạng chậm.
 - `NeutralToneMapping` trong R3F 9.8.2 + three 0.187.0 có đặt qua `gl` prop hay `onCreated`, và có thay đổi gì so với ACES trên màu vải mẫu?
-- Nguồn model người mẫu 3D dựng sẵn mặc bộ vest (thay cho ma-nơ-canh từ 2026-12-04): thuê dựng, mua hay tự dựng vẫn chưa chốt trong [brief](3d-storefront-ui.md#câu-hỏi-còn-mở).
+- Nguồn model người mẫu 3D dựng sẵn mặc bộ vest: cập nhật 2026-12-05 ưu tiên thuê người dựng theo mẫu thật; người dựng và ngân sách chưa chốt. Xem [quyết định bổ sung](../../../canonical/business/product-3d-viewer.md#model-người-mẫu-3d).
 - Cách dọn texture khi danh sách vải lớn (mục 6) và có cần kiểm tra rò rỉ GPU tự động trong E2E không.
 
-## Chưa xác minh
+### Chưa xác minh
 
 - Không chạy thử mã nào: mọi nhận định về hành vi (phím, dispose, tối ưu) dựa trên đọc source và tài liệu, không có benchmark hay kết quả chạy.
 - Source R3F/drei/three đọc ở nhánh mặc định mới nhất, chưa đối chiếu từng API với bản Storefront pin (R3F 9.8.2, drei 10.7.9, three 0.187.0).

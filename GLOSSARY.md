@@ -14,7 +14,7 @@ _Tránh_: may đo (khi nói về sản phẩm có sẵn)
 **May đo**
 
 Hình thức làm trang phục riêng cho người mua: thợ cắt rập riêng theo số đo của người đó và các lựa chọn đã thống nhất với cửa hàng, qua các lần thử. May đo áp dụng cho cả nam và nữ.
-_Tránh_: hàng có sẵn, sửa từ size chuẩn
+_Tránh_: hàng có sẵn, sửa từ size chuẩn, bespoke, made-to-measure (trong văn bản tiếng Việt)
 
 **Số đo**
 
@@ -50,6 +50,16 @@ _Tránh_: fit, dáng (khi nói về độ rộng), size
 
 Hình người dựng sẵn, giống nhau cho mọi người mua, mặc bộ vest trong trình xem 3D. Không mô phỏng cơ thể của một người mua cụ thể.
 _Tránh_: ma-nơ-canh, avatar (trong văn bản tiếng Việt)
+
+**Trình xem 3D**
+
+Khung 3D trên trang chi tiết sản phẩm, thay ảnh khi người mua bấm "Xem 3D", cho xoay và zoom Người mẫu 3D mặc Bộ vest. Khác scene vải theo scroll ở trang chủ.
+_Tránh_: viewer, configurator (khi nói về khung 3D của cửa hàng)
+
+**Màu minh họa**
+
+Màu dùng để người mua tham khảo thiết kế khi chưa có mẫu vải thật được đối chiếu. Không đại diện cho một vải cửa hàng xác nhận có thể cung cấp.
+_Tránh_: mã vải, vải có sẵn (khi nói về màu tham khảo)
 
 **Quần âu**
 
