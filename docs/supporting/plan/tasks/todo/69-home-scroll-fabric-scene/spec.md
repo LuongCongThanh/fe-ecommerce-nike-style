@@ -1,5 +1,5 @@
 ---
-status: todo
+status: in-progress
 blocked-by: [68-home-scroll-scene-spike]
 pr:
 kind: ui
@@ -43,3 +43,7 @@ Triển khai scene theo kết quả spike 68:
 - [ ] Bàn phím, anchor, find-in-page, trình đọc màn hình hoạt động như trang DOM.
 - [ ] `DESIGN.md` và architecture cập nhật trong cùng PR.
 - [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm docs:check` xanh; `pnpm build` chạy tay.
+
+## Comments
+
+- 2026-12-04: người dùng chấp nhận ADR 0006 sau report 68 (PR #218), chuyển ticket sang `ready-for-agent` và giao agent làm ngay; agent đặt `in-progress`.
