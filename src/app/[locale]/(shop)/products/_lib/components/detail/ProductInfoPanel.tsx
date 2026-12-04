@@ -17,7 +17,7 @@ import type { VariantSelectionState } from '@/app/[locale]/(shop)/products/_lib/
 import { SPRING_UI } from '@/shared/styles/motion';
 import { formatCurrency } from '@/shared/utils/currency';
 
-// Decision #59 / docs/architecture/README.md#3d-trong-storefront — three.js only ever loads for a mounted PDP, never at a
+// Decision #59 / docs/canonical/architecture/README.md#3d-trong-storefront — three.js only ever loads for a mounted PDP, never at a
 // higher-level route/layout, and never during SSR (WebGL has no server-side renderer).
 const ProductViewer3D = dynamic(async () => import('@/app/[locale]/(shop)/products/_lib/components/detail/ProductViewer3D'), {
   ssr: false,
