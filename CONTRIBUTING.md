@@ -18,7 +18,7 @@ Storefront specifics:
 ## Development workflow
 
 1. Read the task spec and current diff; continue unfinished work before starting another task. Interactive maintenance explicitly requested by the maintainer may proceed in the current checkout. Task runner eligibility still follows the task lifecycle.
-2. Locate the owning module in [the structure guide](docs/architecture/README.md). Keep Next.js entry points in `app`, domain code in `modules`, reusable UI in `shared`, and test support in `testing`.
+2. Locate the owning module in [the structure guide](docs/canonical/architecture/README.md). Keep Next.js entry points in `app`, domain code in `modules`, reusable UI in `shared`, and test support in `testing`.
 3. Write or update the plan for task work. Make one coherent change; update imports, related docs and tests together when moving files.
 4. Run focused checks first, then `pnpm lint`, `pnpm format:check`, `pnpm docs:check`, `pnpm typecheck`, `pnpm test` and `pnpm build` for source/config changes. Run affected E2E tests when browser behavior changes. For documentation-only work, run `pnpm docs:check`.
 5. Review the diff and record checks and limitations. For a `ready-for-agent` task any agent commits, pushes, opens a PR to `dev`, and squash-merges it once required checks pass and the user has reviewed it and asked for the merge; other work does so only when requested. Never merge into `main` outside a release PR.
@@ -27,4 +27,4 @@ Delete obsolete instructions once their replacement is linked from the documenta
 
 ## Tasks
 
-Tasks are local Markdown files (`docs/plan/tasks/todo/<NN>-<name>/spec.md`), not GitHub Issues. State is the `status` frontmatter field; see `docs/plan/README.md` and `docs/agents/issue-tracker.md`.
+Tasks are local Markdown files (`docs/supporting/plan/tasks/todo/<NN>-<name>/spec.md`), not GitHub Issues. State is the `status` frontmatter field; see `docs/supporting/plan/README.md` and `docs/agents/issue-tracker.md`.

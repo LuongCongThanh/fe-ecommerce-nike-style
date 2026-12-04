@@ -63,7 +63,7 @@ branch="${BRANCH_PREFIX}${tag//./-}"
 echo "Moving openapi-v$current -> $tag ($kind)"
 git switch --quiet -C "$branch"
 sed -i "s|releases/download/openapi-v$current/|releases/download/$tag/|" "$PIN_FILE"
-sed -i "s|be-demo/openapi-v$current/openapi.json|be-demo/$tag/openapi.json|" docs/architecture/api-integration.md
+sed -i "s|be-demo/openapi-v$current/openapi.json|be-demo/$tag/openapi.json|" docs/canonical/architecture/api-integration.md
 [[ -d node_modules ]] || pnpm install --frozen-lockfile
 pnpm --silent gen:api
 
@@ -106,7 +106,7 @@ cat >"$body" <<EOF
 
 ## 4. Changes
 
-- **Configuration:** \`PINNED\` trong \`$PIN_FILE\` và pin ghi trong \`docs/architecture/api-integration.md\` trỏ tới \`$tag\`.
+- **Configuration:** \`PINNED\` trong \`$PIN_FILE\` và pin ghi trong \`docs/canonical/architecture/api-integration.md\` trỏ tới \`$tag\`.
 - **API:** Type sinh lại bằng \`pnpm gen:api\` theo [so sánh tag]($compare).
 
 ## 5. Verification
@@ -130,7 +130,7 @@ cat >"$body" <<EOF
 EOF
 BODY=$(cat "$body") bash scripts/check-pr-body.sh
 
-git add "$PIN_FILE" docs/architecture/api-integration.md "$GENERATED"
+git add "$PIN_FILE" docs/canonical/architecture/api-integration.md "$GENERATED"
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
   commit --quiet -m "$title"
 
