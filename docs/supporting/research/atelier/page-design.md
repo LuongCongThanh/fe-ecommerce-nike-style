@@ -2,23 +2,21 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
-- Ngày cập nhật: 2026-12-05
+- Ngày khảo sát: 2026-12-05
 - Trạng thái: Đang mở. Bố cục đề xuất, chưa phải đặc tả triển khai
-- Quyết định ở: [Trang chủ atelier](../../../canonical/business/atelier-home.md), [Trình xem 3D](../../../canonical/business/product-3d-viewer.md), [May đo](../../../canonical/business/tailoring.md), [ADR 0006](../../../canonical/adr/0006-home-scroll-driven-3d-page.md), [DESIGN.md](../../../../DESIGN.md)
+- Quyết định ở: [Tổng quan Storefront](../../../canonical/business/overview.md#trải-nghiệm-và-phạm-vi), [Trang chủ atelier](../../../canonical/business/atelier-home.md), [Trình xem 3D](../../../canonical/business/product-3d-viewer.md), [May đo](../../../canonical/business/tailoring.md), [ADR 0006](../../../canonical/adr/0006-home-scroll-driven-3d-page.md), [DESIGN.md](../../../../DESIGN.md)
 
 Ba tham chiếu sản phẩm chính người dùng chọn là Hockerty, iTailor và 3D Suit Designer ([khảo sát website](website-survey.md)); demo kỹ thuật chỉ là nguồn phụ.
 
-## Phạm vi thiết kế (người dùng chọn 2026-12-05)
+## Cách duyệt bản thiết kế
 
-Ngày 2026-12-05, người dùng đồng ý thiết kế các trang hiện có trước, với hai biến thể chi tiết May đo/Hàng có sẵn; thư viện Vải và trang Phong cách riêng để sau (câu trả lời người dùng gọi là Q9). Không thêm route hoặc khả năng API từ sơ đồ này.
-
-Duyệt bố cục desktop/mobile bằng ảnh và bảng màu minh họa trước. Bản thiết kế không có chức năng xoay thật, không được thể hiện gửi tư vấn hay xác nhận lịch như đã tích hợp; tách khỏi prototype kỹ thuật.
+Phạm vi thiết kế đã chốt ở [Tổng quan Storefront](../../../canonical/business/overview.md#trải-nghiệm-và-phạm-vi). Duyệt bố cục desktop/mobile bằng ảnh và bảng màu minh họa trước. Bản thiết kế không có chức năng xoay thật, không được thể hiện gửi tư vấn hay xác nhận lịch như đã tích hợp; tách khỏi prototype kỹ thuật.
 
 ## Hướng bố cục
 
 Sản phẩm và tay nghề dẫn dắt giao diện: ảnh mặc cả bộ, cận vải và chi tiết may; dùng thông tin cửa hàng xác nhận. Màu/font/token theo DESIGN.md, không định nghĩa lại ở đây. Gợi ý theo hoàn cảnh như công sở, cưới, sự kiện chỉ là ứng viên biên tập, không thay ba Phong cách đã chốt hoặc tự tạo bộ lọc thiếu dữ liệu.
 
-## Bản đồ thiết kế đề xuất cho các trang hiện có
+## Bố cục đề xuất cho các trang hiện có
 
 | Nhóm trang                                | Bố cục và hành động chính                                                                 | Vai trò 3D                                                             |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -57,13 +55,13 @@ Thông tin vải · Chi tiết tay nghề · Quy trình đo/thử · Chỉnh sau
 - Trình xem 3D: ảnh trước, đang tải, lỗi/thử lại, quay về ảnh, không hỗ trợ WebGL; bàn phím và giảm chuyển động.
 - Form: chưa điền, lỗi trường, đang gửi, gửi lỗi, thành công sau phản hồi thật. Khi chỉ là bản bố cục, ghi rõ trạng thái minh họa.
 
-## UX mobile và câu hỏi còn mở
+Đầu ra tiếp theo: wireframe từng nhóm trang kèm các trạng thái trên. Phần việc còn lại về model và prototype nằm trong brief 3D; không tự đổi trạng thái Ticket hoặc bắt đầu triển khai từ tài liệu này.
 
-Đề xuất, chưa được người dùng chốt (Q10/Q11):
+## Câu hỏi còn mở và chưa xác minh
+
+UX mobile và nút góc nhìn, đề xuất chưa được người dùng chốt:
 
 - Gallery ảnh ở trên; ba nhóm **Vải & màu / Phom / Kiểu ve** mở/đóng bên dưới. Header hiện lựa chọn hiện tại, có thể sửa bất kỳ nhóm nào thay vì buộc đi tuần tự.
 - Vải dùng thẻ mẫu với ảnh cận, tên/mã khi có dữ liệu thật. Phom/ve dùng hình minh họa và nói rõ model chưa đổi hình theo lựa chọn.
 - Có tóm tắt lựa chọn trước CTA tư vấn; cân nhắc CTA bám đáy, chừa khoảng cuộn và vùng bàn phím.
 - Trình xem 3D desktop có thêm nút **Trước / Cạnh / Sau / Đặt lại** bên cạnh kéo xoay.
-
-Đầu ra tiếp theo: wireframe từng nhóm trang kèm các trạng thái trên. Phần việc còn lại về model và prototype nằm trong brief 3D; không tự đổi trạng thái Ticket hoặc bắt đầu triển khai từ tài liệu này.

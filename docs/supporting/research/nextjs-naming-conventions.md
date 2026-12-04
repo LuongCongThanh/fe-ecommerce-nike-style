@@ -1,6 +1,12 @@
 # Nghiên cứu quy ước đặt tên cho Storefront
 
-Ngày đối chiếu: 24/11/2026. Phạm vi: tên file, folder, symbol và import; chưa đổi source hoặc rule owner.
+> **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
+
+- Ngày khảo sát: 2026-11-24
+- Trạng thái: Đang mở. Khuyến nghị để thảo luận
+- Quyết định ở: [rule map](../../canonical/conventions/code-conventions.md)
+
+Phạm vi: tên file, folder, symbol và import; chưa đổi source hoặc rule owner.
 Đây là ghi chú nghiên cứu và khuyến nghị, không tự ban hành convention mới.
 Nguồn hiện hành: [rule map](../../canonical/conventions/code-conventions.md), [TypeScript/React](../../../.claude/rules/core/typescript-react.md), [imports](../../../.claude/rules/core/imports-and-reuse.md).
 Ghi chú bổ sung cho [nghiên cứu cấu trúc](nextjs-storefront-structure.md).

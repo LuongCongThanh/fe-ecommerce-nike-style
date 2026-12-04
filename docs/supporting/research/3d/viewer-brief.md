@@ -40,4 +40,4 @@ Màu minh họa phục vụ thiết kế và thử đổi màu; không thay th�
 - Máy, cấu hình mạng và số vòng lặp cho baseline; ngưỡng hiệu năng sau báo cáo đầu tiên.
 - Người dựng model, ngân sách và dữ liệu vải thực tế. Không chặn bản thiết kế bằng ảnh và Màu minh họa.
 - Chi tiết đổi vải trên vest thật cần kiểm khi có model. AR nằm ngoài prototype đầu; nhu cầu các bản sau chưa chốt.
-- UX mobile và nút góc nhìn: ở [thiết kế trang](../atelier/page-design.md#ux-mobile-và-câu-hỏi-còn-mở).
+- UX mobile và nút góc nhìn: ở [thiết kế trang](../atelier/page-design.md#câu-hỏi-còn-mở-và-chưa-xác-minh).

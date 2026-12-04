@@ -65,4 +65,4 @@ Theo người dùng, **Hockerty, iTailor và 3D Suit Designer** là ba tham chi�
 | [Fizzi](https://github.com/bsilvers64/Fizzi)                                 | Mô tả/README: landing page Next.js 14, GSAP, Three.js, Prismic. Tham khảo nhịp kể chuyện theo cuộn; không tự đổi stack atelier |
 | [Madewill configurator](https://github.com/Madewill/3d-product-configurator) | Mô tả dự án thực hành bằng R3F. Tham khảo vùng xem/bảng điều khiển; chưa chạy tương tác                                        |
 
-Ví dụ chính thức pmndrs, Three.js, variants và quyền sử dụng asset được phân tích ở [tham chiếu kỹ thuật](../3d/references.md); không lập bảng đánh giá thứ hai tại đây. Các đề xuất UI rút ra từ khảo sát nằm ở [định hướng thiết kế](page-design.md#ux-mobile-và-câu-hỏi-còn-mở).
+Ví dụ chính thức pmndrs, Three.js, variants và quyền sử dụng asset được phân tích ở [tham chiếu kỹ thuật](../3d/references.md); không lập bảng đánh giá thứ hai tại đây. Các đề xuất UI rút ra từ khảo sát nằm ở [định hướng thiết kế](page-design.md#câu-hỏi-còn-mở-và-chưa-xác-minh).

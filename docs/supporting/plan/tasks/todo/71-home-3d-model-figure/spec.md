@@ -16,7 +16,7 @@ Branch: `feature/71-home-3d-model-figure`
 
 Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md), giai đoạn 2.
 
-Chờ ngoài ticket: (1) có model Người mẫu 3D nam mặc Bộ vest đúng mẫu, có quyền sử dụng (chốt 2026-12-05 ưu tiên thuê người dựng theo mẫu thật, người dùng tập trung phát triển web; người dựng và ngân sách chưa chốt); (2) prototype viewer trang chi tiết đã đạt ([brief](../../../../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật)). Prototype bằng model mẫu chỉ kiểm chứng kỹ thuật; cần kiểm chứng lại với model Bộ vest đúng sản phẩm. Ticket này còn là chỗ giữ chỗ: viết lại Solution và Acceptance criteria trước khi chuyển `ready-for-agent`.
+Chờ ngoài ticket: (1) có model Người mẫu 3D nam mặc Bộ vest đúng mẫu, có quyền sử dụng (chốt 2026-12-05 ưu tiên thuê người dựng theo mẫu thật, người dùng tập trung phát triển web; người dựng và ngân sách chưa chốt); (2) prototype Trình xem 3D trang chi tiết đã đạt ([brief](../../../../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật)). Prototype bằng model mẫu chỉ kiểm chứng kỹ thuật; cần kiểm chứng lại với model Bộ vest đúng sản phẩm. Ticket này còn là chỗ giữ chỗ: viết lại Solution và Acceptance criteria trước khi chuyển `ready-for-agent`.
 
 ## Problem Statement
 
@@ -24,7 +24,7 @@ Giai đoạn 1 chỉ có vải trừu tượng. Trải nghiệm 3D chính của 
 
 ## Solution
 
-Hướng đã chốt, chi tiết lập sau: Người mẫu 3D thay tấm vải ở phần 1; dùng chung asset và code viewer với trang chi tiết; vẫn theo ADR 0006 (scroll, không kéo xoay trên trang chủ, fallback ảnh chụp cùng góc). Khi vải trên model là vải thật của cửa hàng, áp yêu cầu so màu với ảnh tham chiếu ("sai màu vải là lỗi sản phẩm").
+Hướng đã chốt, chi tiết lập sau: Người mẫu 3D thay tấm vải ở phần 1; dùng chung asset và code Trình xem 3D với trang chi tiết; vẫn theo ADR 0006 (scroll, không kéo xoay trên trang chủ, fallback ảnh chụp cùng góc). Khi vải trên model là vải thật của cửa hàng, áp yêu cầu so màu với ảnh tham chiếu ("sai màu vải là lỗi sản phẩm").
 
 ## Acceptance criteria
 

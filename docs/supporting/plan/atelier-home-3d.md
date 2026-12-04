@@ -9,7 +9,7 @@ Lập ngày 2026-12-04 từ phiên phỏng vấn với người dùng. Quyết �
 - Bố cục bán lẻ chung (Hero carousel áo/giày/túi, Danh mục, Editorial, Hàng mới về, Vì sao chọn chúng tôi, Newsletter); chưa có hai lối vào May đo/Hàng có sẵn và khu Phong cách mà brief đã chốt.
 - WebGL hiện chỉ là shader chuyển ảnh trong carousel (`HeroSlides3D`), có gate `useCanRender3D` và handover tốt; không có model 3D.
 - Claim chưa có nguồn: "Đổi trả 30 ngày" (GLOSSARY: 7 ngày), "Hỗ trợ 24/7", "Chính hãng 100%".
-- Chưa có model Bộ vest; prototype viewer trang chi tiết chưa chạy; Storefront chưa có trang hay endpoint nào cho may đo.
+- Chưa có model Bộ vest; prototype Trình xem 3D trang chi tiết chưa chạy; Storefront chưa có trang hay endpoint nào cho may đo.
 
 ## Quyết định đã chốt (2026-12-04)
 
@@ -61,18 +61,14 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 
 ## Bổ sung sau phỏng vấn 2026-12-05
 
-Các lựa chọn đã chốt, chi tiết ở [Trình xem 3D](../../canonical/business/product-3d-viewer.md):
-
-- Dùng một nhóm nhỏ vải thật có mã, ảnh và trạng thái nguồn hàng khi cửa hàng cung cấp dữ liệu. Trong lúc chờ, được dùng bảng màu minh họa; bảng màu không đại diện danh mục vải bán thật.
-- Viewer sản phẩm nằm trong gallery, thay ảnh sau khi bấm "Xem 3D"; không mở modal. Desktop đặt bảng tùy chọn và CTA cạnh gallery trong DOM; có nút "Quay về ảnh". Mobile mặc định xem ảnh.
-- Bảng màu chỉ phục vụ thiết kế/thử đổi màu, không thay thế thử đổi texture. Prototype kỹ thuật riêng vẫn giữ phạm vi đã chốt, dùng SheenChair có quyền sử dụng, chưa chứng minh hình dáng hoặc chất vải Bộ vest thật.
+Phiên phỏng vấn này chốt vị trí Trình xem 3D trong gallery, Màu minh họa và phạm vi prototype. Các quyết định nằm ở [Trình xem 3D](../../canonical/business/product-3d-viewer.md); phạm vi thiết kế các trang ở [Tổng quan Storefront](../../canonical/business/overview.md#trải-nghiệm-và-phạm-vi).
 
 ### Khoảng trống và thứ tự bước tiếp theo (đề xuất, chưa phải ticket được giao)
 
 1. Hoàn tất công việc trang chủ đang dở ở ticket 72; trạng thái và tiêu chí nghiệm thu do spec đó sở hữu.
-2. Viết ticket riêng cho prototype Trình xem 3D theo [phạm vi prototype](../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật). Hiện kế hoạch này mới nhắc prototype như điều kiện chờ của ticket 71, chưa có ticket riêng mô tả việc đó. Đầu ra cần có: báo cáo tải khi bấm, lỗi/thử lại/quay về ảnh, bàn phím/reduced motion, đổi màu và texture A → B → A, đóng/mở nhiều lần và số đo ban đầu. Chọn texture thứ hai có quyền sử dụng trước khi chạy thử. Giới hạn một ngày; không nối Backend/CMS, không AR, không chi tiền.
+2. Viết ticket riêng cho prototype Trình xem 3D theo [phạm vi prototype](../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật). Hiện kế hoạch này mới nhắc prototype như điều kiện chờ của ticket 71, chưa có ticket riêng mô tả việc đó. Đầu ra cần có: báo cáo tải khi bấm, lỗi/thử lại/quay về ảnh, bàn phím/reduced motion, đổi màu và texture A → B → A, đóng/mở nhiều lần và số đo ban đầu. Chọn texture thứ hai có quyền sử dụng trước khi chạy thử. Giới hạn một ngày; không nối Backend/CMS, không AR, không chi tiền. Khi viết ticket này, chuyển mục Prototype kỹ thuật từ canonical sang spec của ticket; canonical chỉ giữ Tiêu chí kỹ thuật.
 3. Dựa trên kết quả thử và mẫu vest thật, chuẩn bị brief asset: hình dáng, các vùng đổi vật liệu, UV/texture, quyền sử dụng và tiêu chí đối chiếu. Hướng ưu tiên đã chốt là thuê người dựng; chọn người dựng và chốt ngân sách trước khi đặt làm.
-4. Khi có model đúng sản phẩm, kiểm chứng viewer với model đó và viết đủ tiêu chí nghiệm thu ticket 71. Prototype bằng ghế không đủ để xác nhận viewer Bộ vest đạt; ticket 71 vẫn là chỗ giữ chỗ.
+4. Khi có model đúng sản phẩm, kiểm chứng Trình xem 3D với model đó và viết đủ tiêu chí nghiệm thu ticket 71. Prototype bằng ghế không đủ để xác nhận Trình xem 3D cho Bộ vest đạt; ticket 71 vẫn là chỗ giữ chỗ.
 
 Ticket 70 là nhánh tích hợp riêng, chờ Contract Version của Backend. Prototype đồ họa không cần chờ endpoint này và không chứng minh luồng gửi tư vấn đã hoạt động.
 

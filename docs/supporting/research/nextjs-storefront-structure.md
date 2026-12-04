@@ -1,6 +1,12 @@
 # Nghiên cứu cấu trúc Next.js cho Storefront
 
-Ngày đối chiếu: 24/11/2026. Trạng thái: **khuyến nghị để thảo luận, chưa phải kiến trúc đã duyệt**. Phạm vi: tổ chức feature, server rendering và ranh giới kiểm thử; không đổi source, contract hoặc tài liệu owner. Đây là ghi chú nghiên cứu mới vì checkout chưa có thư mục research/reference. [Architecture](../../canonical/architecture/README.md) vẫn sở hữu hiện trạng; [rule map](../../canonical/conventions/code-conventions.md) dẫn tới convention có hiệu lực.
+> **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
+
+- Ngày khảo sát: 2026-11-24
+- Trạng thái: Đang mở. Khuyến nghị để thảo luận, chưa phải kiến trúc đã duyệt
+- Quyết định ở: [Architecture](../../canonical/architecture/README.md), [rule map](../../canonical/conventions/code-conventions.md)
+
+Phạm vi: tổ chức feature, server rendering và ranh giới kiểm thử; không đổi source, contract hoặc tài liệu owner. Đây là ghi chú nghiên cứu mới vì checkout chưa có thư mục research/reference. [Architecture](../../canonical/architecture/README.md) vẫn sở hữu hiện trạng; [rule map](../../canonical/conventions/code-conventions.md) dẫn tới convention có hiệu lực.
 
 ## Kết luận đề xuất
 
