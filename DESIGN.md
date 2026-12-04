@@ -14,16 +14,16 @@ Dark mode đổi cả surface/text/border/accent/contrast qua semantic tokens, k
 
 ## Composition đang ship
 
-Homepage route `src/app/[locale]/(shop)/home/page.tsx`:
+Homepage route `src/app/[locale]/(shop)/home/page.tsx` theo [Trang chủ atelier](docs/canonical/business/atelier-home.md), toàn bộ DOM và ảnh tĩnh:
 
-1. Hero: ảnh/câu chuyện và CTA trong DOM; enhancement 3D có fallback.
-2. Featured categories: điều hướng khám phá từ catalog.
-3. Editorial collection: nhịp kể chuyện giữa nhóm hàng.
-4. New arrivals: dữ liệu sản phẩm API thật.
-5. Why choose us: thông tin tạo tin cậy.
-6. Newsletter: feedback form rõ ràng.
+1. Mở màn (`#opening`): một ảnh, `h1` về Bộ vest May đo, "Khám phá may đo" (tới `#tailoring-process`) và "Mua hàng có sẵn" (tới `/products`). Không carousel, không autoplay.
+2. Vải & màu (`#fabrics`): giới thiệu chung, không tên hay thông số vải.
+3. Phong cách (`#styles`): Vintage, Hiện đại, Trẻ trung; nội dung biên tập tĩnh, dẫn tới `#contact`.
+4. Quy trình may đo (`#tailoring-process`): Tư vấn → Đo → Thử nháp → Thử hoàn thiện → Giao, chỉnh miễn phí 30 ngày sau giao.
+5. Hàng có sẵn (`#ready-to-wear`): danh mục và sản phẩm mới nhất từ catalog thật, SSR prefetch.
+6. Liên hệ, newsletter (`#contact`): liên hệ ghi rõ chờ cửa hàng cung cấp; form đăng ký nhận tin.
 
-Flash Sale, Best Sellers và Testimonials không render trong route hiện tại. Không tự tạo discount, stock, review/testimonial hoặc trust claim thiếu căn cứ. CMS/gateway/email thật chỉ được tuyên bố khi có integration evidence. Header và navigation do `(shop)/_lib` sở hữu, footer ở `src/shared/components`, không đưa vào home feature chỉ để khớp comp.
+Ảnh trong `public/images/atelier/` là ảnh tạm, chờ ảnh thật của cửa hàng (`CREDITS.md`). Flash Sale, Best Sellers, Testimonials và "Vì sao chọn chúng tôi" không render. Không tự tạo discount, stock, review/testimonial hoặc trust claim thiếu căn cứ. CMS/gateway/email thật chỉ được tuyên bố khi có integration evidence. Header và navigation do `(shop)/_lib` sở hữu, footer ở `src/shared/components`, không đưa vào home feature chỉ để khớp comp.
 
 PLP ưu tiên scan ảnh/giá và filter/sort rõ; mobile filter không che mất context hoặc làm khó đóng. PDP ưu tiên ảnh, variant, giá và availability từ API. Out-of-stock/loading/error/empty phải có hierarchy và thông báo riêng; UI không tính nghiệp vụ để bù transport thiếu.
 
@@ -43,6 +43,6 @@ Product card ưu tiên ảnh nhất quán, tên, giá và variant; không cạnh
 
 Motion giải thích hierarchy/continuity hoặc phản hồi thao tác; dùng Framer Motion hiện có trước khi thêm kỹ thuật. Root MotionConfig reducedMotion=user; từng interaction vẫn cần kiểm reduced motion, focus/keyboard, semantic control, alt và contrast. Không scroll-jacking hoặc ép autoplay media.
 
-3D hiện ở Hero và PDP. [Architecture](docs/canonical/architecture/README.md#3d-trong-storefront) sở hữu gate, disposal, shader pitfalls và baseline LCP. Scene là enhancement pixel, DOM giữ commerce/ARIA/focus; failure không chặn mua hàng. Surface mới cần lý do và quyết định riêng; không phát tán 3D sang grid/filter/cart/auth/checkout. Đang đề xuất: [ADR 0006](docs/canonical/adr/0006-home-scroll-driven-3d-page.md) cho trang chủ thành trang 3D toàn trang theo scroll trên desktop (scroll gốc, không scroll-jacking); quy tắc trên vẫn áp dụng cho đến khi ADR được chấp nhận.
+3D hiện chỉ ở PDP; trang chủ là DOM và ảnh tĩnh cho tới ticket 69. [Architecture](docs/canonical/architecture/README.md#3d-trong-storefront) sở hữu gate, disposal, shader pitfalls và baseline LCP. Scene là enhancement pixel, DOM giữ commerce/ARIA/focus; failure không chặn mua hàng. Surface mới cần lý do và quyết định riêng; không phát tán 3D sang grid/filter/cart/auth/checkout. Đang đề xuất: [ADR 0006](docs/canonical/adr/0006-home-scroll-driven-3d-page.md) cho trang chủ thành trang 3D toàn trang theo scroll trên desktop (scroll gốc, không scroll-jacking); quy tắc trên vẫn áp dụng cho đến khi ADR được chấp nhận.
 
 Khi sửa UI đọc [workflow](docs/agents/ui-workflow.md), inspect route/data/messages, xác định desktop/mobile và loading/empty/error/unavailable/reduced-motion, rồi kiểm browser với viewport/state cụ thể. Pattern mới không tự đổi contract đã chấp nhận.

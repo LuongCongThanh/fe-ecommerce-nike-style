@@ -1,0 +1,145 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { render, screen, within } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import type { AbstractIntlMessages } from 'use-intl';
+import { describe, expect, it } from 'vitest';
+
+import { SectionContact } from '@/app/[locale]/(shop)/home/_lib/components/SectionContact';
+import { SectionFabrics } from '@/app/[locale]/(shop)/home/_lib/components/SectionFabrics';
+import { SectionOpening } from '@/app/[locale]/(shop)/home/_lib/components/SectionOpening';
+import { SectionReadyToWear } from '@/app/[locale]/(shop)/home/_lib/components/SectionReadyToWear';
+import { SectionStyles } from '@/app/[locale]/(shop)/home/_lib/components/SectionStyles';
+import { SectionTailoringProcess } from '@/app/[locale]/(shop)/home/_lib/components/SectionTailoringProcess';
+import type { CategoryNode, ProductSummary } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
+import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
+import { HOME_NEW_ARRIVALS_QUERY, toCategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
+import common from '@/lang/en/common.json';
+import enHome from '@/lang/en/home.json';
+import product from '@/lang/en/product.json';
+import viHome from '@/lang/vi/home.json';
+import viCommon from '@/lang/vi/common.json';
+import viProduct from '@/lang/vi/product.json';
+
+const CATEGORIES: CategoryNode[] = [
+  { id: 'c-1', slug: 'quan-au', name: 'Quần âu', children: [] },
+  { id: 'c-2', slug: 'ao-so-mi', name: 'Áo sơ mi', children: [] },
+];
+
+const PRODUCTS: ProductSummary[] = [
+  { id: 'p-1', slug: 'quan-au-xam', name: 'Quần âu xám', gender: 'MEN', imageUrl: null, minPrice: 650000, maxPrice: 650000 },
+];
+
+interface CatalogSeed {
+  readonly categories: CategoryNode[];
+  readonly products: ProductSummary[];
+}
+
+/** Seeds the cache the way `prefetchHome` hydrates it on the server, so no request leaves the test. */
+function renderHome(locale: 'vi' | 'en' = 'vi', seed: CatalogSeed = { categories: CATEGORIES, products: PRODUCTS }) {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Number.POSITIVE_INFINITY } } });
+  queryClient.setQueryData(catalogKeys.categories(), toCategoryData(seed.categories));
+  queryClient.setQueryData(catalogKeys.products(HOME_NEW_ARRIVALS_QUERY), {
+    data: seed.products,
+    meta: { page: 1, total: seed.products.length, totalPages: 1 },
+  });
+  const messages = (locale === 'vi'
+    ? { common: viCommon, product: viProduct, home: viHome }
+    : { common, product, home: enHome }) as unknown as AbstractIntlMessages;
+
+  return render(
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <QueryClientProvider client={queryClient}>
+        <SectionOpening />
+        <SectionFabrics />
+        <SectionStyles />
+        <SectionTailoringProcess />
+        <SectionReadyToWear />
+        <SectionContact />
+      </QueryClientProvider>
+    </NextIntlClientProvider>,
+  );
+}
+
+describe('atelier home page', () => {
+  it('renders the six sections in order, each with a stable anchor and its own image slot', () => {
+    const { container } = renderHome();
+
+    const sectionIds = Array.from(container.querySelectorAll(':scope > section')).map((section) => section.id);
+    expect(sectionIds).toEqual(['opening', 'fabrics', 'styles', 'tailoring-process', 'ready-to-wear', 'contact']);
+    for (const id of sectionIds) {
+      expect(container.querySelector(`[data-home-visual="${id}"]`)).not.toBeNull();
+    }
+  });
+
+  it('has one h1 and an h2 for every other section', () => {
+    renderHome();
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.id)).toEqual([
+      'fabrics-title',
+      'styles-title',
+      'tailoring-process-title',
+      'ready-to-wear-title',
+      'contact-title',
+    ]);
+  });
+
+  it('points "Khám phá may đo" at the tailoring process and "Mua hàng có sẵn" at the product listing', () => {
+    renderHome();
+
+    expect(screen.getByRole('link', { name: 'Khám phá may đo' })).toHaveAttribute('href', '#tailoring-process');
+    expect(screen.getByRole('link', { name: 'Mua hàng có sẵn' })).toHaveAttribute('href', '/vi/products');
+  });
+
+  it('leads every style card to the contact section, not to a product filter', () => {
+    renderHome();
+
+    const styleLinks = screen.getAllByRole('link', { name: /Tư vấn phong cách này/ });
+    expect(styleLinks).toHaveLength(3);
+    for (const link of styleLinks) expect(link).toHaveAttribute('href', '#contact');
+  });
+
+  it('lists the five tailoring steps in order, with the 30-day free alteration after delivery', () => {
+    renderHome();
+
+    const process = within(screen.getByRole('region', { name: 'Từ buổi tư vấn tới ngày nhận Bộ vest.' }));
+    expect(process.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      'Tư vấn',
+      'Đo',
+      'Thử nháp',
+      'Thử hoàn thiện',
+      'Giao',
+    ]);
+    expect(process.getByText(/chỉnh miễn phí trong 30 ngày sau khi giao/)).toBeInTheDocument();
+  });
+
+  it('shows real catalog categories and products in the ready-to-wear section', () => {
+    renderHome();
+
+    const readyToWear = within(screen.getByRole('region', { name: /Mặc được ngay/ }));
+    expect(readyToWear.getByRole('link', { name: 'Quần âu' })).toHaveAttribute('href', '/vi/categories/quan-au');
+    expect(readyToWear.getByText('Quần âu xám')).toBeInTheDocument();
+  });
+
+  it('shows the empty states when the catalog has no categories or products', () => {
+    renderHome('vi', { categories: [], products: [] });
+
+    expect(screen.getByText('Danh mục đang được cập nhật')).toBeInTheDocument();
+    expect(screen.getByText('Chưa có sản phẩm mới')).toBeInTheDocument();
+  });
+
+  it('marks the store contact details as pending instead of inventing them', () => {
+    renderHome();
+
+    const contact = within(screen.getByRole('region', { name: 'Đặt lịch tư vấn may đo.' }));
+    expect(contact.getByText('Thông tin liên hệ đang chờ cửa hàng cung cấp')).toBeInTheDocument();
+    expect(contact.getAllByText('Chờ cửa hàng cung cấp')).toHaveLength(3);
+    expect(contact.getByRole('button', { name: 'Đăng ký nhận tin' })).toBeInTheDocument();
+  });
+
+  it.each(['vi', 'en'] as const)('makes no unsourced trust claim in %s', (locale) => {
+    const { container } = renderHome(locale);
+
+    expect(container.textContent).not.toMatch(/30 ngày.*đổi trả|đổi trả.*30 ngày|24\/7|chính hãng|30-day return|authentic/i);
+  });
+});
