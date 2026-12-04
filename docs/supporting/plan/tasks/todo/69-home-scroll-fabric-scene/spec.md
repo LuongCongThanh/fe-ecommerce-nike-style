@@ -1,7 +1,7 @@
 ---
-status: in-progress
+status: review
 blocked-by: [68-home-scroll-scene-spike]
-pr:
+pr: 219
 kind: ui
 approved:
   files: []
