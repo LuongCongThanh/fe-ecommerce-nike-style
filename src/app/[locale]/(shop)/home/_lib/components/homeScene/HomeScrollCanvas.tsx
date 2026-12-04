@@ -190,13 +190,14 @@ export function HomeScrollCanvas({ onReady, onContextLost }: HomeScrollCanvasPro
   return (
     <div aria-hidden="true" className="home-scene-layer" style={{ visibility: isDrawing ? 'visible' : 'hidden' }}>
       <style>{`
-        .home-scene-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+        .home-scene-layer { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
         main { position: relative; z-index: 1; }
         html[data-home-scene='on'] #opening, html[data-home-scene='on'] #fabrics, html[data-home-scene='on'] #styles { background: transparent; }
         html[data-home-scene='on'] #fabrics, html[data-home-scene='on'] #styles { background: color-mix(in oklab, var(--color-background) 55%, transparent); }
         html[data-home-scene='on'] [data-home-visual='opening'] { opacity: 0; transition: opacity 600ms ease; }
       `}</style>
       <Canvas
+        style={{ pointerEvents: 'none' }}
         frameloop={isDrawing ? 'always' : 'never'}
         dpr={[1, 2]}
         camera={{ fov: 40, position: [-1.6, 0.4, 5.2] }}
