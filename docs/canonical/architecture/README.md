@@ -64,4 +64,4 @@ MSW hỗ trợ flow chuyển tiếp khi bật mock. Playwright có HTTP catalog 
 - Shader uniforms phải có khi ShaderMaterial khởi tạo; gán muộn có thể gây canvas đen. Không dùng backtick trong comment GLSL của TypeScript template literal; `active` là từ khóa GLSL dành riêng.
 - Baseline lịch sử 30/08/2026: Chromium 390×844, CPU 4×, 1.6 Mbps/150 ms, trung vị 3 lần; LCP WebGL 1524 ms, tắt gate/reduced motion 1516 ms. Chưa đo lại; không coi là hiệu năng hiện tại. Rà animation cũ tại commit `30961c2`.
 
-Các surface mới cần quyết định về gate/fallback; không tự mở rộng 3D sang grid, filter, cart, auth hoặc checkout. Visual contract ở [design](../../../DESIGN.md).
+Các surface mới cần quyết định về gate/fallback; không tự mở rộng 3D sang grid, filter, cart, auth hoặc checkout. [ADR 0006](../adr/0006-home-scroll-driven-3d-page.md) (đề xuất, chờ spike ticket 68) mô tả scene toàn trang của trang chủ; chưa áp dụng cho code trước khi được chấp nhận. Visual contract ở [design](../../../DESIGN.md).

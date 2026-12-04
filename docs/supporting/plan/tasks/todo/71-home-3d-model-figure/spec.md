@@ -1,0 +1,31 @@
+---
+status: todo
+blocked-by: [69-home-scroll-fabric-scene]
+pr:
+kind: ui
+approved:
+  files: []
+  commands: []
+retro-turns:
+allow-test-changes: false
+---
+
+# Spec 71: Người mẫu 3D mặc Bộ vest ở phần mở màn trang chủ
+
+Branch: `feature/71-home-3d-model-figure`
+
+Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md), giai đoạn 2.
+
+Chờ ngoài ticket: (1) có model Người mẫu 3D nam mặc Bộ vest đúng mẫu, có quyền sử dụng (thuê dựng, mua hay tự dựng chưa chốt); (2) prototype viewer trang chi tiết đã đạt ([brief](../../../../research/3d-storefront-ui.md#brief-cho-prototype)). Ticket này còn là chỗ giữ chỗ: viết lại Solution và Acceptance criteria trước khi chuyển `ready-for-agent`.
+
+## Problem Statement
+
+Giai đoạn 1 chỉ có vải trừu tượng. Trải nghiệm 3D chính của brief là Bộ vest mặc trên Người mẫu 3D đứng yên.
+
+## Solution
+
+Hướng đã chốt, chi tiết lập sau: Người mẫu 3D thay tấm vải ở phần 1; dùng chung asset và code viewer với trang chi tiết; vẫn theo ADR 0006 (scroll, không kéo xoay trên trang chủ, fallback ảnh chụp cùng góc). Khi vải trên model là vải thật của cửa hàng, áp yêu cầu so màu với ảnh tham chiếu ("sai màu vải là lỗi sản phẩm").
+
+## Acceptance criteria
+
+- [ ] Viết lại đầy đủ khi điều kiện chờ ở trên đã đúng.

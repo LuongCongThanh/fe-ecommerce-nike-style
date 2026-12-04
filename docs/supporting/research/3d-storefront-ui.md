@@ -6,6 +6,8 @@ Skill hỗ trợ agent khi làm phần này: [Khảo sát skill](3d-storefront-s
 
 Tham chiếu mã nguồn mở và ví dụ chính thức: [Tham chiếu Storefront 3D](3d-storefront-references.md).
 
+Cập nhật 2026-12-04: quyết định cho trang chủ đã chuyển sang [Trang chủ atelier](../../canonical/business/atelier-home.md), [ADR 0006](../../canonical/adr/0006-home-scroll-driven-3d-page.md) (đề xuất) và [kế hoạch ticket 67–71](../plan/atelier-home-3d.md). Trang chủ là scene 3D toàn trang theo scroll trên desktop, thay cho câu "Không quyết định autoplay cho Hero" bên dưới.
+
 ## Phạm vi người dùng đã chốt
 
 - Áp dụng cụ thể tại repository `fe-ecommerce-nike-style/`; bổ sung từng phần vào Storefront hiện có của fashion-store.

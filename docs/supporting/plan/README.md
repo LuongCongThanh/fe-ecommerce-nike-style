@@ -16,7 +16,7 @@ docs/supporting/plan/
 
 | Thư mục                   | Số ticket | Ý nghĩa                                                                 |
 | ------------------------- | --------- | ----------------------------------------------------------------------- |
-| [todo/](tasks/todo)       | 13        | Chưa hoàn tất, gồm 1 ticket `ready-for-agent` và 12 ticket `todo`.      |
+| [todo/](tasks/todo)       | 19        | Chưa hoàn tất, gồm 1 `ready-for-agent`, 1 `review` và 17 `todo`.        |
 | [done/](tasks/done)       | 51        | 36 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
 | [wontfix/](tasks/wontfix) | 0         | Chưa có ticket được quyết định bỏ.                                      |
 
@@ -49,6 +49,11 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 64  | [Code màn hình đăng nhập nằm trong một `_lib` chung của `(auth)`](tasks/done/64-auth-route-group-lib/spec.md)                 | `done`            | [59](tasks/done/59-shop-route-structure/spec.md)                                                              |
 | 65  | [Code gọi Backend đặt theo ai dùng](tasks/done/65-backend-code-shared-or-module/spec.md)                                      | `done`            | [64](tasks/done/64-auth-route-group-lib/spec.md)                                                              |
 | 66  | [Một danh sách Endpoint, hàm gọi API về route sở hữu](tasks/todo/66-endpoint-list-route-request-functions/spec.md)            | `review`          | [65](tasks/done/65-backend-code-shared-or-module/spec.md)                                                     |
+| 67  | [Trang chủ atelier bằng HTML và ảnh](tasks/todo/67-atelier-home-dom/spec.md)                                                  | `todo`            | —                                                                                                             |
+| 68  | [Spike scene 3D theo scroll trên trang chủ](tasks/todo/68-home-scroll-scene-spike/spec.md)                                    | `todo`            | [67](tasks/todo/67-atelier-home-dom/spec.md)                                                                  |
+| 69  | [Scene vải 3D theo scroll phía sau trang chủ](tasks/todo/69-home-scroll-fabric-scene/spec.md)                                 | `todo`            | [68](tasks/todo/68-home-scroll-scene-spike/spec.md), ADR 0006 `accepted`                                      |
+| 70  | [Form "Yêu cầu tư vấn may đo" trên trang chủ](tasks/todo/70-tailoring-consultation-form/spec.md)                              | `todo`            | [67](tasks/todo/67-atelier-home-dom/spec.md), endpoint be-demo                                                |
+| 71  | [Người mẫu 3D mặc Bộ vest ở phần mở màn trang chủ](tasks/todo/71-home-3d-model-figure/spec.md)                                | `todo`            | [69](tasks/todo/69-home-scroll-fabric-scene/spec.md), model vest, prototype trang chi tiết                    |
 
 ## done — Đã hoàn tất
 
@@ -131,6 +136,8 @@ Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) 
 **Phase 1:** [49 Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md).
 
 **Phase 2 (lần lượt):** [50 Auth và session](tasks/todo/50-auth-session-real-api/spec.md) → [51 Giỏ hàng server](tasks/todo/51-server-cart/spec.md) (chờ be-demo task 66 phát hành contract) → [52 Đặt đơn COD](tasks/todo/52-cod-checkout-real-api/spec.md) → [53 Lịch sử đơn](tasks/todo/53-order-history-guest-lookup/spec.md) (chờ be-demo task 30).
+
+**Trang chủ 3D atelier:** 67 → 68 → (ADR 0006 `accepted`) → 69 → 71; 70 sau 67 và endpoint be-demo. Chi tiết ở [kế hoạch trang chủ 3D atelier](atelier-home-3d.md).
 
 **Phase 3–5:** [04 Nhãn trạng thái đơn](tasks/todo/04-order-status-badge-i18n/spec.md) ở Phase 3, [06 Vòng đời trả hàng](tasks/todo/06-order-return-lifecycle/spec.md) ở Phase 4; ticket mới viết trước khi Phase bắt đầu.
 
