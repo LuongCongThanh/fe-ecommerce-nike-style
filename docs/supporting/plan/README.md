@@ -51,9 +51,9 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 66  | [Một danh sách Endpoint, hàm gọi API về route sở hữu](tasks/todo/66-endpoint-list-route-request-functions/spec.md)            | `review`   | [65](tasks/done/65-backend-code-shared-or-module/spec.md)                                                     |
 | 67  | [Trang chủ atelier bằng HTML và ảnh](tasks/done/67-atelier-home-dom/spec.md)                                                  | `done`     | —                                                                                                             |
 | 68  | [Spike scene 3D theo scroll trên trang chủ](tasks/done/68-home-scroll-scene-spike/spec.md)                                    | `done`     | [67](tasks/done/67-atelier-home-dom/spec.md)                                                                  |
-| 69  | [Scene vải 3D theo scroll phía sau trang chủ](tasks/todo/69-home-scroll-fabric-scene/spec.md)                                 | `review`   | [68](tasks/done/68-home-scroll-scene-spike/spec.md), ADR 0006 `accepted`                                      |
+| 69  | [Scene vải 3D theo scroll phía sau trang chủ](tasks/done/69-home-scroll-fabric-scene/spec.md)                                 | `done`     | [68](tasks/done/68-home-scroll-scene-spike/spec.md), ADR 0006 `accepted`                                      |
 | 70  | [Form "Yêu cầu tư vấn may đo" trên trang chủ](tasks/todo/70-tailoring-consultation-form/spec.md)                              | `todo`     | [67](tasks/done/67-atelier-home-dom/spec.md), endpoint be-demo                                                |
-| 71  | [Người mẫu 3D mặc Bộ vest ở phần mở màn trang chủ](tasks/todo/71-home-3d-model-figure/spec.md)                                | `todo`     | [69](tasks/todo/69-home-scroll-fabric-scene/spec.md), model vest, prototype trang chi tiết                    |
+| 71  | [Người mẫu 3D mặc Bộ vest ở phần mở màn trang chủ](tasks/todo/71-home-3d-model-figure/spec.md)                                | `todo`     | [69](tasks/done/69-home-scroll-fabric-scene/spec.md), model vest, prototype trang chi tiết                    |
 
 ## done — Đã hoàn tất
 
