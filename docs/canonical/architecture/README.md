@@ -37,13 +37,13 @@ Token hiện nằm trong memory; mock session không tự khôi phục sau F5. K
 
 ## SSR public catalog
 
-| Route dưới `/[locale]` | Phạm vi prefetch                        |
-| ---------------------- | --------------------------------------- |
-| `/products`            | Danh sách và bộ lọc catalog             |
-| `/categories/[slug]`   | Cây danh mục và sản phẩm theo slug      |
-| `/search`              | Kết quả theo query và page              |
-| `/products/[slug]`     | Sản phẩm và related products            |
-| `/home`                | Danh mục nổi bật và 5 sản phẩm mới nhất |
+| Route dưới `/[locale]` | Phạm vi prefetch                                 |
+| ---------------------- | ------------------------------------------------ |
+| `/products`            | Danh sách và bộ lọc catalog                      |
+| `/categories/[slug]`   | Cây danh mục và sản phẩm theo slug               |
+| `/search`              | Kết quả theo query và page                       |
+| `/products/[slug]`     | Sản phẩm và related products                     |
+| `/home`                | Danh mục và sản phẩm mới nhất (phần Hàng có sẵn) |
 
 Page dùng prefetch trong `(shop)/products/_lib/server/prefetchCatalog.ts`, QueryClient riêng từng request và `HydrationBoundary`; query key/shape dùng chung với hook browser. Chỉ dehydrate query thành công; query lỗi để client thử lại. Không ISR hoặc persistent cache.
 
@@ -57,10 +57,10 @@ MSW hỗ trợ flow chuyển tiếp khi bật mock. Playwright có HTTP catalog 
 
 ## 3D trong storefront
 
-- Hero: dynamic import `ssr: false`, `useCanRender3D`, idle/timer và fallback 2D. PDP: chỉ dynamic import khi mount; chưa dùng cùng capability gate với Hero.
+- Trang chủ hiện không tải 3D: từ ticket 67 trang là DOM và ảnh tĩnh, mỗi section có một vùng ảnh `data-home-visual` để scene của ticket 69 thay vào. `hero3d/` (shader carousel cũ) chưa có consumer, giữ tới ticket 69; `useCanRender3D` (dynamic import `ssr: false`, idle/timer, fallback 2D) là gate cho scene sau này. PDP: chỉ dynamic import khi mount; chưa dùng `useCanRender3D`.
 - Không import `three`/React Three từ route/layout chung. `drei` hiện chỉ ở PDP; không thêm HDR CDN dependency cho surface mới.
 - DOM giữ link, focus, ARIA và autoplay; WebGL chỉ vẽ pixel. Reduced motion, poster và CTA phải hoạt động khi WebGL lỗi.
-- Khi sửa scene, kiểm pause rAF ngoài viewport/tab ẩn, dispose texture/material và fallback 2D khi context lost. Hero ảnh DOM và canvas phải đồng bộ để không mất focus/feedback.
+- Khi sửa scene, kiểm pause rAF ngoài viewport/tab ẩn, dispose texture/material và fallback 2D khi context lost. Ảnh DOM và canvas phải đồng bộ khi handover để không mất focus/feedback.
 - Shader uniforms phải có khi ShaderMaterial khởi tạo; gán muộn có thể gây canvas đen. Không dùng backtick trong comment GLSL của TypeScript template literal; `active` là từ khóa GLSL dành riêng.
 - Baseline lịch sử 30/08/2026: Chromium 390×844, CPU 4×, 1.6 Mbps/150 ms, trung vị 3 lần; LCP WebGL 1524 ms, tắt gate/reduced motion 1516 ms. Chưa đo lại; không coi là hiệu năng hiện tại. Rà animation cũ tại commit `30961c2`.
 
