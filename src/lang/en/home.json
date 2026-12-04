@@ -1,102 +1,109 @@
 {
-  "hero": {
-    "badge": "New collection · 2026",
-    "titleLineOne": "Live distinct.",
-    "titleLineTwo": "Choose well.",
-    "subtitle": "Considered pieces for modern life — authentic, delivered fast, and easy to return.",
-    "cta": "Explore the edit",
-    "ctaSale": "View offers",
-    "trustItems": ["Free delivery", "30-day returns", "Authenticity guaranteed"],
-    "carouselLabel": "Featured collections",
-    "previousSlide": "Previous slide",
-    "nextSlide": "Next slide",
-    "slideNavigation": "Choose a slide",
-    "goToSlide": "Go to slide {number}",
-    "slides": {
-      "watch": {
-        "alt": "New shirts and fashion pieces from the current collection",
-        "eyebrow": "New collection",
-        "title": "The season's defining pieces",
-        "ctaLabel": "Explore new arrivals"
+  "opening": {
+    "eyebrow": "Tailoring atelier",
+    "title": "A tailored suit, cut to your own measurements.",
+    "subtitle": "Our tailors measure you, cut a pattern for you alone and adjust it over each fitting. Need something to wear now? Choose from our ready-to-wear.",
+    "exploreTailoring": "Explore tailoring",
+    "shopReadyToWear": "Shop ready-to-wear",
+    "imageAlt": "A man in a three-piece suit standing in warm light"
+  },
+  "fabrics": {
+    "eyebrow": "Fabric & colour",
+    "title": "Choose fabric and colour with your tailor, before the cut.",
+    "description": "At the consultation you handle the rolls in stock, compare colours in real light and pick a cloth that suits the occasion. Your tailor suggests fabrics for the fit and season you have in mind.",
+    "imageAlt": "Rolls of assorted fabrics and sewing patterns in a tailoring workshop",
+    "detailImageAlt": "Close-up of a woven fabric surface"
+  },
+  "styles": {
+    "eyebrow": "Styles",
+    "title": "Three styles, curated by the store.",
+    "subtitle": "Each style is a direction, not a fixed design: the fit, colour and fabric are still chosen for you.",
+    "cta": "Ask about this style",
+    "items": {
+      "vintage": {
+        "title": "Vintage",
+        "description": "Three pieces with a waistcoat, medium-width lapels and quietly patterned cloth. Made for weddings and formal occasions.",
+        "imageAlt": "An older man in a classic three-piece suit"
       },
-      "shoes": {
-        "alt": "A collection of leather shoes, sneakers, and boots on a bright backdrop",
-        "eyebrow": "Office to off-duty",
-        "title": "Shoes for every pace",
-        "ctaLabel": "Explore shoes"
+      "modern": {
+        "title": "Modern",
+        "description": "Clean lines, dark solid colours, few details. Right for the office and for evening events.",
+        "imageAlt": "A man in a black suit sitting on a chair"
       },
-      "bags": {
-        "alt": "A collection of handbags and backpacks in a store",
-        "eyebrow": "Carry your style",
-        "title": "Details make the difference",
-        "ctaLabel": "Explore bags"
+      "youthful": {
+        "title": "Youthful",
+        "description": "Lighter colours and an easy fit that pairs well with ready-to-wear shirts and trousers.",
+        "imageAlt": "A man in a tan suit"
       }
     }
   },
-  "categories": {
-    "title": "Shop by style",
-    "subtitle": "Start with the categories our customers love most.",
-    "viewAll": "View all",
-    "countLabel": "products",
-    "emptyTitle": "Categories are being updated",
-    "emptyDescription": "Explore the full collection while we finish curating featured categories."
-  },
-  "flashSale": {
-    "eyebrow": "Good prices, live now",
-    "title": "Offers worth seeing",
-    "subtitle": "Discover products at a better price — without a manufactured countdown.",
-    "cta": "View offers"
-  },
-  "bestSellers": {
-    "title": "Most wanted",
-    "viewAll": "View all"
-  },
-  "newArrivals": {
-    "title": "Just landed",
-    "subtitle": "Fresh pieces for the season ahead.",
-    "viewAll": "Discover more",
-    "emptyTitle": "No new arrivals yet",
-    "emptyDescription": "Explore the full collection to find a piece that fits."
-  },
-  "editorial": {
-    "eyebrow": "The everyday rhythm",
-    "title": "The building blocks of a day in motion.",
-    "description": "Considered pieces with easy proportions and materials that move naturally with the pace of your day.",
-    "cta": "Explore trousers & layers",
-    "imageAlt": "Curated clothing in a minimal fashion setting"
-  },
-  "benefits": {
-    "eyebrow": "Shop with confidence",
-    "sectionTitle": "Why choose us",
-    "shipping": {
-      "title": "Free delivery",
-      "description": "Complimentary nationwide delivery on orders over 300,000₫."
-    },
-    "returns": {
-      "title": "30-day returns",
-      "description": "Simple returns within 30 days when an item is not quite right."
-    },
-    "authentic": {
-      "title": "100% authentic",
-      "description": "Every product comes with transparent sourcing and information."
-    },
-    "support": {
-      "title": "Thoughtful support",
-      "description": "Our customer care team is always ready to help."
+  "process": {
+    "eyebrow": "Tailoring process",
+    "title": "From the consultation to the day you collect your suit.",
+    "subtitle": "The store tells you how long it takes at the consultation; it depends on the fabric and the fittings.",
+    "imageAlt": "A tailor cutting fabric on a table",
+    "steps": {
+      "consult": {
+        "title": "Consultation",
+        "description": "Talk through the occasion, style, fit, fabric and colour."
+      },
+      "measure": {
+        "title": "Measuring",
+        "description": "Our tailor takes your measurements to cut a pattern for you alone."
+      },
+      "basteFitting": {
+        "title": "Baste fitting",
+        "description": "The first fitting, in a loosely stitched garment, adjusted to your build."
+      },
+      "finalFitting": {
+        "title": "Final fitting",
+        "description": "A fitting when the garment is nearly finished, for the last details."
+      },
+      "delivery": {
+        "title": "Delivery",
+        "description": "Collect your suit. Alterations are free for 30 days after delivery."
+      }
     }
   },
-  "testimonials": {
-    "title": "What customers say"
+  "readyToWear": {
+    "eyebrow": "Ready-to-wear",
+    "title": "Wear it today: trousers, shirts and more.",
+    "subtitle": "Pick a colour and size in stock and order directly.",
+    "viewAll": "View all products",
+    "imageAlt": "Trousers and ready-to-wear pieces in the store",
+    "categories": {
+      "title": "Categories",
+      "emptyTitle": "Categories are being updated",
+      "emptyDescription": "Browse every product while the store finishes its categories."
+    },
+    "newArrivals": {
+      "title": "New arrivals",
+      "emptyTitle": "No new products yet",
+      "emptyDescription": "Browse every product to find the right piece."
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Book a tailoring consultation.",
+    "subtitle": "Contact the store to arrange a consultation and measuring.",
+    "imageAlt": "A tailor holding a checked fabric swatch book",
+    "pendingTitle": "Contact details are awaiting the store",
+    "pendingDescription": "Phone, address and opening hours will appear here.",
+    "fields": {
+      "phone": "Phone",
+      "address": "Address",
+      "hours": "Opening hours"
+    },
+    "pendingValue": "Awaiting the store"
   },
   "newsletter": {
-    "eyebrow": "Antigravity Journal",
-    "title": "Stay one step ahead.",
-    "subtitle": "Get new collections, design stories, and offers genuinely worth knowing about.",
-    "submit": "Join the list",
+    "title": "News from the atelier",
+    "subtitle": "New fabrics, styles and ready-to-wear arrivals.",
+    "submit": "Subscribe",
     "emailLabel": "Email address",
     "placeholder": "you@example.com",
-    "invalidEmail": "Enter a valid email address.",
-    "successTitle": "You are on the list!",
-    "successDescription": "Thanks for subscribing to our updates."
+    "invalidEmail": "Please enter a valid email address.",
+    "successTitle": "You're subscribed!",
+    "successDescription": "Thanks for signing up."
   }
 }

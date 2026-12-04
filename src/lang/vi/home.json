@@ -1,97 +1,104 @@
 {
-  "hero": {
-    "badge": "Bộ sưu tập mới · 2026",
-    "titleLineOne": "Sống khác biệt.",
-    "titleLineTwo": "Chọn tinh tế.",
-    "subtitle": "Những thiết kế chọn lọc cho nhịp sống hiện đại — chính hãng, giao nhanh và dễ dàng đổi trả.",
-    "cta": "Khám phá ngay",
-    "ctaSale": "Xem ưu đãi",
-    "trustItems": ["Miễn phí giao hàng", "Đổi trả trong 30 ngày", "Cam kết chính hãng"],
-    "carouselLabel": "Bộ sưu tập nổi bật",
-    "previousSlide": "Slide trước",
-    "nextSlide": "Slide tiếp theo",
-    "slideNavigation": "Chọn slide",
-    "goToSlide": "Đi đến slide {number}",
-    "slides": {
-      "watch": {
-        "alt": "Áo sơ mi và trang phục mới trong bộ sưu tập thời trang",
-        "eyebrow": "Bộ sưu tập mới",
-        "title": "Điểm nhấn cho mùa này",
-        "ctaLabel": "Khám phá trang phục mới"
+  "opening": {
+    "eyebrow": "Atelier may đo",
+    "title": "Bộ vest May đo, cắt riêng theo số đo của bạn.",
+    "subtitle": "Thợ của cửa hàng đo, cắt rập riêng và chỉnh qua từng lần thử. Cần đồ mặc ngay, bạn chọn trong Hàng có sẵn.",
+    "exploreTailoring": "Khám phá may đo",
+    "shopReadyToWear": "Mua hàng có sẵn",
+    "imageAlt": "Người đàn ông mặc bộ vest ba món đứng trong ánh sáng ấm"
+  },
+  "fabrics": {
+    "eyebrow": "Vải & màu",
+    "title": "Chọn vải và màu cùng thợ, trước khi cắt.",
+    "description": "Ở buổi tư vấn, bạn xem tận tay các cuộn vải đang có, so màu dưới ánh sáng thật và chọn chất liệu hợp với dịp mặc. Thợ gợi ý vải theo phom và mùa bạn mặc.",
+    "imageAlt": "Những cuộn vải nhiều màu và rập may trong xưởng may",
+    "detailImageAlt": "Cận cảnh mặt vải dệt"
+  },
+  "styles": {
+    "eyebrow": "Phong cách",
+    "title": "Ba phong cách cửa hàng tuyển chọn.",
+    "subtitle": "Mỗi phong cách là một định hướng, không phải một mẫu cố định: phom, màu và vải vẫn chọn theo bạn.",
+    "cta": "Tư vấn phong cách này",
+    "items": {
+      "vintage": {
+        "title": "Vintage",
+        "description": "Bộ ba món có gile, ve rộng vừa, vải hoa văn trầm. Hợp tiệc cưới và những dịp trang trọng.",
+        "imageAlt": "Người đàn ông lớn tuổi mặc bộ vest ba món phong cách cổ điển"
       },
-      "shoes": {
-        "alt": "Bộ sưu tập giày da, sneaker và boots trên nền sáng",
-        "eyebrow": "Từ công sở đến đường phố",
-        "title": "Giày cho mọi nhịp sống",
-        "ctaLabel": "Khám phá giày"
+      "modern": {
+        "title": "Hiện đại",
+        "description": "Đường cắt gọn, màu trơn tối, ít chi tiết. Mặc đi làm và dự sự kiện đều hợp.",
+        "imageAlt": "Người đàn ông mặc bộ vest đen ngồi trên ghế"
       },
-      "bags": {
-        "alt": "Bộ sưu tập túi xách và ba lô trong cửa hàng",
-        "eyebrow": "Mang theo phong cách",
-        "title": "Chi tiết tạo khác biệt",
-        "ctaLabel": "Khám phá túi"
+      "youthful": {
+        "title": "Trẻ trung",
+        "description": "Màu sáng hơn, phom thoải mái, dễ phối với sơ mi và quần âu có sẵn.",
+        "imageAlt": "Người đàn ông mặc bộ vest màu be"
       }
     }
   },
-  "categories": {
-    "title": "Mua sắm theo phong cách",
-    "subtitle": "Bắt đầu từ những danh mục được yêu thích nhất.",
-    "viewAll": "Xem tất cả",
-    "countLabel": "sản phẩm",
-    "emptyTitle": "Danh mục đang được cập nhật",
-    "emptyDescription": "Hãy khám phá toàn bộ sản phẩm trong khi chúng tôi hoàn thiện các danh mục nổi bật."
-  },
-  "flashSale": {
-    "eyebrow": "Giá tốt đang diễn ra",
-    "title": "Ưu đãi đáng chú ý",
-    "subtitle": "Khám phá các sản phẩm đang có mức giá tốt — không tạo áp lực đếm ngược giả.",
-    "cta": "Xem ưu đãi"
-  },
-  "bestSellers": {
-    "title": "Được chọn nhiều nhất",
-    "viewAll": "Xem tất cả"
-  },
-  "newArrivals": {
-    "title": "Vừa cập bến",
-    "subtitle": "Những thiết kế mới cho tủ đồ mùa này.",
-    "viewAll": "Khám phá thêm",
-    "emptyTitle": "Chưa có sản phẩm mới",
-    "emptyDescription": "Hãy xem toàn bộ bộ sưu tập để tìm thiết kế phù hợp."
-  },
-  "editorial": {
-    "eyebrow": "Nhịp điệu thường ngày",
-    "title": "Những lớp nền cho một ngày nhiều chuyển động.",
-    "description": "Chọn các thiết kế dễ kết hợp, có tỷ lệ vừa vặn và chất liệu phù hợp để đồng hành cùng nhịp sống của bạn.",
-    "cta": "Khám phá quần & trang phục",
-    "imageAlt": "Trang phục được chọn lọc trong không gian thời trang tối giản"
-  },
-  "benefits": {
-    "eyebrow": "Mua sắm vững tâm",
-    "sectionTitle": "Vì sao chọn chúng tôi",
-    "shipping": {
-      "title": "Miễn phí vận chuyển",
-      "description": "Đơn hàng từ 300.000đ được miễn phí giao hàng toàn quốc."
-    },
-    "returns": {
-      "title": "Đổi trả 30 ngày",
-      "description": "Đổi trả đơn giản trong vòng 30 ngày nếu sản phẩm chưa phù hợp."
-    },
-    "authentic": {
-      "title": "Hàng chính hãng 100%",
-      "description": "Mọi sản phẩm đều có nguồn gốc và thông tin minh bạch."
-    },
-    "support": {
-      "title": "Hỗ trợ tận tâm",
-      "description": "Đội ngũ chăm sóc khách hàng luôn sẵn sàng đồng hành."
+  "process": {
+    "eyebrow": "Quy trình may đo",
+    "title": "Từ buổi tư vấn tới ngày nhận Bộ vest.",
+    "subtitle": "Thời gian may do cửa hàng báo khi tư vấn, tùy vải và số lần thử.",
+    "imageAlt": "Thợ may đang cắt vải trên bàn",
+    "steps": {
+      "consult": {
+        "title": "Tư vấn",
+        "description": "Trao đổi về dịp mặc, Phong cách, phom, vải và màu."
+      },
+      "measure": {
+        "title": "Đo",
+        "description": "Thợ của cửa hàng lấy số đo để cắt rập riêng cho bạn."
+      },
+      "basteFitting": {
+        "title": "Thử nháp",
+        "description": "Lần thử đầu với món mới khâu lược, thợ chỉnh theo dáng người."
+      },
+      "finalFitting": {
+        "title": "Thử hoàn thiện",
+        "description": "Lần thử khi món gần xong, chỉnh những chi tiết cuối."
+      },
+      "delivery": {
+        "title": "Giao",
+        "description": "Nhận Bộ vest. Cửa hàng chỉnh miễn phí trong 30 ngày sau khi giao."
+      }
     }
   },
-  "testimonials": {
-    "title": "Khách hàng nói gì?"
+  "readyToWear": {
+    "eyebrow": "Hàng có sẵn",
+    "title": "Mặc được ngay: quần âu, áo sơ mi và hơn thế.",
+    "subtitle": "Chọn màu và size có sẵn, đặt mua trực tiếp.",
+    "viewAll": "Xem tất cả sản phẩm",
+    "imageAlt": "Quần âu và trang phục có sẵn trong cửa hàng",
+    "categories": {
+      "title": "Danh mục",
+      "emptyTitle": "Danh mục đang được cập nhật",
+      "emptyDescription": "Hãy xem toàn bộ sản phẩm trong khi cửa hàng hoàn thiện các danh mục."
+    },
+    "newArrivals": {
+      "title": "Hàng mới về",
+      "emptyTitle": "Chưa có sản phẩm mới",
+      "emptyDescription": "Hãy xem toàn bộ sản phẩm để tìm món phù hợp."
+    }
+  },
+  "contact": {
+    "eyebrow": "Liên hệ",
+    "title": "Đặt lịch tư vấn may đo.",
+    "subtitle": "Liên hệ cửa hàng để hẹn buổi tư vấn và đo.",
+    "imageAlt": "Thợ may cầm bảng mẫu vải kẻ ô",
+    "pendingTitle": "Thông tin liên hệ đang chờ cửa hàng cung cấp",
+    "pendingDescription": "Số điện thoại, địa chỉ và giờ mở cửa sẽ được cập nhật tại đây.",
+    "fields": {
+      "phone": "Điện thoại",
+      "address": "Địa chỉ",
+      "hours": "Giờ mở cửa"
+    },
+    "pendingValue": "Chờ cửa hàng cung cấp"
   },
   "newsletter": {
-    "eyebrow": "Antigravity Journal",
-    "title": "Đi trước một nhịp.",
-    "subtitle": "Nhận tin về bộ sưu tập mới, câu chuyện thiết kế và những ưu đãi thực sự đáng chú ý.",
+    "title": "Nhận tin từ atelier",
+    "subtitle": "Tin về vải mới, Phong cách và Hàng có sẵn vừa về.",
     "submit": "Đăng ký nhận tin",
     "emailLabel": "Địa chỉ email",
     "placeholder": "email@cuaban.com",

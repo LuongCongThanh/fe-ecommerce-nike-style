@@ -16,7 +16,7 @@ export function CategoryCard({ name, image, productCount, href, countLabel }: Ca
         <div className="group-hover:border-foreground/30 relative aspect-square overflow-hidden rounded-xl border border-transparent transition-colors duration-(--duration-normal) ease-out">
           <Image
             src={image}
-            alt={name}
+            alt=""
             fill
             className="object-cover transition-transform duration-(--duration-normal) ease-out group-hover:-translate-y-0.5"
             sizes="(max-width: 768px) 50vw, 25vw"
