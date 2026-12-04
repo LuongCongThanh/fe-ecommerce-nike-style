@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import type { ComponentProps } from 'react';
 
 import type { StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
 import { Badge } from '@/shared/components/Badge';
@@ -7,7 +8,9 @@ import { Badge } from '@/shared/components/Badge';
 // riêng để phân biệt được ở cái nhìn đầu tiên. RETURN_REQUESTED/RETURNED chỉ nhánh sau DELIVERED nên
 // dùng lại 'outline'/'secondary' — không bao giờ hiển thị cạnh các trạng thái đang vận chuyển.
 // Nhãn nằm ở `order.statusLabels.<STATUS>` của từng locale.
-const STATUS_VARIANT: Record<StorefrontOrderStatus, 'default' | 'secondary' | 'destructive' | 'outline' | 'warning' | 'info' | 'success'> = {
+type BadgeVariant = NonNullable<ComponentProps<typeof Badge>['variant']>;
+
+const STATUS_VARIANT: Record<StorefrontOrderStatus, BadgeVariant> = {
   PENDING: 'secondary',
   PROCESSING: 'info',
   PACKED: 'warning',

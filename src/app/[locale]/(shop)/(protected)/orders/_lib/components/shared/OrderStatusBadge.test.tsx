@@ -20,6 +20,18 @@ const VI_LABELS: Record<StorefrontOrderStatus, string> = {
   RETURNED: 'Đã trả hàng',
 };
 
+const EN_LABELS: Record<StorefrontOrderStatus, string> = {
+  PENDING: 'Pending confirmation',
+  PROCESSING: 'Processing',
+  PACKED: 'Packed',
+  SHIPPED: 'Shipped',
+  DELIVERED: 'Delivered',
+  CANCELLED: 'Cancelled',
+  RETURN_REQUESTED: 'Return requested',
+  RETURNED: 'Returned',
+};
+
+// VI_LABELS là Record<StorefrontOrderStatus, …> nên tập khóa đúng bằng các trạng thái.
 const STATUSES = Object.keys(VI_LABELS) as StorefrontOrderStatus[];
 
 describe('OrderStatusBadge', () => {
@@ -29,14 +41,14 @@ describe('OrderStatusBadge', () => {
     expect(screen.getByText(VI_LABELS[status])).toBeInTheDocument();
   });
 
-  it('shows the English label when the locale is en', () => {
+  it.each(STATUSES)('shows the English label for %s when the locale is en', (status) => {
     render(
       <NextIntlClientProvider locale="en" messages={{ order: en }}>
-        <OrderStatusBadge status="RETURN_REQUESTED" />
+        <OrderStatusBadge status={status} />
       </NextIntlClientProvider>,
     );
 
-    expect(screen.getByText('Return requested')).toBeInTheDocument();
+    expect(screen.getByText(EN_LABELS[status])).toBeInTheDocument();
   });
 
   it('has a label for every status in both locales', () => {
