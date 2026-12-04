@@ -110,6 +110,9 @@ export const COVERAGE_MANIFEST: Readonly<Record<string, readonly string[] | null
   'src/modules/catalog/queries/catalogQuery.ts': ['src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts'],
   'src/modules/catalog/server/prefetchCatalog.ts': ['src/app/[locale]/(shop)/products/_lib/server/prefetchCatalog.ts'],
   'src/modules/home/hooks/useCanRender3D.ts': ['src/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D.ts'],
+  // Task 69: the home scroll scene's gate and its pure scroll journey, new with ADR 0006.
+  'src/app/[locale]/(shop)/home/_lib/components/scene/HomeScene.tsx': null,
+  'src/app/[locale]/(shop)/home/_lib/components/scene/sceneJourney.ts': null,
   'src/shared/components/ErrorState.tsx': null,
   'src/shared/components/LoadingSpinner.tsx': null,
   'src/shared/components/PageLoader.tsx': null,
