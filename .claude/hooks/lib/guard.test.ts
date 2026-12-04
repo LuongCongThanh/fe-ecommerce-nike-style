@@ -11,7 +11,7 @@ import { canSymlink } from '../../../scripts/testing/can-symlink';
 
 const config = JSON.parse(readFileSync(resolve(__dirname, 'guard.fixture.json'), 'utf8')) as GuardConfig;
 const ROOT = '/work/wt/feat-x';
-const TASK = 'docs/plan/tasks/todo/03-card';
+const TASK = 'docs/supporting/plan/tasks/todo/03-card';
 
 const ctx = (over: Partial<GuardContext> = {}): GuardContext => ({
   config,
@@ -73,7 +73,7 @@ const rows: Row[] = [
   ['agent skills', file('Write', `${ROOT}/.claude/skills/x/SKILL.md`), ctx(), 'deny-path'],
   ['.mcp.json', file('Edit', `${ROOT}/.mcp.json`), ctx(), 'deny-path'],
   ['scripts', file('Edit', `${ROOT}/scripts/agent-run/state.ts`), ctx(), 'deny-path'],
-  ['inbox', file('Write', `${ROOT}/docs/plan/AGENT-INBOX.md`), ctx(), 'deny-path'],
+  ['inbox', file('Write', `${ROOT}/docs/supporting/plan/AGENT-INBOX.md`), ctx(), 'deny-path'],
   ['.agent-run state', file('Write', `${ROOT}/.agent-run/state.json`), ctx(), 'deny-path'],
   ['husky', file('Edit', `${ROOT}/.husky/pre-commit`), ctx(), 'deny-path'],
   ['commitlint', file('Edit', `${ROOT}/commitlint.config.mjs`), ctx(), 'deny-path'],
@@ -86,7 +86,7 @@ const rows: Row[] = [
   ['playwright config', file('Edit', `${ROOT}/playwright.config.ts`), ctx(), 'deny-path'],
   ['workflows', file('Edit', `${ROOT}/.github/workflows/ci.yml`), ctx(), 'deny-path'],
   ['PR template', file('Edit', `${ROOT}/.github/pull_request_template.md`), ctx(), 'deny-path'],
-  ['adr', file('Write', `${ROOT}/docs/adr/0001-x.md`), ctx(), 'deny-path'],
+  ['adr', file('Write', `${ROOT}/docs/canonical/adr/0001-x.md`), ctx(), 'deny-path'],
   ['AGENTS.md is open to agents', file('Edit', `${ROOT}/AGENTS.md`), ctx(), 'allow'],
   ['CLAUDE.md is open to agents', file('Edit', `${ROOT}/CLAUDE.md`), ctx(), 'allow'],
   ['legacy apps', file('Edit', `${ROOT}/apps/web/x.ts`), ctx(), 'deny-path'],
@@ -128,7 +128,7 @@ const rows: Row[] = [
   // --- phase exceptions ---
   ['planner writes its plan.md', file('Write', `${ROOT}/${TASK}/plan.md`), ctx({ phase: 'plan' }), 'allow'],
   ['planner cannot write src', file('Write', `${ROOT}/src/a.ts`), ctx({ phase: 'plan' }), 'phase'],
-  ['planner cannot write other task plan', file('Write', `${ROOT}/docs/plan/tasks/todo/04-x/plan.md`), ctx({ phase: 'plan' }), 'phase'],
+  ['planner cannot write other task plan', file('Write', `${ROOT}/docs/supporting/plan/tasks/todo/04-x/plan.md`), ctx({ phase: 'plan' }), 'phase'],
   ['planner cannot write spec.md', file('Write', `${ROOT}/${TASK}/spec.md`), ctx({ phase: 'plan' }), 'phase'],
   ['planner cannot write report.md', file('Write', `${ROOT}/${TASK}/report.md`), ctx({ phase: 'plan' }), 'phase'],
   ['planner has no bash', bash('pnpm test'), ctx({ phase: 'plan' }), 'command'],
@@ -275,9 +275,14 @@ const rows: Row[] = [
   ['filter then unallowed command', bash('pnpm test | tail -3 | sh'), ctx(), 'command'],
   ['planner: no filters either', bash('pnpm test | tail'), ctx({ phase: 'plan' }), 'command'],
   // --- read-only commands ---
-  ['cat spec and plan', bash('cat docs/plan/tasks/todo/03-x/spec.md docs/plan/tasks/todo/03-x/plan.md'), ctx(), 'allow'],
-  ['cat template; echo; cat', bash('cat .github/pull_request_template.md; echo ----; cat docs/plan/tasks/todo/03-x/report.md'), ctx(), 'allow'],
-  ['cd task dir && cat', bash('cd docs/plan/tasks/todo/03-x && cat spec.md plan.md'), ctx(), 'allow'],
+  ['cat spec and plan', bash('cat docs/supporting/plan/tasks/todo/03-x/spec.md docs/supporting/plan/tasks/todo/03-x/plan.md'), ctx(), 'allow'],
+  [
+    'cat template; echo; cat',
+    bash('cat .github/pull_request_template.md; echo ----; cat docs/supporting/plan/tasks/todo/03-x/report.md'),
+    ctx(),
+    'allow',
+  ],
+  ['cd task dir && cat', bash('cd docs/supporting/plan/tasks/todo/03-x && cat spec.md plan.md'), ctx(), 'allow'],
   ['cd with absolute path inside worktree', bash(`cd ${ROOT}/docs && cat a.md`), ctx(), 'allow'],
   ['ls', bash('ls -la src/components'), ctx(), 'allow'],
   ['echo', bash('echo hello'), ctx(), 'allow'],
@@ -286,11 +291,11 @@ const rows: Row[] = [
   ['git show', bash('git show HEAD~1 --stat'), ctx(), 'allow'],
   ['git diff with pathspec', bash('git diff dev...HEAD -- src/a.ts'), ctx(), 'allow'],
   ['git diff piped to head', bash('git diff dev...HEAD | head -50'), ctx(), 'allow'],
-  ['reviewer cat', bash('cat docs/plan/tasks/todo/03-x/spec.md'), ctx({ phase: 'review' }), 'allow'],
+  ['reviewer cat', bash('cat docs/supporting/plan/tasks/todo/03-x/spec.md'), ctx({ phase: 'review' }), 'allow'],
   ['reviewer git status', bash('git status'), ctx({ phase: 'review' }), 'allow'],
   ['reviewer git rev-parse', bash('git rev-parse dev'), ctx({ phase: 'review' }), 'allow'],
   ['reviewer ls', bash('ls src'), ctx({ phase: 'review' }), 'allow'],
-  ['retro cat', bash('cat docs/plan/tasks/todo/03-x/report.md'), ctx({ phase: 'retro' }), 'allow'],
+  ['retro cat', bash('cat docs/supporting/plan/tasks/todo/03-x/report.md'), ctx({ phase: 'retro' }), 'allow'],
   ['reviewer cannot run pnpm', bash('pnpm typecheck'), ctx({ phase: 'review' }), 'command'],
   ['planner has no cat', bash('cat spec.md'), ctx({ phase: 'plan' }), 'command'],
   ['planner has no git status', bash('git status'), ctx({ phase: 'plan' }), 'command'],

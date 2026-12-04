@@ -16,7 +16,7 @@ function write(path: string, contents: string): void {
 }
 
 function task(name: string, frontmatter: string, body = ''): void {
-  write(`docs/plan/tasks/todo/${name}/spec.md`, `---\n${frontmatter}\n---\n\nPart of 07-workflow-structure-map\n\n${body}\n`);
+  write(`docs/supporting/plan/tasks/todo/${name}/spec.md`, `---\n${frontmatter}\n---\n\nPart of 07-workflow-structure-map\n\n${body}\n`);
 }
 
 beforeEach(() => {
@@ -74,15 +74,17 @@ describe('checkDocs local links and anchors', () => {
 describe('checkDocs file paths in inline code', () => {
   it('reports a maintained doc that names a missing repository file', async () => {
     write('src/shared/api/http.ts', '');
-    write('docs/architecture/README.md', 'Transport: `src/shared/api/http.ts`, old: `src/shared/api/fetcher.ts`.\n');
+    write('docs/canonical/architecture/README.md', 'Transport: `src/shared/api/http.ts`, old: `src/shared/api/fetcher.ts`.\n');
 
-    expect(await checkDocs(root, { format: false })).toEqual(['docs/architecture/README.md:1: names missing file src/shared/api/fetcher.ts']);
+    expect(await checkDocs(root, { format: false })).toEqual([
+      'docs/canonical/architecture/README.md:1: names missing file src/shared/api/fetcher.ts',
+    ]);
   });
 
   it('ignores globs, placeholders, fenced code and history docs', async () => {
-    write('docs/architecture/README.md', 'Globs `src/**/*.test.ts` and `src/app/<route>/_lib/api.ts`.\n\n```\nsrc/gone.ts\n```\n');
-    write('docs/adr/0001-x.md', 'Moved `src/old/env.ts` away.\n');
-    write('docs/research/notes.md', 'Was `src/features/catalog.ts`.\n');
+    write('docs/canonical/architecture/README.md', 'Globs `src/**/*.test.ts` and `src/app/<route>/_lib/api.ts`.\n\n```\nsrc/gone.ts\n```\n');
+    write('docs/canonical/adr/0001-x.md', 'Moved `src/old/env.ts` away.\n');
+    write('docs/supporting/research/notes.md', 'Was `src/features/catalog.ts`.\n');
 
     expect(await checkDocs(root, { format: false })).toEqual([]);
   });
@@ -102,10 +104,10 @@ describe('checkDocs task graph', () => {
   });
 
   it('validates blockers and parent records across status folders', async () => {
-    write('docs/plan/tasks/done/07-workflow-structure-map/spec.md', '---\nstatus: done\nkind: docs\n---\n');
+    write('docs/supporting/plan/tasks/done/07-workflow-structure-map/spec.md', '---\nstatus: done\nkind: docs\n---\n');
     task('08-child', 'status: todo\nblocked-by: [07-workflow-structure-map]\nkind: docs');
     expect(await checkDocs(root, { format: false })).toEqual([]);
-    write('docs/plan/tasks/wontfix/09-cancelled/spec.md', '---\nstatus: todo\nkind: docs\nblocked-by: [99-missing]\n---\n');
+    write('docs/supporting/plan/tasks/wontfix/09-cancelled/spec.md', '---\nstatus: todo\nkind: docs\nblocked-by: [99-missing]\n---\n');
     expect((await checkDocs(root, { format: false })).join('\n')).toContain('unknown blocker 99-missing');
   });
 
@@ -119,7 +121,7 @@ describe('checkDocs task graph', () => {
 describe('checkDocs live consumers', () => {
   it('reports literal links to removed docs in live roles but ignores historical task artifacts', async () => {
     write('.agents/skills/local/SKILL.md', 'Read docs/FRONTEND-GUIDE.md\n');
-    write('docs/plan/tasks/todo/12-history/report.md', 'Removed docs/FRONTEND-GUIDE.md\n');
+    write('docs/supporting/plan/tasks/todo/12-history/report.md', 'Removed docs/FRONTEND-GUIDE.md\n');
     const problems = await checkDocs(root, { format: false });
     expect(problems).toHaveLength(1);
     expect(problems[0]).toContain('.agents/skills/local/SKILL.md');

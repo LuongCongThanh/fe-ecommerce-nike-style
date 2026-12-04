@@ -152,7 +152,7 @@ function checkLinks(root: string, markdown: string[]): string[] {
 // placeholders (`*`, `<NN>`, `{a,b}`) are patterns, not files, so they are not matched.
 const CODE_PATH = /^(?:src|scripts|e2e|\.claude)\/[\w.@()[\]/-]+\.(?:ts|tsx|mjs|js|json|css|md)$/;
 // ADRs and research notes record the past, so they may name files that are gone.
-const HISTORY_DOCS = ['docs/adr/', 'docs/research/'];
+const HISTORY_DOCS = ['docs/canonical/adr/', 'docs/supporting/research/'];
 
 function inlineCode(text: string): { value: string; line: number }[] {
   const found: { value: string; line: number }[] = [];

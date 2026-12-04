@@ -2,9 +2,9 @@
 
 ## Cấu trúc dự án
 
-- `src/app` giữ entry point và code riêng route trong `_lib/`; client, generated contract và Endpoint list ở `src/shared/api/`; schema dùng chung ở `src/shared/api/schemas/`, schema route-owned/form ở `_lib/schemas/`; request functions và mapper ở `_lib/api/` của route sở hữu; MSW ở `src/testing/msw/`. Xem [ADR 0004](docs/adr/0004-backend-code-shared-or-module.md) và [ADR 0005](docs/adr/0005-one-endpoint-list-request-functions-in-routes.md).
+- `src/app` giữ entry point và code riêng route trong `_lib/`; client, generated contract và Endpoint list ở `src/shared/api/`; schema dùng chung ở `src/shared/api/schemas/`, schema route-owned/form ở `_lib/schemas/`; request functions và mapper ở `_lib/api/` của route sở hữu; MSW ở `src/testing/msw/`. Xem [ADR 0004](docs/canonical/adr/0004-backend-code-shared-or-module.md) và [ADR 0005](docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md).
 - Repo này là một app Next.js độc lập ở root (App Router; phục vụ khách hàng; hỗ trợ `vi` và `en`); không còn Turborepo/pnpm workspace.
-- Ngoại lệ: các route `account`, `cart`, `categories`, `checkout`, `home`, `orders`, `products`, `search` và `wishlist` không có screen module riêng. Code màn hình chỉ dùng trong một route nằm trong private `_lib/` của route đó, chia theo category (`api/`, `components/`, `hooks/`, `queries/`, `schemas/`); chỉ thêm thư mục feature khi category có từ 2 feature trở lên. Route con dùng chung `_lib` của route gốc. Route cần đăng nhập (`account`, `checkout`, `orders`) nằm trong route group `(shop)/(protected)/` với một layout `AuthGuard`. Các trang `(auth)` (`login`, `register`, `forgot-password`, `reset-password`) dùng chung một `(auth)/_lib/`; session (`guard/`), store và service cũng nằm trong `(auth)/_lib/`, và `(auth)/_lib/guard/` là phần duy nhất của `(auth)/_lib` mà group khác, layout và provider được import. Domain mà nhiều route shop dùng chung nằm trong `_lib` của route sở hữu: catalog và order keys/service ở `products/_lib/`, cart ở `cart/_lib/`, wishlist ở `wishlist/_lib/`; route khác và `(shop)/_lib` import thẳng. Quyết định và ranh giới chi tiết ở [ADR 0003](docs/adr/0003-route-local-screen-code.md).
+- Ngoại lệ: các route `account`, `cart`, `categories`, `checkout`, `home`, `orders`, `products`, `search` và `wishlist` không có screen module riêng. Code màn hình chỉ dùng trong một route nằm trong private `_lib/` của route đó, chia theo category (`api/`, `components/`, `hooks/`, `queries/`, `schemas/`); chỉ thêm thư mục feature khi category có từ 2 feature trở lên. Route con dùng chung `_lib` của route gốc. Route cần đăng nhập (`account`, `checkout`, `orders`) nằm trong route group `(shop)/(protected)/` với một layout `AuthGuard`. Các trang `(auth)` (`login`, `register`, `forgot-password`, `reset-password`) dùng chung một `(auth)/_lib/`; session (`guard/`), store và service cũng nằm trong `(auth)/_lib/`, và `(auth)/_lib/guard/` là phần duy nhất của `(auth)/_lib` mà group khác, layout và provider được import. Domain mà nhiều route shop dùng chung nằm trong `_lib` của route sở hữu: catalog và order keys/service ở `products/_lib/`, cart ở `cart/_lib/`, wishlist ở `wishlist/_lib/`; route khác và `(shop)/_lib` import thẳng. Quyết định và ranh giới chi tiết ở [ADR 0003](docs/canonical/adr/0003-route-local-screen-code.md).
 - Đặt file `*.test.ts(x)` cạnh mã hoặc điểm vào được kiểm thử. Vitest setup nằm ở `src/testing/setup.ts`; helper render dùng chung ở `src/testing/render.tsx`.
 - Catalog đọc API thật từ `be-demo`. MSW hỗ trợ các luồng storefront đang chờ API tương ứng.
 - Không import source backend; mọi lời gọi Backend đi qua client trong `src/shared/api/` (`browser-client.ts`, `server-backend-client.ts`; transport axios cũ ở `src/shared/api/legacy/http.ts`; `ApiError` ở `src/shared/api/errors/api-error.ts`).
@@ -14,7 +14,7 @@
 - `README.md`: phạm vi sản phẩm, kiến trúc, môi trường và quy ước repository.
 - `CONTRIBUTING.md`: branch, commit, pull request, hook và CI.
 - `DESIGN.md`: hợp đồng visual và các commerce interaction checks.
-- `docs/architecture/README.md`: cấu trúc hiện tại; `docs/architecture/api-integration.md`: transport/cutover; `docs/plan/README.md`: ticket và thứ tự thực hiện.
+- `docs/canonical/architecture/README.md`: cấu trúc hiện tại; `docs/canonical/architecture/api-integration.md`: transport/cutover; `docs/supporting/plan/README.md`: ticket và thứ tự thực hiện.
 
 - Không dựa vào đường dẫn tài liệu trước khi xác nhận nó tồn tại trong checkout hiện tại.
 - Nếu tài liệu và code mâu thuẫn, báo rõ thay vì tự suy diễn yêu cầu ảnh hưởng public API hoặc domain behavior.
@@ -55,8 +55,8 @@ pnpm build
 - Storefront hỗ trợ hai ngôn ngữ.
 - Giữ thay đổi theo vertical slice có thể kiểm thử và bổ sung test gần nhất có giá trị.
 
-- Convention chi tiết dùng chung nằm trong `.claude/rules/`. Claude Code nạp theo phạm vi đường dẫn. Codex đọc các file phù hợp theo bản đồ trong `docs/conventions/code-conventions.md`.
-- Xem bản đồ convention và checklist tại `docs/conventions/code-conventions.md`.
+- Convention chi tiết dùng chung nằm trong `.claude/rules/`. Claude Code nạp theo phạm vi đường dẫn. Codex đọc các file phù hợp theo bản đồ trong `docs/canonical/conventions/code-conventions.md`.
+- Xem bản đồ convention và checklist tại `docs/canonical/conventions/code-conventions.md`.
 - `CLAUDE.md` import file này để Codex và Claude Code dùng chung nguồn hướng dẫn cấp repository.
 
 ## Quy trình task và GitHub
@@ -64,7 +64,7 @@ pnpm build
 - Mọi agent (Codex, Claude Code, Copilot và agent khác) dùng cùng spec, trạng thái, tiêu chí nghiệm thu và quy tắc Git. Với task đã đủ điều kiện, làm lần lượt: đọc spec → lập `plan.md` bằng skill `plan-task` → triển khai và ghi `report.md` → chạy kiểm tra → review theo spec và quy tắc repo.
 - Chọn một công cụ cho từng bước. Khi đổi công cụ, tiếp tục từ `spec.md`, `plan.md`, diff hiện tại và `report.md` nếu đã có. Dùng `handoff.md` nếu lần chạy trước để lại. Kiểm tra lại bước nào đã hoàn thành trước khi làm tiếp.
 
-- Task chưa hoàn tất nằm trong file Markdown cục bộ `docs/plan/tasks/todo/<NN>-<tên>/spec.md`, không dùng GitHub Issues. Task hoàn tất ở `docs/plan/tasks/done/`, ticket đã quyết định bỏ ở `docs/plan/tasks/wontfix/`. Schema, vòng đời, quyền status và ngoại lệ Wayfinder: `docs/agents/issue-tracker.md`; index điều hướng: `docs/plan/README.md`; vận hành: `docs/agents/runner.md`.
+- Task chưa hoàn tất nằm trong file Markdown cục bộ `docs/supporting/plan/tasks/todo/<NN>-<tên>/spec.md`, không dùng GitHub Issues. Task hoàn tất ở `docs/supporting/plan/tasks/done/`, ticket đã quyết định bỏ ở `docs/supporting/plan/tasks/wontfix/`. Schema, vòng đời, quyền status và ngoại lệ Wayfinder: `docs/agents/issue-tracker.md`; index điều hướng: `docs/supporting/plan/README.md`; vận hành: `docs/agents/runner.md`.
 - Chỉ nhận task có `status: ready-for-agent` và mọi `blocked-by` đã `done`. Agent nhận task tự chuyển status của task đó `in-progress` → `review` khi mở PR → `done` sau khi PR đã merge, và cập nhật index cùng lượt. Không tự chuyển task `todo` sang `ready-for-agent`.
 - Tạo branch từ `dev` theo `<type>/<NN>-<slug>` (hoặc `<type>/<slug>`; slug nói rõ tính năng); dùng Conventional Commits.
 - Feature/fix target `dev`; `main` chỉ nhận release PR từ `dev`.

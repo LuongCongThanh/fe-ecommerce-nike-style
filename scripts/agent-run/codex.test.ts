@@ -12,7 +12,7 @@ import { codexProvider, parseCodexOutput } from './codex';
 import { canSymlink } from '../testing/can-symlink';
 
 const root = process.cwd();
-const taskDir = 'docs/plan/tasks/todo/example';
+const taskDir = 'docs/supporting/plan/tasks/todo/example';
 const context: GuardContext = {
   config: guardConfigSchema.parse(JSON.parse(readFileSync('.claude/hooks/lib/guard.fixture.json', 'utf8'))),
   phase: 'plan',
