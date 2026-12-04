@@ -54,6 +54,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 69  | [Scene vải 3D theo scroll phía sau trang chủ](tasks/done/69-home-scroll-fabric-scene/spec.md)                                 | `done`     | [68](tasks/done/68-home-scroll-scene-spike/spec.md), ADR 0006 `accepted`                                      |
 | 70  | [Form "Yêu cầu tư vấn may đo" trên trang chủ](tasks/todo/70-tailoring-consultation-form/spec.md)                              | `todo`     | [67](tasks/done/67-atelier-home-dom/spec.md), endpoint be-demo                                                |
 | 71  | [Người mẫu 3D mặc Bộ vest ở phần mở màn trang chủ](tasks/todo/71-home-3d-model-figure/spec.md)                                | `todo`     | [69](tasks/done/69-home-scroll-fabric-scene/spec.md), model vest, prototype trang chi tiết                    |
+| 72  | [Scene vải trang chủ không đè lên header và nội dung](tasks/todo/72-home-scene-overlap/spec.md)                               | `review`   | [69](tasks/done/69-home-scroll-fabric-scene/spec.md)                                                          |
 
 ## done — Đã hoàn tất
 

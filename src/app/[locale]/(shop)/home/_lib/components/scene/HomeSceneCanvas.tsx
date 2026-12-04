@@ -10,7 +10,7 @@ import type { DirectionalLight, HemisphereLight, Mesh } from 'three';
 import { Color, MathUtils, NeutralToneMapping, PlaneGeometry, Vector2, Vector3 } from 'three';
 
 import type { ClothMaterial } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
-import { createClothMaterial } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
+import { CLOTH_SIZE, createClothMaterial } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
 import { readTokenColor } from '@/app/[locale]/(shop)/home/_lib/components/scene/cssColor';
 import type { ColorToken, PerSection, SceneBounds, Vec3 } from '@/app/[locale]/(shop)/home/_lib/components/scene/sceneJourney';
 import {
@@ -24,7 +24,7 @@ import {
 } from '@/app/[locale]/(shop)/home/_lib/components/scene/sceneJourney';
 
 export interface HomeSceneCanvasProps {
-  /** Fired on the frame after the scene first paints; the page then hides the opening image. */
+  /** Fired on the frame after the scene first paints; the page then makes the scene sections see-through. */
   readonly onReady: () => void;
   /** Fired when the GPU takes the context away; never when the scene itself is taken down. */
   readonly onContextLost: () => void;
@@ -196,7 +196,7 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
   // three.js objects are built imperatively and owned by refs, so React never snapshots or freezes them.
   useLayoutEffect(() => {
     const cloth = createClothMaterial();
-    const geometry = new PlaneGeometry(7, 5, 160, 120);
+    const geometry = new PlaneGeometry(CLOTH_SIZE.width, CLOTH_SIZE.height, 160, 120);
     clothRef.current = cloth;
     const mesh = meshRef.current;
     if (mesh !== null) {
@@ -256,7 +256,7 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
 
     if (!scratch.hasPainted) {
       scratch.hasPainted = true;
-      // Ảnh DOM chỉ ẩn ở frame sau frame đầu tiên đã vẽ, để không có khoảnh khắc trống.
+      // Các phần chỉ trong suốt ở frame sau frame đầu tiên đã vẽ, để không có khoảnh khắc trống.
       requestAnimationFrame(onFirstFrame);
     }
   });

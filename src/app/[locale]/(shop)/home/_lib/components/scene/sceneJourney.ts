@@ -29,7 +29,7 @@ export interface SceneKeyframe {
 export type PerSection<T> = readonly [T, T, T, T];
 
 export const SCENE_KEYFRAMES: PerSection<SceneKeyframe> = [
-  // 1. Mở màn: vải nằm bên phải, chỗ ảnh mở màn của trang DOM.
+  // 1. Mở màn: vải nằm bên phải, phía sau ảnh mở màn (ảnh luôn hiện).
   {
     cameraPosition: [-2.6, 0.4, 5.2],
     cameraTarget: [-3.4, 0, 0],
