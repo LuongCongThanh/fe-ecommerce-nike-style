@@ -1,0 +1,60 @@
+# Kế hoạch trang chủ 3D atelier
+
+> **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
+
+Lập ngày 2026-12-04 từ phiên phỏng vấn với người dùng. Quyết định sản phẩm ở [Trang chủ atelier](../../canonical/business/atelier-home.md); quyết định kiến trúc ở [ADR 0006](../../canonical/adr/0006-home-scroll-driven-3d-page.md) (đề xuất). Nghiên cứu nền: [Giao diện web 3D](../research/3d-storefront-ui.md), [Tham chiếu mã nguồn](../research/3d-storefront-references.md), [Khảo sát skill](../research/3d-storefront-skills.md), [Nghiệp vụ may bộ vest](../research/suit-tailoring-domain.md).
+
+## Đánh giá trang chủ lúc lập kế hoạch
+
+- Bố cục bán lẻ chung (Hero carousel áo/giày/túi, Danh mục, Editorial, Hàng mới về, Vì sao chọn chúng tôi, Newsletter); chưa có hai lối vào May đo/Hàng có sẵn và khu Phong cách mà brief đã chốt.
+- WebGL hiện chỉ là shader chuyển ảnh trong carousel (`HeroSlides3D`), có gate `useCanRender3D` và handover tốt; không có model 3D.
+- Claim chưa có nguồn: "Đổi trả 30 ngày" (GLOSSARY: 7 ngày), "Hỗ trợ 24/7", "Chính hãng 100%".
+- Chưa có model Bộ vest; prototype viewer trang chi tiết chưa chạy; Storefront chưa có trang hay endpoint nào cho may đo.
+
+## Quyết định đã chốt (2026-12-04)
+
+| #   | Chủ đề                 | Quyết định                                                                                                          |
+| --- | ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Q1  | Phạm vi 3D             | Cả trang là scene 3D chạy theo scroll (cần ADR 0006)                                                                |
+| Q2  | Nội dung scene         | Giai đoạn 1 vải trừu tượng; giai đoạn 2 Người mẫu 3D mặc Bộ vest khi có model                                       |
+| Q3  | Nội dung trang         | Làm lại theo brief atelier trước, bằng HTML và ảnh                                                                  |
+| Q4  | Trust claim            | Gỡ claim chưa có nguồn ngay giai đoạn 0                                                                             |
+| Q5  | Đầu ra                 | Ticket `todo`, quyết định sang `canonical/business`, file tổng quan này                                             |
+| Q6  | Hai lớp                | Scene chỉ vẽ nền phía sau; chữ, nút, link, form là HTML phủ lên                                                     |
+| Q7  | Fallback               | Trang giai đoạn 0 chính là fallback                                                                                 |
+| Q8  | Thời điểm tải          | Tự tải khi trình duyệt rảnh qua `useCanRender3D`; LCP là DOM                                                        |
+| Q9  | Mobile                 | Bản đầu chỉ desktop ≥ 1024 px, pointer chính xác                                                                    |
+| Q10 | Scroll                 | Scroll gốc + `useScroll` của Framer Motion; không drei `ScrollControls`, không GSAP                                 |
+| Q11 | Tương tác              | Chỉ scroll và parallax nhẹ; không kéo xoay                                                                          |
+| Q12 | Vải trong scene        | Vải trừu tượng, không tên, không link; chuyển sang ảnh vải thật khi cửa hàng có ảnh chuẩn                           |
+| Q13 | Spike                  | Spike 1 ngày đo LCP, FPS, bộ nhớ, fallback trước khi chấp nhận ADR                                                  |
+| Q14 | Storyboard             | 6 phần: Mở màn, Vải & màu, Phong cách, Quy trình may đo, Hàng có sẵn, Liên hệ/newsletter                            |
+| Q15 | Đích "Khám phá may đo" | Cuộn tới Quy trình; liên hệ tĩnh tới khi có form (ticket 70, chờ Backend)                                           |
+| Q16 | Section cũ             | Danh mục + Hàng mới về → Hàng có sẵn; Editorial → Phong cách; Vì sao chọn → Quy trình; xóa Flash sale, Testimonials |
+| Q17 | Carousel cũ            | Bỏ ở giai đoạn 0; xóa shader ở giai đoạn 1; giữ `useCanRender3D` và handover                                        |
+| Q18 | Phong cách             | Nội dung biên tập tĩnh vi/en; dữ liệu từ CMS/Backend là đợt sau                                                     |
+| Q19 | Giai đoạn 2            | Một ticket giữ chỗ, chặn bởi model và prototype trang chi tiết                                                      |
+
+Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng file có sẵn trong `public/images/` kèm ghi chú chờ ảnh thật; copy vi/en do agent soạn, người dùng duyệt trong PR; ngưỡng LCP/FPS đặt sau spike.
+
+## Thứ tự
+
+```text
+67 Trang chủ atelier DOM ──► 68 Spike scene (1 ngày) ──► [ADR 0006 accepted] ──► 69 Scene vải theo scroll ──► 71 Người mẫu 3D
+        │                                                                                                  ▲
+        └──► 70 Form tư vấn may đo (chờ endpoint be-demo)                     model vest + prototype PDP ──┘
+```
+
+| #   | Ticket                                                                            | Chặn bởi                                 |
+| --- | --------------------------------------------------------------------------------- | ---------------------------------------- |
+| 67  | [Trang chủ atelier bằng HTML và ảnh](tasks/todo/67-atelier-home-dom/spec.md)      | —                                        |
+| 68  | [Spike scene 3D theo scroll](tasks/todo/68-home-scroll-scene-spike/spec.md)       | 67                                       |
+| 69  | [Scene vải 3D theo scroll](tasks/todo/69-home-scroll-fabric-scene/spec.md)        | 68, ADR 0006 `accepted`                  |
+| 70  | [Form "Yêu cầu tư vấn may đo"](tasks/todo/70-tailoring-consultation-form/spec.md) | 67, endpoint be-demo                     |
+| 71  | [Người mẫu 3D ở phần mở màn](tasks/todo/71-home-3d-model-figure/spec.md)          | 69, model vest, prototype trang chi tiết |
+
+## Việc ngoài repo hoặc cần người
+
+- Cửa hàng: thông tin liên hệ thật (số điện thoại, địa chỉ, giờ mở cửa), ảnh atelier và ảnh vải chụp chuẩn.
+- `be-demo`: endpoint nhận yêu cầu tư vấn may đo theo API Contract flow (cho ticket 70).
+- Nguồn model Người mẫu 3D mặc Bộ vest: thuê dựng, mua hay tự dựng chưa chốt.
