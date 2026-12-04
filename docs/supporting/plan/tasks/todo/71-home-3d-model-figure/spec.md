@@ -16,7 +16,7 @@ Branch: `feature/71-home-3d-model-figure`
 
 Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md), giai đoạn 2.
 
-Chờ ngoài ticket: (1) có model Người mẫu 3D nam mặc Bộ vest đúng mẫu, có quyền sử dụng (thuê dựng, mua hay tự dựng chưa chốt); (2) prototype viewer trang chi tiết đã đạt ([brief](../../../../research/3d-storefront-ui.md#brief-cho-prototype)). Ticket này còn là chỗ giữ chỗ: viết lại Solution và Acceptance criteria trước khi chuyển `ready-for-agent`.
+Chờ ngoài ticket: (1) có model Người mẫu 3D nam mặc Bộ vest đúng mẫu, có quyền sử dụng (chốt 2026-12-05 ưu tiên thuê người dựng theo mẫu thật, người dùng tập trung phát triển web; người dựng và ngân sách chưa chốt); (2) prototype viewer trang chi tiết đã đạt ([brief](../../../../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật)). Prototype bằng model mẫu chỉ kiểm chứng kỹ thuật; cần kiểm chứng lại với model Bộ vest đúng sản phẩm. Ticket này còn là chỗ giữ chỗ: viết lại Solution và Acceptance criteria trước khi chuyển `ready-for-agent`.
 
 ## Problem Statement
 

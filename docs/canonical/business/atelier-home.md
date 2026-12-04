@@ -2,7 +2,7 @@
 
 > **Tài liệu chính thống**: phải tuân theo khi viết code và xây tính năng.
 
-Quyết định sản phẩm cho trang chủ, chốt với người dùng ngày 2026-12-04. Lý do và nghiên cứu ở [brief atelier](../../supporting/research/3d-storefront-ui.md#brief-giao-diện-atelier--cập-nhật-2026-12-03) và [nghiệp vụ may bộ vest](../../supporting/research/suit-tailoring-domain.md). Cách dựng scene 3D ở [ADR 0006](../adr/0006-home-scroll-driven-3d-page.md). Thuật ngữ theo [GLOSSARY](../../../GLOSSARY.md).
+Quyết định sản phẩm cho trang chủ, chốt với người dùng ngày 2026-12-04. Lý do và nghiên cứu ở [brief Trình xem 3D](../../supporting/research/3d/viewer-brief.md#bối-cảnh) và [nghiệp vụ may bộ vest](../../supporting/research/atelier/tailoring-domain.md). Cách dựng scene 3D ở [ADR 0006](../adr/0006-home-scroll-driven-3d-page.md). Nghiệp vụ May đo ở [May đo](tailoring.md); Trình xem 3D ở [Trình xem 3D](product-3d-viewer.md). Thuật ngữ theo [GLOSSARY](../../../GLOSSARY.md).
 
 ## Định vị
 
