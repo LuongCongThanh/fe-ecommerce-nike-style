@@ -3,16 +3,15 @@
 import { useEffect, useState } from 'react';
 
 /**
- * `'off'` — this device/session never gets WebGL; stay on the 2D carousel forever.
+ * `'off'` — this device/session never gets WebGL; stay on the DOM page forever.
  * `'pending'` — still deciding, or waiting for an idle slot. Render 2D, load nothing.
  * `'ready'` — every gate passed; the caller may load the three.js chunk.
  */
 export type Render3DStatus = 'off' | 'pending' | 'ready';
 
 /**
- * `'full'` — desktop-class: dissolve + idle warp + pointer warp, device pixel ratio up to 2.
- * `'lite'` — touch/small screens: dissolve only, no idle, no pointer, dpr capped at 1.5, and the
- * render loop is expected to sleep between transitions.
+ * `'full'` — desktop-class (wide viewport, fine pointer): the home scroll scene may run, dpr up to 2.
+ * `'lite'` — touch or narrow screens: the home page stays on its DOM version (ADR 0006).
  */
 export type Render3DTier = 'full' | 'lite';
 
@@ -98,12 +97,12 @@ function scheduleIdle(run: () => void): () => void {
 }
 
 /**
- * Decides whether this session may load the three.js hero enhancement, and at what quality.
+ * Decides whether this session may load the three.js home scene, and at what quality.
  *
  * Gates run in cost order and any failure is terminal — a session that starts on a metered
- * connection is never re-evaluated, because flipping the hero to WebGL mid-visit is more jarring
+ * connection is never re-evaluated, because flipping the page to WebGL mid-visit is more jarring
  * than never showing it. `'ready'` is only reported from an idle callback, so the three.js chunk
- * can never compete with the hero image for the LCP window.
+ * can never compete with the opening image for the LCP window.
  */
 export function useCanRender3D(): CanRender3D {
   const [state, setState] = useState<CanRender3D>({ status: 'pending', tier: 'full' });
@@ -111,7 +110,7 @@ export function useCanRender3D(): CanRender3D {
   useEffect(
     () =>
       // Every gate — the WebGL probe included — is evaluated inside the idle slot, so nothing here
-      // touches the GPU or the compositor while the hero image is still competing for the LCP.
+      // touches the GPU or the compositor while the opening image is still competing for the LCP.
       scheduleIdle(() => {
         const nav = navigator as NavigatorWith3DHints;
 
