@@ -51,3 +51,7 @@ Không sửa test cũ. `useCanRender3D.test.ts` vẫn chạy nguyên trạng.
 ## Đề xuất cho môi trường
 
 - Khi có một laptop GPU tích hợp, chạy lại lượt đo frame của `metric.md` trên máy đó trước khi thêm model ở ticket 71.
+
+## Ảnh chụp
+
+Desktop 1440×900, scene đang chạy: [mở màn, sáng](home-scene-light-opening-1440.png), [mở màn, tối](home-scene-dark-opening-1440.png), [quy trình may đo, sáng](home-scene-light-tailoring-process-1440.png), [phong cách, tối](home-scene-dark-styles-1440.png).
