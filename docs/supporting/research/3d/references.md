@@ -196,7 +196,7 @@ Các mục dưới là khuyến nghị kỹ thuật để thử, chưa phải c�
 - Duyệt hướng sọc và điểm nối theo từng mảnh với nhà may. Tách mesh giúp thay hình hoặc material, nhưng không tự bảo đảm khớp sọc qua đường may. UV bị kéo méo cần sửa ở asset.
 - Three.js có `repeat`, `offset`, `rotation`, `center` và wrapping. Với vải có hướng, thử `RepeatWrapping`; mirror có thể đảo mẫu. Đây là ánh xạ bề mặt, không mô phỏng cắt rập hay độ vừa.
 
-Nguồn mới: [Khronos 3D Commerce Asset Creation Guidelines](https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md), [Three Texture API](https://threejs.org/docs/pages/Texture). Hướng dẫn Khronos có bản tóm tắt 2.0; chương UV chi tiết 2.0 còn ghi đang hoàn thiện. Dùng phần đã công bố về tỷ lệ, UV, texel density và mip bleeding, không dẫn như đặc tả UV hoàn chỉnh.
+Nguồn: [Khronos 3D Commerce Asset Creation Guidelines](https://github.com/KhronosGroup/3DC-Asset-Creation/blob/main/asset-creation-guidelines/RealtimeAssetCreationGuidelines.md), [Three Texture API](https://threejs.org/docs/pages/Texture). Hướng dẫn Khronos có bản tóm tắt 2.0; chương UV chi tiết 2.0 còn ghi đang hoàn thiện. Dùng phần đã công bố về tỷ lệ, UV, texel density và mip bleeding, không dẫn như đặc tả UV hoàn chỉnh.
 
 ### Wool và bản đồ vật liệu
 
@@ -209,8 +209,8 @@ Nguồn: [MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMater
 
 ### Texture thử và nén
 
-- **Nguồn mới — ứng viên texture thứ hai:** [Khronos SheenCloth README](https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenCloth/README.md) mô tả vải kỹ thuật với base-color, ORM, normal và sheen; texture 256 × 256 lặp 30 lần mỗi trục. Geometry cố ý nặng, không đưa nguyên mesh vào bản thử khi chưa đo. [License](https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SheenCloth/LICENSE.md) ghi asset CC0, metadata CC-BY-4.0. Chỉ là ứng viên để thử thay texture trên SheenChair, chưa tải, chọn hoặc áp dụng; không đại diện wool vest thật.
-- **Nguồn mới — nén texture:** [Khronos KTX Developer Guide](https://github.com/KhronosGroup/3D-Formats-Guidelines/blob/main/KTXDeveloperGuide.md). So ETC1S cho bản đồ màu và UASTC cho normal/phi màu, kiểm tra lại hình sau nén; không chọn một codec cho tất cả chỉ vì dung lượng nhỏ. Cần cấu hình loader tương ứng.
+- **Ứng viên texture thứ hai:** [Khronos SheenCloth README](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenCloth/README.md) mô tả vải kỹ thuật với base-color, ORM, normal và sheen; texture 256 × 256 lặp 30 lần mỗi trục. Geometry cố ý nặng, không đưa nguyên mesh vào bản thử khi chưa đo. [License](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenCloth/LICENSE.md) ghi asset CC0, metadata CC-BY-4.0. Chỉ là ứng viên để thử thay texture trên SheenChair, chưa tải, chọn hoặc áp dụng; không đại diện wool vest thật.
+- **Nén texture:** [Khronos KTX Developer Guide](https://github.com/KhronosGroup/3D-Formats-Guidelines/blob/main/KTXDeveloperGuide.md). So ETC1S cho bản đồ màu và UASTC cho normal/phi màu, kiểm tra lại hình sau nén; không chọn một codec cho tất cả chỉ vì dung lượng nhỏ. Cần cấu hình loader tương ứng.
 - [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html) không tự tạo UI vải; variants cần logic/plugin phù hợp, KTX2 cần loader. Chọn đổi texture hay variants từ thử nghiệm và nhu cầu dữ liệu, không từ số sao của demo.
 
 ### Checklist cho brief thuê dựng model sau prototype
@@ -254,7 +254,6 @@ Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng
 - Tự host Draco/Meshopt/KTX2 decoder ở đâu (`public/`) và service worker hiện tại có cache chúng không? Source owner là [src/pwa/sw.ts](../../../../src/pwa/sw.ts); đối chiếu cấu hình production trong [next.config.ts](../../../../next.config.ts), không kết luận offline từ dev server.
 - Ngân sách dung lượng model cho suit là bao nhiêu? Không nguồn nào cho con số; phải đo trên mạng chậm.
 - `NeutralToneMapping` trong R3F 9.8.2 + three 0.187.0 có đặt qua `gl` prop hay `onCreated`, và có thay đổi gì so với ACES trên màu vải mẫu?
-- Nguồn model người mẫu 3D dựng sẵn mặc bộ vest: cập nhật 2026-12-05 ưu tiên thuê người dựng theo mẫu thật; người dựng và ngân sách chưa chốt. Xem [quyết định bổ sung](../../../canonical/business/product-3d-viewer.md#model-người-mẫu-3d).
 - Cách dọn texture khi danh sách vải lớn (mục 6) và có cần kiểm tra rò rỉ GPU tự động trong E2E không.
 
 ### Chưa xác minh

@@ -2,11 +2,11 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
-- Ngày ghi nhận: 2026-12-04
+- Ngày khảo sát: 2026-12-04
 - Trạng thái: Tài liệu học
 - Quyết định ở: [Architecture — 3D trong storefront](../../../canonical/architecture/README.md#3d-trong-storefront), [ADR 0006](../../../canonical/adr/0006-home-scroll-driven-3d-page.md), [Trình xem 3D](../../../canonical/business/product-3d-viewer.md), [DESIGN.md](../../../../DESIGN.md)
 
-Tài liệu dành cho người đã biết JavaScript hoặc TypeScript và mới học đồ họa 3D. Phần 1–7 luyện trên một viewer áo vest cho trang chi tiết sản phẩm: xoay, zoom, đổi góc nhìn và quay về ảnh khi 3D lỗi. Phần 8 nối các kiến thức đó với scene vải theo scroll của trang chủ (ticket 68, 69). Hai surface có quy định khác nhau: kéo xoay, hotspot và nút **Xem 3D** chỉ dành cho Trình xem 3D; trang chủ dùng scroll gốc, không kéo xoay.
+Tài liệu dành cho người đã biết JavaScript hoặc TypeScript và mới học đồ họa 3D. Phần 1–7 luyện trên một Trình xem 3D áo vest cho trang chi tiết sản phẩm: xoay, zoom, đổi góc nhìn và quay về ảnh khi 3D lỗi. Phần 8 nối các kiến thức đó với scene vải theo scroll của trang chủ (ticket 68, 69). Hai surface có quy định khác nhau: kéo xoay, hotspot và nút **Xem 3D** chỉ dành cho Trình xem 3D; trang chủ dùng scroll gốc, không kéo xoay.
 
 ## 1. Từ mô hình 3D đến pixel
 
@@ -183,7 +183,7 @@ Ngưỡng của scene trang chủ (LCP, frame khi cuộn, bộ nhớ, dung lư�
 
 Trước khi đưa 3D vào Storefront, kiểm theo [Commerce interaction checks](../../../../DESIGN.md#commerce-interaction-checks) và [Tiêu chí kỹ thuật của Trình xem 3D](../../../canonical/business/product-3d-viewer.md#tiêu-chí-kỹ-thuật). Thêm hai điều chưa có ở đó: nhãn nút có cả tiếng Việt và tiếng Anh, và xác nhận quyền sử dụng model, texture trước khi phát hành.
 
-## 8. Từ viewer đến scene trang chủ (ticket 68, 69)
+## 8. Từ Trình xem 3D đến scene trang chủ (ticket 68, 69)
 
 Scene trang chủ là một tấm vải trừu tượng nằm phía sau trang, đổi góc theo scroll qua phần 1–4. Kế hoạch ở [Trang chủ atelier 3D](../../plan/atelier-home-3d.md), quyết định ở [ADR 0006](../../../canonical/adr/0006-home-scroll-driven-3d-page.md), hiện trạng và quy tắc ở [Architecture — 3D trong storefront](../../../canonical/architecture/README.md#3d-trong-storefront). Bảng dưới nối từng phần đã học với code trong `src/app/[locale]/(shop)/home/_lib/components/scene/`.
 

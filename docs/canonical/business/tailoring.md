@@ -44,7 +44,7 @@ Quyết định nghiệp vụ May đo, chốt với người dùng ngày 2026-12
 | Lượng vải       | Không hiện trên web; thợ cắt định mức, gồm phần thêm cho vải sọc, ô                                                                                      |
 | Hết vải         | Cửa hàng gọi đề xuất vải thay thế, người mua quyết định; web không tự đổi                                                                                |
 | Bảo quản        | Hướng dẫn chung theo thành phần vải, hiện trên trang vải                                                                                                 |
-| Màu minh họa    | Khi chưa có dữ liệu vải thật, được dùng Màu minh họa, ghi "Màu minh họa — chưa đối chiếu mẫu vải thật"; không trình bày như vải có thể đặt               |
+| Màu minh họa    | Khi chưa có dữ liệu vải thật, được dùng Màu minh họa theo [Trình xem 3D](product-3d-viewer.md#vải-và-màu-minh-họa); không trình bày như vải có thể đặt   |
 
 ## Số đo và dữ liệu cá nhân
 
