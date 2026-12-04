@@ -21,7 +21,7 @@ export interface SceneKeyframe {
 
 export const SCENE_KEYFRAMES: readonly [SceneKeyframe, SceneKeyframe, SceneKeyframe, SceneKeyframe] = [
   // 1. Mở màn: vải nằm bên phải, chỗ ảnh mở màn của trang DOM.
-  { cameraPosition: [-1.6, 0.4, 5.2], cameraTarget: [-1.8, 0, 0], clothRotation: [-0.55, 0.25, 0], keyLightIntensity: 2.2 },
+  { cameraPosition: [-2.6, 0.4, 5.2], cameraTarget: [-3.4, 0, 0], clothRotation: [-0.55, 0.25, 0], keyLightIntensity: 2.2 },
   // 2. Vải & màu: lại gần, thấy rõ sheen.
   { cameraPosition: [-0.2, -0.1, 3.2], cameraTarget: [-0.4, 0, 0], clothRotation: [-0.4, 0, 0.15], keyLightIntensity: 2.6 },
   // 3. Phong cách: lùi ra, nghiêng sang trái để chừa chỗ cho chữ.
