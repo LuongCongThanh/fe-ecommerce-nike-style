@@ -1,7 +1,7 @@
 ---
-status: in-progress
+status: review
 blocked-by: [67-atelier-home-dom]
-pr:
+pr: 218
 kind: docs
 approved:
   files: []
