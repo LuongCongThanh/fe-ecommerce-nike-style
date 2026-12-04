@@ -1,0 +1,3328 @@
+{
+  "base": "http://127.0.0.1:3100",
+  "runs": 5,
+  "browserVersion": "158.0.8127.91",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 (0x00002584) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "lcp": {
+    "none:off": [
+      {
+        "lcp": {
+          "time": 300,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 12.799999952316284,
+          "dcl": 271.7999999523163,
+          "load": 448.5
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 459,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 41
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 41
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 41
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 41
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 41
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 42
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 42
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 42
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 42
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 42
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 42
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 42
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 47
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 304,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 14.100000023841858,
+          "dcl": 256.5,
+          "load": 461.80000001192093
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 474,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 46
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 1040,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 15.5,
+          "dcl": 385,
+          "load": 396.30000001192093
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 411,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 51
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 52
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 524,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 11.699999988079071,
+          "dcl": 245.0999999642372,
+          "load": 253.29999995231628
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 267,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 43
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 43
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 43
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 43
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 43
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 43
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 47
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 51
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 51
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 51
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 51
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 52
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 268,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 11.899999976158142,
+          "dcl": 217,
+          "load": 415.89999997615814
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 426,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 31
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 31
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 31
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 31
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 31
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 31
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 34
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 35
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 35
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 35
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 35
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 35
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 35
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 35
+          }
+        ]
+      }
+    ],
+    "none:on": [
+      {
+        "lcp": {
+          "time": 432,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 13.299999952316284,
+          "dcl": 135.0999999642372,
+          "load": 140.29999995231628
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 943.6999999880791
+        },
+        "sceneReadyMark": 943.6999999880791,
+        "loadAt": 149,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 505
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 505
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 505
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 505
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 505
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 116,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 10.099999964237213,
+          "dcl": 34.299999952316284,
+          "load": 195.19999998807907
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 740.1999999880791
+        },
+        "sceneReadyMark": 740.0999999642372,
+        "loadAt": 199,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 23
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 23
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 23
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 23
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 23
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 29
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 30
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 30
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 30
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 30
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 30
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 341
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 341
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 341
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 341
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 341
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 136,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 12.899999976158142,
+          "dcl": 37.89999997615814,
+          "load": 201.39999997615814
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 757.3000000119209
+        },
+        "sceneReadyMark": 757.1999999880791,
+        "loadAt": 205,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 27
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 28
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 350
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 350
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 350
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 350
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 350
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 256,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 11.5,
+          "dcl": 110.90000003576279,
+          "load": 384
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 1005.8000000119209
+        },
+        "sceneReadyMark": 1005.6000000238419,
+        "loadAt": 392,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 39
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 39
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 45
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 46
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 49
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 52
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 562
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 562
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 562
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 562
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 562
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 148,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 18.30000001192093,
+          "dcl": 43.19999998807907,
+          "load": 196.80000001192093
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 680.1999999880791
+        },
+        "sceneReadyMark": 680.1999999880791,
+        "loadAt": 201,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 31
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 32
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 33
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 281
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 281
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 281
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 281
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 281
+          }
+        ]
+      }
+    ],
+    "lh-desktop:off": [
+      {
+        "lcp": {
+          "time": 288,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 41,
+          "dcl": 200.30000001192093,
+          "load": 909.8000000119209
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 913,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 84
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 85
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 85
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 288,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 41.30000001192093,
+          "dcl": 202.80000001192093,
+          "load": 897.5
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 900,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 83
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 83
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 368,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 41.39999997615814,
+          "dcl": 205,
+          "load": 928.8999999761581
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 934,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 91
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 92
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 304,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 41,
+          "dcl": 194.19999998807907,
+          "load": 876.5
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 879,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 73
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 73
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 292,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 40.80000001192093,
+          "dcl": 197.80000001192093,
+          "load": 869.0999999642372
+        },
+        "scene": {
+          "status": "off:ready/full/lost=false/optOut=true/wide=true"
+        },
+        "sceneReadyMark": null,
+        "loadAt": 872,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 71
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 72
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 72
+          }
+        ]
+      }
+    ],
+    "lh-desktop:on": [
+      {
+        "lcp": {
+          "time": 304,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 40.89999997615814,
+          "dcl": 201.69999998807907,
+          "load": 1177.5
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 1277.699999988079
+        },
+        "sceneReadyMark": 1277.699999988079,
+        "loadAt": 1181,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 79
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 80
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 831
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 831
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 831
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 831
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 831
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 300,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 41.10000002384186,
+          "dcl": 189.4000000357628,
+          "load": 1171.5
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 1273.800000011921
+        },
+        "sceneReadyMark": 1273.699999988079,
+        "loadAt": 1174,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 67
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 67
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 67
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 67
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 67
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 67
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 67
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 68
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 854
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 854
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 854
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 854
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 854
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 332,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 40.80000001192093,
+          "dcl": 203.30000001192093,
+          "load": 1177.1000000238419
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 1277.5
+        },
+        "sceneReadyMark": 1277.5,
+        "loadAt": 1180,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 82
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 839
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 839
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 839
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 839
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 839
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 308,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 40.80000001192093,
+          "dcl": 196.69999998807907,
+          "load": 1193.5
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 1295.5
+        },
+        "sceneReadyMark": 1295.5,
+        "loadAt": 1196,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 76
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 844
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 844
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 844
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 844
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 844
+          }
+        ]
+      },
+      {
+        "lcp": {
+          "time": 288,
+          "size": 414360,
+          "tag": "IMG",
+          "id": "opening",
+          "url": "http://127.0.0.1:3100/_next/image?url=%2Fimages%2Fatelier%2Fhero-three-piece-suit.jpg&w=750&q=75"
+        },
+        "nav": {
+          "ttfb": 40.80000001192093,
+          "dcl": 202.80000001192093,
+          "load": 1165.5
+        },
+        "scene": {
+          "status": "ready",
+          "readyAt": 1259.699999988079
+        },
+        "sceneReadyMark": 1259.699999988079,
+        "loadAt": 1168,
+        "scripts": [
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/webpack-4e1e3805861da7a9.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/76c696ff-7b589abdfc05e4d4.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4502-1c8161e3262d4e57.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/main-app-20b8acb610b6698a.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8734-fb9aff09f4d4cb67.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6718-78acb7364a3a8198.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9277-90e2b8f7cc871f63.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6515-ebf40ff97b6c5e4c.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3706-cb087a5343351cc7.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1354-5f7ade703549add6.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/8047-30a75479056dad2a.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9620-8ad4965f71150d3b.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9662-51c553587ea5996f.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5190-be9a5656bd0e27a4.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6154-e8ab5c592e1a5e49.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4892-4cb18486fbf0ff18.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/home/page-511a8ccbddd71b87.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/9745-d9fe2aa90f93d96f.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2143-d9a96bab502bd185.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2234-f3510646c60def5a.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/3721-36b6ac5046f7b094.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4947-62bcba3d0365936e.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/564-417b82941b032b65.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4297-ca35df0801021e57.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1842-393a16e2e4daa1e5.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/6740-e899417ed06595a5.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/1314-8564fd1a4696c4ae.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/(shop)/layout-a31504851931e7d1.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4-8897e5120f059f6c.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/layout-e77d1cfd370a59d9.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/app/%5Blocale%5D/error-acb7881a5612dda2.js",
+            "at": 81
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+            "at": 869
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+            "at": 869
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+            "at": 869
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+            "at": 869
+          },
+          {
+            "url": "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js",
+            "at": 869
+          }
+        ]
+      }
+    ]
+  },
+  "sceneOnlyScripts": [
+    "http://127.0.0.1:3100/_next/static/chunks/c23c07e0.eddc77a5a1460d07.js",
+    "http://127.0.0.1:3100/_next/static/chunks/4d0ecc91.4f2d5574cc76c0cf.js",
+    "http://127.0.0.1:3100/_next/static/chunks/d02cf09b.f24d8f40528206bb.js",
+    "http://127.0.0.1:3100/_next/static/chunks/2769.cdc71c51f8ff1374.js",
+    "http://127.0.0.1:3100/_next/static/chunks/5276.d3a0f972a3661542.js"
+  ],
+  "scroll": {
+    "off": {
+      "summary": {
+        "frames": 4492,
+        "meanMs": 13.36,
+        "fps": 74.8,
+        "p50": 13.3,
+        "p95": 13.5,
+        "p99": 13.6,
+        "over25ms": 4,
+        "over50ms": 2
+      },
+      "perCycle": [
+        {
+          "geometries": null,
+          "textures": null,
+          "programs": null,
+          "heapMB": 9.425311088562012
+        },
+        {
+          "geometries": null,
+          "textures": null,
+          "programs": null,
+          "heapMB": 8.892068862915039
+        },
+        {
+          "geometries": null,
+          "textures": null,
+          "programs": null,
+          "heapMB": 9.332549095153809
+        },
+        {
+          "geometries": null,
+          "textures": null,
+          "programs": null,
+          "heapMB": 9.835529327392578
+        },
+        {
+          "geometries": null,
+          "textures": null,
+          "programs": null,
+          "heapMB": 9.699790954589844
+        }
+      ],
+      "heapStartMB": 8.2,
+      "heapEndAfterGcMB": 8.9,
+      "scrollHeight": 5263,
+      "status": {
+        "status": "off:ready/full/lost=false/optOut=true/wide=true"
+      },
+      "jsHeapTotalMB": 8.6
+    },
+    "on": {
+      "summary": {
+        "frames": 4485,
+        "meanMs": 13.39,
+        "fps": 74.7,
+        "p50": 13.3,
+        "p95": 13.5,
+        "p99": 13.6,
+        "over25ms": 15,
+        "over50ms": 0
+      },
+      "perCycle": [
+        {
+          "geometries": 1,
+          "textures": 1,
+          "programs": 1,
+          "heapMB": 14.381683349609375
+        },
+        {
+          "geometries": 1,
+          "textures": 1,
+          "programs": 1,
+          "heapMB": 14.693740844726562
+        },
+        {
+          "geometries": 1,
+          "textures": 1,
+          "programs": 1,
+          "heapMB": 14.453044891357422
+        },
+        {
+          "geometries": 1,
+          "textures": 1,
+          "programs": 1,
+          "heapMB": 14.505232810974121
+        },
+        {
+          "geometries": 1,
+          "textures": 1,
+          "programs": 1,
+          "heapMB": 14.547354698181152
+        }
+      ],
+      "heapStartMB": 12.5,
+      "heapEndAfterGcMB": 14,
+      "scrollHeight": 5263,
+      "status": {
+        "status": "ready",
+        "readyAt": 1000.3000000119209
+      },
+      "jsHeapTotalMB": 11.8
+    }
+  },
+  "scrollTop": {
+    "off": {
+      "frames": 1795,
+      "meanMs": 13.38,
+      "fps": 74.7,
+      "p50": 13.3,
+      "p95": 13.5,
+      "p99": 13.6,
+      "over25ms": 5,
+      "over50ms": 0
+    },
+    "on": {
+      "frames": 1800,
+      "meanMs": 13.34,
+      "fps": 75,
+      "p50": 13.3,
+      "p95": 13.4,
+      "p99": 13.5,
+      "over25ms": 0,
+      "over50ms": 0
+    }
+  },
+  "stopAtGrid": {
+    "framesWhileAtGrid": 0,
+    "resumedFrames": 75,
+    "layerVisibilityAtTop": "visible"
+  },
+  "fallback": {
+    "reducedMotion": {
+      "scene": {
+        "status": "off:off/full/lost=false/optOut=false/wide=true"
+      },
+      "canvas": 0,
+      "dataset": null,
+      "openingImageOpacity": "1",
+      "sceneChunkLoaded": false
+    },
+    "viewport1000": {
+      "scene": {
+        "status": "off:ready/lite/lost=false/optOut=false/wide=false"
+      },
+      "canvas": 0,
+      "dataset": null,
+      "openingImageOpacity": "1",
+      "sceneChunkLoaded": false
+    },
+    "mobileIphone": {
+      "scene": {
+        "status": "off:ready/lite/lost=false/optOut=false/wide=false"
+      },
+      "canvas": 0,
+      "dataset": null,
+      "openingImageOpacity": "1",
+      "sceneChunkLoaded": false
+    },
+    "tabletIpad": {
+      "scene": {
+        "status": "off:ready/lite/lost=false/optOut=false/wide=false"
+      },
+      "canvas": 0,
+      "dataset": null,
+      "openingImageOpacity": "1",
+      "sceneChunkLoaded": false
+    },
+    "contextLost": {
+      "status": "off:ready/full/lost=true/optOut=false/wide=true",
+      "canvas": 0,
+      "dataset": null,
+      "openingImageOpacity": "1",
+      "openingBackground": "oklch(0.98 0.006 30)"
+    }
+  },
+  "interaction": {
+    "hitAtExploreButton": "#tailoring-process",
+    "tabsToExplore": 8,
+    "focused": "#tailoring-process",
+    "afterEnter": {
+      "hash": "#tailoring-process",
+      "sectionTop": 80
+    },
+    "pageDownY": 787,
+    "find": {
+      "found": true,
+      "inSection": "styles"
+    },
+    "canvasA11y": {
+      "ariaHidden": "true",
+      "pointerEvents": "none"
+    }
+  }
+}
