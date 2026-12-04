@@ -1,6 +1,6 @@
 # Report 04
 
-- **PR:**
+- **PR:** #220
 - **Ngày merge:**
 
 ## Đã làm
