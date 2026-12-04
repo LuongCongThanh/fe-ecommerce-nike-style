@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: [68-home-scroll-scene-spike]
 pr: 219
 kind: ui
@@ -47,3 +47,4 @@ Triển khai scene theo kết quả spike 68:
 ## Comments
 
 - 2026-12-04: người dùng chấp nhận ADR 0006 sau report 68 (PR #218), chuyển ticket sang `ready-for-agent` và giao agent làm ngay; agent đặt `in-progress`.
+- 2026-12-04: PR #219 merge vào `dev`; agent đặt `done` và chuyển hồ sơ sang `done/`.
