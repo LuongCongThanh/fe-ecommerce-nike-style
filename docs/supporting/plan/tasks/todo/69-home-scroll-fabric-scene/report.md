@@ -27,9 +27,29 @@
 - **Trình đọc màn hình:** layer có `aria-hidden="true"` và không có nội dung; chưa chạy thử với NVDA hay VoiceOver thật.
 - **e2e production chạy WebGL qua SwiftShader** (`--enable-unsafe-swiftshader`), và giả lập `hardwareConcurrency`, `deviceMemory` = 8 để gate cho scene chạy trên runner CI.
 
+## Sửa sau review
+
+- **Mất context bị báo nhầm khi tháo scene.** Khi tháo canvas, React Three Fiber gọi `forceContextLoss()`, việc này cũng phát `webglcontextlost`. Vì vậy thu hẹp cửa sổ dưới 1024 px từng khiến scene không bao giờ bật lại. Listener giờ được gỡ trong cleanup của `HomeSceneCanvas`, chạy trước bước teardown của R3F.
+- **"Tới hết lượt truy cập" chỉ đúng trong một lần mount.** Mất context thật giờ được ghi vào `sessionStorage` (`home-scene:context-lost`). Chuyển trang phía client rồi quay lại trang chủ, hoặc tải lại trang, vẫn giữ trang DOM.
+- **Màu viết cứng (`DESIGN.md`: "Hero/WebGL đọc token thay hardcode màu").** Tông vải theo từng phần, sheen và màu ba đèn thành token `--scene-*` trong `preset.css` (sáng và tối), giá trị giữ nguyên, đổi sang OKLCH. Token vải và token nền nằm trong `SceneKeyframe`, thay cho bốn mảng song song. Không còn bảng màu dự phòng chép lại token, chỉ còn một màu xám trung tính khi thiếu token.
+- **Ngưỡng desktop viết hai lần.** `FULL_TIER_QUERY` trong `useCanRender3D.ts` là định nghĩa duy nhất, dùng cho cả tier và cho `HomeScene`.
+- **Giá trị `data-home-scene`** gom vào `HOME_SCENE_STATE`; bỏ `useCallback` không cần.
+- Gom phép kẹp chỉ số thành `atSection`. `sectionTops` thành tuple 4 phần tử, nên bỏ nhánh "không đo được phần nào". Ref `frame` đổi tên thành `scratchRef`.
+- **Test:**
+  - Unit test: mất context vẫn giữ trang DOM khi trang chủ mount lại; thu hẹp rồi nới rộng cửa sổ thì scene bật lại.
+  - E2E production: thu hẹp và nới rộng cửa sổ; mất context thật qua `WEBGL_lose_context`; không có WebGL2 vẫn mua được.
+  - Thêm dòng `SF-3D-01` vào traceability.
+- **Kiểm tay trên dev server, Chrome 1440×900:**
+  - Thu hẹp cửa sổ xuống 900 px: canvas bị gỡ, `sessionStorage` không có cờ mất context.
+  - Nới lại 1440 px: scene trở về trạng thái `on`.
+  - Gọi `WEBGL_lose_context.loseContext()`: canvas bị gỡ, cờ được ghi; tải lại trang thì vẫn là trang DOM.
+- **E2E production chưa chạy được trên máy này.** Mọi spec production (kể cả `runtime` và `pwa`, không liên quan tới scene) đều timeout ở `page.goto`, nên kết quả chờ CI.
+
 ## Test cũ đã chạm
 
-Không sửa test cũ. `useCanRender3D.test.ts` vẫn chạy nguyên trạng.
+- `useCanRender3D.test.ts`: mock `matchMedia` giờ trả kết quả theo `FULL_TIER_QUERY`. Hai test tier (pointer chạm, viewport hẹp) gộp thành một, vì tier đọc đúng một media query.
+- `HomeScene.test.tsx`: mock `useCanRender3D` giữ export thật (`FULL_TIER_QUERY`). Test mất context cũ chỉ `rerender`, nay tách thành hai test (về DOM; giữ DOM khi mount lại).
+- `sceneJourney.test.ts`: bỏ test `sectionTops: []`, vì kiểu tuple không còn cho phép trường hợp này.
 
 ## Kiểm tra
 
