@@ -1,5 +1,6 @@
 import { HydrationBoundary } from '@tanstack/react-query';
 
+import { HomeScene } from '@/app/[locale]/(shop)/home/_lib/components/scene/HomeScene';
 import { SectionContact } from '@/app/[locale]/(shop)/home/_lib/components/SectionContact';
 import { SectionFabrics } from '@/app/[locale]/(shop)/home/_lib/components/SectionFabrics';
 import { SectionOpening } from '@/app/[locale]/(shop)/home/_lib/components/SectionOpening';
@@ -14,6 +15,7 @@ export default async function HomePage() {
 
   return (
     <HydrationBoundary state={dehydratedState}>
+      <HomeScene />
       <SectionOpening />
       <SectionFabrics />
       <SectionStyles />

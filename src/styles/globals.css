@@ -2,3 +2,40 @@
 @import './login.css';
 
 /* Storefront login shares mechanics from login.css and uses the surface-inverse palette. */
+
+/*
+ * Home scroll scene (ADR 0006). The scene layer lives inside `main`; `main` gets a stacking context
+ * so the layer's `z-index: -1` paints above the page background and below every section's content.
+ * Once the first frame is painted (`on`), the scene sections become see-through and the opening
+ * image hands over to the canvas. Without the attribute the page is the plain DOM page. The values
+ * are `HOME_SCENE_STATE` in `home/_lib/components/scene/HomeScene.tsx`.
+ */
+html[data-home-scene] main {
+  position: relative;
+  z-index: 1;
+}
+
+.home-scene-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+html[data-home-scene='on'] #opening {
+  background-color: transparent;
+}
+
+html[data-home-scene='on'] #fabrics,
+html[data-home-scene='on'] #styles {
+  background-color: color-mix(in oklab, var(--color-background) 60%, transparent);
+}
+
+html[data-home-scene='on'] #tailoring-process {
+  background-color: color-mix(in oklab, var(--color-surface-inverse) 72%, transparent);
+}
+
+html[data-home-scene='on'] [data-home-visual='opening'] {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}

@@ -1,18 +1,19 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { useCanRender3D } from '@/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D';
+import { FULL_TIER_QUERY, useCanRender3D } from '@/app/[locale]/(shop)/home/_lib/hooks/useCanRender3D';
 
 interface MediaState {
   readonly reducedMotion?: boolean;
-  readonly coarsePointer?: boolean;
+  /** Whether `FULL_TIER_QUERY` (desktop width and a fine pointer) matches. */
+  readonly isDesktopClass?: boolean;
 }
 
-function mockMedia({ reducedMotion = false, coarsePointer = false }: MediaState = {}): void {
+function mockMedia({ reducedMotion = false, isDesktopClass = true }: MediaState = {}): void {
   vi.stubGlobal(
     'matchMedia',
     vi.fn((query: string) => ({
-      matches: query.includes('prefers-reduced-motion') ? reducedMotion : coarsePointer,
+      matches: query === FULL_TIER_QUERY ? isDesktopClass : query.includes('prefers-reduced-motion') && reducedMotion,
       media: query,
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
@@ -66,7 +67,6 @@ describe('useCanRender3D', () => {
     mockMedia();
     mockNavigator();
     mockWebGL2('ok');
-    vi.stubGlobal('innerWidth', 1440);
   });
 
   afterEach(() => {
@@ -131,24 +131,14 @@ describe('useCanRender3D', () => {
   });
 
   describe('tier', () => {
-    it('is lite on a coarse pointer even at desktop width', () => {
-      mockMedia({ coarsePointer: true });
+    it('is lite when the viewport is narrow or the pointer is touch', () => {
+      mockMedia({ isDesktopClass: false });
       const idle = mockIdleCallback();
 
       const { result } = renderHook(() => useCanRender3D());
       idle.flush();
 
       expect(result.current).toEqual({ status: 'ready', tier: 'lite' });
-    });
-
-    it('is lite on a narrow viewport', () => {
-      vi.stubGlobal('innerWidth', 720);
-      const idle = mockIdleCallback();
-
-      const { result } = renderHook(() => useCanRender3D());
-      idle.flush();
-
-      expect(result.current.tier).toBe('lite');
     });
   });
 

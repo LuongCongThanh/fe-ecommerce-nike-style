@@ -27,6 +27,7 @@ export default defineConfig({
         'src/shared/config/**/*.{ts,tsx}',
         'src/app/**/products/_lib/utils/mock-content.ts',
         'src/app/**/home/_lib/hooks/useCanRender3D.ts',
+        'src/app/**/home/_lib/components/scene/{sceneJourney.ts,HomeScene.tsx}',
         'src/testing/msw/adapters/browser.ts',
         'src/shared/api/{backend-client,session-store,server-backend-client}.ts',
         'src/shared/api/errors/api-error.ts',

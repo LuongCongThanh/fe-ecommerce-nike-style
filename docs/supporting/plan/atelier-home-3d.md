@@ -2,7 +2,7 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
 
-Lập ngày 2026-12-04 từ phiên phỏng vấn với người dùng. Quyết định sản phẩm ở [Trang chủ atelier](../../canonical/business/atelier-home.md); quyết định kiến trúc ở [ADR 0006](../../canonical/adr/0006-home-scroll-driven-3d-page.md) (đề xuất). Nghiên cứu nền: [Giao diện web 3D](../research/3d-storefront-ui.md), [Tham chiếu mã nguồn](../research/3d-storefront-references.md), [Khảo sát skill](../research/3d-storefront-skills.md), [Nghiệp vụ may bộ vest](../research/suit-tailoring-domain.md).
+Lập ngày 2026-12-04 từ phiên phỏng vấn với người dùng. Quyết định sản phẩm ở [Trang chủ atelier](../../canonical/business/atelier-home.md); quyết định kiến trúc ở [ADR 0006](../../canonical/adr/0006-home-scroll-driven-3d-page.md) (chấp nhận ngày 2026-12-04). Nghiên cứu nền: [Giao diện web 3D](../research/3d-storefront-ui.md), [Tham chiếu mã nguồn](../research/3d-storefront-references.md), [Khảo sát skill](../research/3d-storefront-skills.md), [Nghiệp vụ may bộ vest](../research/suit-tailoring-domain.md).
 
 ## Đánh giá trang chủ lúc lập kế hoạch
 

@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # The home page is a scroll-driven 3D page on desktop, over a complete DOM page
