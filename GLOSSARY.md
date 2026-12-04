@@ -43,7 +43,7 @@ _Tránh_: fitting (trong văn bản tiếng Việt)
 
 **Phom**
 
-Độ rộng tổng thể của món may đo so với cơ thể, gồm ba kiểu: Ôm, Vừa, Rộng. Người mua chọn phom; thợ quyết định số cm cụ thể.
+Độ rộng tổng thể của trang phục so với cơ thể, gồm ba kiểu: Ôm, Vừa, Rộng. Với hàng có sẵn, mỗi phom là một sản phẩm riêng; với may đo, người mua chọn phom và thợ quyết định số cm cụ thể.
 _Tránh_: fit, dáng (khi nói về độ rộng), size
 
 **Người mẫu 3D**
