@@ -1,7 +1,7 @@
 ---
-status: todo
+status: done
 blocked-by: [67-atelier-home-dom]
-pr:
+pr: 218
 kind: docs
 approved:
   files: []
@@ -36,3 +36,7 @@ Bản thử dùng tạm, giới hạn **một ngày làm việc**, trên branch 
 - [ ] Kiểm chunk three.js không tải trước idle và không tải trên mobile.
 - [ ] `report.md` đề xuất ngưỡng LCP/FPS cho ticket 69, và kết luận: chấp nhận ADR 0006 như đang viết, chấp nhận có thu hẹp (ghi rõ), hay không.
 - [ ] Hết một ngày thì dừng và ghi phần chưa đạt; không tự kéo dài.
+
+## Comments
+
+- 2026-12-04: người dùng chuyển sang `ready-for-agent` sau khi 67 merge (PR #217) và giao agent làm ngay; agent đặt `in-progress`.

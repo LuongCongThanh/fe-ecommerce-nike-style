@@ -48,7 +48,7 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 | #   | Ticket                                                                            | Chặn bởi                                 |
 | --- | --------------------------------------------------------------------------------- | ---------------------------------------- |
 | 67  | [Trang chủ atelier bằng HTML và ảnh](tasks/done/67-atelier-home-dom/spec.md)      | —                                        |
-| 68  | [Spike scene 3D theo scroll](tasks/todo/68-home-scroll-scene-spike/spec.md)       | 67                                       |
+| 68  | [Spike scene 3D theo scroll](tasks/done/68-home-scroll-scene-spike/spec.md)       | 67                                       |
 | 69  | [Scene vải 3D theo scroll](tasks/todo/69-home-scroll-fabric-scene/spec.md)        | 68, ADR 0006 `accepted`                  |
 | 70  | [Form "Yêu cầu tư vấn may đo"](tasks/todo/70-tailoring-consultation-form/spec.md) | 67, endpoint be-demo                     |
 | 71  | [Người mẫu 3D ở phần mở màn](tasks/todo/71-home-3d-model-figure/spec.md)          | 69, model vest, prototype trang chi tiết |
