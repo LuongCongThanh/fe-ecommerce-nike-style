@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: [67-atelier-home-dom]
 pr: 218
 kind: docs
