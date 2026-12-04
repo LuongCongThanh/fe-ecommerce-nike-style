@@ -56,5 +56,5 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 ## Việc ngoài repo hoặc cần người
 
 - Cửa hàng: thông tin liên hệ thật (số điện thoại, địa chỉ, giờ mở cửa), ảnh atelier và ảnh vải chụp chuẩn.
-- `be-demo`: endpoint nhận yêu cầu tư vấn may đo theo API Contract flow (cho ticket 70).
+- `be-demo`: endpoint nhận yêu cầu tư vấn may đo theo API Contract flow (cho ticket 70). Quyết định cho endpoint, màn hình Staff ở CMS và thứ tự phát hành nằm ở map Wayfinder [Yêu cầu tư vấn May đo sẵn để làm](https://github.com/LuongCongThanh/fashion-store/blob/main/docs/plan/initiatives/consultation-request/map.md) của workspace.
 - Nguồn model Người mẫu 3D mặc Bộ vest: thuê dựng, mua hay tự dựng chưa chốt.
