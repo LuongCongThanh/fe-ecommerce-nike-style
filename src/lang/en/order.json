@@ -8,5 +8,15 @@
   "success": "Order placed successfully!",
   "detail": "Order Details",
   "loadError": "Could not load the order",
-  "retryHint": "Please try again."
+  "retryHint": "Please try again.",
+  "statusLabels": {
+    "PENDING": "Pending confirmation",
+    "PROCESSING": "Processing",
+    "PACKED": "Packed",
+    "SHIPPED": "Shipped",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled",
+    "RETURN_REQUESTED": "Return requested",
+    "RETURNED": "Returned"
+  }
 }
