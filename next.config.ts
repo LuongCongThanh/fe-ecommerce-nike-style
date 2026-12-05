@@ -8,6 +8,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 
 // The `@/` alias is not resolved while Next.js loads this file, so the import must be relative.
 // eslint-disable-next-line no-relative-import-paths/no-relative-import-paths
+import { ASSET_3D_FILE_PATTERN } from './src/pwa/asset-3d';
+// eslint-disable-next-line no-relative-import-paths/no-relative-import-paths
 import { parseEnv } from './src/shared/config/env';
 // eslint-disable-next-line no-relative-import-paths/no-relative-import-paths
 import { imageRemotePatterns, securityHeaders } from './src/shared/config/next-policy';
@@ -36,7 +38,7 @@ const withSerwist = withSerwistInit({
   // runtime cache once viewed (src/pwa/runtime-caching.ts). Setting `additionalPrecacheEntries` already
   // keeps files in `public/` out of the precache.
   // Setting `exclude` replaces the plugin default, so its two entries are repeated first.
-  exclude: [/\.map$/, /^manifest.*\.js$/, /\.(?:glb|ktx2)$/i],
+  exclude: [/\.map$/, /^manifest.*\.js$/, ASSET_3D_FILE_PATTERN],
 });
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
