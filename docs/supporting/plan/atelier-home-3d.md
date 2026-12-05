@@ -58,7 +58,7 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 | 73  | [Prototype Trình xem 3D (tên cũ) trang chi tiết](tasks/done/73-pdp-3d-viewer-prototype/spec.md) | —                       |
 | 74  | [Brief asset Bộ vest và đo model nén](tasks/done/74-vest-asset-brief/spec.md)                   | —                       |
 | 75  | [Trình thiết kế 3D đợt 1 trên trang chi tiết](tasks/todo/75-pdp-3d-designer-fabric/spec.md)     | 74, model vest          |
-| 76  | [Cache riêng cho file 3D](tasks/todo/76-3d-asset-cache/spec.md)                                 | —                       |
+| 76  | [Cache riêng cho file 3D](tasks/done/76-3d-asset-cache/spec.md)                                 | —                       |
 | 77  | [Scene vải ở phần đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md)              | —                       |
 | 78  | [Đo dung lượng KTX2](tasks/todo/78-ktx2-size-budget/spec.md)                                    | 74, KTX-Software        |
 

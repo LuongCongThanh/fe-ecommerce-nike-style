@@ -32,6 +32,11 @@ const withSerwist = withSerwistInit({
   cacheOnNavigation: false,
   reloadOnOnline: true,
   additionalPrecacheEntries: [{ url: '/~offline', revision: offlineFallbackRevision() }],
+  // 3D files are never precached, even when bundled from `src/`: they only enter the `3d-assets`
+  // runtime cache once viewed (src/pwa/runtime-caching.ts). Setting `additionalPrecacheEntries` already
+  // keeps files in `public/` out of the precache.
+  // Setting `exclude` replaces the plugin default, so its two entries are repeated first.
+  exclude: [/\.map$/, /^manifest.*\.js$/, /\.(?:glb|ktx2)$/i],
 });
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');

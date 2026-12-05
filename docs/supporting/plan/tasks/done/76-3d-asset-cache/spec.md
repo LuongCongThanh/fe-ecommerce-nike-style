@@ -1,7 +1,7 @@
 ---
-status: todo
+status: done
 blocked-by: []
-pr:
+pr: #236
 kind: logic
 approved:
   files: []
