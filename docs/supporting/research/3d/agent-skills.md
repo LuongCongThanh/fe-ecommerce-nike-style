@@ -61,15 +61,15 @@ Repo hiện có `prototype` từ Emil Kowalski; đó là nguồn khác với ski
 
 Danh sách này chỉ để xem xét: chưa cài, chưa pin và chưa phải bộ skill đã chốt. Cột "Hiện có" ghi kết quả kiểm kê ngày 2026-12-03. Cột "Commit tham chiếu" là commit mới nhất của nhánh mặc định upstream lúc ghi (2026-12-03), dùng để đối chiếu nếu sau này cài; khi cài, `skills-lock.json` mới là nguồn pin.
 
-| #   | Skill                          | Vai trò dự kiến                                                          | Hiện có                                                                                                           | Commit tham chiếu |
-| --- | ------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------- |
-| 1   | UI/UX Pro Max                  | Hướng dẫn UI commerce và checklist Three.js                              | Chỉ ở thư mục skill toàn cục                                                                                      | `eceaaca`         |
-| 2   | Impeccable                     | Critique, audit, optimize, polish trên visual hiện có                    | Chỉ ở thư mục skill toàn cục                                                                                      | `85d0df9`         |
-| 3   | Emil Kowalski Skills           | Motion UI: animate, review-animations, animation-performance             | Một phần đã pin (xem [kiểm kê](#áp-dụng-trong-repository-này)); `animate`, `animation-performance` chỉ ở toàn cục | `f2a50de`         |
-| 4   | GSAP Skills                    | Chỉ khi có yêu cầu timeline/scroll mà Framer Motion không đáp ứng hợp lý | Chỉ ở thư mục skill toàn cục                                                                                      | `aed9cfd`         |
-| 5   | web-design-guidelines (Vercel) | Checklist review code UI: accessibility, tương tác, chất lượng web       | Chưa có                                                                                                           | `53b6e3d`         |
+| #   | Skill                          | Vai trò dự kiến                                                    | Hiện có                                                                                                           | Commit tham chiếu |
+| --- | ------------------------------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------- |
+| 1   | UI/UX Pro Max                  | Hướng dẫn UI commerce và checklist Three.js                        | Chỉ ở thư mục skill toàn cục                                                                                      | `eceaaca`         |
+| 2   | Impeccable                     | Critique, audit, optimize, polish trên visual hiện có              | Chỉ ở thư mục skill toàn cục                                                                                      | `85d0df9`         |
+| 3   | Emil Kowalski Skills           | Motion UI: animate, review-animations, animation-performance       | Một phần đã pin (xem [kiểm kê](#áp-dụng-trong-repository-này)); `animate`, `animation-performance` chỉ ở toàn cục | `f2a50de`         |
+| 4   | GSAP Skills                    | Chuyển động theo cuộn ở các trang có scene (ADR 0009, 2026-12-05)  | Chỉ ở thư mục skill toàn cục                                                                                      | `aed9cfd`         |
+| 5   | web-design-guidelines (Vercel) | Checklist review code UI: accessibility, tương tác, chất lượng web | Chưa có                                                                                                           | `53b6e3d`         |
 
-Năm skill, trong đó GSAP có điều kiện; “shortlist” chỉ có nghĩa là danh sách đang xem xét. Chưa quyết định cài đặt hoặc thêm dependency. Stack/prototype theo brief, kỹ thuật model theo tài liệu tham chiếu; không định nghĩa lại ở đây.
+Năm skill; GSAP đã được chọn cho chuyển động theo cuộn theo ADR 0009; “shortlist” chỉ có nghĩa là danh sách đang xem xét. Chưa quyết định cài đặt hoặc thêm dependency. Stack/prototype theo brief, kỹ thuật model theo tài liệu tham chiếu; không định nghĩa lại ở đây.
 
 ## Áp dụng trong repository này
 

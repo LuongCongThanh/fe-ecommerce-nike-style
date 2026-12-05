@@ -21,7 +21,7 @@ Nguồn: [repository](https://github.com/Eslamraafat1/E-commerce-New-), [README 
 - README xác định concept/demo store; auth, đơn hàng, thanh toán không phải hệ thống bán thật. Tài liệu tích hợp nêu các phần phải thay trước production.
 - Source Hero dùng khối cầu biến dạng và vòng trang trí, không tải model sản phẩm. Không dùng nó làm bằng chứng Trình thiết kế 3D.
 - Đáng học: cách tổ chức trải nghiệm nhiều trang và trạng thái catalog/form trong README; cần kiểm tra từng component khi chuyển sang thiết kế chi tiết.
-- Áp dụng có chọn lọc: giữ hệ thống atelier, scroll gốc và stack hiện có; không tự đưa Lenis/GSAP hoặc cấu trúc API của demo sang dự án.
+- Áp dụng có chọn lọc: giữ hệ thống atelier, scroll gốc và stack hiện có; không tự đưa cấu trúc API của demo sang dự án. (Ngày 2026-12-05 cửa hàng chọn GSAP và Lenis cho các trang có scene theo ADR 0009.)
 
 ### KicksLab
 
