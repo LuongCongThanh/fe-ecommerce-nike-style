@@ -2,9 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
+import { Line } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import type { MotionValue } from 'framer-motion';
-import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { useTheme } from 'next-themes';
 import type { DirectionalLight, HemisphereLight, Mesh } from 'three';
 import { Color, MathUtils, NeutralToneMapping, PlaneGeometry, Vector2, Vector3 } from 'three';
@@ -22,6 +21,9 @@ import {
   SCENE_STOP_SECTION_ID,
   shouldDrawAt,
 } from '@/app/[locale]/(shop)/home/_lib/components/scene/sceneJourney';
+import { ILLUSTRATIVE_COLORS } from '@/app/[locale]/(shop)/home/_lib/content/illustrative-colors';
+import { ScrollTrigger } from '@/app/[locale]/(shop)/home/_lib/motion/gsap';
+import { processStepAt, sceneSignals, stepProgressAt } from '@/app/[locale]/(shop)/home/_lib/motion/sceneSignals';
 
 export interface HomeSceneCanvasProps {
   /** Fired on the frame after the scene first paints; the page then makes the scene sections see-through. */
@@ -43,6 +45,150 @@ const POINTER_EASING = 0.06;
 const PARALLAX = new Vector2(0.15, 0.1);
 const MAX_FRAME_DELTA_S = 0.05;
 
+/** How fast swatch and process effects ease in and out. */
+const EFFECT_EASING = 3;
+
+/** Index of the fabrics section in the scene journey; the picked swatch tints the cloth there. */
+const FABRICS_KEYFRAME = 1;
+
+/** Steps of the tailoring process the cloth acts out (Q32), in page order. */
+const PROCESS_STEP = { consult: 0, measure: 1, basteFitting: 2, finalFitting: 3, delivery: 4 } as const;
+
+/** Wave height per process step: the cloth settles flat at the final fitting and stays calm at delivery. */
+const PROCESS_WAVE_SCALE = [1, 1, 0.85, 0.15, 0.35] as const;
+
+/** Extra camera distance at delivery, as the camera steps back from the finished cloth. */
+const DELIVERY_PULLBACK = 1.6;
+
+/**
+ * Khung nhìn khi section Quy trình đang ghim: vải nằm giữa cột phải (ảnh minh họa là thẻ nhỏ ở góc),
+ * ít nghiêng hơn và sáng hơn để thước dây, đường lược đọc được trên nền tối.
+ */
+const PROCESS_VIEW = {
+  cameraPosition: new Vector3(-0.55, -0.1, 4.2),
+  cameraTarget: new Vector3(-0.55, -0.1, 0),
+  clothRotation: new Vector3(-0.2, -0.15, 0.08),
+  keyLightIntensity: 3.2,
+} as const;
+
+/** Swatches the cloth cycles through during the consultation step; black is left out on the dark section. */
+const CONSULT_COLORS = ILLUSTRATIVE_COLORS.filter((color) => color.id !== 'black').map((color) => new Color(color.hex));
+
+/** A measuring-tape loop around the cloth, in the cloth's local space, just in front of its waves. */
+const TAPE_POINTS: Array<[number, number, number]> = Array.from({ length: 97 }, (_, index) => {
+  const angle = (index / 96) * Math.PI * 2;
+  return [Math.cos(angle) * 0.8, Math.sin(angle) * 0.45, 0.35 + Math.sin(angle * 3) * 0.03];
+});
+const TAPE_LENGTH = TAPE_POINTS.reduce((length, point, index) => {
+  const previous = TAPE_POINTS[index - 1];
+  return previous === undefined ? length : length + Math.hypot(point[0] - previous[0], point[1] - previous[1], point[2] - previous[2]);
+}, 0);
+
+/** A basting stitch running across the cloth. */
+const STITCH_POINTS: Array<[number, number, number]> = Array.from({ length: 61 }, (_, index) => {
+  const x = -0.9 + (index / 60) * 1.8;
+  return [x, Math.sin(x * 2.4) * 0.12 - 0.05, 0.35];
+});
+
+type LineHandle = React.ComponentRef<typeof Line>;
+
+function easeTowards(current: number, target: number, delta: number): number {
+  return MathUtils.damp(current, target, EFFECT_EASING, delta);
+}
+
+/** Objects and eased values the frame loop reuses, so drawing a frame makes no garbage. */
+interface FrameScratch {
+  hasPainted: boolean;
+  readonly easedPointer: Vector2;
+  readonly position: Vector3;
+  readonly target: Vector3;
+  readonly rotation: Vector3;
+  readonly tone: Color;
+  readonly swatch: Color;
+  swatchMix: number;
+  processMix: number;
+  tapeOpacity: number;
+  stitchOpacity: number;
+  waveScale: number;
+  pullback: number;
+}
+
+function createFrameScratch(): FrameScratch {
+  return {
+    hasPainted: false,
+    easedPointer: new Vector2(),
+    position: new Vector3(),
+    target: new Vector3(),
+    rotation: new Vector3(),
+    tone: new Color(),
+    swatch: new Color(),
+    swatchMix: 0,
+    processMix: 0,
+    tapeOpacity: 0,
+    stitchOpacity: 0,
+    waveScale: 1,
+    pullback: 0,
+  };
+}
+
+interface ProcessLines {
+  readonly tape: LineHandle | null;
+  readonly stitch: LineHandle | null;
+}
+
+/**
+ * Quy trình may đo (Q32): section 4 ghim lại, mỗi bước đổi tấm vải theo một cách — thước dây ở bước
+ * Đo, đường lược ở Thử nháp, vải phẳng dần ở Thử hoàn thiện, camera lùi ra ở bước Giao.
+ */
+function applyProcessState(scratch: FrameScratch, cloth: ClothMaterial, lines: ProcessLines, delta: number): void {
+  const { isProcessActive, processProgress } = sceneSignals;
+  const step = processStepAt(processProgress);
+  const isStep = (index: number): number => (isProcessActive && step === index ? 1 : 0);
+  scratch.processMix = easeTowards(scratch.processMix, isProcessActive ? 1 : 0, delta);
+  scratch.tapeOpacity = easeTowards(scratch.tapeOpacity, isStep(PROCESS_STEP.measure), delta);
+  scratch.stitchOpacity = easeTowards(scratch.stitchOpacity, isStep(PROCESS_STEP.basteFitting), delta);
+  scratch.waveScale = easeTowards(scratch.waveScale, isProcessActive ? (PROCESS_WAVE_SCALE[step] ?? 1) : 1, delta);
+  scratch.pullback = easeTowards(scratch.pullback, isStep(PROCESS_STEP.delivery) * DELIVERY_PULLBACK, delta);
+  cloth.waveScale.value = scratch.waveScale;
+
+  const { tape, stitch } = lines;
+  if (tape !== null) {
+    // Thước dây vẽ dần theo tiến độ bước Đo: nét đầu dài bằng đoạn đã đo, khoảng hở che phần còn lại.
+    tape.material.dashSize = Math.max(TAPE_LENGTH * stepProgressAt(processProgress, PROCESS_STEP.measure), 0.0001);
+    tape.material.gapSize = TAPE_LENGTH;
+    tape.material.opacity = scratch.tapeOpacity;
+    tape.visible = scratch.tapeOpacity > 0.01;
+  }
+  if (stitch !== null) {
+    stitch.material.dashOffset = -cloth.time.value * 0.2;
+    stitch.material.opacity = scratch.stitchOpacity;
+    stitch.visible = scratch.stitchOpacity > 0.01;
+  }
+}
+
+/** Blends the picked swatch near the fabrics section, and the colour cycle of the consultation step, into `scratch.tone`. */
+function tintCloth(scratch: FrameScratch, journey: { readonly from: number; readonly to: number; readonly t: number }, delta: number): void {
+  const swatchHex = sceneSignals.swatch;
+  if (swatchHex !== null) scratch.swatch.set(swatchHex);
+  scratch.swatchMix = easeTowards(scratch.swatchMix, swatchHex === null ? 0 : 1, delta);
+  const { from, to, t } = journey;
+  let nearFabrics = 0;
+  if (from === FABRICS_KEYFRAME) nearFabrics = 1 - t;
+  else if (to === FABRICS_KEYFRAME) nearFabrics = t;
+  scratch.tone.lerp(scratch.swatch, scratch.swatchMix * nearFabrics);
+
+  // Bước Tư vấn: vải lần lượt mang các Màu minh họa, như đang xem mẫu vải.
+  const progress = sceneSignals.processProgress;
+  if (processStepAt(progress) !== PROCESS_STEP.consult || scratch.processMix <= 0) return;
+  const position = stepProgressAt(progress, PROCESS_STEP.consult) * (CONSULT_COLORS.length - 1);
+  const index = Math.floor(position);
+  const current = CONSULT_COLORS[index];
+  const next = CONSULT_COLORS[Math.min(index + 1, CONSULT_COLORS.length - 1)];
+  if (current === undefined || next === undefined) return;
+  scratch.swatch.lerpColors(current, next, position - index);
+  scratch.tone.lerp(scratch.swatch, scratch.processMix);
+}
+
 interface Palette {
   readonly cloth: PerSection<Color>;
   readonly background: PerSection<Color>;
@@ -62,6 +208,10 @@ function measureBounds(): SceneBounds | null {
     sectionTops: [toDocument(opening), toDocument(fabrics), toDocument(styles), toDocument(tailoring)],
     stopAt: toDocument(stop.getBoundingClientRect().top),
   };
+}
+
+function applyLayerOpacity(layer: HTMLDivElement | null, bounds: SceneBounds | null, y: number): void {
+  if (bounds !== null && layer !== null) layer.style.opacity = String(layerOpacityAt(y, bounds, window.innerHeight));
 }
 
 function lerpVec3(target: Vector3, from: Vec3, to: Vec3, t: number): Vector3 {
@@ -168,7 +318,7 @@ function useContextLossListener(onContextLost: () => void): (canvas: HTMLCanvasE
 }
 
 interface ClothSceneProps {
-  readonly scrollY: MotionValue<number>;
+  readonly scrollY: React.RefObject<number>;
   readonly bounds: React.RefObject<SceneBounds | null>;
   readonly pointer: React.RefObject<Vector2>;
   readonly onFirstFrame: () => void;
@@ -184,14 +334,9 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
   const clothRef = useRef<ClothMaterial | null>(null);
   const paletteRef = useRef<Palette | null>(null);
   // Object dùng lại mỗi frame, để vòng vẽ không tạo rác cho GC.
-  const scratchRef = useRef({
-    hasPainted: false,
-    easedPointer: new Vector2(),
-    position: new Vector3(),
-    target: new Vector3(),
-    rotation: new Vector3(),
-    tone: new Color(),
-  });
+  const scratchRef = useRef<FrameScratch>(createFrameScratch());
+  const tapeRef = useRef<LineHandle>(null);
+  const stitchRef = useRef<LineHandle>(null);
 
   // three.js objects are built imperatively and owned by refs, so React never snapshots or freezes them.
   useLayoutEffect(() => {
@@ -228,29 +373,42 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
     const palette = paletteRef.current;
     if (currentBounds === null || cloth === null || palette === null) return;
 
-    cloth.time.value += Math.min(delta, MAX_FRAME_DELTA_S);
+    const frameDelta = Math.min(delta, MAX_FRAME_DELTA_S);
+    cloth.time.value += frameDelta;
     setTopFade(cloth, state.gl.domElement.height, state.viewport.dpr);
-    const { from, to, t } = journeyAt(scrollY.get(), currentBounds);
+    const { from, to, t } = journeyAt(scrollY.current, currentBounds);
     const start = atSection(SCENE_KEYFRAMES, from);
     const end = atSection(SCENE_KEYFRAMES, to);
     const scratch = scratchRef.current;
 
+    applyProcessState(scratch, cloth, { tape: tapeRef.current, stitch: stitchRef.current }, frameDelta);
+
     scratch.easedPointer.lerp(pointer.current, POINTER_EASING);
-    lerpVec3(scratch.position, start.cameraPosition, end.cameraPosition, t);
+    lerpVec3(scratch.position, start.cameraPosition, end.cameraPosition, t).lerp(PROCESS_VIEW.cameraPosition, scratch.processMix);
     state.camera.position.set(
       scratch.position.x + scratch.easedPointer.x * PARALLAX.x,
       scratch.position.y + scratch.easedPointer.y * PARALLAX.y,
-      scratch.position.z,
+      scratch.position.z + scratch.pullback,
     );
-    state.camera.lookAt(lerpVec3(scratch.target, start.cameraTarget, end.cameraTarget, t));
+    state.camera.lookAt(lerpVec3(scratch.target, start.cameraTarget, end.cameraTarget, t).lerp(PROCESS_VIEW.cameraTarget, scratch.processMix));
 
     const mesh = meshRef.current;
-    if (mesh !== null) mesh.rotation.setFromVector3(lerpVec3(scratch.rotation, start.clothRotation, end.clothRotation, t));
+    if (mesh !== null) {
+      mesh.rotation.setFromVector3(
+        lerpVec3(scratch.rotation, start.clothRotation, end.clothRotation, t).lerp(PROCESS_VIEW.clothRotation, scratch.processMix),
+      );
+    }
 
     const keyLight = keyLightRef.current;
-    if (keyLight !== null) keyLight.intensity = MathUtils.lerp(start.keyLightIntensity, end.keyLightIntensity, t);
+    if (keyLight !== null) {
+      const journeyIntensity = MathUtils.lerp(start.keyLightIntensity, end.keyLightIntensity, t);
+      keyLight.intensity = MathUtils.lerp(journeyIntensity, PROCESS_VIEW.keyLightIntensity, scratch.processMix);
+    }
 
-    cloth.material.color.copy(scratch.tone.lerpColors(atSection(palette.cloth, from), atSection(palette.cloth, to), t));
+    scratch.tone.lerpColors(atSection(palette.cloth, from), atSection(palette.cloth, to), t);
+
+    tintCloth(scratch, { from, to, t }, frameDelta);
+    cloth.material.color.copy(scratch.tone);
     if (state.scene.background instanceof Color) {
       state.scene.background.lerpColors(atSection(palette.background, from), atSection(palette.background, to), t);
     }
@@ -267,7 +425,36 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
       <hemisphereLight ref={skyLightRef} intensity={0.9} />
       <directionalLight ref={keyLightRef} position={[3, 4, 5]} intensity={SCENE_KEYFRAMES[0].keyLightIntensity} />
       <directionalLight ref={fillLightRef} position={[-4, -1, 2]} intensity={0.6} />
-      <mesh ref={meshRef} />
+      {/* Vải là vật liệu trong suốt, nên các đường phải vẽ sau nó (renderOrder) mới không bị vải đè lên. Prop thừa của
+          <Line> đi xuống vật liệu, nên ẩn/hiện đường đặt trên object trong vòng vẽ, không qua prop `visible`. */}
+      <mesh ref={meshRef}>
+        <Line
+          ref={tapeRef}
+          points={TAPE_POINTS}
+          color="#d8b25a"
+          lineWidth={4}
+          dashed
+          dashSize={0.0001}
+          gapSize={TAPE_LENGTH}
+          transparent
+          opacity={0}
+          depthTest={false}
+          renderOrder={2}
+        />
+        <Line
+          ref={stitchRef}
+          points={STITCH_POINTS}
+          color="#f5efe4"
+          lineWidth={2.2}
+          dashed
+          dashSize={0.06}
+          gapSize={0.04}
+          transparent
+          opacity={0}
+          depthTest={false}
+          renderOrder={2}
+        />
+      </mesh>
     </>
   );
 }
@@ -275,11 +462,12 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
 /**
  * The fixed canvas behind the home page (ADR 0006). It only paints pixels: the layer sits under
  * `main`'s content (`z-index: -1` in the stacking context `globals.css` gives `main`), takes no
- * pointer events and is hidden from assistive technology. Native scroll drives it; it stops drawing
+ * pointer events and is hidden from assistive technology. Window scroll, read through ScrollTrigger
+ * (ADR 0009), drives it; it stops drawing
  * once the ready-to-wear section covers the viewport, and whenever the tab is hidden.
  */
 export function HomeSceneCanvas({ onReady, onContextLost }: HomeSceneCanvasProps): React.JSX.Element {
-  const { scrollY } = useScroll();
+  const scrollY = useRef(window.scrollY);
   const bounds = useSceneBounds();
   const pointer = useWindowPointer();
   const isTabVisible = useIsTabVisible();
@@ -291,21 +479,27 @@ export function HomeSceneCanvas({ onReady, onContextLost }: HomeSceneCanvasProps
     return initialBounds === null || shouldDrawAt(window.scrollY, initialBounds);
   });
 
-  const applyLayerOpacity = (y: number): void => {
-    const currentBounds = bounds.current;
-    const layer = layerRef.current;
-    if (currentBounds !== null && layer !== null) layer.style.opacity = String(layerOpacityAt(y, currentBounds, window.innerHeight));
-  };
-
-  useMotionValueEvent(scrollY, 'change', (y) => {
-    const currentBounds = bounds.current;
-    if (currentBounds === null) return;
-    setIsInJourney(shouldDrawAt(y, currentBounds));
-    applyLayerOpacity(y);
-  });
+  // ADR 0009: vị trí cuộn đọc qua ScrollTrigger, chung nhịp với Lenis và section đang ghim.
+  useEffect(() => {
+    const trigger = ScrollTrigger.create({
+      start: 0,
+      end: 'max',
+      onUpdate: (self) => {
+        const y = self.scroll();
+        scrollY.current = y;
+        const currentBounds = bounds.current;
+        if (currentBounds === null) return;
+        setIsInJourney(shouldDrawAt(y, currentBounds));
+        applyLayerOpacity(layerRef.current, currentBounds, y);
+      },
+    });
+    return () => {
+      trigger.kill();
+    };
+  }, [bounds]);
 
   useLayoutEffect(() => {
-    applyLayerOpacity(window.scrollY);
+    applyLayerOpacity(layerRef.current, bounds.current, window.scrollY);
   });
 
   const isDrawing = isInJourney && isTabVisible;

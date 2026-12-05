@@ -1,22 +1,90 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import Image from 'next/image';
+
 import { useTranslations } from 'next-intl';
 
-import { HomeVisual } from '@/app/[locale]/(shop)/home/_lib/components/HomeVisual';
-import { Reveal } from '@/shared/components/Reveal';
+import { gsap, SCROLL_MOTION_QUERY, ScrollTrigger, useGSAP } from '@/app/[locale]/(shop)/home/_lib/motion/gsap';
+import { PROCESS_STEP_COUNT, processStepAt, sceneSignals } from '@/app/[locale]/(shop)/home/_lib/motion/sceneSignals';
+import { cn } from '@/shared/styles/cn';
 
 // Thứ tự cố định theo atelier-home.md; web không hứa số ngày may và không hiện giá phụ phí.
-const STEPS = ['consult', 'measure', 'basteFitting', 'finalFitting', 'delivery'] as const;
+const STEPS = [
+  { id: 'consult', image: '/images/atelier/process-consultation.jpg' },
+  { id: 'measure', image: '/images/atelier/process-measure.jpg' },
+  { id: 'basteFitting', image: '/images/atelier/process-baste-fitting.jpg' },
+  { id: 'finalFitting', image: '/images/atelier/process-final-fitting.jpg' },
+  { id: 'delivery', image: '/images/atelier/process-delivery.jpg' },
+] as const;
 
-/** Section 4: the tailoring process, the target of "Explore tailoring". */
+/** Scroll distance per step while pinned, as a share of the viewport height. */
+const SCROLL_PER_STEP = 0.8;
+
+function headerHeight(): number {
+  return document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+}
+
+/**
+ * Section 4: the tailoring process, the target of "Explore tailoring". On a desktop with motion allowed
+ * the section pins and the buyer scrolls through the five steps (Q27): the current step lights up, its
+ * photo shows, and the 3D cloth behind the page takes the step's state. Elsewhere it is a plain list with
+ * a photo per step.
+ */
 export function SectionTailoringProcess(): React.JSX.Element {
   const t = useTranslations('home.process');
+  const sectionRef = useRef<HTMLElement>(null);
+  const activeStepRef = useRef(0);
+  const [activeStep, setActiveStep] = useState(0);
+  const [isPinned, setIsPinned] = useState(false);
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add(SCROLL_MOTION_QUERY, () => {
+        setIsPinned(true);
+        const trigger = ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: () => `top ${headerHeight().toString()}px`,
+          end: () => `+=${(window.innerHeight * SCROLL_PER_STEP * PROCESS_STEP_COUNT).toString()}`,
+          pin: true,
+          invalidateOnRefresh: true,
+          onToggle: (self) => {
+            sceneSignals.isProcessActive = self.isActive;
+          },
+          onUpdate: (self) => {
+            sceneSignals.processProgress = self.progress;
+            const step = processStepAt(self.progress);
+            if (step !== activeStepRef.current) {
+              activeStepRef.current = step;
+              setActiveStep(step);
+            }
+          },
+        });
+        return () => {
+          trigger.kill();
+          sceneSignals.isProcessActive = false;
+          sceneSignals.processProgress = 0;
+          setIsPinned(false);
+        };
+      });
+    },
+    { scope: sectionRef },
+  );
 
   return (
     <section
+      ref={sectionRef}
       id="tailoring-process"
       aria-labelledby="tailoring-process-title"
       className="bg-surface-inverse text-surface-inverse-foreground scroll-mt-(--header-offset)"
     >
-      <Reveal className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8 lg:py-24">
+      <div
+        className={cn(
+          'mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8 lg:py-24',
+          isPinned && 'lg:h-[calc(100dvh-var(--header-height))] lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:py-10',
+        )}
+      >
         <div className="flex flex-col gap-8">
           <div className="flex max-w-xl flex-col gap-4">
             <p className="text-xs font-semibold tracking-[0.18em] text-white/65 uppercase">{t('eyebrow')}</p>
@@ -25,28 +93,74 @@ export function SectionTailoringProcess(): React.JSX.Element {
             </h2>
             <p className="text-base leading-relaxed text-white/70">{t('subtitle')}</p>
           </div>
-          <HomeVisual
-            section="tailoring-process"
-            src="/images/atelier/process-cutting.jpg"
-            alt={t('imageAlt')}
-            sizes="(max-width: 1024px) 100vw, 42vw"
-            className="aspect-[4/3] bg-white/5"
-          />
-        </div>
-        <ol className="flex flex-col border-t border-white/15">
-          {STEPS.map((step, index) => (
-            <li key={step} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-white/15 py-6">
-              <span className="font-display text-2xl font-black text-white/45 tabular-nums" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <div>
-                <h3 className="text-lg font-semibold">{t(`steps.${step}.title`)}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-white/70">{t(`steps.${step}.description`)}</p>
+          <ol className="flex flex-col border-t border-white/15">
+            {STEPS.map((step, index) => {
+              const isActive = !isPinned || index === activeStep;
+              return (
+                <li
+                  key={step.id}
+                  aria-current={isPinned && index === activeStep ? 'step' : undefined}
+                  className={cn(
+                    'grid grid-cols-[3rem_1fr] gap-4 border-b border-white/15 py-5 transition-opacity duration-300 motion-reduce:transition-none',
+                    isActive ? 'opacity-100' : 'opacity-35',
+                  )}
+                >
+                  <span className="font-display text-2xl font-black text-white/45 tabular-nums" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold">{t(`steps.${step.id}.title`)}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-white/70">{t(`steps.${step.id}.description`)}</p>
+                    {!isPinned && (
+                      <div className="relative mt-4 aspect-[4/3] overflow-hidden bg-white/5" data-home-visual="tailoring-process">
+                        <Image
+                          src={step.image}
+                          alt={t(`steps.${step.id}.imageAlt`)}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 40vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          {isPinned ? (
+            <div className="flex items-center gap-4" aria-hidden="true">
+              <div className="h-px flex-1 bg-white/15">
+                <div
+                  className="h-px bg-white transition-[width] duration-300"
+                  style={{ width: `${(((activeStep + 1) / PROCESS_STEP_COUNT) * 100).toString()}%` }}
+                />
               </div>
-            </li>
-          ))}
-        </ol>
-      </Reveal>
+              <span className="text-xs text-white/65 tabular-nums">{t('progressLabel', { current: activeStep + 1, total: PROCESS_STEP_COUNT })}</span>
+            </div>
+          ) : null}
+        </div>
+        {isPinned ? (
+          // Phần trống của cột phải để lộ tấm vải 3D phía sau đang diễn bước hiện tại; ảnh thật là thẻ nhỏ ở góc.
+          <div className="relative h-full">
+            <div
+              className="absolute right-0 bottom-0 aspect-[3/4] w-[40%] overflow-hidden bg-white/5 shadow-2xl ring-1 ring-white/15"
+              data-home-visual="tailoring-process"
+            >
+              {STEPS.map((step, index) => (
+                <Image
+                  key={step.id}
+                  src={step.image}
+                  alt={index === activeStep ? t(`steps.${step.id}.imageAlt`) : ''}
+                  aria-hidden={index === activeStep ? undefined : true}
+                  fill
+                  sizes="20vw"
+                  className={cn('object-cover transition-opacity duration-500', index === activeStep ? 'opacity-100' : 'opacity-0')}
+                />
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

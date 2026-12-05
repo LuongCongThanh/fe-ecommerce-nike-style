@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type { AbstractIntlMessages } from 'use-intl';
 import { describe, expect, it } from 'vitest';
@@ -8,11 +9,12 @@ import { SectionContact } from '@/app/[locale]/(shop)/home/_lib/components/Secti
 import { SectionFabrics } from '@/app/[locale]/(shop)/home/_lib/components/SectionFabrics';
 import { SectionOpening } from '@/app/[locale]/(shop)/home/_lib/components/SectionOpening';
 import { SectionReadyToWear } from '@/app/[locale]/(shop)/home/_lib/components/SectionReadyToWear';
-import { SectionStyles } from '@/app/[locale]/(shop)/home/_lib/components/SectionStyles';
+import { SectionSuitStyles } from '@/app/[locale]/(shop)/home/_lib/components/SectionSuitStyles';
 import { SectionTailoringProcess } from '@/app/[locale]/(shop)/home/_lib/components/SectionTailoringProcess';
 import type { CategoryNode, ProductSummary } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { HOME_NEW_ARRIVALS_QUERY, toCategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
+import { sceneSignals } from '@/app/[locale]/(shop)/home/_lib/motion/sceneSignals';
 import common from '@/lang/en/common.json';
 import enHome from '@/lang/en/home.json';
 import product from '@/lang/en/product.json';
@@ -51,7 +53,7 @@ function renderHome(locale: 'vi' | 'en' = 'vi', seed: CatalogSeed = { categories
       <QueryClientProvider client={queryClient}>
         <SectionOpening />
         <SectionFabrics />
-        <SectionStyles />
+        <SectionSuitStyles />
         <SectionTailoringProcess />
         <SectionReadyToWear />
         <SectionContact />
@@ -91,12 +93,34 @@ describe('atelier home page', () => {
     expect(screen.getByRole('link', { name: 'Mua hàng có sẵn' })).toHaveAttribute('href', '/vi/products');
   });
 
-  it('leads every style card to the contact section, not to a product filter', () => {
+  it('slides through the five Kiểu vest, each leading to the contact section, not to a product filter', () => {
     renderHome();
 
-    const styleLinks = screen.getAllByRole('link', { name: /Tư vấn phong cách này/ });
-    expect(styleLinks).toHaveLength(3);
+    const carousel = within(screen.getByRole('region', { name: 'Các kiểu vest' }));
+    expect(carousel.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      'Cổ điển',
+      'Vest Ý',
+      'Hai hàng khuy',
+      'Cổ trụ',
+      'Vest dài',
+    ]);
+    const styleLinks = carousel.getAllByRole('link', { name: /Tư vấn kiểu này/ });
+    expect(styleLinks).toHaveLength(5);
     for (const link of styleLinks) expect(link).toHaveAttribute('href', '#contact');
+  });
+
+  it('lets the buyer pick one illustrative colour at a time and hands it to the 3D scene', async () => {
+    const user = userEvent.setup();
+    renderHome();
+
+    const navy = screen.getByRole('button', { name: 'Xanh navy' });
+    await user.click(navy);
+    expect(navy).toHaveAttribute('aria-pressed', 'true');
+    expect(sceneSignals.swatch).toBe('#243247');
+
+    await user.click(navy);
+    expect(navy).toHaveAttribute('aria-pressed', 'false');
+    expect(sceneSignals.swatch).toBeNull();
   });
 
   it('lists the five tailoring steps in order, with the 30-day free alteration after delivery', () => {
