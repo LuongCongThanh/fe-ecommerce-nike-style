@@ -13,7 +13,7 @@ const SUIT_STYLES = [
   { id: 'classic', image: '/images/atelier/style-modern.jpg' },
   { id: 'italian', image: '/images/atelier/style-youthful.jpg' },
   { id: 'doubleBreasted', image: '/images/atelier/suit-style-double-breasted.jpg' },
-  { id: 'mandarin', image: '/images/atelier/suit-style-mandarin.jpg' },
+  { id: 'mandarin', image: '/images/atelier/suit-style-mandarin-grey.jpg' },
   { id: 'long', image: '/images/atelier/suit-style-long.jpg' },
 ] as const;
 
