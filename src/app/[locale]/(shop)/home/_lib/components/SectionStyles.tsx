@@ -19,7 +19,7 @@ export function SectionStyles(): React.JSX.Element {
   const t = useTranslations('home.styles');
 
   return (
-    <section id="styles" aria-labelledby="styles-title" className="bg-background scroll-mt-20">
+    <section id="styles" aria-labelledby="styles-title" className="bg-background scroll-mt-(--header-offset)">
       <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <HomeSectionHeading headingId="styles-title" eyebrow={t('eyebrow')} title={t('title')} subtitle={t('subtitle')} />
         <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3 lg:gap-10">

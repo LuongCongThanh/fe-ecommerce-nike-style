@@ -151,6 +151,8 @@
   /* ── Layout ──────────────────────────────────────────────────────────────── */
   /* Height of the sticky header bar; the home scene layer starts below it. */
   --header-height: 4rem;
+  /* Space kept above anchored sections and sticky panels: the header plus a 1rem gap. */
+  --header-offset: calc(var(--header-height) + 1rem);
 
   /* ── Shadcn/UI theme mapping ─────────────────────────────────────────── */
   --color-background: var(--background);

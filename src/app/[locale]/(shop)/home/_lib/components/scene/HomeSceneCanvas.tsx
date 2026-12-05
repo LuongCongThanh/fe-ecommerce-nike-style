@@ -10,7 +10,7 @@ import type { DirectionalLight, HemisphereLight, Mesh } from 'three';
 import { Color, MathUtils, NeutralToneMapping, PlaneGeometry, Vector2, Vector3 } from 'three';
 
 import type { ClothMaterial } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
-import { CLOTH_SIZE, createClothMaterial } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
+import { CLOTH_SIZE, createClothMaterial, setTopFade } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
 import { readTokenColor } from '@/app/[locale]/(shop)/home/_lib/components/scene/cssColor';
 import type { ColorToken, PerSection, SceneBounds, Vec3 } from '@/app/[locale]/(shop)/home/_lib/components/scene/sceneJourney';
 import {
@@ -229,6 +229,7 @@ function ClothScene({ scrollY, bounds, pointer, onFirstFrame }: ClothSceneProps)
     if (currentBounds === null || cloth === null || palette === null) return;
 
     cloth.time.value += Math.min(delta, MAX_FRAME_DELTA_S);
+    setTopFade(cloth, state.gl.domElement.height, state.viewport.dpr);
     const { from, to, t } = journeyAt(scrollY.get(), currentBounds);
     const start = atSection(SCENE_KEYFRAMES, from);
     const end = atSection(SCENE_KEYFRAMES, to);
