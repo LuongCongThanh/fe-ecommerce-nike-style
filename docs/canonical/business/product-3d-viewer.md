@@ -67,4 +67,4 @@ Prototype Trình xem 3D (tên cũ của Trình thiết kế 3D, [ticket 73](../.
 
 ## Model Người mẫu 3D
 
-Chốt 2026-12-05: ưu tiên thuê người dựng theo mẫu vest thật. Người dựng, ngân sách và giao dịch chưa chốt. Model mẫu có quyền sử dụng chỉ dùng thử kỹ thuật. Brief asset ([ticket 74](../../supporting/plan/tasks/todo/74-vest-asset-brief/spec.md)) yêu cầu model sẵn sàng cho cả ba đợt: ve, thân và tay là mesh riêng có tên; ghi rõ mỗi lựa chọn vật liệu đổi những mesh nào.
+Chốt 2026-12-05: ưu tiên thuê người dựng theo mẫu vest thật. Người dựng, ngân sách và giao dịch chưa chốt. Model mẫu có quyền sử dụng chỉ dùng thử kỹ thuật. [Brief asset](../../supporting/research/3d/vest-asset-brief.md) ([ticket 74](../../supporting/plan/tasks/done/74-vest-asset-brief/spec.md)) yêu cầu model sẵn sàng cho cả ba đợt: ve, thân và tay là mesh riêng có tên; ghi rõ mỗi lựa chọn vật liệu đổi những mesh nào.

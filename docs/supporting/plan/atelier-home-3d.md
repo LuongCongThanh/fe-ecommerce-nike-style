@@ -56,10 +56,11 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 | 71  | [Người mẫu 3D ở phần mở màn](tasks/todo/71-home-3d-model-figure/spec.md)                        | 69, 73, 74, model vest  |
 | 72  | [Scene vải không đè header và nội dung](tasks/done/72-home-scene-overlap/spec.md)               | 69                      |
 | 73  | [Prototype Trình xem 3D (tên cũ) trang chi tiết](tasks/done/73-pdp-3d-viewer-prototype/spec.md) | —                       |
-| 74  | [Brief asset Bộ vest và đo model nén](tasks/todo/74-vest-asset-brief/spec.md)                   | —                       |
+| 74  | [Brief asset Bộ vest và đo model nén](tasks/done/74-vest-asset-brief/spec.md)                   | —                       |
 | 75  | [Trình thiết kế 3D đợt 1 trên trang chi tiết](tasks/todo/75-pdp-3d-designer-fabric/spec.md)     | 74, model vest          |
 | 76  | [Cache riêng cho file 3D](tasks/todo/76-3d-asset-cache/spec.md)                                 | —                       |
 | 77  | [Scene vải ở phần đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md)              | —                       |
+| 78  | [Đo dung lượng KTX2](tasks/todo/78-ktx2-size-budget/spec.md)                                    | 74, KTX-Software        |
 
 ## Việc ngoài repo hoặc cần người
 
@@ -80,7 +81,7 @@ Phiên phỏng vấn này chốt vị trí Trình xem 3D (nay là Trình thiết
 
 Ticket 70 là nhánh tích hợp riêng, chờ Contract Version của Backend. Prototype đồ họa không cần chờ endpoint này và không chứng minh luồng gửi tư vấn đã hoạt động.
 
-Mục 3 thành [ticket 74](tasks/todo/74-vest-asset-brief/spec.md); mục 4 thành [ticket 75](tasks/todo/75-pdp-3d-designer-fabric/spec.md) cho trang chi tiết, ticket 71 cho trang chủ. Không cần ADR mới cho vị trí gallery hay bảng màu vì đây là lựa chọn dễ thay đổi; ADR 0006 tiếp tục sở hữu cách dựng scene.
+Mục 3 thành [ticket 74](tasks/done/74-vest-asset-brief/spec.md); mục 4 thành [ticket 75](tasks/todo/75-pdp-3d-designer-fabric/spec.md) cho trang chi tiết, ticket 71 cho trang chủ. Không cần ADR mới cho vị trí gallery hay bảng màu vì đây là lựa chọn dễ thay đổi; ADR 0006 tiếp tục sở hữu cách dựng scene.
 
 ## Bổ sung 2026-12-05: 3D là trải nghiệm chính
 
