@@ -6,8 +6,8 @@
 /*
  * Home scroll scene (ADR 0006). The scene layer lives inside `main`; `main` gets a stacking context
  * so the layer's `z-index: -1` paints above the page background and below every section's content.
- * Once the first frame is painted (`on`), the scene sections become see-through and the opening
- * image hands over to the canvas. Without the attribute the page is the plain DOM page. The values
+ * Once the first frame is painted (`on`), the scene sections become see-through; the opening image
+ * stays visible in front of the cloth. Without the attribute the page is the plain DOM page. The values
  * are `HOME_SCENE_STATE` in `home/_lib/components/scene/HomeScene.tsx`.
  */
 html[data-home-scene] main {
@@ -15,9 +15,10 @@ html[data-home-scene] main {
   z-index: 1;
 }
 
+/* The layer starts under the sticky header (`h-16` in `shared/components/Header.tsx`), so the cloth never paints behind it. */
 .home-scene-layer {
   position: fixed;
-  inset: 0;
+  inset: 4rem 0 0;
   z-index: -1;
   pointer-events: none;
 }
@@ -33,9 +34,4 @@ html[data-home-scene='on'] #styles {
 
 html[data-home-scene='on'] #tailoring-process {
   background-color: color-mix(in oklab, var(--color-surface-inverse) 72%, transparent);
-}
-
-html[data-home-scene='on'] [data-home-visual='opening'] {
-  opacity: 0;
-  transition: opacity 600ms ease;
 }
