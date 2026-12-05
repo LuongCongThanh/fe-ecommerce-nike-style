@@ -24,7 +24,7 @@ Hai model CC0 của [Khronos glTF-Sample-Assets](https://github.com/KhronosGroup
 | SheenCloth | Meshopt        | 1,34      | 1,06      | 32 %       | giữ nguyên        | `EXT_meshopt_compression`                     |
 | SheenCloth | Meshopt + WebP | 0,78      | 0,51      | 19 %       | giữ nguyên        | `EXT_meshopt_compression`, `EXT_texture_webp` |
 
-**KTX2 chưa đo.** Bước UASTC + ETC1S cần `ktx` của KTX-Software (≥ 4.3) trên PATH; máy đo chưa có. Việc đo KTX2 tách thành [ticket 78](../78-ktx2-size-budget/spec.md); chạy lại `pnpm measure:3d` khi có `ktx`, bảng sẽ có thêm hàng "Meshopt + KTX2".
+**KTX2 chưa đo.** Bước UASTC + ETC1S cần `ktx` của KTX-Software (≥ 4.3) trên PATH; máy đo chưa có. Việc đo KTX2 tách thành [ticket 78](../../todo/78-ktx2-size-budget/spec.md); chạy lại `pnpm measure:3d` khi có `ktx`, bảng sẽ có thêm hàng "Meshopt + KTX2".
 
 ## Suy ra cho ngân sách
 

@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/75-pdp-3d-designer-fabric`
 
-Part of: [Kế hoạch 3D atelier](../../../atelier-home-3d.md). Chờ ngoài ticket: model Người mẫu 3D mặc Bộ vest đúng mẫu, có quyền sử dụng, dựng theo [brief ticket 74](../74-vest-asset-brief/spec.md). Acceptance criteria dưới đây là bản nháp theo quyết định đã chốt; khi có model, chỉnh ngưỡng dung lượng và hiệu năng theo số đo của ticket 74 trước khi chuyển `ready-for-agent`.
+Part of: [Kế hoạch 3D atelier](../../../atelier-home-3d.md). Chờ ngoài ticket: model Người mẫu 3D mặc Bộ vest đúng mẫu, có quyền sử dụng, dựng theo [brief ticket 74](../../done/74-vest-asset-brief/spec.md). Acceptance criteria dưới đây là bản nháp theo quyết định đã chốt; khi có model, chỉnh ngưỡng dung lượng và hiệu năng theo số đo của ticket 74 trước khi chuyển `ready-for-agent`.
 
 ## Problem Statement
 

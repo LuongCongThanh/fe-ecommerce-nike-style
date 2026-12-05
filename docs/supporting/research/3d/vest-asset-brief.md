@@ -6,7 +6,7 @@
 - Trạng thái: Đã dùng cho ticket 74; chờ cửa hàng bổ sung các mục ở [Phần chờ cửa hàng](#phần-chờ-cửa-hàng) trước khi gửi người dựng
 - Quyết định ở: [Trình thiết kế 3D](../../../canonical/business/product-3d-viewer.md), [May đo](../../../canonical/business/tailoring.md#kiểu-vest), [ADR 0008](../../../canonical/adr/0008-3d-is-the-main-storefront-experience.md)
 
-Brief này gửi người dựng model Người mẫu 3D mặc Bộ vest. Nó gom quyết định đã chốt và yêu cầu kỹ thuật để model dùng được trong Trình thiết kế 3D cho cả ba đợt lựa chọn. Mục nào là đề xuất kỹ thuật (người dựng được góp ý) thì ghi rõ; còn lại là quyết định đã chốt. Số đo dung lượng ở [metric ticket 74](../../plan/tasks/todo/74-vest-asset-brief/metric.md); cách đo lại ở [Đo và nghiệm thu dung lượng](#đo-và-nghiệm-thu-dung-lượng).
+Brief này gửi người dựng model Người mẫu 3D mặc Bộ vest. Nó gom quyết định đã chốt và yêu cầu kỹ thuật để model dùng được trong Trình thiết kế 3D cho cả ba đợt lựa chọn. Mục nào là đề xuất kỹ thuật (người dựng được góp ý) thì ghi rõ; còn lại là quyết định đã chốt. Số đo dung lượng ở [metric ticket 74](../../plan/tasks/done/74-vest-asset-brief/metric.md); cách đo lại ở [Đo và nghiệm thu dung lượng](#đo-và-nghiệm-thu-dung-lượng).
 
 ## Phần chờ cửa hàng
 
@@ -90,7 +90,7 @@ Không nhúng biến thể vải vào model (`KHR_materials_variants`): mỗi v�
 
 ## Ngân sách dung lượng
 
-Từ số đo ở [metric ticket 74](../../plan/tasks/todo/74-vest-asset-brief/metric.md): sau Meshopt, hình học còn khoảng 6–12 byte mỗi đỉnh khi qua gzip; texture nén WebP giảm còn khoảng 1/5 so với PNG. Ngưỡng tổng giữ theo [report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md#ngưỡng-đề-xuất-cho-bản-thật): tối đa 2 MB qua mạng cho lần xem đầu, tương ứng khoảng 2 s ở preset desktop Lighthouse.
+Từ số đo ở [metric ticket 74](../../plan/tasks/done/74-vest-asset-brief/metric.md): sau Meshopt, hình học còn khoảng 6–12 byte mỗi đỉnh khi qua gzip; texture nén WebP giảm còn khoảng 1/5 so với PNG. Ngưỡng tổng giữ theo [report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md#ngưỡng-đề-xuất-cho-bản-thật): tối đa 2 MB qua mạng cho lần xem đầu, tương ứng khoảng 2 s ở preset desktop Lighthouse.
 
 | Phần                                                                    | Ngân sách                               | Lý do                                                 |
 | ----------------------------------------------------------------------- | --------------------------------------- | ----------------------------------------------------- |
