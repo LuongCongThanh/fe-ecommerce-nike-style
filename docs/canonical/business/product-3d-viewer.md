@@ -43,7 +43,7 @@ Quyết định sản phẩm cho Trình xem 3D, chốt với người dùng ngà
 
 ## Prototype kỹ thuật
 
-Phạm vi và tiêu chí nghiệm thu của prototype ở [ticket 73](../../supporting/plan/tasks/todo/73-pdp-3d-viewer-prototype/spec.md). Prototype dùng model mẫu, chỉ kiểm chứng cơ chế; không chứng minh hình dáng, vải hay hiệu năng của Bộ vest thật.
+Phạm vi và tiêu chí nghiệm thu của prototype ở [ticket 73](../../supporting/plan/tasks/done/73-pdp-3d-viewer-prototype/spec.md). Prototype dùng model mẫu, chỉ kiểm chứng cơ chế; không chứng minh hình dáng, vải hay hiệu năng của Bộ vest thật.
 
 ## Model Người mẫu 3D
 

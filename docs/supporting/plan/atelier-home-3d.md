@@ -53,7 +53,7 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 | 70  | [Form "Yêu cầu tư vấn may đo"](tasks/todo/70-tailoring-consultation-form/spec.md)      | 67, endpoint be-demo    |
 | 71  | [Người mẫu 3D ở phần mở màn](tasks/todo/71-home-3d-model-figure/spec.md)               | 69, 73, model vest      |
 | 72  | [Scene vải không đè header và nội dung](tasks/done/72-home-scene-overlap/spec.md)      | 69                      |
-| 73  | [Prototype Trình xem 3D trang chi tiết](tasks/todo/73-pdp-3d-viewer-prototype/spec.md) | —                       |
+| 73  | [Prototype Trình xem 3D trang chi tiết](tasks/done/73-pdp-3d-viewer-prototype/spec.md) | —                       |
 
 ## Việc ngoài repo hoặc cần người
 
@@ -68,10 +68,10 @@ Phiên phỏng vấn này chốt vị trí Trình xem 3D trong gallery, Màu min
 ### Khoảng trống và thứ tự bước tiếp theo (đề xuất, chưa phải ticket được giao)
 
 1. Xong 2026-12-05: [ticket 72](tasks/done/72-home-scene-overlap/spec.md) sửa scene vải đè header và nội dung (PR #227).
-2. Prototype 2026-12-05: [ticket 73](tasks/todo/73-pdp-3d-viewer-prototype/spec.md) thử Trình xem 3D bằng SheenChair (CC0, texture thứ hai là biến thể vải có sẵn trong model). Đạt mọi tiêu chí cơ chế; giữ stack R3F + three. Còn cần người dùng quyết định: service worker có được giữ model trong cache không, và có hiện "Xem 3D" trên mobile không ([report](tasks/todo/73-pdp-3d-viewer-prototype/report.md)).
+2. Xong 2026-12-05 (PR #230): [ticket 73](tasks/done/73-pdp-3d-viewer-prototype/spec.md) thử Trình xem 3D bằng SheenChair (CC0, texture thứ hai là biến thể vải có sẵn trong model). Đạt mọi tiêu chí cơ chế; giữ stack R3F + three. Còn cần người dùng quyết định: service worker có được giữ model trong cache không, và có hiện "Xem 3D" trên mobile không ([report](tasks/done/73-pdp-3d-viewer-prototype/report.md)).
 3. Dựa trên kết quả thử và mẫu vest thật, chuẩn bị brief asset: hình dáng, các vùng đổi vật liệu, UV/texture, quyền sử dụng và tiêu chí đối chiếu. Hướng ưu tiên đã chốt là thuê người dựng; chọn người dựng và chốt ngân sách trước khi đặt làm.
 4. Khi có model đúng sản phẩm, kiểm chứng Trình xem 3D với model đó và viết đủ tiêu chí nghiệm thu ticket 71. Prototype bằng ghế không đủ để xác nhận Trình xem 3D cho Bộ vest đạt; ticket 71 vẫn là chỗ giữ chỗ.
 
 Ticket 70 là nhánh tích hợp riêng, chờ Contract Version của Backend. Prototype đồ họa không cần chờ endpoint này và không chứng minh luồng gửi tư vấn đã hoạt động.
 
-Ngoài ticket 73, các mục trên chưa tạo ticket, đổi trạng thái hoặc xác nhận bắt đầu triển khai. Không cần ADR mới cho vị trí gallery hay bảng màu vì đây là lựa chọn dễ thay đổi; ADR 0006 tiếp tục sở hữu kiến trúc trang chủ.
+Các mục 3–4 chưa tạo ticket, đổi trạng thái hoặc xác nhận bắt đầu triển khai. Không cần ADR mới cho vị trí gallery hay bảng màu vì đây là lựa chọn dễ thay đổi; ADR 0006 tiếp tục sở hữu kiến trúc trang chủ.

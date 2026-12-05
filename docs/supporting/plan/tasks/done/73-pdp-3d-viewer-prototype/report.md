@@ -1,7 +1,7 @@
 # Report 73
 
-- **PR:**
-- **Ngày merge:**
+- **PR:** #230
+- **Ngày merge:** 2026-12-05
 
 ## Đã làm
 

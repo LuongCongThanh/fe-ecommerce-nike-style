@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: []
 pr: 230
 kind: docs
@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `docs/73-pdp-3d-viewer-prototype` (report, metric, docs); code thử ở `chore/73-pdp-3d-viewer-prototype-code`, không merge.
 
-Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md), bước 2 của mục "Khoảng trống và thứ tự bước tiếp theo". Chặn [ticket 71](../71-home-3d-model-figure/spec.md).
+Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md), bước 2 của mục "Khoảng trống và thứ tự bước tiếp theo". Chặn [ticket 71](../../todo/71-home-3d-model-figure/spec.md).
 
 ## Problem Statement
 
@@ -49,3 +49,4 @@ Cách làm như spike 68: code thử ở branch riêng, đẩy lên nhưng khôn
 
 - 2026-12-05: người dùng giao viết ticket rồi làm prototype ngay trong phiên (tương đương chuyển `ready-for-agent`); agent đặt `in-progress`.
 - 2026-12-05: PR #230 mở vào `dev`; agent đặt `review`. Code thử ở branch `chore/73-pdp-3d-viewer-prototype-code`, không merge.
+- 2026-12-05: PR #230 merge vào `dev`; agent đặt `done` và chuyển hồ sơ sang `done/`.

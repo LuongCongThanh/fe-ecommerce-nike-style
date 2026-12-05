@@ -16,8 +16,8 @@ docs/supporting/plan/
 
 | Thư mục                   | Số ticket | Ý nghĩa                                                                 |
 | ------------------------- | --------- | ----------------------------------------------------------------------- |
-| [todo/](tasks/todo)       | 17        | Chưa hoàn tất, gồm 3 `review` và 14 `todo`.                             |
-| [done/](tasks/done)       | 51        | 36 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
+| [todo/](tasks/todo)       | 16        | Chưa hoàn tất, gồm 2 `review` và 14 `todo`.                             |
+| [done/](tasks/done)       | 57        | 42 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
 | [wontfix/](tasks/wontfix) | 0         | Chưa có ticket được quyết định bỏ.                                      |
 
 [Kế hoạch cấu trúc Storefront](tasks/done/16-storefront-refactor-map/design.md) mô tả hướng kiến trúc và lộ trình đã duyệt; các đợt migration và SSR tương ứng đã hoàn tất tại ticket 34–48. Quyết định nền nằm ở [ADR 0001](../../canonical/adr/0001-domain-modules-and-readable-names.md).
@@ -53,9 +53,9 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 68  | [Spike scene 3D theo scroll trên trang chủ](tasks/done/68-home-scroll-scene-spike/spec.md)                                    | `done`     | [67](tasks/done/67-atelier-home-dom/spec.md)                                                                          |
 | 69  | [Scene vải 3D theo scroll phía sau trang chủ](tasks/done/69-home-scroll-fabric-scene/spec.md)                                 | `done`     | [68](tasks/done/68-home-scroll-scene-spike/spec.md), ADR 0006 `accepted`                                              |
 | 70  | [Form "Yêu cầu tư vấn may đo" trên trang chủ](tasks/todo/70-tailoring-consultation-form/spec.md)                              | `todo`     | [67](tasks/done/67-atelier-home-dom/spec.md), endpoint be-demo                                                        |
-| 71  | [Người mẫu 3D mặc Bộ vest ở phần mở màn trang chủ](tasks/todo/71-home-3d-model-figure/spec.md)                                | `todo`     | [69](tasks/done/69-home-scroll-fabric-scene/spec.md), [73](tasks/todo/73-pdp-3d-viewer-prototype/spec.md), model vest |
+| 71  | [Người mẫu 3D mặc Bộ vest ở phần mở màn trang chủ](tasks/todo/71-home-3d-model-figure/spec.md)                                | `todo`     | [69](tasks/done/69-home-scroll-fabric-scene/spec.md), [73](tasks/done/73-pdp-3d-viewer-prototype/spec.md), model vest |
 | 72  | [Scene vải trang chủ không đè lên header và nội dung](tasks/done/72-home-scene-overlap/spec.md)                               | `done`     | [69](tasks/done/69-home-scroll-fabric-scene/spec.md)                                                                  |
-| 73  | [Prototype Trình xem 3D trên trang chi tiết bằng model mẫu](tasks/todo/73-pdp-3d-viewer-prototype/spec.md)                    | `review`   | —                                                                                                                     |
+| 73  | [Prototype Trình xem 3D trên trang chi tiết bằng model mẫu](tasks/done/73-pdp-3d-viewer-prototype/spec.md)                    | `done`     | —                                                                                                                     |
 
 ## done — Đã hoàn tất
 
