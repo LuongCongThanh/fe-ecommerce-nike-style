@@ -38,7 +38,7 @@ export function SectionOpening(): React.JSX.Element {
           <p className="text-muted-foreground text-xs font-semibold tracking-[0.18em] uppercase">{t('eyebrow')}</p>
           <h1
             id="opening-title"
-            className="font-display text-foreground mt-5 max-w-xl text-4xl font-black -tracking-wider text-balance sm:text-5xl lg:text-6xl"
+            className="font-display text-foreground mt-5 max-w-xl text-4xl/[1.15] font-black tracking-[-0.03em] text-balance sm:text-5xl/[1.12] lg:text-6xl/[1.1]"
           >
             {t('title')}
           </h1>

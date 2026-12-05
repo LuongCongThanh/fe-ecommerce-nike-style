@@ -85,10 +85,14 @@ export function SectionTailoringProcess(): React.JSX.Element {
           isPinned && 'lg:h-[calc(100dvh-var(--header-height))] lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:py-10',
         )}
       >
-        <div className="flex flex-col gap-8">
-          <div className="flex max-w-xl flex-col gap-4">
+        {/* Không ghim (cảm ứng ≥1024px, giảm chuyển động): phần mở đầu dính ở cột trái, các bước ở cột phải, để cột phải không bị trống. */}
+        <div className={cn('flex flex-col gap-8', !isPinned && 'lg:contents')}>
+          <div className={cn('flex max-w-xl flex-col gap-4', !isPinned && 'lg:sticky lg:top-[calc(var(--header-height)+2.5rem)] lg:self-start')}>
             <p className="text-xs font-semibold tracking-[0.18em] text-white/65 uppercase">{t('eyebrow')}</p>
-            <h2 id="tailoring-process-title" className="font-display text-3xl font-black tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl">
+            <h2
+              id="tailoring-process-title"
+              className="font-display text-3xl/[1.15] font-black -tracking-wide text-balance sm:text-4xl lg:text-5xl/[1.12]"
+            >
               {t('title')}
             </h2>
             <p className="text-base leading-relaxed text-white/70">{t('subtitle')}</p>
