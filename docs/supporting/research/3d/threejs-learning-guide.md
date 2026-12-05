@@ -125,7 +125,7 @@ Trong WebGL, vertex shader tính vị trí chiếu của các đỉnh. Rasterize
 
 React Three Fiber (R3F) biểu diễn scene Three.js bằng JSX. `Canvas` quản lý renderer và kích thước vùng vẽ. `useLoader` tải asset thông qua Suspense. Nếu cần animation liên tục, `useFrame` nhận `delta` theo giây. Cập nhật transform qua ref trong callback này. Dùng React state cho lựa chọn của người dùng như biến thể hoặc góc nhìn. Repo đang dùng React 19 với Fiber 9 và Drei 10; xem `package.json` trước khi thử phiên bản khác. [R3F — Introduction](https://r3f.docs.pmnd.rs/getting-started/introduction)
 
-Với Trình thiết kế 3D, repo đã chốt cách tải ([Thời điểm tải](../../../canonical/business/product-3d-viewer.md#thời-điểm-tải)): ảnh sản phẩm hiện trước; code Trình thiết kế 3D được tải trước khi trình duyệt rảnh hoặc khi người mua rê chuột hay focus vào nút **Xem 3D**; model chỉ tải sau khi bấm. Đặt nút trong Client Component và gọi `dynamic(() => import('./product-viewer'), { ssr: false })` từ Client Component. Giữ khung ảnh ổn định theo `aspect-ratio` khi tải. Bên trong viewer, dùng Suspense cho asset đang tải, error boundary cho lỗi tải và `Canvas` fallback cho trường hợp không có WebGL. Khi gặp lỗi, người dùng vẫn có thể xem gallery ảnh. Trang chủ tải theo cách khác, xem phần 8. [Next.js — Lazy Loading](https://nextjs.org/docs/app/guides/lazy-loading)
+Với Trình thiết kế 3D, repo đã chốt cách tải ([Thời điểm tải](../../../canonical/business/product-3d-viewer.md#thời-điểm-tải)): ảnh sản phẩm hiện trước; trên desktop đủ mạnh (tier `full`) model tự tải khi trình duyệt rảnh rồi thay ảnh; ở máy khác có WebGL2, code Trình thiết kế 3D được tải trước khi trình duyệt rảnh hoặc khi người mua rê chuột hay focus vào nút **Xem 3D**, còn model chỉ tải sau khi bấm. Đặt nút trong Client Component và gọi `dynamic(() => import('./product-viewer'), { ssr: false })` từ Client Component. Giữ khung ảnh ổn định theo `aspect-ratio` khi tải. Bên trong viewer, dùng Suspense cho asset đang tải, error boundary cho lỗi tải và `Canvas` fallback cho trường hợp không có WebGL. Khi gặp lỗi, người dùng vẫn có thể xem gallery ảnh. Trang chủ tải theo cách khác, xem phần 8. [Next.js — Lazy Loading](https://nextjs.org/docs/app/guides/lazy-loading)
 
 ```tsx
 import { Suspense } from 'react';
@@ -155,7 +155,7 @@ export default function ProductViewer() {
 
 ## 6. Hiệu năng và cách chẩn đoán
 
-Đo trang ảnh tĩnh trước rồi so với trang có 3D trên thiết bị mục tiêu. Đo với cache lạnh và cache ấm. Ghi dung lượng truyền cho JS, model, texture và decoder. Với Trình thiết kế 3D, tách thời gian từ lúc bấm **Xem 3D** đến frame đầu khỏi thời gian frame khi xoay. Dùng Network và Performance của DevTools cùng `renderer.info` để xem draw calls, số tam giác và số texture. Mốc tham khảo cho màn hình 60 Hz là khoảng 16,7 ms mỗi frame cho toàn bộ công việc.
+Đo trang ảnh tĩnh trước rồi so với trang có 3D trên thiết bị mục tiêu. Đo với cache lạnh và cache ấm. Ghi dung lượng truyền cho JS, model, texture và decoder. Với Trình thiết kế 3D, tách thời gian từ lúc bắt đầu tải model (tự tải hoặc bấm **Xem 3D**) đến frame đầu khỏi thời gian frame khi xoay. Dùng Network và Performance của DevTools cùng `renderer.info` để xem draw calls, số tam giác và số texture. Mốc tham khảo cho màn hình 60 Hz là khoảng 16,7 ms mỗi frame cho toàn bộ công việc.
 
 Ngưỡng của scene trang chủ (LCP, frame khi cuộn, bộ nhớ, dung lượng chunk) đã được chốt trong [report ticket 68](../../plan/tasks/done/68-home-scroll-scene-spike/report.md#đề-xuất-cho-ticket-69); số đo hiện tại ở [metric ticket 69](../../plan/tasks/done/69-home-scroll-fabric-scene/metric.md). Trình thiết kế 3D chưa có ngân sách; đặt ngân sách từ số đo trên thiết bị mục tiêu khi làm prototype.
 
@@ -171,15 +171,15 @@ Ngưỡng của scene trang chủ (LCP, frame khi cuộn, bộ nhớ, dung lư�
 
 ## 7. Lộ trình thực hành
 
-| Chặng       | Bài tập                                                  | Tiêu chí tự kiểm tra                                                  |
-| ----------- | -------------------------------------------------------- | --------------------------------------------------------------------- |
-| Nền tảng    | Chạy viewer khối hộp, đổi camera và transform của parent | Giải thích được local/world space và giữ đúng tỉ lệ khi resize        |
-| Asset       | Xuất một GLB, load vào scene, chỉnh PBR và căn camera    | GLB qua validator và thấy đủ chi tiết ở mặt trước, cạnh và lưng áo    |
-| Interaction | Thêm góc nhìn định sẵn, zoom, reset và hotspot           | Có thể thao tác bằng chuột, touch và bàn phím                         |
-| Tích hợp    | Chuyển sang R3F trong một route Next.js thử nghiệm       | Model chỉ tải sau khi bấm và ảnh vẫn dùng được khi GLB trả lỗi        |
-| Shader      | Làm mặt phẳng gợn bằng vertex shader, rồi thêm `sheen`   | Gợn chạy theo `uTime` và ánh sáng vẫn đổi theo nếp gợn                |
-| Scroll      | Đọc code scene trang chủ theo phần 8, đổi một keyframe   | Giải thích được scroll → keyframe → camera và lúc scene dừng vẽ       |
-| Đo lường    | So sánh hai bản GLB, hai mức DPR hoặc scene bật/tắt      | Có số đo dung lượng, thời gian đến frame đầu và độ mượt khi xoay/cuộn |
+| Chặng       | Bài tập                                                  | Tiêu chí tự kiểm tra                                                                                                                |
+| ----------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Nền tảng    | Chạy viewer khối hộp, đổi camera và transform của parent | Giải thích được local/world space và giữ đúng tỉ lệ khi resize                                                                      |
+| Asset       | Xuất một GLB, load vào scene, chỉnh PBR và căn camera    | GLB qua validator và thấy đủ chi tiết ở mặt trước, cạnh và lưng áo                                                                  |
+| Interaction | Thêm góc nhìn định sẵn, zoom, reset và hotspot           | Có thể thao tác bằng chuột, touch và bàn phím                                                                                       |
+| Tích hợp    | Chuyển sang R3F trong một route Next.js thử nghiệm       | Model tải theo [Thời điểm tải](../../../canonical/business/product-3d-viewer.md#thời-điểm-tải) và ảnh vẫn dùng được khi GLB trả lỗi |
+| Shader      | Làm mặt phẳng gợn bằng vertex shader, rồi thêm `sheen`   | Gợn chạy theo `uTime` và ánh sáng vẫn đổi theo nếp gợn                                                                              |
+| Scroll      | Đọc code scene trang chủ theo phần 8, đổi một keyframe   | Giải thích được scroll → keyframe → camera và lúc scene dừng vẽ                                                                     |
+| Đo lường    | So sánh hai bản GLB, hai mức DPR hoặc scene bật/tắt      | Có số đo dung lượng, thời gian đến frame đầu và độ mượt khi xoay/cuộn                                                               |
 
 Trước khi đưa 3D vào Storefront, kiểm theo [Commerce interaction checks](../../../../DESIGN.md#commerce-interaction-checks) và [Tiêu chí kỹ thuật của Trình thiết kế 3D](../../../canonical/business/product-3d-viewer.md#tiêu-chí-kỹ-thuật). Thêm hai điều chưa có ở đó: nhãn nút có cả tiếng Việt và tiếng Anh, và xác nhận quyền sử dụng model, texture trước khi phát hành.
 

@@ -38,7 +38,7 @@ Quyết định nghiệp vụ May đo, chốt với người dùng ngày 2026-12
 
 Chốt 2026-12-05 từ [khảo sát kiểu vest](../../supporting/research/atelier/suit-styles.md). Người mua là người Việt Nam, nên danh sách ưu tiên kiểu được may phổ biến ở Việt Nam. Thợ của cửa hàng xác nhận may được từng kiểu trước khi gửi brief dựng model; kiểu chưa xác nhận không hiện trên web.
 
-| Kiểu vest          | Đặc điểm                                               |
+| Kiểu vest          | Đặc điểm (theo khảo sát, chờ thợ xác nhận)             |
 | ------------------ | ------------------------------------------------------ |
 | Cổ điển (mặc định) | Một hàng 2 khuy, ve chữ K, vai có form vừa, hai xẻ sau |
 | Vest Ý             | Vai mềm tự nhiên, eo chiết rõ, ve rộng hơn             |
@@ -47,7 +47,7 @@ Chốt 2026-12-05 từ [khảo sát kiểu vest](../../supporting/research/ateli
 | Vest dài           | Thân dài tới giữa đùi, vẫn có ve, mặc với quần âu      |
 
 - "Hiện đại" hay "vest Hàn Quốc" không phải Kiểu vest: đó là Phom Ôm với ve hẹp.
-- Áo dài tới gối (áo dài cách tân, sherwani) là sản phẩm khác, để sau.
+- Tuxedo để sau.
 
 ## Vải
 

@@ -63,7 +63,7 @@ Quyết định sản phẩm cho Trình thiết kế 3D, chốt với người d
 
 ## Prototype kỹ thuật
 
-Prototype Trình xem 3D ([ticket 73](../../supporting/plan/tasks/done/73-pdp-3d-viewer-prototype/spec.md)) đạt mọi tiêu chí cơ chế bằng model mẫu và giữ stack R3F + three, gọi `GLTFLoader` trực tiếp thay cho `useGLTF`. Prototype không chứng minh hình dáng, vải hay hiệu năng của Bộ vest thật.
+Prototype Trình xem 3D (tên cũ của Trình thiết kế 3D, [ticket 73](../../supporting/plan/tasks/done/73-pdp-3d-viewer-prototype/spec.md)) đạt mọi tiêu chí cơ chế bằng model mẫu và giữ stack R3F + three, gọi `GLTFLoader` trực tiếp thay cho `useGLTF`. Prototype không chứng minh hình dáng, vải hay hiệu năng của Bộ vest thật.
 
 ## Model Người mẫu 3D
 
