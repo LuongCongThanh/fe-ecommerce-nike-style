@@ -102,7 +102,7 @@ export function Header() {
         isScrolled ? 'bg-background/90 border-border shadow-lg backdrop-blur-md' : 'border-transparent bg-transparent shadow-none',
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-(--header-height) max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <div className="flex items-center gap-4 md:gap-8">
           <Link href={`/${locale}/home`} className="group flex items-center gap-2.5">

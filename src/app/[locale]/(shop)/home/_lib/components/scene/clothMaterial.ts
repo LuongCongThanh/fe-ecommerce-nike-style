@@ -35,10 +35,12 @@ const CLOTH_BEGIN_VERTEX_GLSL = `
 vClothUv = position.xy / vec2(${CLOTH_SIZE.width.toFixed(1)}, ${CLOTH_SIZE.height.toFixed(1)}) + 0.5;
 vec3 transformed = vec3(position.xy, position.z + clothWave(position.xy));`;
 
+const EDGE_FADE_GLSL = `vec2(${EDGE_FADE.toFixed(2)})`;
+
 const CLOTH_FRAGMENT_COMMON_GLSL = `
 varying vec2 vClothUv;
 float clothEdgeFade(vec2 uv) {
-  vec2 inner = smoothstep(vec2(0.0), vec2(${EDGE_FADE.toFixed(2)}), uv) * smoothstep(vec2(0.0), vec2(${EDGE_FADE.toFixed(2)}), 1.0 - uv);
+  vec2 inner = smoothstep(vec2(0.0), ${EDGE_FADE_GLSL}, uv) * smoothstep(vec2(0.0), ${EDGE_FADE_GLSL}, 1.0 - uv);
   return inner.x * inner.y;
 }`;
 

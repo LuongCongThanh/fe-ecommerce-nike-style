@@ -148,6 +148,10 @@
   --z-index-toast: 50;
   --z-index-debug: 60;
 
+  /* ── Layout ──────────────────────────────────────────────────────────────── */
+  /* Height of the sticky header bar; the home scene layer starts below it. */
+  --header-height: 4rem;
+
   /* ── Shadcn/UI theme mapping ─────────────────────────────────────────── */
   --color-background: var(--background);
   --color-foreground: var(--foreground);

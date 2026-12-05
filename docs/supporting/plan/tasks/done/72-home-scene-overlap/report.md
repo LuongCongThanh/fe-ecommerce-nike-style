@@ -20,5 +20,12 @@
 ## Lệch so với spec và rủi ro còn lại
 
 - **Lệch ADR 0006 có chủ ý:** ADR nói canvas thay ảnh mở màn; theo quyết định của người dùng, ảnh luôn hiện và vải nằm sau ảnh.
-- `4rem` lặp lại chiều cao header (`h-16`); có chú thích trỏ tới `Header.tsx`.
+- `4rem` lặp lại chiều cao header (`h-16`); có chú thích trỏ tới `Header.tsx`. Đã sửa sau review: token `--header-height` dùng chung.
 - E2E production không chạy lại trên máy này; CI của PR #227 chạy `Production browser (Chromium)` xanh.
+
+## Sửa sau review
+
+- `--header-height` trong `theme.css`, dùng chung cho `Header.tsx` và layer scene; không còn `4rem` lặp lại.
+- Đỉnh layer scene mờ dần trong 3rem (`mask-image`), nên chỗ cắt dưới header trong suốt không thành vệt cứng.
+- ADR 0006 ghi lại thay đổi: ảnh mở màn luôn hiện, canvas nằm sau ảnh.
+- Test: `clothMaterial.test.ts` lấy toạ độ từ `CLOTH_SIZE`; test `HomeScene` đổi tên cho đúng hành vi.

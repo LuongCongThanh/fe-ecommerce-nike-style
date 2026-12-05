@@ -15,10 +15,14 @@ html[data-home-scene] main {
   z-index: 1;
 }
 
-/* The layer starts under the sticky header (`h-16` in `shared/components/Header.tsx`), so the cloth never paints behind it. */
+/*
+ * The layer starts under the sticky header (`--header-height`, shared with `shared/components/Header.tsx`),
+ * so the cloth never paints behind it. Its top fades in, so the clip under the transparent header is not a hard line.
+ */
 .home-scene-layer {
   position: fixed;
-  inset: 4rem 0 0;
+  inset: var(--header-height) 0 0;
+  mask-image: linear-gradient(to bottom, transparent, black 3rem);
   z-index: -1;
   pointer-events: none;
 }
