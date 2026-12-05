@@ -1,7 +1,7 @@
 # Report 72
 
 - **PR:** #227
-- **Ngày merge:**
+- **Ngày merge:** 2026-12-05
 
 ## Đã làm
 
@@ -21,4 +21,4 @@
 
 - **Lệch ADR 0006 có chủ ý:** ADR nói canvas thay ảnh mở màn; theo quyết định của người dùng, ảnh luôn hiện và vải nằm sau ảnh.
 - `4rem` lặp lại chiều cao header (`h-16`); có chú thích trỏ tới `Header.tsx`.
-- E2E production không chạy lại trên máy này; spec `home-scene` không kiểm độ mờ của ảnh, nên chờ CI.
+- E2E production không chạy lại trên máy này; CI của PR #227 chạy `Production browser (Chromium)` xanh.
