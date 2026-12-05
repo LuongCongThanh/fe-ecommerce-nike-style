@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: [69-home-scroll-fabric-scene]
 pr: 227
 kind: ui
@@ -40,3 +40,4 @@ Trên desktop, scene vải của ticket 69 đè lên trang: mép cứng của m�
 - 2026-12-05: người dùng báo trang chủ 3D "bị đè", chọn sửa nhỏ (mép vải, header) trước khi làm lại scene, và giao agent viết spec rồi làm ngay; agent đặt `in-progress`.
 - 2026-12-05: người dùng xem bản sửa đầu và thấy ảnh ở phần Mở màn bị che mờ; chốt giữ ảnh luôn hiện, vải nằm sau ảnh.
 - 2026-12-05: người dùng giao làm xong và tích hợp; agent thêm test, chụp ảnh kiểm tra, đặt `review` và mở PR.
+- 2026-12-05: PR #227 merge vào `dev`; agent đặt `done` và chuyển folder sang `done/`.

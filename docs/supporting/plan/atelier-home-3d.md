@@ -52,6 +52,7 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 | 69  | [Scene vải 3D theo scroll](tasks/done/69-home-scroll-fabric-scene/spec.md)        | 68, ADR 0006 `accepted`                  |
 | 70  | [Form "Yêu cầu tư vấn may đo"](tasks/todo/70-tailoring-consultation-form/spec.md) | 67, endpoint be-demo                     |
 | 71  | [Người mẫu 3D ở phần mở màn](tasks/todo/71-home-3d-model-figure/spec.md)          | 69, model vest, prototype trang chi tiết |
+| 72  | [Scene vải không đè header và nội dung](tasks/done/72-home-scene-overlap/spec.md) | 69                                       |
 
 ## Việc ngoài repo hoặc cần người
 
@@ -65,7 +66,7 @@ Phiên phỏng vấn này chốt vị trí Trình xem 3D trong gallery, Màu min
 
 ### Khoảng trống và thứ tự bước tiếp theo (đề xuất, chưa phải ticket được giao)
 
-1. Hoàn tất công việc trang chủ đang dở ở ticket 72; trạng thái và tiêu chí nghiệm thu do spec đó sở hữu.
+1. Xong 2026-12-05: [ticket 72](tasks/done/72-home-scene-overlap/spec.md) sửa scene vải đè header và nội dung (PR #227).
 2. Viết ticket riêng cho prototype Trình xem 3D theo [phạm vi prototype](../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật). Hiện kế hoạch này mới nhắc prototype như điều kiện chờ của ticket 71, chưa có ticket riêng mô tả việc đó. Đầu ra cần có: báo cáo tải khi bấm, lỗi/thử lại/quay về ảnh, bàn phím/reduced motion, đổi màu và texture A → B → A, đóng/mở nhiều lần và số đo ban đầu. Chọn texture thứ hai có quyền sử dụng trước khi chạy thử. Giới hạn một ngày; không nối Backend/CMS, không AR, không chi tiền. Khi viết ticket này, chuyển mục Prototype kỹ thuật từ canonical sang spec của ticket; canonical chỉ giữ Tiêu chí kỹ thuật.
 3. Dựa trên kết quả thử và mẫu vest thật, chuẩn bị brief asset: hình dáng, các vùng đổi vật liệu, UV/texture, quyền sử dụng và tiêu chí đối chiếu. Hướng ưu tiên đã chốt là thuê người dựng; chọn người dựng và chốt ngân sách trước khi đặt làm.
 4. Khi có model đúng sản phẩm, kiểm chứng Trình xem 3D với model đó và viết đủ tiêu chí nghiệm thu ticket 71. Prototype bằng ghế không đủ để xác nhận Trình xem 3D cho Bộ vest đạt; ticket 71 vẫn là chỗ giữ chỗ.
