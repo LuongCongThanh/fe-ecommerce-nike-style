@@ -250,7 +250,7 @@ Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng
 ### Câu hỏi còn mở
 
 - Đổi vải làm bằng texture swap hay `KHR_materials_variants`? Phụ thuộc số vải, nguồn dữ liệu từ CMS và việc có cần file GLB dùng chung với Quick Look/Scene Viewer hay không. Cần thử trên một model suit thật hoặc model vải mẫu.
-- AR ngoài phạm vi prototype kỹ thuật đầu tiên (người dùng chốt 2026-12-04 trong [brief](../../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật)); nhu cầu AR cho các bản sau chưa chốt, không dùng nó làm yêu cầu bắt buộc khi chọn stack bản thử này.
+- AR ngoài phạm vi prototype kỹ thuật đầu tiên (người dùng chốt 2026-12-04 trong [ticket 73](../../plan/tasks/todo/73-pdp-3d-viewer-prototype/spec.md)); nhu cầu AR cho các bản sau chưa chốt, không dùng nó làm yêu cầu bắt buộc khi chọn stack bản thử này.
 - Tự host Draco/Meshopt/KTX2 decoder ở đâu (`public/`) và service worker hiện tại có cache chúng không? Source owner là [src/pwa/sw.ts](../../../../src/pwa/sw.ts); đối chiếu cấu hình production trong [next.config.ts](../../../../next.config.ts), không kết luận offline từ dev server.
 - Ngân sách dung lượng model cho suit là bao nhiêu? Không nguồn nào cho con số; phải đo trên mạng chậm.
 - `NeutralToneMapping` trong R3F 9.8.2 + three 0.187.0 có đặt qua `gl` prop hay `onCreated`, và có thay đổi gì so với ACES trên màu vải mẫu?

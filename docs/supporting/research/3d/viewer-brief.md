@@ -30,7 +30,7 @@ Chi phí tương đối là nhận định khi lập brief, chưa phải báo gi
 
 ## Vì sao prototype trước
 
-Prototype kỹ thuật riêng (phạm vi ở [canonical](../../../canonical/business/product-3d-viewer.md#prototype-kỹ-thuật)) tách rủi ro cơ chế khỏi rủi ro asset: cơ chế tải, đổi vật liệu và dọn GPU kiểm được bằng model mẫu có quyền sử dụng, trong khi model vest thật còn chờ thuê dựng. Kết quả bằng model mẫu không chứng minh hình dáng, vải hoặc hiệu năng của vest thật; kiểm chứng sản phẩm cần model đúng mẫu và đối chiếu với ảnh hoặc mẫu thật trước khi bán.
+Prototype kỹ thuật riêng (phạm vi ở [ticket 73](../../plan/tasks/todo/73-pdp-3d-viewer-prototype/spec.md)) tách rủi ro cơ chế khỏi rủi ro asset: cơ chế tải, đổi vật liệu và dọn GPU kiểm được bằng model mẫu có quyền sử dụng, trong khi model vest thật còn chờ thuê dựng. Kết quả bằng model mẫu không chứng minh hình dáng, vải hoặc hiệu năng của vest thật; kiểm chứng sản phẩm cần model đúng mẫu và đối chiếu với ảnh hoặc mẫu thật trước khi bán.
 
 Màu minh họa phục vụ thiết kế và thử đổi màu; không thay thế việc thử đổi texture.
 

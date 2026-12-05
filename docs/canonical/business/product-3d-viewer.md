@@ -43,20 +43,7 @@ Quyết định sản phẩm cho Trình xem 3D, chốt với người dùng ngà
 
 ## Prototype kỹ thuật
 
-Chốt 2026-12-04. Prototype kiểm chứng cơ chế tải, vật liệu và vòng đời tài nguyên; không chứng minh hình dáng, vải hay hiệu năng của Bộ vest thật. Đây là phạm vi khi prototype được giao thành Ticket, chưa phải lệnh bắt đầu.
-
-- Chỉ đổi màu và texture trên cùng hình dáng; chưa đổi Phom hoặc ve áo.
-- Danh sách chất liệu mẫu có quyền sử dụng nằm trong bản thử, ghi rõ demo; chưa nối CMS/Backend.
-- Dùng R3F + drei hiện có; model-viewer chỉ để đối chiếu. Kết quả thử mới quyết định giữ stack này cho sản phẩm thật.
-- Model thử: [SheenChair của Khronos](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenChair) (asset CC0; license tài liệu đi kèm giữ riêng theo nguồn).
-- Đo trên build production bằng Chrome desktop; mobile chỉ kiểm tra ảnh dự phòng và thao tác trang. Ghi rõ máy, phiên bản trình duyệt và cấu hình mạng.
-- Giới hạn một ngày làm việc. Hết giờ thì ghi kết quả và phần chưa đạt; không tự kéo dài, không mua asset hay thuê dựng trong vòng này.
-- Phải kiểm chứng:
-  - Không tải model trước khi người mua bấm "Xem 3D".
-  - Tải lỗi có thử lại và quay về ảnh.
-  - Bàn phím và reduced motion hoạt động.
-  - Chọn chất liệu A → B → A và đóng/mở nhiều lần vẫn đúng.
-  - Đo thời gian mở, dung lượng tải và xu hướng bộ nhớ. Ngưỡng định lượng đặt sau báo cáo đầu tiên.
+Phạm vi và tiêu chí nghiệm thu của prototype ở [ticket 73](../../supporting/plan/tasks/todo/73-pdp-3d-viewer-prototype/spec.md). Prototype dùng model mẫu, chỉ kiểm chứng cơ chế; không chứng minh hình dáng, vải hay hiệu năng của Bộ vest thật.
 
 ## Model Người mẫu 3D
 
