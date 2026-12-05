@@ -1,7 +1,7 @@
 ---
-status: in-progress
+status: review
 blocked-by: []
-pr:
+pr: 230
 kind: docs
 approved:
   files: []
@@ -48,3 +48,4 @@ Cách làm như spike 68: code thử ở branch riêng, đẩy lên nhưng khôn
 ## Comments
 
 - 2026-12-05: người dùng giao viết ticket rồi làm prototype ngay trong phiên (tương đương chuyển `ready-for-agent`); agent đặt `in-progress`.
+- 2026-12-05: PR #230 mở vào `dev`; agent đặt `review`. Code thử ở branch `chore/73-pdp-3d-viewer-prototype-code`, không merge.

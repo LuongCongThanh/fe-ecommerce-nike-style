@@ -16,7 +16,7 @@ docs/supporting/plan/
 
 | Thư mục                   | Số ticket | Ý nghĩa                                                                 |
 | ------------------------- | --------- | ----------------------------------------------------------------------- |
-| [todo/](tasks/todo)       | 17        | Chưa hoàn tất, gồm 2 `review`, 1 `in-progress` và 14 `todo`.            |
+| [todo/](tasks/todo)       | 17        | Chưa hoàn tất, gồm 3 `review` và 14 `todo`.                             |
 | [done/](tasks/done)       | 51        | 36 ticket triển khai hoàn tất và 15 hồ sơ Wayfinder đã chốt quyết định. |
 | [wontfix/](tasks/wontfix) | 0         | Chưa có ticket được quyết định bỏ.                                      |
 
