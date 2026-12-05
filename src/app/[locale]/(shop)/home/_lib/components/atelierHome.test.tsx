@@ -15,6 +15,7 @@ import type { CategoryNode, ProductSummary } from '@/app/[locale]/(shop)/product
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { HOME_NEW_ARRIVALS_QUERY, toCategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 import { sceneSignals } from '@/app/[locale]/(shop)/home/_lib/motion/sceneSignals';
+import { ApiError } from '@/shared/api/errors/api-error';
 import common from '@/lang/en/common.json';
 import enHome from '@/lang/en/home.json';
 import product from '@/lang/en/product.json';
@@ -37,13 +38,31 @@ interface CatalogSeed {
 }
 
 /** Seeds the cache the way `prefetchHome` hydrates it on the server, so no request leaves the test. */
-function renderHome(locale: 'vi' | 'en' = 'vi', seed: CatalogSeed = { categories: CATEGORIES, products: PRODUCTS }) {
+function seededQueryClient(seed: CatalogSeed): QueryClient {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Number.POSITIVE_INFINITY } } });
   queryClient.setQueryData(catalogKeys.categories(), toCategoryData(seed.categories));
   queryClient.setQueryData(catalogKeys.products(HOME_NEW_ARRIVALS_QUERY), {
     data: seed.products,
     meta: { page: 1, total: seed.products.length, totalPages: 1 },
   });
+  return queryClient;
+}
+
+/** Puts both catalog queries in the error state a timed-out request leaves, without sending a request. */
+function failedQueryClient(error: ApiError): QueryClient {
+  // retryOnMount: false giữ trạng thái lỗi khi section mount, thay vì gửi lại request.
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, retryOnMount: false, staleTime: Number.POSITIVE_INFINITY } } });
+  for (const queryKey of [catalogKeys.categories(), catalogKeys.products(HOME_NEW_ARRIVALS_QUERY)]) {
+    queryClient.getQueryCache().build(queryClient, { queryKey }).setState({ status: 'error', error, fetchStatus: 'idle' });
+  }
+  return queryClient;
+}
+
+function renderHome(
+  locale: 'vi' | 'en' = 'vi',
+  seed: CatalogSeed = { categories: CATEGORIES, products: PRODUCTS },
+  queryClient = seededQueryClient(seed),
+) {
   const messages = (locale === 'vi'
     ? { common: viCommon, product: viProduct, home: viHome }
     : { common, product, home: enHome }) as unknown as AbstractIntlMessages;
@@ -150,6 +169,15 @@ describe('atelier home page', () => {
 
     expect(screen.getByText('Danh mục đang được cập nhật')).toBeInTheDocument();
     expect(screen.getByText('Chưa có sản phẩm mới')).toBeInTheDocument();
+  });
+
+  it('shows a translated error with a retry, not the transport message, when the catalog request timed out', () => {
+    renderHome('vi', undefined, failedQueryClient(new ApiError(0, 'REQUEST_TIMEOUT', 'Request timed out')));
+
+    const readyToWear = within(screen.getByRole('region', { name: /Mặc được ngay/ }));
+    expect(readyToWear.getAllByText('Chúng tôi không thể tải dữ liệu lúc này. Vui lòng thử lại sau.')).toHaveLength(2);
+    expect(readyToWear.getAllByRole('button', { name: 'Thử lại' })).toHaveLength(2);
+    expect(readyToWear.queryByText('Request timed out')).not.toBeInTheDocument();
   });
 
   it('marks the store contact details as pending instead of inventing them', () => {

@@ -58,6 +58,7 @@ function CategoriesBlock(): React.JSX.Element {
         }
         loadingLabel={tCommon('loading')}
         errorTitle={tCommon('errorTitle')}
+        errorDescription={tCommon('errorDescription')}
         errorFallbackDescription={tCommon('errorDescription')}
         retryLabel={tCommon('retry')}
       >
@@ -105,6 +106,7 @@ function NewArrivalsBlock(): React.JSX.Element {
         }
         loadingLabel={tCommon('loading')}
         errorTitle={tCommon('errorTitle')}
+        errorDescription={tCommon('errorDescription')}
         errorFallbackDescription={tCommon('errorDescription')}
         retryLabel={tCommon('retry')}
       >
