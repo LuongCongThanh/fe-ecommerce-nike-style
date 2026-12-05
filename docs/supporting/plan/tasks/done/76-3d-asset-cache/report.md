@@ -1,6 +1,6 @@
 # Report 76
 
-- **PR:**
+- **PR:** #236
 - **Ngày merge:**
 
 ## Đã làm
