@@ -1,0 +1,144 @@
+{
+  "browser": "158.0.8127.107",
+  "beforeClick": {
+    "modelRequested": false,
+    "jsBytesAfterLoad": 683910,
+    "requestsTotal": 62
+  },
+  "open_unthrottled": [
+    {
+      "openToReadyMs": 718,
+      "modelBytes": 3845325
+    },
+    {
+      "openToReadyMs": 620,
+      "modelBytes": 3845325
+    },
+    {
+      "openToReadyMs": 637,
+      "modelBytes": 3845325
+    },
+    {
+      "openToReadyMs": 617,
+      "modelBytes": 3845325
+    },
+    {
+      "openToReadyMs": 621,
+      "modelBytes": 3845325
+    }
+  ],
+  "open_lighthouseDesktop": [
+    {
+      "openToReadyMs": 3536,
+      "modelBytes": 3845294
+    },
+    {
+      "openToReadyMs": 3499,
+      "modelBytes": 3845294
+    },
+    {
+      "openToReadyMs": 3502,
+      "modelBytes": 3845294
+    },
+    {
+      "openToReadyMs": 3506,
+      "modelBytes": 3845294
+    },
+    {
+      "openToReadyMs": 3488,
+      "modelBytes": 3845294
+    }
+  ],
+  "materials": {
+    "a1EqualsA2": true,
+    "aDiffersFromB": true,
+    "navyDiffersFromA": true,
+    "fastSwitchEndsOnA": true,
+    "autoRotateOffUnderReducedMotion": true
+  },
+  "keyboard": {
+    "arrowRotates": true,
+    "focusToBackOnOpen": true,
+    "focusToOpenOnClose": true
+  },
+  "serviceWorkerCachedModel": {
+    "controlled": true,
+    "cachesHoldingModel": ["others"]
+  },
+  "openClose": [
+    {
+      "cycle": 0,
+      "heapMB": 7.9
+    },
+    {
+      "cycle": 1,
+      "openToReadyMs": 621,
+      "gpuWhileOpen": {
+        "geometries": 5,
+        "textures": 9
+      },
+      "drawCalls": 3,
+      "heapAfterCloseMB": 11.2,
+      "statsHookAfterClose": false
+    },
+    {
+      "cycle": 2,
+      "openToReadyMs": 267,
+      "gpuWhileOpen": {
+        "geometries": 5,
+        "textures": 9
+      },
+      "drawCalls": 3,
+      "heapAfterCloseMB": 11.5,
+      "statsHookAfterClose": false
+    },
+    {
+      "cycle": 3,
+      "openToReadyMs": 235,
+      "gpuWhileOpen": {
+        "geometries": 5,
+        "textures": 9
+      },
+      "drawCalls": 3,
+      "heapAfterCloseMB": 11.8,
+      "statsHookAfterClose": false
+    },
+    {
+      "cycle": 4,
+      "openToReadyMs": 264,
+      "gpuWhileOpen": {
+        "geometries": 5,
+        "textures": 9
+      },
+      "drawCalls": 3,
+      "heapAfterCloseMB": 11.8,
+      "statsHookAfterClose": false
+    },
+    {
+      "cycle": 5,
+      "openToReadyMs": 244,
+      "gpuWhileOpen": {
+        "geometries": 5,
+        "textures": 9
+      },
+      "drawCalls": 3,
+      "heapAfterCloseMB": 11.9,
+      "statsHookAfterClose": false
+    }
+  ],
+  "failure": {
+    "posterVisibleOnError": true,
+    "retryReachesReady": true,
+    "backToPhotoFromError": true
+  },
+  "noWebGL2": {
+    "openButtonShown": false,
+    "posterVisible": true
+  },
+  "mobile": {
+    "posterVisible": true,
+    "openButtonShown": true,
+    "modelRequested": false,
+    "horizontalOverflow": false
+  }
+}
