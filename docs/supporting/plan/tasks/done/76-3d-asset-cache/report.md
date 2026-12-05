@@ -1,7 +1,7 @@
 # Report 76
 
 - **PR:** #236
-- **Ngày merge:**
+- **Ngày merge:** 2026-12-05 (PR #236); sửa sau review ở PR tiếp theo
 
 ## Đã làm
 
