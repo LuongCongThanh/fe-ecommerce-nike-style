@@ -46,15 +46,20 @@ _Tránh_: fitting (trong văn bản tiếng Việt)
 Độ rộng tổng thể của trang phục so với cơ thể, gồm ba kiểu: Ôm, Vừa, Rộng. Với hàng có sẵn, mỗi phom là một sản phẩm riêng; với may đo, người mua chọn phom và thợ quyết định số cm cụ thể.
 _Tránh_: fit, dáng (khi nói về độ rộng), size
 
+**Kiểu vest**
+
+Kiểu cắt may của áo vest, quyết định dáng nhìn tổng thể như cổ áo, vai, hàng khuy và độ dài, ví dụ cổ điển, cổ trụ hoặc hai hàng khuy. Người mua chọn một Kiểu vest khi đặt May đo. Không gồm độ rộng (đó là Phom).
+_Tránh_: phong cách, style (khi nói về kiểu cắt may)
+
 **Người mẫu 3D**
 
-Hình người dựng sẵn, giống nhau cho mọi người mua, mặc bộ vest trong trình xem 3D. Không mô phỏng cơ thể của một người mua cụ thể.
+Hình người dựng sẵn, giống nhau cho mọi người mua, mặc bộ vest trong Trình thiết kế 3D. Không mô phỏng cơ thể của một người mua cụ thể.
 _Tránh_: ma-nơ-canh, avatar (trong văn bản tiếng Việt)
 
-**Trình xem 3D**
+**Trình thiết kế 3D**
 
-Khung 3D trên trang chi tiết sản phẩm, thay ảnh khi người mua bấm "Xem 3D", cho xoay và zoom Người mẫu 3D mặc Bộ vest. Khác scene vải theo scroll ở trang chủ.
-_Tránh_: viewer, configurator (khi nói về khung 3D của cửa hàng)
+Khung 3D trên trang chi tiết sản phẩm, nơi người mua chọn lựa chọn của Bộ vest và thấy Người mẫu 3D mặc bộ đó đổi theo, cho xoay và zoom để xem tổng thể trước khi yêu cầu tư vấn. Khác scene vải theo scroll ở trang chủ và các trang nội dung.
+_Tránh_: Trình xem 3D (tên cũ), viewer, configurator (khi nói về khung 3D của cửa hàng)
 
 **Màu minh họa**
 

@@ -56,6 +56,10 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 71  | [Người mẫu 3D mặc Bộ vest ở phần mở màn trang chủ](tasks/todo/71-home-3d-model-figure/spec.md)                                | `todo`     | [69](tasks/done/69-home-scroll-fabric-scene/spec.md), [73](tasks/done/73-pdp-3d-viewer-prototype/spec.md), model vest |
 | 72  | [Scene vải trang chủ không đè lên header và nội dung](tasks/done/72-home-scene-overlap/spec.md)                               | `done`     | [69](tasks/done/69-home-scroll-fabric-scene/spec.md)                                                                  |
 | 73  | [Prototype Trình xem 3D trên trang chi tiết bằng model mẫu](tasks/done/73-pdp-3d-viewer-prototype/spec.md)                    | `done`     | —                                                                                                                     |
+| 74  | [Brief asset Bộ vest và đo model nén](tasks/todo/74-vest-asset-brief/spec.md)                                                 | `todo`     | —                                                                                                                     |
+| 75  | [Trình thiết kế 3D đợt 1 (vải, màu và Kiểu vest) trên trang chi tiết](tasks/todo/75-pdp-3d-designer-fabric/spec.md)           | `todo`     | [74](tasks/todo/74-vest-asset-brief/spec.md), model vest                                                              |
+| 76  | [Cache riêng cho file 3D trong service worker](tasks/todo/76-3d-asset-cache/spec.md)                                          | `todo`     | —                                                                                                                     |
+| 77  | [Scene vải phía sau phần đầu trang danh sách và trang nội dung](tasks/todo/77-listing-scroll-scene/spec.md)                   | `todo`     | —                                                                                                                     |
 
 ## done — Đã hoàn tất
 
@@ -139,7 +143,7 @@ Cập nhật ngày 2026-12-02. Thứ tự giữa bốn repo, các đợt (wave) 
 
 **Phase 2 (lần lượt):** [50 Auth và session](tasks/todo/50-auth-session-real-api/spec.md) → [51 Giỏ hàng server](tasks/todo/51-server-cart/spec.md) (chờ be-demo task 66 phát hành contract) → [52 Đặt đơn COD](tasks/todo/52-cod-checkout-real-api/spec.md) → [53 Lịch sử đơn](tasks/todo/53-order-history-guest-lookup/spec.md) (chờ be-demo task 30).
 
-**Trang chủ 3D atelier:** 67 → 68 → (ADR 0006 `accepted`) → 69 → 71; 70 sau 67 và endpoint be-demo. Chi tiết ở [kế hoạch trang chủ 3D atelier](atelier-home-3d.md).
+**3D atelier:** 67 → 68 → (ADR 0006 `accepted`) → 69 → 72; 73 xong. Theo ADR 0008 (3D là trải nghiệm chính): 74 → model vest → 75 và 71; 76, 77 làm độc lập. 70 sau 67 và endpoint be-demo. Chi tiết ở [kế hoạch 3D atelier](atelier-home-3d.md).
 
 **Phase 3–5:** [04 Nhãn trạng thái đơn](tasks/todo/04-order-status-badge-i18n/spec.md) ở Phase 3, [06 Vòng đời trả hàng](tasks/todo/06-order-return-lifecycle/spec.md) ở Phase 4; ticket mới viết trước khi Phase bắt đầu.
 

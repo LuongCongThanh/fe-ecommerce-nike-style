@@ -1,5 +1,5 @@
 ---
-status: accepted; opening-image handover replaced by ADR-0007
+status: accepted; opening-image handover replaced by ADR-0007; route scope widened by ADR-0008
 ---
 
 # The home page is a scroll-driven 3D page on desktop, over a complete DOM page
@@ -12,7 +12,7 @@ status: accepted; opening-image handover replaced by ADR-0007
 - **The DOM page is the fallback.** The same sections with a still image per section are what every buyer gets when the scene does not run. That page is built and shipped first; the scene is added behind it.
 - **Gate.** The scene loads only from `useCanRender3D` (idle slot, WebGL2 probe, reduced motion, metered network, weak hardware) and only on the `full` tier: desktop width (≥ 1024 px) with a fine pointer. The gate keeps watching that media query, so a window narrowed below 1024 px drops back to the DOM page. Phones and tablets get the DOM page. Context loss falls back to the DOM page for the rest of the visit. The LCP element is DOM (text or the first section's image); the canvas takes over from that image with the existing handover pattern. (Replaced by [ADR 0007](0007-home-opening-image-stays-in-front.md): the opening image stays in front of the cloth.)
 - **Interaction.** Scroll moves the camera and changes the scene; a light pointer parallax is allowed. There is no drag-to-rotate on home: dragging competes with scrolling and text selection, and inspecting a product belongs to the PDP.
-- **Scope.** The scene stops drawing (not only hides) from the first section with an opaque background after the scene sections, and never later than the product grid. No scene on any other route; grid, filter, cart, auth and checkout stay as `DESIGN.md` says.
+- **Scope.** The scene stops drawing (not only hides) from the first section with an opaque background after the scene sections, and never later than the product grid. No scene on any other route; grid, filter, cart, auth and checkout stay as `DESIGN.md` says. (Widened by [ADR 0008](0008-3d-is-the-main-storefront-experience.md): the scene may also run behind content pages and the top of the product listing, never on the grid, filters, cart, wishlist, checkout, auth, account or orders.)
 - **Content honesty.** Until the shop provides calibrated photos of real fabric, the scene shows abstract brand cloth with no fabric names and no product links, so it never implies a fabric the buyer can order.
 
 ## Considered options
