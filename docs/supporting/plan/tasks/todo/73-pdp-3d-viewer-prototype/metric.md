@@ -57,7 +57,7 @@
 | Ảnh poster chụp từ khung hình đầu: lệch trung bình 1,88/255 so với canvas khi chuyển     | Đạt                                     |
 | Mobile 390×844: ảnh hiện, không tràn ngang, không tải model                              | Đạt; nút "Xem 3D" vẫn hiện (xem report) |
 
-![Poster, chất liệu A, B, Navy và sau khi xoay bằng phím](viewer3d-frames-1440.png)
+Ảnh khung hình (poster, chất liệu A, B, Navy, sau khi xoay bằng phím, mobile) nằm trong `prototype73/` của branch code thử.
 
 ## Chưa đo
 
