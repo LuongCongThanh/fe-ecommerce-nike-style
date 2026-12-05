@@ -30,13 +30,13 @@ Khi bump: xác minh release → cập nhật pin → gen:api → typecheck/focus
 
 `src/shared/api/backend-client.ts` tạo client chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau `SessionStore` (`src/shared/api/session-store.ts`) được inject; access token chỉ ở memory, không vào Web Storage hay URL.
 
-|                    | Browser (`src/shared/api/browser-client.ts`)  | Server (`src/shared/api/server-backend-client.ts`)                                                                                           |
-| ------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Instance           | Một instance lazy cho mỗi tab (`client-only`) | Instance mới mỗi lần gọi `createServerBackendClient()` (`server-only`)                                                                       |
-| Base URL           | Origin của trang, qua rewrite `/api/v1`       | `API_ORIGIN` (`readServerApiOrigin()`)                                                                                                       |
-| Session            | `getBrowserSessionStore()`                    | `anonymousSession`, hoặc `SessionStore` theo request do caller truyền                                                                        |
-| Refresh khi 401    | Có, một promise dùng chung cho mỗi instance   | Không bao giờ                                                                                                                                |
-| Cache, credentials | `same-origin`                                 | `no-store`, `omit`; timeout `SERVER_REQUEST_TIMEOUT_MS` = 5 giây, không retry; lỗi điều khiển của Next (`unstable_rethrow`) đi tới framework |
+|                    | Browser (`src/shared/api/browser-client.ts`)                  | Server (`src/shared/api/server-backend-client.ts`)                                                                                           |
+| ------------------ | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Instance           | Một instance lazy cho mỗi tab (`client-only`)                 | Instance mới mỗi lần gọi `createServerBackendClient()` (`server-only`)                                                                       |
+| Base URL           | Origin của trang, qua rewrite `/api/v1`                       | `API_ORIGIN` (`readServerApiOrigin()`)                                                                                                       |
+| Session            | `getBrowserSessionStore()`                                    | `anonymousSession`, hoặc `SessionStore` theo request do caller truyền                                                                        |
+| Refresh khi 401    | Có, một promise dùng chung cho mỗi instance                   | Không bao giờ                                                                                                                                |
+| Cache, credentials | `same-origin`; timeout `BROWSER_REQUEST_TIMEOUT_MS` = 10 giây | `no-store`, `omit`; timeout `SERVER_REQUEST_TIMEOUT_MS` = 5 giây, không retry; lỗi điều khiển của Next (`unstable_rethrow`) đi tới framework |
 
 Refresh theo Backend: `POST /api/v1/auth/login` trả `accessToken`; refresh token chỉ ở cookie `refresh_token` (`HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth`). Gặp 401 ngoài `/api/v1/auth/*`, client gọi `POST /api/v1/auth/refresh` không body với `credentials: 'same-origin'` (browser tự gửi cookie), rồi thử lại request một lần. Nhiều 401 cùng lúc chỉ tạo một refresh. Refresh trả 401 thì xoá session và gọi `onSessionExpired`; refresh 429, 5xx hay lỗi mạng thì giữ session và ném lỗi đó. Vì cookie có `Path=/api/v1/auth`, request trang (SSR) không mang refresh token: server không có session của người dùng trừ khi được truyền vào.
 
