@@ -111,7 +111,7 @@ describe('HomeScene', () => {
     expect(document.documentElement.dataset.homeScene).toBeUndefined();
   });
 
-  it('hands the opening over to the scene after its first frame', async () => {
+  it('turns the scene on after its first frame', async () => {
     setGate({ status: 'ready', tier: 'full' });
     render(<HomeScene />);
     await expectCanvasMounted();

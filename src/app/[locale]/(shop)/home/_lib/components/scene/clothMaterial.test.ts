@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ShaderLib } from 'three';
 
 import type { ClothShaderSource } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
-import { createClothMaterial, patchClothShader } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
+import { CLOTH_SIZE, createClothMaterial, patchClothShader } from '@/app/[locale]/(shop)/home/_lib/components/scene/clothMaterial';
 
 function compiledShader() {
   const { material, time } = createClothMaterial();
@@ -29,7 +29,7 @@ describe('createClothMaterial', () => {
 
     expect(shader.fragmentShader).toContain('float clothEdgeFade(vec2 uv)');
     expect(shader.fragmentShader).toContain('diffuseColor.a *= clothEdgeFade(vClothUv);');
-    expect(shader.vertexShader).toContain('vClothUv = position.xy / vec2(7.0, 5.0) + 0.5;');
+    expect(shader.vertexShader).toContain(`vClothUv = position.xy / vec2(${CLOTH_SIZE.width.toFixed(1)}, ${CLOTH_SIZE.height.toFixed(1)}) + 0.5;`);
   });
 
   it('drives the wave from the shared time uniform', () => {
