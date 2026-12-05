@@ -34,6 +34,15 @@ test.describe('home scroll scene (ADR 0006)', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Từ buổi tư vấn tới ngày nhận Bộ vest.' })).toBeInViewport();
   });
 
+  test('keeps the opening image in front of the cloth and the cloth below the header (ADR 0007)', async ({ page }) => {
+    await expect(page.locator('#opening').getByRole('img')).toBeVisible();
+    await expect(page.locator('[data-home-visual="opening"]')).toHaveCSS('opacity', '1');
+
+    const headerBottom = await page.locator('header').evaluate((header) => header.firstElementChild?.getBoundingClientRect().bottom ?? Number.NaN);
+    const layerTop = await page.locator('[data-home-scene-layer]').evaluate((layer) => layer.getBoundingClientRect().top);
+    expect(layerTop).toBe(headerBottom);
+  });
+
   test('stops drawing once the ready-to-wear section covers the screen', async ({ page }) => {
     const layer = page.locator('[data-home-scene-layer]');
     await expect(layer).toBeVisible();

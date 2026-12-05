@@ -9,7 +9,7 @@ export function SectionFabrics(): React.JSX.Element {
   const t = useTranslations('home.fabrics');
 
   return (
-    <section id="fabrics" aria-labelledby="fabrics-title" className="border-border bg-muted/35 scroll-mt-20 border-y">
+    <section id="fabrics" aria-labelledby="fabrics-title" className="border-border bg-muted/35 scroll-mt-(--header-offset) border-y">
       <Reveal className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-8 lg:py-24">
         <div className="grid grid-cols-[2fr_1fr] gap-4">
           <HomeVisual

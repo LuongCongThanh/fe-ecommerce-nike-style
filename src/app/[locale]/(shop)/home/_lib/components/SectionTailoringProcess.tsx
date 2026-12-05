@@ -14,7 +14,7 @@ export function SectionTailoringProcess(): React.JSX.Element {
     <section
       id="tailoring-process"
       aria-labelledby="tailoring-process-title"
-      className="bg-surface-inverse text-surface-inverse-foreground scroll-mt-20"
+      className="bg-surface-inverse text-surface-inverse-foreground scroll-mt-(--header-offset)"
     >
       <Reveal className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8 lg:py-24">
         <div className="flex flex-col gap-8">

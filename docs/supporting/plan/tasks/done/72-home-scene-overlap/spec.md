@@ -24,7 +24,7 @@ Trên desktop, scene vải của ticket 69 đè lên trang: mép cứng của m�
 
 - Mép vải mờ dần vào nền (alpha theo vị trí trên mặt phẳng), không còn mép cứng hay góc nhọn trong khung hình.
 - Lớp scene bắt đầu dưới header, không vẽ sau header.
-- Ảnh mở màn luôn hiện, không bị canvas thay: vải nằm sau ảnh. Đây là lệch so với câu "canvas takes over from that image" của ADR 0006, theo quyết định của người dùng.
+- Ảnh mở màn luôn hiện, không bị canvas thay: vải nằm sau ảnh. Đây là lệch so với câu "canvas takes over from that image" của ADR 0006, theo quyết định của người dùng; [ADR 0007](../../../../../canonical/adr/0007-home-opening-image-stays-in-front.md) ghi lại quyết định này.
 - Giữ nguyên cách scene hoạt động theo ADR 0006: gate, handover, dừng vẽ, DOM của ticket 67.
 - Không làm lại scene (vải 3D có nếp, ánh sáng mới); việc đó là ticket riêng nếu người dùng cần.
 

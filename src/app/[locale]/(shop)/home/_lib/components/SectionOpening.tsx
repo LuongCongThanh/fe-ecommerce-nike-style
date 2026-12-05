@@ -12,8 +12,8 @@ export function SectionOpening(): React.JSX.Element {
   const t = useTranslations('home.opening');
 
   return (
-    <section id="opening" aria-labelledby="opening-title" className="bg-background scroll-mt-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1fr_1fr] lg:gap-16 lg:px-8 lg:py-16">
+    <section id="opening" aria-labelledby="opening-title" className="bg-background scroll-mt-(--header-offset)">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 lg:min-h-[calc(100dvh-var(--header-height))] lg:grid-cols-[1fr_1fr] lg:gap-16 lg:px-8 lg:py-16">
         <div className="flex flex-col items-start">
           <p className="text-muted-foreground text-xs font-semibold tracking-[0.18em] uppercase">{t('eyebrow')}</p>
           <h1

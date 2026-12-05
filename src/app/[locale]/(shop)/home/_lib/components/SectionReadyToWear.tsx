@@ -136,7 +136,7 @@ export function SectionReadyToWear(): React.JSX.Element {
   const t = useTranslations('home.readyToWear');
 
   return (
-    <section id="ready-to-wear" aria-labelledby="ready-to-wear-title" className="bg-background scroll-mt-20">
+    <section id="ready-to-wear" aria-labelledby="ready-to-wear-title" className="bg-background scroll-mt-(--header-offset)">
       <Reveal className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid items-end gap-8 lg:grid-cols-[1fr_0.6fr] lg:gap-16">
           <div className="flex flex-col items-start gap-6">

@@ -15,7 +15,7 @@ export function SectionContact(): React.JSX.Element {
   const tNewsletter = useTranslations('home.newsletter');
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="border-border bg-muted/35 scroll-mt-20 border-t">
+    <section id="contact" aria-labelledby="contact-title" className="border-border bg-muted/35 scroll-mt-(--header-offset) border-t">
       <Reveal className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-8 lg:py-24">
         <HomeVisual
           section="contact"

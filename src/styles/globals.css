@@ -17,12 +17,12 @@ html[data-home-scene] main {
 
 /*
  * The layer starts under the sticky header (`--header-height`, shared with `shared/components/Header.tsx`),
- * so the cloth never paints behind it. Its top fades in, so the clip under the transparent header is not a hard line.
+ * so the cloth never paints behind it. The cloth shader fades the cloth in below the layer top
+ * (`TOP_FADE_CSS_PX` in `home/_lib/components/scene/clothMaterial.ts`), so the cut is not a hard line.
  */
 .home-scene-layer {
   position: fixed;
   inset: var(--header-height) 0 0;
-  mask-image: linear-gradient(to bottom, transparent, black 3rem);
   z-index: -1;
   pointer-events: none;
 }
