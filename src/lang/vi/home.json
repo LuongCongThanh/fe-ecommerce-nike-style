@@ -134,7 +134,6 @@
     "next": "Kiểu sau",
     "carouselLabel": "Các kiểu vest",
     "slideLabel": "{index} / {total}",
-    "pendingPhoto": "Đang chờ ảnh minh họa",
     "items": {
       "classic": {
         "title": "Cổ điển",
@@ -149,12 +148,12 @@
       "doubleBreasted": {
         "title": "Hai hàng khuy",
         "feature": "Sáu khuy, ve nhọn; trang trọng, hợp tiệc cưới và sự kiện.",
-        "imageAlt": "Vest hai hàng khuy"
+        "imageAlt": "Người đàn ông mặc vest hai hàng khuy xanh navy, đeo cà vạt đỏ"
       },
       "mandarin": {
         "title": "Cổ trụ",
         "feature": "Cổ đứng, không ve, một hàng khuy; lịch sự mà không cần cà vạt.",
-        "imageAlt": "Vest cổ trụ"
+        "imageAlt": "Người đàn ông mặc vest cổ trụ xanh than, một hàng khuy, cài khăn túi đỏ"
       },
       "long": {
         "title": "Vest dài",

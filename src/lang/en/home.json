@@ -134,7 +134,6 @@
     "next": "Next cut",
     "carouselLabel": "Suit cuts",
     "slideLabel": "{index} of {total}",
-    "pendingPhoto": "Illustration coming soon",
     "items": {
       "classic": {
         "title": "Classic",
@@ -149,12 +148,12 @@
       "doubleBreasted": {
         "title": "Double-breasted",
         "feature": "Six buttons, peak lapel; formal, made for weddings and events.",
-        "imageAlt": "Double-breasted suit"
+        "imageAlt": "A man in a navy double-breasted suit with a red tie"
       },
       "mandarin": {
         "title": "Mandarin collar",
         "feature": "Stand collar, no lapel, single row of buttons; smart without a tie.",
-        "imageAlt": "Mandarin-collar suit"
+        "imageAlt": "A man in a charcoal mandarin-collar suit with one row of buttons and a red pocket square"
       },
       "long": {
         "title": "Long jacket",

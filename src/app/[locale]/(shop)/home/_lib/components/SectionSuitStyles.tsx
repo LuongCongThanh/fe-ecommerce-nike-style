@@ -8,12 +8,12 @@ import { HomeSectionHeading } from '@/app/[locale]/(shop)/home/_lib/components/H
 import { HomeVisual } from '@/app/[locale]/(shop)/home/_lib/components/HomeVisual';
 import { Reveal } from '@/shared/components/Reveal';
 
-// Kiểu vest theo docs/canonical/business/tailoring.md#kiểu-vest; `null` = chưa có ảnh có giấy phép.
+// Kiểu vest theo docs/canonical/business/tailoring.md#kiểu-vest; ảnh Pexels chỉ minh họa (CREDITS.md).
 const SUIT_STYLES = [
   { id: 'classic', image: '/images/atelier/style-modern.jpg' },
   { id: 'italian', image: '/images/atelier/style-youthful.jpg' },
-  { id: 'doubleBreasted', image: null },
-  { id: 'mandarin', image: null },
+  { id: 'doubleBreasted', image: '/images/atelier/suit-style-double-breasted.jpg' },
+  { id: 'mandarin', image: '/images/atelier/suit-style-mandarin.jpg' },
   { id: 'long', image: '/images/atelier/suit-style-long.jpg' },
 ] as const;
 
@@ -28,19 +28,13 @@ export function SectionSuitStyles(): React.JSX.Element {
     id: style.id,
     content: (
       <article className="flex flex-col">
-        {style.image === null ? (
-          <div className="bg-muted text-muted-foreground flex aspect-[3/4] items-center justify-center border border-dashed px-6 text-center text-sm">
-            {t('pendingPhoto')}
-          </div>
-        ) : (
-          <HomeVisual
-            section="styles"
-            src={style.image}
-            alt={t(`items.${style.id}.imageAlt`)}
-            sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 30vw"
-            className="aspect-[3/4]"
-          />
-        )}
+        <HomeVisual
+          section="styles"
+          src={style.image}
+          alt={t(`items.${style.id}.imageAlt`)}
+          sizes="(max-width: 640px) 80vw, (max-width: 1024px) 45vw, 30vw"
+          className="aspect-[3/4]"
+        />
         <h3 className="text-foreground mt-5 text-lg font-semibold">{t(`items.${style.id}.title`)}</h3>
         <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{t(`items.${style.id}.feature`)}</p>
         <a

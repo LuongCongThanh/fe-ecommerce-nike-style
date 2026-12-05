@@ -30,5 +30,5 @@ Cùng Pexels License. Chưa đọc được tên tác giả trên trang gốc (P
 | `process-baste-fitting.jpg`  | Quy trình may đo: Thử nháp            | [A Couturier Working on a Client](https://www.pexels.com/photo/a-couturier-working-on-a-client-6766240/)                           |
 | `process-final-fitting.jpg`  | Quy trình may đo: Thử hoàn thiện      | [Man Fixing his Suit Jacket](https://www.pexels.com/photo/man-fixing-his-suit-jacket-8899956/)                                     |
 | `process-delivery.jpg`       | Quy trình may đo: Giao                | [Gray Vest Hanging on a Hanger](https://www.pexels.com/photo/gray-vest-hanging-on-a-hanger-5380086/)                               |
-
-Chưa có ảnh có giấy phép cho Kiểu vest Hai hàng khuy và Cổ trụ: bản thử hiện ô "chờ ảnh".
+| `suit-style-double-breasted.jpg` | Kiểu vest: Hai hàng khuy | [Elegant Man in Suit Adjusting Watch](https://www.pexels.com/photo/elegant-man-in-suit-adjusting-watch-39715173/) |
+| `suit-style-mandarin.jpg`        | Kiểu vest: Cổ trụ (vest cổ đứng kiểu jodhpuri, gần dáng Cổ trụ) | [A Man in Jodhpuri Suit](https://www.pexels.com/photo/a-man-in-jodhpuri-suit-12963970/) |
