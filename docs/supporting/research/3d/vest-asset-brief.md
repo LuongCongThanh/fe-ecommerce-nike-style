@@ -100,7 +100,7 @@ Từ số đo ở [metric ticket 74](../../plan/tasks/todo/74-vest-asset-brief/m
 | Một bộ texture vải lặp                                                  | Tối đa 0,3 MB sau nén                   | 4 map vải 256² của SheenCloth còn khoảng 0,1 MB       |
 | Tổng lần xem đầu                                                        | Tối đa 2 MB                             | 1 + 0,6 + 0,3 MB                                      |
 
-Số texture trên đo bằng WebP. Trình thiết kế 3D dùng KTX2 (ít bộ nhớ GPU hơn), nhưng **chưa đo KTX2** vì máy đo chưa có KTX-Software. Đo lại khi có `ktx`, trước khi gửi brief; nếu KTX2 lớn hơn WebP thì giảm độ phân giải map hoặc tăng ngân sách bằng một quyết định riêng.
+Số texture trên đo bằng WebP. Trình thiết kế 3D dùng KTX2 (ít bộ nhớ GPU hơn), nhưng **chưa đo KTX2** vì máy đo chưa có KTX-Software. Đo lại ở [ticket 78](../../plan/tasks/todo/78-ktx2-size-budget/spec.md), trước khi gửi brief; nếu KTX2 lớn hơn WebP thì giảm độ phân giải map hoặc tăng ngân sách bằng một quyết định riêng.
 
 ## Định dạng giao
 
@@ -134,7 +134,7 @@ Không đưa file thì script đo hai model mẫu của Khronos. Với mỗi fil
 
 ## Câu hỏi còn mở và chưa xác minh
 
-- Dung lượng KTX2 chưa đo (mục ngân sách).
+- Dung lượng KTX2 chưa đo (mục ngân sách, [ticket 78](../../plan/tasks/todo/78-ktx2-size-budget/spec.md)).
 - Mức chân thật của người mẫu (mặt, tóc) chưa chốt; ảnh hưởng giá dựng và số đỉnh của `nguoi_mau`.
 - Hai bộ UV và tách file là đề xuất kỹ thuật, chưa thử với model thật; người dựng có thể đề xuất cách khác nếu giữ được bảng "Đổi gì".
 - Model mẫu đo là ghế và tấm vải, không phải Bộ vest; ngân sách đặt lại sau khi đo model thật.

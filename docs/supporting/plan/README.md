@@ -60,6 +60,7 @@ Tên thư mục `todo/` bao gồm mọi ticket đang chờ hoặc đang thực h
 | 75  | [Trình thiết kế 3D đợt 1 (vải, màu và Kiểu vest) trên trang chi tiết](tasks/todo/75-pdp-3d-designer-fabric/spec.md)           | `todo`        | [74](tasks/todo/74-vest-asset-brief/spec.md), model vest                                                                                                            |
 | 76  | [Cache riêng cho file 3D trong service worker](tasks/todo/76-3d-asset-cache/spec.md)                                          | `todo`        | —                                                                                                                                                                   |
 | 77  | [Scene vải phía sau phần đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md)                                     | `todo`        | —                                                                                                                                                                   |
+| 78  | [Đo dung lượng KTX2 và chốt ngân sách texture](tasks/todo/78-ktx2-size-budget/spec.md)                                        | `todo`        | [74](tasks/todo/74-vest-asset-brief/spec.md), KTX-Software                                                                                                          |
 
 ## done — Đã hoàn tất
 

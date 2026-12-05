@@ -60,6 +60,7 @@ Tự quyết theo mặc định, sửa khi review: ảnh giai đoạn 0 dùng fi
 | 75  | [Trình thiết kế 3D đợt 1 trên trang chi tiết](tasks/todo/75-pdp-3d-designer-fabric/spec.md)     | 74, model vest          |
 | 76  | [Cache riêng cho file 3D](tasks/todo/76-3d-asset-cache/spec.md)                                 | —                       |
 | 77  | [Scene vải ở phần đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md)              | —                       |
+| 78  | [Đo dung lượng KTX2](tasks/todo/78-ktx2-size-budget/spec.md)                                    | 74, KTX-Software        |
 
 ## Việc ngoài repo hoặc cần người
 
