@@ -15,12 +15,12 @@ Mỗi file mở đầu bằng ba dòng: **Ngày khảo sát**, **Trạng thái**
 
 ## 3D (`3d/`)
 
-| File                                                      | Nội dung                                                                                     | Ngày       |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------- |
-| [viewer-brief.md](3d/viewer-brief.md)                     | Lý do sau quyết định Trình xem 3D, chi phí dựng model theo tuỳ chọn, câu hỏi còn mở          | 2026-12-05 |
-| [references.md](3d/references.md)                         | Source mã nguồn mở: tải khi bấm, đổi vải, tối ưu model, màu, truy cập, GPU, license, texture | 2026-12-04 |
-| [threejs-learning-guide.md](3d/threejs-learning-guide.md) | Học Three.js và R3F từ đầu, nối tới scene trang chủ                                          | 2026-12-04 |
-| [agent-skills.md](3d/agent-skills.md)                     | Skill hỗ trợ agent khi làm giao diện 3D                                                      | 2026-12-03 |
+| File                                                      | Nội dung                                                                                  | Ngày       |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------- |
+| [viewer-brief.md](3d/viewer-brief.md)                     | Lý do sau quyết định Trình thiết kế 3D, chi phí dựng model theo tuỳ chọn, câu hỏi còn mở  | 2026-12-05 |
+| [references.md](3d/references.md)                         | Source mã nguồn mở: cách tải, đổi vải, tối ưu model, màu, truy cập, GPU, license, texture | 2026-12-04 |
+| [threejs-learning-guide.md](3d/threejs-learning-guide.md) | Học Three.js và R3F từ đầu, nối tới scene trang chủ                                       | 2026-12-04 |
+| [agent-skills.md](3d/agent-skills.md)                     | Skill hỗ trợ agent khi làm giao diện 3D                                                   | 2026-12-03 |
 
 ## Atelier và May đo (`atelier/`)
 
@@ -28,4 +28,5 @@ Mỗi file mở đầu bằng ba dòng: **Ngày khảo sát**, **Trạng thái**
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ---------- |
 | [tailoring-domain.md](atelier/tailoring-domain.md) | Nghiệp vụ may Bộ vest: phương thức, Số đo, kiểu dáng, vải, chuẩn, dữ liệu cá nhân; phiếu đo nháp | 2026-12-04 |
 | [website-survey.md](atelier/website-survey.md)     | Website bán vest, configurator và demo tham khảo, mức xác minh                                   | 2026-12-05 |
+| [suit-styles.md](atelier/suit-styles.md)           | Kiểu vest phổ biến trên thế giới và ở Việt Nam: trường phái, hàng khuy, cổ trụ, tuxedo, dáng dài | 2026-12-05 |
 | [page-design.md](atelier/page-design.md)           | Bố cục đề xuất các trang atelier và UX mobile còn mở                                             | 2026-12-05 |

@@ -13,7 +13,7 @@ Gọi `/fashion-storefront-ui-director <brief>` trong Claude hoặc `$fashion-st
 | So sánh phương án          | prototype                                                      | Hai hoặc ba direction có khác biệt thật                |
 | Hero/PDP 3D hiện có        | director + architecture                                        | Dynamic load, static fallback, disposal và measurement |
 
-GSAP/Scroll World/Canvas là lựa chọn khi yêu cầu có lý do riêng, không phải dependencies đã cài hay mặc định mọi task. Dùng Framer Motion hiện có trước, không thêm UI kit hoặc dependency chỉ vì skill gợi ý.
+GSAP và Lenis dùng cho chuyển động theo cuộn ở các trang có scene ([ADR 0009](../canonical/adr/0009-scroll-motion-gsap-and-lenis.md)); Scroll World/Canvas là lựa chọn khi yêu cầu có lý do riêng, không phải dependencies đã cài hay mặc định mọi task. Dùng Framer Motion hiện có trước, không thêm UI kit hoặc dependency chỉ vì skill gợi ý.
 
 Ví dụ: polish PLP dùng director + mobile/review, inspect URL filters và API data; không đổi transport. Sửa Hero motion dùng director + motion review, kiểm first entry/reduced motion/static fallback và LCP nếu mount đổi. Sửa PDP 3D theo architecture hiện tại; PDP có implementation riêng, không giả định mọi gate Hero đã áp dụng.
 

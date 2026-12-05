@@ -1,6 +1,6 @@
 ---
 status: todo
-blocked-by: [69-home-scroll-fabric-scene, 73-pdp-3d-viewer-prototype]
+blocked-by: [69-home-scroll-fabric-scene, 73-pdp-3d-viewer-prototype, 74-vest-asset-brief]
 pr:
 kind: ui
 approved:
@@ -24,7 +24,7 @@ Giai đoạn 1 chỉ có vải trừu tượng. Trải nghiệm 3D chính của 
 
 ## Solution
 
-Hướng đã chốt, chi tiết lập sau: Người mẫu 3D thay tấm vải ở phần 1; dùng chung asset và code Trình xem 3D với trang chi tiết; vẫn theo ADR 0006 (scroll, không kéo xoay trên trang chủ, fallback ảnh chụp cùng góc). Khi vải trên model là vải thật của cửa hàng, áp yêu cầu so màu với ảnh tham chiếu ("sai màu vải là lỗi sản phẩm").
+Hướng đã chốt, chi tiết lập sau: Người mẫu 3D thay tấm vải ở phần 1; dùng chung asset và code Trình thiết kế 3D với trang chi tiết ([ticket 75](../75-pdp-3d-designer-fabric/spec.md)); vẫn theo ADR 0006 (scroll, không kéo xoay trên trang chủ, fallback ảnh chụp cùng góc). Khi vải trên model là vải thật của cửa hàng, áp yêu cầu so màu với ảnh tham chiếu ("sai màu vải là lỗi sản phẩm").
 
 ## Acceptance criteria
 

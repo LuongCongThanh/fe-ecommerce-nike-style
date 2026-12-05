@@ -2,7 +2,7 @@
 
 > **Tài liệu chính thống**: phải tuân theo khi viết code và xây tính năng.
 
-Quyết định nghiệp vụ May đo, chốt với người dùng ngày 2026-12-04. Nguồn, thực hành ngành và lý do ở [nghiên cứu nghiệp vụ may](../../supporting/research/atelier/tailoring-domain.md). Cách thể hiện trên Trình xem 3D ở [Trình xem 3D](product-3d-viewer.md). Thuật ngữ theo [GLOSSARY](../../../GLOSSARY.md).
+Quyết định nghiệp vụ May đo, chốt với người dùng ngày 2026-12-04. Nguồn, thực hành ngành và lý do ở [nghiên cứu nghiệp vụ may](../../supporting/research/atelier/tailoring-domain.md). Cách thể hiện trên Trình thiết kế 3D ở [Trình thiết kế 3D](product-3d-viewer.md). Thuật ngữ theo [GLOSSARY](../../../GLOSSARY.md).
 
 ## Phạm vi
 
@@ -27,24 +27,39 @@ Quyết định nghiệp vụ May đo, chốt với người dùng ngày 2026-12
 
 ## Tuỳ chọn, giá và thanh toán
 
-| Chủ đề              | Quyết định                                                                                                                    |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Tuỳ chọn trên web   | Ba nhóm: Vải & màu, Phom, Kiểu ve. Số nút, hàng khuy, xẻ lưng, túi, lót, canvas, ly quần, gấu quần chốt khi tư vấn            |
-| Kết hợp tuỳ chọn    | Bản đầu không có luật chặn trên web; thợ loại kết hợp không may được khi tư vấn                                               |
-| Giá                 | Web hiện "Giá từ …" cho mỗi mẫu; không hiện phụ phí từng tuỳ chọn; giá chính xác báo khi tư vấn                               |
-| Đặt cọc, thanh toán | 50% tại cửa hàng sau buổi đo, khi đã chốt vải và kiểu dáng; thanh toán May đo tại cửa hàng, web không nhận tiền trong bản đầu |
+| Chủ đề              | Quyết định                                                                                                                                                                                                                               |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tuỳ chọn trên web   | Bốn nhóm: Vải & màu, Kiểu vest, Phom, Kiểu ve (Kiểu ve không áp dụng cho Kiểu vest không có ve, như cổ trụ). Kiểu vest: xem bảng [Kiểu vest](#kiểu-vest) Số nút, hàng khuy, xẻ lưng, túi, lót, canvas, ly quần, gấu quần chốt khi tư vấn |
+| Kết hợp tuỳ chọn    | Bản đầu không có luật chặn trên web; thợ loại kết hợp không may được khi tư vấn                                                                                                                                                          |
+| Giá                 | Web hiện "Giá từ …" cho mỗi mẫu; không hiện phụ phí từng tuỳ chọn; giá chính xác báo khi tư vấn                                                                                                                                          |
+| Đặt cọc, thanh toán | 50% tại cửa hàng sau buổi đo, khi đã chốt vải và kiểu dáng; thanh toán May đo tại cửa hàng, web không nhận tiền trong bản đầu                                                                                                            |
+
+## Kiểu vest
+
+Chốt 2026-12-05 từ [khảo sát kiểu vest](../../supporting/research/atelier/suit-styles.md). Người mua là người Việt Nam, nên danh sách ưu tiên kiểu được may phổ biến ở Việt Nam. Thợ của cửa hàng xác nhận may được từng kiểu trước khi gửi brief dựng model; kiểu chưa xác nhận không hiện trên web.
+
+| Kiểu vest          | Đặc điểm (theo khảo sát, chờ thợ xác nhận)             |
+| ------------------ | ------------------------------------------------------ |
+| Cổ điển (mặc định) | Một hàng 2 khuy, ve chữ K, vai có form vừa, hai xẻ sau |
+| Vest Ý             | Vai mềm tự nhiên, eo chiết rõ, ve rộng hơn             |
+| Hai hàng khuy      | 6 khuy, ve nhọn                                        |
+| Cổ trụ             | Cổ đứng, không ve, một hàng khuy; không chọn Kiểu ve   |
+| Vest dài           | Thân dài tới giữa đùi, vẫn có ve, mặc với quần âu      |
+
+- "Hiện đại" hay "vest Hàn Quốc" không phải Kiểu vest: đó là Phom Ôm với ve hẹp.
+- Tuxedo để sau.
 
 ## Vải
 
-| Chủ đề          | Quyết định                                                                                                                                               |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nguồn vải       | Có vải tại tiệm và vải đặt từ nhà cung cấp; web gắn nhãn "Có tại tiệm" hoặc "Đặt từ nhà cung cấp"; không hiện số mét còn lại; số ngày chờ báo khi tư vấn |
-| Thông tin vải   | Thành phần, cấp Super (len), trọng lượng g/m, hoa văn, mùa, nhãn nguồn vải. Lọc theo mùa, hoa văn, màu                                                   |
-| Trọng lượng vải | Ghi theo g/m; đối chiếu với nhà cung cấp vải của cửa hàng                                                                                                |
-| Lượng vải       | Không hiện trên web; thợ cắt định mức, gồm phần thêm cho vải sọc, ô                                                                                      |
-| Hết vải         | Cửa hàng gọi đề xuất vải thay thế, người mua quyết định; web không tự đổi                                                                                |
-| Bảo quản        | Hướng dẫn chung theo thành phần vải, hiện trên trang vải                                                                                                 |
-| Màu minh họa    | Khi chưa có dữ liệu vải thật, được dùng Màu minh họa theo [Trình xem 3D](product-3d-viewer.md#vải-và-màu-minh-họa); không trình bày như vải có thể đặt   |
+| Chủ đề          | Quyết định                                                                                                                                                  |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nguồn vải       | Có vải tại tiệm và vải đặt từ nhà cung cấp; web gắn nhãn "Có tại tiệm" hoặc "Đặt từ nhà cung cấp"; không hiện số mét còn lại; số ngày chờ báo khi tư vấn    |
+| Thông tin vải   | Thành phần, cấp Super (len), trọng lượng g/m, hoa văn, mùa, nhãn nguồn vải. Lọc theo mùa, hoa văn, màu                                                      |
+| Trọng lượng vải | Ghi theo g/m; đối chiếu với nhà cung cấp vải của cửa hàng                                                                                                   |
+| Lượng vải       | Không hiện trên web; thợ cắt định mức, gồm phần thêm cho vải sọc, ô                                                                                         |
+| Hết vải         | Cửa hàng gọi đề xuất vải thay thế, người mua quyết định; web không tự đổi                                                                                   |
+| Bảo quản        | Hướng dẫn chung theo thành phần vải, hiện trên trang vải                                                                                                    |
+| Màu minh họa    | Khi chưa có dữ liệu vải thật, được dùng Màu minh họa theo [Trình thiết kế 3D](product-3d-viewer.md#vải-và-màu-minh-họa); không trình bày như vải có thể đặt |
 
 ## Số đo và dữ liệu cá nhân
 
