@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import useEmblaCarousel from 'embla-carousel-react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
@@ -50,13 +50,13 @@ export function HomeCarousel({
     };
   }, [embla]);
 
-  const handlePrevious = useCallback((): void => {
+  const handlePrevious = (): void => {
     embla?.scrollPrev();
-  }, [embla]);
+  };
 
-  const handleNext = useCallback((): void => {
+  const handleNext = (): void => {
     embla?.scrollNext();
-  }, [embla]);
+  };
 
   const buttonClassName =
     'border-border text-foreground hover:bg-foreground hover:text-background focus-visible:ring-ring inline-flex size-11 items-center justify-center border transition-colors focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-30';

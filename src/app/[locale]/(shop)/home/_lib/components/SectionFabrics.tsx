@@ -24,11 +24,11 @@ export function SectionFabrics(): React.JSX.Element {
 
   // Scene đọc màu đã chọn trong vòng vẽ; trả lại tông riêng của section khi rời trang.
   useEffect(() => {
-    sceneSignals.swatch = selected?.hex ?? null;
+    sceneSignals.swatch = selectedId;
     return () => {
       sceneSignals.swatch = null;
     };
-  }, [selected]);
+  }, [selectedId]);
 
   return (
     <section id="fabrics" aria-labelledby="fabrics-title" className="border-border bg-muted/35 scroll-mt-(--header-offset) border-y">

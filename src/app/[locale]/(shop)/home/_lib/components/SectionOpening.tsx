@@ -7,7 +7,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { HomeVisual } from '@/app/[locale]/(shop)/home/_lib/components/HomeVisual';
-import { gsap, MOTION_ALLOWED_QUERY, useGSAP } from '@/app/[locale]/(shop)/home/_lib/motion/gsap';
+import { gsap, SCROLL_MOTION_QUERY, useGSAP } from '@/app/[locale]/(shop)/home/_lib/motion/gsap';
 import { Button } from '@/shared/components/Button';
 
 /** Section 1: one still opening image (the LCP), the headline and the two ways in. No carousel, no autoplay. */
@@ -18,11 +18,11 @@ export function SectionOpening(): React.JSX.Element {
   const copyRef = useRef<HTMLDivElement>(null);
   const visualRef = useRef<HTMLDivElement>(null);
 
-  // Q29: khi cuộn qua mở màn, ảnh thu nhỏ nhẹ và chữ mờ dần; tắt hẳn khi người dùng giảm chuyển động.
+  // Q29: khi cuộn qua mở màn, ảnh thu nhỏ nhẹ và chữ mờ dần. ADR 0009: chỉ chạy từ breakpoint của scene trở lên, tắt khi giảm chuyển động.
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      media.add(MOTION_ALLOWED_QUERY, () => {
+      media.add(SCROLL_MOTION_QUERY, () => {
         const scrollTrigger = { trigger: sectionRef.current, start: 'top top', end: 'bottom top', scrub: true };
         gsap.to(visualRef.current, { scale: 0.94, ease: 'none', scrollTrigger });
         gsap.to(copyRef.current, { opacity: 0, y: -48, ease: 'none', scrollTrigger });

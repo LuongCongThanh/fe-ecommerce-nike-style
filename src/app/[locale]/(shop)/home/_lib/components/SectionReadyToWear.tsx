@@ -22,8 +22,7 @@ import { Reveal } from '@/shared/components/Reveal';
 import { Skeleton } from '@/shared/components/Skeleton';
 
 const MAX_CATEGORIES = 6;
-// Bằng `limit` của HOME_NEW_ARRIVALS_QUERY; skeleton chỉ vẽ số thẻ thấy được trên desktop.
-const NEW_ARRIVALS_COUNT = 5;
+// Skeleton chỉ vẽ số thẻ thấy được trên desktop; số sản phẩm theo `limit` của HOME_NEW_ARRIVALS_QUERY.
 const NEW_ARRIVALS_SKELETONS = 4;
 
 function EmptyBlock({ title, description }: { readonly title: string; readonly description: string }): React.JSX.Element {
@@ -88,7 +87,7 @@ function NewArrivalsBlock(): React.JSX.Element {
   const tCommon = useTranslations('common');
   // Same key and query as the SSR prefetch in `prefetchHome`, so the products arrive hydrated.
   const { data, isLoading, error, refetch } = useQuery({ queryKey: catalogKeys.products(NEWEST), queryFn: async () => getProducts(NEWEST) });
-  const products: readonly ProductSummary[] = (data?.data ?? []).slice(0, NEW_ARRIVALS_COUNT);
+  const products: readonly ProductSummary[] = (data?.data ?? []).slice(0, NEWEST.limit);
 
   return (
     <div>

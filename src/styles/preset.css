@@ -76,6 +76,9 @@
     --scene-light-sky: oklch(1 0 0);
     --scene-light-ground: oklch(0.76 0.019 78.2);
     --scene-light-fill: oklch(0.929 0.034 271);
+    /* Tailoring process marks drawn over the cloth on the always-dark process section: tape and basting thread. */
+    --scene-tape: oklch(0.78 0.115 86.2);
+    --scene-stitch: oklch(0.954 0.016 82.8);
   }
 
   .dark {
