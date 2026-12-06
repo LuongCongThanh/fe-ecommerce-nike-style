@@ -115,18 +115,18 @@ export function Header() {
 
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-1 md:flex">
-            <Link
-              href={`/${locale}/home#tailoring-process`}
-              className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
-            >
-              {t('tailoring')}
-            </Link>
-            <Link
-              href={`/${locale}/products`}
-              className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
-            >
-              {t('allProducts')}
-            </Link>
+            {[
+              { href: `/${locale}/home#tailoring-process`, label: t('tailoring') },
+              { href: `/${locale}/products`, label: t('allProducts') },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
 
             <DesktopMegaMenu locale={locale} />
             {/* Flash Sale link returns with SalePrice (slice B2). */}

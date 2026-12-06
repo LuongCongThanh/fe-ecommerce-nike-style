@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 
 // Section anchors of the atelier home page (docs/canonical/business/atelier-home.md).
-const HOME_ANCHORS = { process: 'tailoring-process', styles: 'styles', contact: 'contact' } as const;
+const HOME_ANCHORS = { process: 'tailoring-process', contact: 'contact' } as const;
 
 interface FooterLink {
   readonly href: string;
@@ -20,14 +20,13 @@ export function Footer() {
   const locale = useLocale();
   const home = `/${locale}/home`;
 
-  // Cửa hàng chưa cung cấp số điện thoại hay email hỗ trợ: footer dẫn về section Liên hệ thay vì hiện số giả.
+  // The store has no support phone or email yet: the footer points at the home Contact section instead of placeholder details.
   const groups: readonly FooterGroup[] = [
     {
       heading: t('footer.tailoringHeading'),
       links: [
         { href: `${home}#${HOME_ANCHORS.process}`, label: t('footer.tailoringProcess') },
-        { href: `${home}#${HOME_ANCHORS.styles}`, label: t('footer.suitStyles') },
-        { href: `${home}#${HOME_ANCHORS.contact}`, label: t('footer.bookConsultation') },
+        { href: `${home}#${HOME_ANCHORS.contact}`, label: t('footer.contact') },
       ],
     },
     {

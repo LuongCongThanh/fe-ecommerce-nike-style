@@ -10,17 +10,16 @@ describe('Footer', () => {
 
     const nav = within(screen.getByRole('navigation', { name: 'Liên kết footer' }));
     expect(nav.getByRole('link', { name: 'Quy trình may đo' })).toHaveAttribute('href', '/vi/home#tailoring-process');
-    expect(nav.getByRole('link', { name: 'Kiểu vest' })).toHaveAttribute('href', '/vi/home#styles');
-    expect(nav.getByRole('link', { name: 'Đặt lịch tư vấn' })).toHaveAttribute('href', '/vi/home#contact');
+    expect(nav.getByRole('link', { name: 'Liên hệ' })).toHaveAttribute('href', '/vi/home#contact');
     expect(nav.getByRole('link', { name: 'Tất cả sản phẩm' })).toHaveAttribute('href', '/vi/products');
     expect(nav.getByRole('link', { name: 'Đăng nhập' })).toHaveAttribute('href', '/vi/login');
     expect(nav.getByRole('link', { name: 'Đơn hàng của tôi' })).toHaveAttribute('href', '/vi/orders');
   });
 
-  it('makes no unsourced claim and shows no placeholder contact details', () => {
+  it('makes no unsourced claim, offers no booking and shows no placeholder contact details', () => {
     const { container } = renderWithProviders(<Footer />);
 
-    expect(container.textContent).not.toMatch(/chính hãng|giao hàng nhanh|1800|support@/i);
+    expect(container.textContent).not.toMatch(/chính hãng|giao hàng nhanh|đặt lịch|1800|support@/i);
     expect(screen.getByText(new RegExp(`© ${new Date().getFullYear().toString()}`))).toBeInTheDocument();
   });
 });
