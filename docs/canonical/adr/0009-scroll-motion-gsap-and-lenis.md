@@ -24,7 +24,7 @@ ADR 0006 drove the home scene from native page scroll read by Framer Motion `use
 ## Consequences
 
 - New dependencies: `gsap`, `@gsap/react`, `lenis`. GSAP is free under its standard licence, which only excludes tools that compete with Webflow.
-- Not implemented yet. The new home page is first built as a prototype on its own branch that is not merged (decision B31 in the [home 3D plan](../../supporting/plan/atelier-home-3d.md#trang-chủ-mới-b25b37)); tickets for the move are written after it. Until then `HomeScene` keeps Framer Motion `useScroll`.
+- Not implemented yet. The new home page is first built as a prototype on its own branch that is not merged (decision B31 in the [home 3D plan](../../supporting/plan/initiatives/atelier-home-3d/map.md#trang-chủ-mới-b25b37)); tickets for the move are written after it. Until then `HomeScene` keeps Framer Motion `useScroll`.
 - `HomeScene` stops reading Framer Motion `useScroll`; scroll progress comes from ScrollTrigger. Tests of the pure journey stay; tests of the gate and fallback stay.
 - Performance checks of ADR 0006 still apply (LCP is DOM, no dropped frames on the reference machine); the prototype for the new home measures them again with Lenis and GSAP loaded.
 - Lenis' smooth scroll on desktop changes how the page feels on trackpads; if buyers report lag, turning Lenis off does not affect GSAP effects.

@@ -113,8 +113,26 @@ describe('checkDocs task graph', () => {
 
   it('accepts the parser subset including multiline blockers and Wayfinder parent references', async () => {
     task('07-workflow-structure-map', 'status: in-progress\nblocked-by: []\nkind: docs\nlabels: [wayfinder:map]', '# Đồng bộ');
-    task('08-child', 'status: done\nblocked-by:\n  - 07-workflow-structure-map\nkind: docs\nlabels:\n  - wayfinder:task', '# Child\n\nType: task');
+    task('08-child', 'status: review\nblocked-by:\n  - 07-workflow-structure-map\nkind: docs\nlabels:\n  - wayfinder:task', '# Child\n\nType: task');
     expect(await checkDocs(root, { format: false })).toEqual([]);
+  });
+
+  it('rejects a status that does not match the status folder', async () => {
+    task('08-merged', 'status: done\nkind: docs');
+    write('docs/supporting/plan/tasks/done/09-open/spec.md', '---\nstatus: review\nkind: docs\n---\n');
+
+    const text = (await checkDocs(root, { format: false })).join('\n');
+
+    expect(text).toContain('tasks/todo/08-merged/spec.md: status done belongs in tasks/done/');
+    expect(text).toContain('tasks/done/09-open/spec.md: status review does not belong in tasks/done/');
+  });
+
+  it('requires the plan index to link every ticket at its current folder', async () => {
+    task('07-workflow-structure-map', 'status: todo\nkind: docs');
+    write('docs/supporting/plan/tasks/done/08-moved/spec.md', '---\nstatus: done\nkind: docs\n---\n');
+    write('docs/supporting/plan/README.md', '[07](tasks/todo/07-workflow-structure-map/spec.md)\n');
+
+    expect(await checkDocs(root, { format: false })).toEqual(['docs/supporting/plan/README.md: no link to ticket tasks/done/08-moved/']);
   });
 });
 

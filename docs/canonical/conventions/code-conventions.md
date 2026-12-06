@@ -34,14 +34,14 @@ Nếu hai nguồn cùng mức mâu thuẫn, agent phải báo rõ thay vì tự 
 
 ## Checklist trước khi tạo file
 
-- File này thuộc route, feature, app-shared hay cross-app package?
-- Đã có module chịu đúng trách nhiệm chưa?
+- File này chỉ một route dùng (`_lib/` của route đó), nhiều route dùng (`_lib/` của route sở hữu domain) hay dùng xuyên nghiệp vụ (`src/shared`)? Xem [ADR 0003](../adr/0003-route-local-screen-code.md).
+- Đã có file, hook hoặc component chịu đúng trách nhiệm chưa?
 - Có consumer thứ hai thật sự cho abstraction dùng chung chưa?
 - Tên file có phản ánh export/trách nhiệm chính không?
 - Import mới có đi đúng public boundary và tránh cycle không?
 - Đã tìm implementation cùng semantics trước khi viết mới chưa?
 - Nếu giữ hai đoạn code giống nhau, business rule hoặc axis thay đổi độc lập đã được xác định rõ chưa?
-- Dữ liệu network đã có schema và API SDK endpoint chưa?
+- Dữ liệu network đã có schema, path trong `ENDPOINTS` và request function ở `_lib/api/` của route sở hữu chưa ([ADR 0005](../adr/0005-one-endpoint-list-request-functions-in-routes.md))?
 - Component có đang gọi API, parse DTO, quản lý query key hoặc invalidate cache không? Nếu có, chuyển trách nhiệm sang endpoint/query hook/controller phù hợp.
 - Transform dữ liệu có đủ phức tạp hoặc được reuse để cần mapper riêng không, hay `select` thuần của query đã đủ?
 - State/subscription có nằm ở phạm vi nhỏ nhất và chỉ theo dõi dữ liệu component thực sự dùng không?
@@ -52,7 +52,7 @@ Nếu hai nguồn cùng mức mâu thuẫn, agent phải báo rõ thay vì tự 
 
 ## Checklist trước khi hoàn tất
 
-- Không tạo direct fetch, barrel export, cross-feature private import hoặc server-cache copy trong Zustand.
+- Không tạo direct fetch, barrel export, import vượt route group ngoài các ngoại lệ ADR 0003 và ADR 0005 hoặc server-cache copy trong Zustand.
 - Không để duplicate cùng semantics; tái sử dụng hoặc extract vào scope chung nhỏ nhất. Duplicate khác business rule phải được giải thích.
 - Presentational component không phụ thuộc transport envelope, HTTP status, query key hoặc cache invalidation.
 - Không để raw error, secret, stack trace hoặc message không dịch xuất hiện trong UI.

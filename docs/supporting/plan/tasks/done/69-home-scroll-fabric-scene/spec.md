@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/69-home-scroll-fabric-scene`
 
-Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md), giai đoạn 1.
+Part of: [Kế hoạch trang chủ 3D atelier](../../../initiatives/atelier-home-3d/map.md), giai đoạn 1.
 
 Điều kiện bắt đầu: ticket 68 xong **và** [ADR 0006](../../../../../canonical/adr/0006-home-scroll-driven-3d-page.md) đã chuyển sang `accepted` (có thể kèm phạm vi thu hẹp theo report 68). Người dùng chỉ chuyển ticket này sang `ready-for-agent` khi cả hai đúng.
 
