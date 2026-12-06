@@ -49,6 +49,8 @@ Nhận định: prototype hữu ích trước khi triển khai Trình thiết k�
 
 ### Lệnh cài
 
+Chưa chốt cài skill nào ở đây; lệnh chỉ ghi nguồn cài.
+
 ```bash
 npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines
 npx skills add https://github.com/mattpocock/skills --skill prototype

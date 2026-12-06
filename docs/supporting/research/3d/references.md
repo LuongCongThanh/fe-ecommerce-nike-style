@@ -111,7 +111,7 @@ Tier `full` tự tải model khi rảnh ([Thời điểm tải](../../../canonic
 - Ngân sách đặt từ số đo của dự án: tối đa 2 MB qua mạng cho lần xem đầu, chia theo phần ở [brief asset](vest-asset-brief.md#ngân-sách-dung-lượng). `pnpm measure:3d` đo một model qua Meshopt, WebP và KTX2.
 - **Cảnh báo cho configurator**: `optimize` mặc định có `--palette`, `--join`, `--join-named`, `--prune-solid-textures`, `--flatten`. Các bước này gộp mesh, gộp material và biến texture đơn sắc thành hệ số, có thể làm mất tên mesh/material mà code đổi vải cần, hoặc làm mất slot texture định thay. Vì vậy `pnpm measure:3d` (ticket 74) chạy từng lệnh riêng thay cho `optimize` và kiểm tên mesh, material sau mỗi bước; tên giữ nguyên qua Meshopt và WebP ([metric ticket 74](../../plan/tasks/done/74-vest-asset-brief/metric.md)).
 - Nếu dùng drei mặc định, decoder Draco đến từ `gstatic.com`: Storefront có service worker và trang offline (nêu trong comment của `ProductViewer3D`), nên tự host decoder (đặt ở `public/`) hoặc dùng Meshopt (đóng gói trong bundle, không gọi CDN). Cũng áp dụng cho KTX2 transcoder (chưa có trong drei). Hướng chọn mặc định hợp lý: Meshopt cho hình học, KTX2 hoặc WebP cho texture, tự host mọi decoder; đặt vào danh sách đo.
-- `gltfjsx` dùng được để sinh component có kiểu (`--types`) và giữ tên (`--keepnames`); không bắt buộc, vì Trình thiết kế 3D có thể dùng `useGLTF` trực tiếp và tìm material theo tên.
+- `gltfjsx` dùng được để sinh component có kiểu (`--types`) và giữ tên (`--keepnames`); không bắt buộc, vì Trình thiết kế 3D tải model bằng `GLTFLoader` và tìm material theo tên.
 
 ## 4. Chính xác màu và ánh sáng
 
@@ -163,11 +163,12 @@ Tier `full` tự tải model khi rảnh ([Thời điểm tải](../../../canonic
 
 ### Khuyến nghị cho Storefront
 
+- Bản thật tải model bằng `GLTFLoader` của three gọi trực tiếp (hoặc một loader riêng), không qua `useGLTF`: cache của drei giữ model sau khi đóng, và Draco mặc định tải decoder từ CDN ([report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md#kết-luận)). Prototype tự dispose geometry, mọi material biến thể, texture và environment khi đóng. Các ý dưới vẫn đúng cho texture vải tải riêng.
 - Phân biệt unmount scene, dispose tài nguyên GPU và xóa cache loader: đây là ba thao tác khác nhau. `useGLTF.clear`/`useTexture.clear` không thay thế việc dispose; dispose cũng không tự xóa tham chiếu trong cache.
 - `useTexture` dùng cache của `useLoader`; không suy ra texture sẽ tự dispose chỉ vì được truyền qua prop. R3F tự dọn đối tượng được quản lý trong cây khai báo, có ngoại lệ như `primitive` và `dispose={null}`. Xem [R3F disposal](https://r3f.docs.pmnd.rs/api/objects#disposal) và [cảnh báo cache useLoader](https://r3f.docs.pmnd.rs/api/hooks#useloader).
 - Khi viết prototype, xác định owner và vòng đời của từng geometry/material/texture. Chỉ dispose khi consumer cuối cùng đã ngừng dùng; nếu xóa tài nguyên đã cache, đồng thời xử lý cache tương ứng. Tránh dispose hai lần hoặc để lần mở sau dùng lại tham chiếu đã dispose.
 - Đóng Trình thiết kế 3D unmount Canvas; kiểm chứng việc giải phóng renderer/context theo phiên bản đang cài. Đo cả chuỗi A → B → A và mở/đóng nhiều lần. `renderer.info.memory` là bộ đếm tài nguyên của renderer, không phải số byte GPU hay bằng chứng độc lập rằng mọi cache đã được dọn; không so bộ đếm của renderer mới với cũ rồi kết luận hết rò rỉ.
-- Không đặt ngưỡng theo số vải khi chưa đo. Báo cáo riêng dung lượng truyền mạng, thời gian tải/giải mã/hiển thị và xu hướng bộ nhớ; số texture, độ phân giải và định dạng đều ảnh hưởng chi phí. Chưa chạy thử trong dự án này.
+- Không đặt ngưỡng theo số vải khi chưa đo. Báo cáo riêng dung lượng truyền mạng, thời gian tải/giải mã/hiển thị và xu hướng bộ nhớ; số texture, độ phân giải và định dạng đều ảnh hưởng chi phí. Ngưỡng đóng/mở và heap đầu tiên ở [report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md#kết-luận).
 
 ## 7. License: cái gì dùng được cho prototype kỹ thuật
 
@@ -231,7 +232,7 @@ Yêu cầu mesh, UV, vật liệu, dung lượng và nghiệm thu nằm ở [bri
 | Hòa vào stack hiện có (three 0.187, R3F) | Thêm custom element và bản three riêng; peer `three ^0.183`                 | Đã cài                                        |
 | Kiểm soát state thương mại ngoài canvas  | Qua thuộc tính và sự kiện                                                   | Qua prop                                      |
 
-Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng làm **phép đối chiếu** cho a11y, poster, tone mapping và AR, kể cả khi Trình thiết kế 3D cuối cùng dùng R3F vì đã có sẵn dependency và cần tự do về vải/ve áo.
+Kết luận của [report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md#kết-luận): giữ R3F + three, tải bằng `GLTFLoader` trực tiếp; chưa đối chiếu với model-viewer và không thấy lý do phải đổi. model-viewer vẫn là mẫu tham khảo cho a11y, poster, tone mapping và AR.
 
 ## Danh sách đọc trước (3 đến 5)
 

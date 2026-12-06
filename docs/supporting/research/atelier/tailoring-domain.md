@@ -140,20 +140,20 @@ Hiệu số giữa hai loại là **độ cử động (ease)**, gồm phần đ
 
 Số liệu độ cử động tìm được:
 
-| Nội dung                         | Giá trị                                          | Mức tin cậy                                                                                                                                                                                                                                         |
-| -------------------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ease vòng ngực áo vest dáng ôm   | 5,17 đến 8,25 cm (khoảng 5 đến 95 phần trăm mẫu) | Sự kiện có nguồn, qua tóm tắt: [Fashion and Textiles, 2019, định lượng ease ưa thích cho áo vest nam](https://doaj.org/article/17d3f50927fc45628ee46989f1724c04). Nghiên cứu thực hiện với áo vest dáng ôm, người đánh giá "vừa". Chưa đọc toàn bài |
-| Ease vòng ngực thông dụng        | Khoảng 3 đến 4 inch (khoảng 7,6 đến 10,2 cm)     | Thực hành (thứ cấp), qua tóm tắt, không xác định được trang nguồn cụ thể                                                                                                                                                                            |
-| Ease theo kiểu: ôm, vừa, cổ điển | Không tìm được bảng cm theo từng kiểu            | Chưa xác minh; chỉ biết nhà bán lẻ mô tả kiểu cổ điển rộng ngực hơn kiểu ôm ([Charles Tyrwhitt, qua tóm tắt](https://www.charlestyrwhitt.com/us/szg-suits-1-2021.html))                                                                             |
-| Ease quần (eo, mông, đùi)        | Không tìm được nguồn                             | Chưa xác minh                                                                                                                                                                                                                                       |
+| Nội dung                       | Giá trị                                          | Mức tin cậy                                                                                                                                                                                                                                         |
+| ------------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ease vòng ngực áo vest dáng ôm | 5,17 đến 8,25 cm (khoảng 5 đến 95 phần trăm mẫu) | Sự kiện có nguồn, qua tóm tắt: [Fashion and Textiles, 2019, định lượng ease ưa thích cho áo vest nam](https://doaj.org/article/17d3f50927fc45628ee46989f1724c04). Nghiên cứu thực hiện với áo vest dáng ôm, người đánh giá "vừa". Chưa đọc toàn bài |
+| Ease vòng ngực thông dụng      | Khoảng 3 đến 4 inch (khoảng 7,6 đến 10,2 cm)     | Thực hành (thứ cấp), qua tóm tắt, không xác định được trang nguồn cụ thể                                                                                                                                                                            |
+| Ease theo Phom: Ôm, Vừa, Rộng  | Không tìm được bảng cm theo từng kiểu            | Chưa xác minh; chỉ biết nhà bán lẻ mô tả classic fit rộng ngực hơn slim fit ([Charles Tyrwhitt, qua tóm tắt](https://www.charlestyrwhitt.com/us/szg-suits-1-2021.html))                                                                             |
+| Ease quần (eo, mông, đùi)      | Không tìm được nguồn                             | Chưa xác minh                                                                                                                                                                                                                                       |
 
-Ba kiểu dáng, cách dùng trong dữ liệu:
+Ba Phom, cách dùng trong dữ liệu. Nguồn bán lẻ gọi kiểu rộng nhất là "classic fit"; Storefront gọi là **Rộng**, vì "Cổ điển" là tên một [Kiểu vest](../../../canonical/business/tailoring.md#kiểu-vest):
 
-| Kiểu dáng (fit)   | Ý nghĩa thông dụng                              | Ease theo kiểu                                                              |
-| ----------------- | ----------------------------------------------- | --------------------------------------------------------------------------- |
-| Ôm (slim)         | Ôm ngực và eo, vai gọn, tay và ống quần nhỏ     | Có số liệu duy nhất cho ngực (5,17 đến 8,25 cm), phần còn lại chưa xác minh |
-| Vừa (regular)     | Giữa hai kiểu                                   | Chưa xác minh                                                               |
-| Cổ điển (classic) | Rộng ngực và eo, thoải mái, tay và ống rộng hơn | Chưa xác minh                                                               |
+| Phom (fit)            | Ý nghĩa thông dụng                              | Ease theo kiểu                                                              |
+| --------------------- | ----------------------------------------------- | --------------------------------------------------------------------------- |
+| Ôm (slim)             | Ôm ngực và eo, vai gọn, tay và ống quần nhỏ     | Có số liệu duy nhất cho ngực (5,17 đến 8,25 cm), phần còn lại chưa xác minh |
+| Vừa (regular)         | Giữa hai kiểu                                   | Chưa xác minh                                                               |
+| Rộng (classic, nguồn) | Rộng ngực và eo, thoải mái, tay và ống rộng hơn | Chưa xác minh                                                               |
 
 Cách biến kiểu dáng thành số cm là quyết định của thợ cắt hoặc cửa hàng, không có chuẩn công khai. Cần cửa hàng cung cấp bảng ease riêng; xem [câu hỏi cho cửa hàng](../../../canonical/business/tailoring.md#chờ-cửa-hàng).
 
@@ -307,7 +307,7 @@ Danh sách những gì tài liệu này không thể xác minh, kèm hướng ki
 5. **Khoảng giá trị số đo thông dụng cho nam trưởng thành nói chung.** Chỉ có một nguồn có số liệu (mẫu 378 nam 30 đến 60 tuổi ở TP.HCM, nhóm văn phòng); không phải đại diện toàn quốc. Rộng vai nhỏ nhất 28 cm trong mẫu đáng ngờ là ngoại lai. Với dài áo, ống quần, đáy quần, ống gấu và gile không có khoảng nào có nguồn.
 6. **Điểm đo chính xác** của các kích thước trong bài TP.HCM; cột cách đo trong tài liệu này là thực hành chung.
 7. **Định nghĩa "vai roped"** và nhiều lựa chọn gile, lưng quần, số khuy tay; chỉ là kiến thức nghề, không tìm được nguồn đọc được.
-8. **Bảng ease theo kiểu dáng** (ôm, vừa, cổ điển) và ease quần: không có nguồn. Số 5,17 đến 8,25 cm là từ tóm tắt, chưa đọc toàn bài; mức 3 đến 4 inch không xác định được trang nguồn.
+8. **Bảng ease theo Phom** (Ôm, Vừa, Rộng) và ease quần: không có nguồn. Số 5,17 đến 8,25 cm là từ tóm tắt, chưa đọc toàn bài; mức 3 đến 4 inch không xác định được trang nguồn.
 9. **Ảnh hưởng của canvas, lót đến thời gian và giá**: chỉ biết thứ tự (fused nhanh nhất, full canvas lâu nhất); không có số tuần hay giá.
 10. **Lượng vải mỗi bộ.** Mod Culture và diễn đàn là mức thực hành, đọc qua tóm tắt; không có nguồn nhà máy hay giáo trình. Chưa có số cho vải sọc, ô và cho từng cỡ người.
 11. **Trọng lượng vải:** các nhà bán lẻ chia ngưỡng khác nhau, chưa lấy thông số trực tiếp từ nhà máy (Holland and Sherry, Dormeuil, Scabal, Vitale Barberis Canonico, Fox).
