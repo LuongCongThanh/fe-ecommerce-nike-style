@@ -39,6 +39,11 @@ function cacheFor(href: string): string | undefined {
 }
 
 describe('runtimeCaching', () => {
+  // Written out on purpose: renaming the cache strands every file customers already have in the old one.
+  it('keeps the 3D cache name stable', () => {
+    expect(ASSET_3D_CACHE_NAME).toBe('3d-assets');
+  });
+
   it('puts same-origin .glb and .ktx2 files in the 3D cache', () => {
     expect(cacheFor(`${ORIGIN}/models/vest-a1b2c3d4.glb`)).toBe(ASSET_3D_CACHE_NAME);
     expect(cacheFor(`${ORIGIN}/models/textures/wool-a1b2c3d4.ktx2`)).toBe(ASSET_3D_CACHE_NAME);
