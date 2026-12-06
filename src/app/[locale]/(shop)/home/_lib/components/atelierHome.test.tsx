@@ -112,7 +112,7 @@ describe('atelier home page', () => {
     expect(screen.getByRole('link', { name: 'Mua hàng có sẵn' })).toHaveAttribute('href', '/vi/products');
   });
 
-  it('slides through the five Kiểu vest, each leading to the contact section, not to a product filter', () => {
+  it('slides through the five Kiểu vest, each leading to the tailoring process, not to a product filter', () => {
     renderHome();
 
     const carousel = within(screen.getByRole('region', { name: 'Các kiểu vest' }));
@@ -123,9 +123,9 @@ describe('atelier home page', () => {
       'Cổ trụ',
       'Vest dài',
     ]);
-    const styleLinks = carousel.getAllByRole('link', { name: /Tư vấn kiểu này/ });
+    const styleLinks = carousel.getAllByRole('link', { name: /Xem quy trình may đo/ });
     expect(styleLinks).toHaveLength(5);
-    for (const link of styleLinks) expect(link).toHaveAttribute('href', '#contact');
+    for (const link of styleLinks) expect(link).toHaveAttribute('href', '#tailoring-process');
   });
 
   it('lets the buyer pick one illustrative colour at a time and hands it to the 3D scene', async () => {

@@ -9,6 +9,7 @@ import { HomeVisual } from '@/app/[locale]/(shop)/home/_lib/components/HomeVisua
 import { Reveal } from '@/shared/components/Reveal';
 
 // Kiểu vest theo docs/canonical/business/tailoring.md#kiểu-vest; ảnh Pexels chỉ minh họa (CREDITS.md).
+// Thẻ dẫn về Quy trình may đo cho tới khi phần Liên hệ có kênh thật (số điện thoại hoặc form của ticket 70).
 const SUIT_STYLES = [
   { id: 'classic', image: '/images/atelier/style-modern.jpg' },
   { id: 'italian', image: '/images/atelier/style-youthful.jpg' },
@@ -18,7 +19,7 @@ const SUIT_STYLES = [
 ] as const;
 
 /**
- * Section 3: the five Kiểu vest as a buyer-driven slider. A card leads to the contact section; there
+ * Section 3: the five Kiểu vest as a buyer-driven slider. A card leads to the tailoring process; there
  * is no Kiểu vest filter yet.
  */
 export function SectionSuitStyles(): React.JSX.Element {
@@ -38,7 +39,7 @@ export function SectionSuitStyles(): React.JSX.Element {
         <h3 className="text-foreground mt-5 text-lg font-semibold">{t(`items.${style.id}.title`)}</h3>
         <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{t(`items.${style.id}.feature`)}</p>
         <a
-          href="#contact"
+          href="#tailoring-process"
           className="text-foreground border-foreground hover:text-muted-foreground focus-visible:ring-ring mt-4 inline-flex w-fit items-center gap-2 border-b pb-1 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
           {t('cta')}
