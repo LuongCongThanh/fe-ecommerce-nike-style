@@ -20,7 +20,7 @@ Tắt mock không tự chuyển các flow chuyển tiếp sang API thật. Cách
 ## Trải nghiệm và phạm vi
 
 - Route nằm trong `src/app/[locale]`; code nghiệp vụ ở `_lib/` của route (ADR 0003). Không suy ra URL từ tên module.
-- Trang chủ là trang atelier (ticket 67, 69, 72): mở màn, vải & màu, Phong cách, quy trình may đo, Hàng có sẵn, liên hệ và newsletter, theo [Trang chủ atelier](atelier-home.md#các-phần-của-trang-theo-thứ-tự-cuộn). Trang chủ mới (Kiểu vest, GSAP + Lenis) đã chốt nhưng chưa triển khai. Flash sale, bestseller, review cần dữ liệu thật trước khi bật.
+- Trang chủ là trang atelier (ticket 67, 69, 72; PR #238): mở màn, vải & màu, Kiểu vest, quy trình may đo, Hàng có sẵn, liên hệ và newsletter, theo [Trang chủ atelier](atelier-home.md#các-phần-của-trang-theo-thứ-tự-cuộn); chuyển động theo cuộn dùng GSAP + Lenis. Flash sale, bestseller, review cần dữ liệu thật trước khi bật.
 - Thiết kế giao diện atelier (chốt 2026-12-05): thiết kế lại các trang hiện có trước; trang chi tiết có hai biến thể May đo và Hàng có sẵn. Thư viện Vải và trang Phong cách riêng để sau. Bản thiết kế không thêm route hay khả năng API. Bố cục đề xuất ở [định hướng thiết kế](../../supporting/research/atelier/page-design.md).
 - 3D là trải nghiệm chính (chốt 2026-12-05, [ADR 0008](../adr/0008-3d-is-the-main-storefront-experience.md)): Trình thiết kế 3D ở trang chi tiết theo [Trình thiết kế 3D](product-3d-viewer.md); scene vải ở trang chủ, các trang nội dung và phần đầu trang danh sách. Giỏ hàng, checkout, auth, tài khoản, đơn hàng giữ DOM.
 - Catalog dùng Product → Variant → SKU; size/màu/giá/ảnh theo mapper API. Không suy diễn tồn kho, rating hoặc giảm giá từ fixture.

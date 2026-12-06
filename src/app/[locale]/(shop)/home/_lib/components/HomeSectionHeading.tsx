@@ -13,7 +13,10 @@ export function HomeSectionHeading({ headingId, eyebrow, title, subtitle, classN
   return (
     <div className={cn('flex max-w-xl flex-col gap-4', className)}>
       <p className="text-muted-foreground text-xs font-semibold tracking-[0.18em] uppercase">{eyebrow}</p>
-      <h2 id={headingId} className="font-display text-foreground text-3xl font-black tracking-[-0.04em] text-balance sm:text-4xl lg:text-5xl">
+      <h2
+        id={headingId}
+        className="font-display text-foreground text-3xl/[1.15] font-black -tracking-wide text-balance sm:text-4xl lg:text-5xl/[1.12]"
+      >
         {title}
       </h2>
       {subtitle === undefined ? null : <p className="text-muted-foreground text-base leading-relaxed">{subtitle}</p>}

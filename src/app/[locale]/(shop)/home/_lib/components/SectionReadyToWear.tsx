@@ -7,6 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { CategoryCard } from '@/app/[locale]/(shop)/home/_lib/components/CategoryCard';
+import { HomeCarousel } from '@/app/[locale]/(shop)/home/_lib/components/HomeCarousel';
 import { HomeSectionHeading } from '@/app/[locale]/(shop)/home/_lib/components/HomeSectionHeading';
 import { HomeVisual } from '@/app/[locale]/(shop)/home/_lib/components/HomeVisual';
 import { placeholderImage } from '@/app/[locale]/(shop)/home/_lib/content/home-content';
@@ -21,7 +22,8 @@ import { Reveal } from '@/shared/components/Reveal';
 import { Skeleton } from '@/shared/components/Skeleton';
 
 const MAX_CATEGORIES = 6;
-const NEW_ARRIVALS_COUNT = 4;
+// Skeleton chỉ vẽ số thẻ thấy được trên desktop; số sản phẩm theo `limit` của HOME_NEW_ARRIVALS_QUERY.
+const NEW_ARRIVALS_SKELETONS = 4;
 
 function EmptyBlock({ title, description }: { readonly title: string; readonly description: string }): React.JSX.Element {
   return (
@@ -55,6 +57,7 @@ function CategoriesBlock(): React.JSX.Element {
         }
         loadingLabel={tCommon('loading')}
         errorTitle={tCommon('errorTitle')}
+        errorDescription={tCommon('errorDescription')}
         errorFallbackDescription={tCommon('errorDescription')}
         retryLabel={tCommon('retry')}
       >
@@ -84,7 +87,7 @@ function NewArrivalsBlock(): React.JSX.Element {
   const tCommon = useTranslations('common');
   // Same key and query as the SSR prefetch in `prefetchHome`, so the products arrive hydrated.
   const { data, isLoading, error, refetch } = useQuery({ queryKey: catalogKeys.products(NEWEST), queryFn: async () => getProducts(NEWEST) });
-  const products: readonly ProductSummary[] = (data?.data ?? []).slice(0, NEW_ARRIVALS_COUNT);
+  const products: readonly ProductSummary[] = (data?.data ?? []).slice(0, NEWEST.limit);
 
   return (
     <div>
@@ -95,22 +98,30 @@ function NewArrivalsBlock(): React.JSX.Element {
         onRetry={refetch}
         loadingFallback={
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-hidden="true">
-            {Array.from({ length: NEW_ARRIVALS_COUNT }).map((_, index) => (
+            {Array.from({ length: NEW_ARRIVALS_SKELETONS }).map((_, index) => (
               <Skeleton key={`new-arrival-skeleton-${index.toString()}`} className="aspect-[4/5] rounded-xl" />
             ))}
           </div>
         }
         loadingLabel={tCommon('loading')}
         errorTitle={tCommon('errorTitle')}
+        errorDescription={tCommon('errorDescription')}
         errorFallbackDescription={tCommon('errorDescription')}
         retryLabel={tCommon('retry')}
       >
         {products.length === 0 ? (
           <EmptyBlock title={t('emptyTitle')} description={t('emptyDescription')} />
         ) : (
-          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
-            {products.map((product) => (
-              <li key={product.id}>
+          <HomeCarousel
+            className="mt-6"
+            label={t('title')}
+            previousLabel={t('previous')}
+            nextLabel={t('next')}
+            slideLabel={(index, total) => `${index.toString()} / ${total.toString()}`}
+            slideClassName="basis-[70%] sm:basis-[45%] lg:basis-1/4"
+            slides={products.map((product) => ({
+              id: product.id,
+              content: (
                 <ProductCard
                   id={product.id}
                   name={product.name}
@@ -121,9 +132,9 @@ function NewArrivalsBlock(): React.JSX.Element {
                   badges={['new']}
                   locale={locale}
                 />
-              </li>
-            ))}
-          </ul>
+              ),
+            }))}
+          />
         )}
       </QueryState>
     </div>

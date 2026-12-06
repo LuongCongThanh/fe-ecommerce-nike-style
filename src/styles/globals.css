@@ -39,3 +39,14 @@ html[data-home-scene='on'] #styles {
 html[data-home-scene='on'] #tailoring-process {
   background-color: color-mix(in oklab, var(--color-surface-inverse) 72%, transparent);
 }
+
+/*
+ * The pinned tailoring process shows the current step's photo across the right column, so the column is
+ * full without the scene. With the scene on, the photo becomes a corner card and the column shows the
+ * cloth acting out the step (`SectionTailoringProcess.tsx`).
+ */
+html[data-home-scene='on'] .process-step-photo {
+  inset: auto 0 0 auto;
+  width: 40%;
+  aspect-ratio: 3 / 4;
+}

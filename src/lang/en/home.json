@@ -12,7 +12,18 @@
     "title": "Choose fabric and colour with your tailor, before the cut.",
     "description": "At the consultation you handle the rolls in stock, compare colours in real light and pick a cloth that suits the occasion. Your tailor suggests fabrics for the fit and season you have in mind.",
     "imageAlt": "Rolls of assorted fabrics and sewing patterns in a tailoring workshop",
-    "detailImageAlt": "Close-up of a woven fabric surface"
+    "detailImageAlt": "Close-up of a woven fabric surface",
+    "swatchesLabel": "Illustrative colours",
+    "swatchesNote": "Illustrative colours, not yet matched to real fabric.",
+    "swatches": {
+      "black": "Black",
+      "navy": "Navy",
+      "charcoal": "Charcoal",
+      "grey": "Mid grey",
+      "beige": "Beige",
+      "brown": "Brown",
+      "olive": "Olive"
+    }
   },
   "styles": {
     "eyebrow": "Styles",
@@ -45,25 +56,31 @@
     "steps": {
       "consult": {
         "title": "Consultation",
-        "description": "Talk through the occasion, style, fit, fabric and colour."
+        "description": "Talk through the occasion, style, fit, fabric and colour.",
+        "imageAlt": "A tailor and a client looking at a fabric swatch book"
       },
       "measure": {
         "title": "Measuring",
-        "description": "Our tailor takes your measurements to cut a pattern for you alone."
+        "description": "Our tailor takes your measurements to cut a pattern for you alone.",
+        "imageAlt": "A tailor measuring a client's shoulders with a tape"
       },
       "basteFitting": {
         "title": "Baste fitting",
-        "description": "The first fitting, in a loosely stitched garment, adjusted to your build."
+        "description": "The first fitting, in a loosely stitched garment, adjusted to your build.",
+        "imageAlt": "A tailor adjusting a jacket on a client"
       },
       "finalFitting": {
         "title": "Final fitting",
-        "description": "A fitting when the garment is nearly finished, for the last details."
+        "description": "A fitting when the garment is nearly finished, for the last details.",
+        "imageAlt": "A man buttoning his suit jacket"
       },
       "delivery": {
         "title": "Delivery",
-        "description": "Collect your suit. Alterations are free for 30 days after delivery."
+        "description": "Collect your suit. Alterations are free for 30 days after delivery.",
+        "imageAlt": "A waistcoat hanging on a hanger"
       }
-    }
+    },
+    "progressLabel": "Step {current} of {total}"
   },
   "readyToWear": {
     "eyebrow": "Ready-to-wear",
@@ -79,7 +96,9 @@
     "newArrivals": {
       "title": "New arrivals",
       "emptyTitle": "No new products yet",
-      "emptyDescription": "Browse every product to find the right piece."
+      "emptyDescription": "Browse every product to find the right piece.",
+      "previous": "Previous products",
+      "next": "Next products"
     }
   },
   "contact": {
@@ -105,5 +124,45 @@
     "invalidEmail": "Please enter a valid email address.",
     "successTitle": "You're subscribed!",
     "successDescription": "Thanks for signing up."
+  },
+  "suitStyles": {
+    "eyebrow": "Suit cuts",
+    "title": "Choose your cut with the tailor.",
+    "subtitle": "Pick the cut first, then choose fabric, colour and fit with the tailor.",
+    "photoNote": "Photos are illustrations until the shop's own are ready.",
+    "pendingDescription": "Suit cuts will appear here once the shop's tailor confirms each one.",
+    "pendingImageAlt": "A tailor cutting fabric at the table",
+    "cta": "See the tailoring process",
+    "previous": "Previous cut",
+    "next": "Next cut",
+    "carouselLabel": "Suit cuts",
+    "slideLabel": "{index} of {total}",
+    "items": {
+      "classic": {
+        "title": "Classic",
+        "feature": "Single-breasted, two buttons, notch lapel, structured shoulder, double vent. The default cut.",
+        "imageAlt": "Man in a black single-breasted suit"
+      },
+      "italian": {
+        "title": "Italian",
+        "feature": "Soft natural shoulder, shaped waist, wider lapel; light and close-fitting.",
+        "imageAlt": "Man in a beige suit"
+      },
+      "doubleBreasted": {
+        "title": "Double-breasted",
+        "feature": "Six buttons, peak lapel; formal, made for weddings and events.",
+        "imageAlt": "A man in a navy double-breasted suit with a red tie"
+      },
+      "mandarin": {
+        "title": "Mandarin collar",
+        "feature": "Stand collar, no lapel, single row of buttons; smart without a tie.",
+        "imageAlt": "A light grey mandarin-collar suit with a stand collar, no lapels and one row of five buttons"
+      },
+      "long": {
+        "title": "Long jacket",
+        "feature": "Body to mid-thigh, still with lapels, worn with trousers.",
+        "imageAlt": "Man in a long black coat"
+      }
+    }
   }
 }

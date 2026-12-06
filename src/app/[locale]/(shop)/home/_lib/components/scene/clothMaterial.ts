@@ -10,6 +10,8 @@ export interface ClothMaterial {
    * height, both in device pixels. The scene sets it each frame with `setTopFade`.
    */
   readonly topFade: { value: Vector2 };
+  /** Height of the cloth waves, 1 = the brand cloth's full motion, 0 = flat; the tailoring process lowers it. */
+  readonly waveScale: { value: number };
 }
 
 /** Size of the cloth plane in scene units; the material fades its edges relative to it. */
@@ -23,11 +25,12 @@ const TOP_FADE_CSS_PX = 48;
 
 const CLOTH_WAVE_GLSL = `
 uniform float uTime;
+uniform float uWaveScale;
 varying vec2 vClothUv;
 float clothWave(vec2 p) {
-  return sin(p.x * 1.7 + uTime * 0.6) * 0.18
+  return (sin(p.x * 1.7 + uTime * 0.6) * 0.18
     + sin(p.y * 2.3 + p.x * 0.8 + uTime * 0.45) * 0.12
-    + sin((p.x + p.y) * 4.1 + uTime * 0.9) * 0.035;
+    + sin((p.x + p.y) * 4.1 + uTime * 0.9) * 0.035) * uWaveScale;
 }`;
 
 const CLOTH_NORMAL_GLSL = `
@@ -67,6 +70,7 @@ float clothTopFade() {
 export function createClothMaterial(): ClothMaterial {
   const time = { value: 0 };
   const topFade = { value: new Vector2(0, 1) };
+  const waveScale = { value: 1 };
   const material = new MeshPhysicalMaterial({
     roughness: 0.78,
     sheen: 1,
@@ -76,10 +80,10 @@ export function createClothMaterial(): ClothMaterial {
   });
 
   material.onBeforeCompile = (shader) => {
-    patchClothShader(shader, { time, topFade });
+    patchClothShader(shader, { time, topFade, waveScale });
   };
 
-  return { material, time, topFade };
+  return { material, time, topFade, waveScale };
 }
 
 /** Points the top fade at the canvas's current drawing buffer. */
@@ -95,8 +99,9 @@ export interface ClothShaderSource {
 }
 
 /** Rewrites the physical material's shaders in place: wave, wave normals, the edge fade and the top fade. */
-export function patchClothShader(shader: ClothShaderSource, uniforms: Pick<ClothMaterial, 'time' | 'topFade'>): void {
+export function patchClothShader(shader: ClothShaderSource, uniforms: Pick<ClothMaterial, 'time' | 'topFade' | 'waveScale'>): void {
   shader.uniforms.uTime = uniforms.time;
+  shader.uniforms.uWaveScale = uniforms.waveScale;
   shader.uniforms.uTopFade = uniforms.topFade;
   shader.vertexShader = shader.vertexShader
     .replace('#include <common>', `#include <common>\n${CLOTH_WAVE_GLSL}`)

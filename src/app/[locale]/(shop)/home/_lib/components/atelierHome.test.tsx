@@ -1,18 +1,21 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type { AbstractIntlMessages } from 'use-intl';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { SectionContact } from '@/app/[locale]/(shop)/home/_lib/components/SectionContact';
 import { SectionFabrics } from '@/app/[locale]/(shop)/home/_lib/components/SectionFabrics';
 import { SectionOpening } from '@/app/[locale]/(shop)/home/_lib/components/SectionOpening';
 import { SectionReadyToWear } from '@/app/[locale]/(shop)/home/_lib/components/SectionReadyToWear';
-import { SectionStyles } from '@/app/[locale]/(shop)/home/_lib/components/SectionStyles';
+import { SectionSuitStyles } from '@/app/[locale]/(shop)/home/_lib/components/SectionSuitStyles';
 import { SectionTailoringProcess } from '@/app/[locale]/(shop)/home/_lib/components/SectionTailoringProcess';
 import type { CategoryNode, ProductSummary } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { HOME_NEW_ARRIVALS_QUERY, toCategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
+import { resetSceneSignals, sceneSignals } from '@/app/[locale]/(shop)/home/_lib/motion/sceneSignals';
+import { ApiError } from '@/shared/api/errors/api-error';
 import common from '@/lang/en/common.json';
 import enHome from '@/lang/en/home.json';
 import product from '@/lang/en/product.json';
@@ -35,13 +38,31 @@ interface CatalogSeed {
 }
 
 /** Seeds the cache the way `prefetchHome` hydrates it on the server, so no request leaves the test. */
-function renderHome(locale: 'vi' | 'en' = 'vi', seed: CatalogSeed = { categories: CATEGORIES, products: PRODUCTS }) {
+function seededQueryClient(seed: CatalogSeed): QueryClient {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Number.POSITIVE_INFINITY } } });
   queryClient.setQueryData(catalogKeys.categories(), toCategoryData(seed.categories));
   queryClient.setQueryData(catalogKeys.products(HOME_NEW_ARRIVALS_QUERY), {
     data: seed.products,
     meta: { page: 1, total: seed.products.length, totalPages: 1 },
   });
+  return queryClient;
+}
+
+/** Puts both catalog queries in the error state a timed-out request leaves, without sending a request. */
+function failedQueryClient(error: ApiError): QueryClient {
+  // retryOnMount: false giữ trạng thái lỗi khi section mount, thay vì gửi lại request.
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, retryOnMount: false, staleTime: Number.POSITIVE_INFINITY } } });
+  for (const queryKey of [catalogKeys.categories(), catalogKeys.products(HOME_NEW_ARRIVALS_QUERY)]) {
+    queryClient.getQueryCache().build(queryClient, { queryKey }).setState({ status: 'error', error, fetchStatus: 'idle' });
+  }
+  return queryClient;
+}
+
+function renderHome(
+  locale: 'vi' | 'en' = 'vi',
+  seed: CatalogSeed = { categories: CATEGORIES, products: PRODUCTS },
+  queryClient = seededQueryClient(seed),
+) {
   const messages = (locale === 'vi'
     ? { common: viCommon, product: viProduct, home: viHome }
     : { common, product, home: enHome }) as unknown as AbstractIntlMessages;
@@ -51,7 +72,7 @@ function renderHome(locale: 'vi' | 'en' = 'vi', seed: CatalogSeed = { categories
       <QueryClientProvider client={queryClient}>
         <SectionOpening />
         <SectionFabrics />
-        <SectionStyles />
+        <SectionSuitStyles />
         <SectionTailoringProcess />
         <SectionReadyToWear />
         <SectionContact />
@@ -61,6 +82,10 @@ function renderHome(locale: 'vi' | 'en' = 'vi', seed: CatalogSeed = { categories
 }
 
 describe('atelier home page', () => {
+  afterEach(() => {
+    resetSceneSignals();
+  });
+
   it('renders the six sections in order, each with a stable anchor and its own image slot', () => {
     const { container } = renderHome();
 
@@ -91,12 +116,28 @@ describe('atelier home page', () => {
     expect(screen.getByRole('link', { name: 'Mua hàng có sẵn' })).toHaveAttribute('href', '/vi/products');
   });
 
-  it('leads every style card to the contact section, not to a product filter', () => {
+  it('shows no Kiểu vest the tailor has not confirmed, and leads to the tailoring process instead', () => {
     renderHome();
 
-    const styleLinks = screen.getAllByRole('link', { name: /Tư vấn phong cách này/ });
-    expect(styleLinks).toHaveLength(3);
-    for (const link of styleLinks) expect(link).toHaveAttribute('href', '#contact');
+    const styles = within(screen.getByRole('region', { name: 'Chọn kiểu cắt cùng thợ.' }));
+    expect(styles.queryByRole('region', { name: 'Các kiểu vest' })).not.toBeInTheDocument();
+    expect(styles.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+    expect(styles.getByText(/sau khi thợ của cửa hàng xác nhận/)).toBeInTheDocument();
+    expect(styles.getByRole('link', { name: /Xem quy trình may đo/ })).toHaveAttribute('href', '#tailoring-process');
+  });
+
+  it('lets the buyer pick one illustrative colour at a time and hands it to the 3D scene', async () => {
+    const user = userEvent.setup();
+    renderHome();
+
+    const navy = screen.getByRole('button', { name: 'Xanh navy' });
+    await user.click(navy);
+    expect(navy).toHaveAttribute('aria-pressed', 'true');
+    expect(sceneSignals.swatch).toBe('navy');
+
+    await user.click(navy);
+    expect(navy).toHaveAttribute('aria-pressed', 'false');
+    expect(sceneSignals.swatch).toBeNull();
   });
 
   it('lists the five tailoring steps in order, with the 30-day free alteration after delivery', () => {
@@ -126,6 +167,15 @@ describe('atelier home page', () => {
 
     expect(screen.getByText('Danh mục đang được cập nhật')).toBeInTheDocument();
     expect(screen.getByText('Chưa có sản phẩm mới')).toBeInTheDocument();
+  });
+
+  it('shows a translated error with a retry, not the transport message, when the catalog request timed out', () => {
+    renderHome('vi', undefined, failedQueryClient(new ApiError(0, 'REQUEST_TIMEOUT', 'Request timed out')));
+
+    const readyToWear = within(screen.getByRole('region', { name: /Mặc được ngay/ }));
+    expect(readyToWear.getAllByText('Chúng tôi không thể tải dữ liệu lúc này. Vui lòng thử lại sau.')).toHaveLength(2);
+    expect(readyToWear.getAllByRole('button', { name: 'Thử lại' })).toHaveLength(2);
+    expect(readyToWear.queryByText('Request timed out')).not.toBeInTheDocument();
   });
 
   it('marks the store contact details as pending instead of inventing them', () => {
