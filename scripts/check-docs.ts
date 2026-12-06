@@ -22,6 +22,7 @@ const REMOVED_DOCS = [
   'docs/storefront/',
   'docs/agents/code-conventions.md',
   'docs/reference/anthropic-academy-research.md',
+  'docs/supporting/plan/atelier-home-3d.md',
 ] as const;
 const TEXT_EXTENSIONS = new Set(['.md', '.ts', '.tsx', '.js', '.mjs', '.json', '.toml', '.css']);
 const SKIP_DIRS = new Set(['.git', '.next', 'node_modules', 'coverage', 'dist', 'build']);
@@ -178,12 +179,24 @@ function checkCodePaths(root: string, markdown: string[]): string[] {
   return problems;
 }
 
+const PLAN_INDEX = 'docs/supporting/plan/README.md';
+
+/** `done/` holds only `done` tickets and `todo/` holds none; `wontfix/` keeps the status the ticket had when it was dropped. */
+function statusFolderProblem(group: string, status: string | undefined): string | null {
+  if (group === 'done' && status !== 'done') return `status ${status ?? '(missing)'} does not belong in tasks/done/`;
+  if (group === 'todo' && status === 'done') return 'status done belongs in tasks/done/';
+  return null;
+}
+
 function checkTasks(root: string): string[] {
   const problems: string[] = [];
   const records = new Map<string, { blockers: string[]; text: string; spec: string }>();
+  const indexPath = join(root, PLAN_INDEX);
+  const index = existsSync(indexPath) ? readFileSync(indexPath, 'utf8') : null;
   for (const directory of TASK_DIRECTORIES) {
     const base = join(root, directory);
     if (!existsSync(base)) continue;
+    const group = directory.split('/').at(-1) ?? directory;
     for (const entry of readdirSync(base, { withFileTypes: true })) {
       if (!entry.isDirectory()) continue;
       const spec = join(base, entry.name, 'spec.md');
@@ -191,6 +204,10 @@ function checkTasks(root: string): string[] {
       const text = readFileSync(spec, 'utf8');
       const fm = parseFrontmatter(text);
       if (!TASK_STATUSES.has(fm.status ?? '')) problems.push(`${display(root, spec)}: invalid status ${fm.status ?? '(missing)'}`);
+      const folderProblem = statusFolderProblem(group, fm.status);
+      if (folderProblem) problems.push(`${display(root, spec)}: ${folderProblem}`);
+      const folder = `tasks/${group}/${entry.name}/`;
+      if (index !== null && !index.includes(folder)) problems.push(`${PLAN_INDEX}: no link to ticket ${folder}`);
       if (!isTaskKind(fm.kind)) problems.push(`${display(root, spec)}: invalid kind ${fm.kind ?? '(missing)'}`);
       const expected = /^(\d+)/.exec(entry.name)?.[1];
       const headingIdentity = /^# Spec\s+(\d+)\b/m.exec(text)?.[1];
