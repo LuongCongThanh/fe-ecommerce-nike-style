@@ -14,16 +14,14 @@ Dark mode đổi cả surface/text/border/accent/contrast qua semantic tokens, k
 
 ## Composition đang ship
 
-Homepage route `src/app/[locale]/(shop)/home/page.tsx` theo [Trang chủ atelier](docs/canonical/business/atelier-home.md), toàn bộ DOM và ảnh tĩnh:
+Homepage route `src/app/[locale]/(shop)/home/page.tsx` theo [Trang chủ atelier](docs/canonical/business/atelier-home.md). Nội dung là DOM và ảnh tĩnh; trên desktop đủ mạnh, scene vải 3D chạy phía sau, và chuyển động theo cuộn dùng GSAP + Lenis ([chuyển động và 3D](docs/canonical/business/atelier-home.md#chuyển-động-và-3d-của-trang-mới)):
 
 1. Mở màn (`#opening`): một ảnh, `h1` về Bộ vest May đo, "Khám phá may đo" (tới `#tailoring-process`) và "Mua hàng có sẵn" (tới `/products`). Không carousel, không autoplay.
-2. Vải & màu (`#fabrics`): giới thiệu chung, không tên hay thông số vải.
-3. Phong cách (`#styles`): Vintage, Hiện đại, Trẻ trung; nội dung biên tập tĩnh, dẫn tới `#contact`.
-4. Quy trình may đo (`#tailoring-process`): Tư vấn → Đo → Thử nháp → Thử hoàn thiện → Giao, chỉnh miễn phí 30 ngày sau giao.
-5. Hàng có sẵn (`#ready-to-wear`): danh mục và sản phẩm mới nhất từ catalog thật, SSR prefetch.
+2. Vải & màu (`#fabrics`): giới thiệu chung, không tên hay thông số vải; chip Màu minh họa.
+3. Kiểu vest (`#styles`): chỉ các kiểu thợ đã xác nhận, slide do khách điều khiển, mỗi thẻ dẫn tới `#tailoring-process`; chưa có kiểu nào thì giữ chỗ bằng ảnh tĩnh và ghi chú.
+4. Quy trình may đo (`#tailoring-process`): Tư vấn → Đo → Thử nháp → Thử hoàn thiện → Giao, chỉnh miễn phí 30 ngày sau giao; ghim trên desktop.
+5. Hàng có sẵn (`#ready-to-wear`): danh mục và sản phẩm mới nhất từ catalog thật, SSR prefetch; sản phẩm mới là slide.
 6. Liên hệ, newsletter (`#contact`): liên hệ ghi rõ chờ cửa hàng cung cấp; form đăng ký nhận tin.
-
-Đã chốt ngày 2026-12-05, chưa triển khai: phần 3 thành 5 Kiểu vest thay Phong cách, cùng các thay đổi khác ở [Trang chủ mới](docs/canonical/business/atelier-home.md#trang-chủ-mới-chốt-2026-12-05-chưa-triển-khai).
 
 Ảnh trong `public/images/atelier/` là ảnh tạm, chờ ảnh thật của cửa hàng (`CREDITS.md`). Flash Sale, Best Sellers, Testimonials và "Vì sao chọn chúng tôi" không render. Không tự tạo discount, stock, review/testimonial hoặc trust claim thiếu căn cứ. CMS/gateway/email thật chỉ được tuyên bố khi có integration evidence. Header và navigation do `(shop)/_lib` sở hữu, footer ở `src/shared/components`, không đưa vào home feature chỉ để khớp comp.
 

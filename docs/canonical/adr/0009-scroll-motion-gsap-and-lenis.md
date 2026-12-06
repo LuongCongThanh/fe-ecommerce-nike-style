@@ -24,7 +24,8 @@ ADR 0006 drove the home scene from native page scroll read by Framer Motion `use
 ## Consequences
 
 - New dependencies: `gsap`, `@gsap/react`, `lenis`. GSAP is free under its standard licence, which only excludes tools that compete with Webflow.
-- Not implemented yet. The new home page is first built as a prototype on its own branch that is not merged (decision B31 in the [home 3D plan](../../supporting/plan/initiatives/atelier-home-3d/map.md#trang-chủ-mới-b25b37)); tickets for the move are written after it. Until then `HomeScene` keeps Framer Motion `useScroll`.
-- `HomeScene` stops reading Framer Motion `useScroll`; scroll progress comes from ScrollTrigger. Tests of the pure journey stay; tests of the gate and fallback stay.
-- Performance checks of ADR 0006 still apply (LCP is DOM, no dropped frames on the reference machine); the prototype for the new home measures them again with Lenis and GSAP loaded.
+- Implemented on 2026-12-06 (PR #238). Decision B31 in the [home 3D plan](../../supporting/plan/initiatives/atelier-home-3d/map.md#trang-chủ-mới-b25b37) planned a prototype on its own branch that is not merged, with tickets written after it; after reviewing the prototype the owner chose to merge it instead.
+- `HomeScene` stops reading Framer Motion `useScroll`; scroll progress comes from ScrollTrigger. Tests of the pure journey stay; tests of the gate and fallback stay. The per-step rules of the pinned process are a pure module too (`processJourney.ts`).
+- DOM controls tell the scene what to show (picked swatch, process progress) through one mutable `sceneSignals` object that the scene reads in its frame loop, not React or Zustand state: the scene samples it every frame, so a store subscription would only add re-renders. Writers reset their fields on unmount, and tests reset it after each test.
+- Performance checks of ADR 0006 still apply (LCP is DOM, no dropped frames on the reference machine). They have not yet been measured again with Lenis and GSAP loaded; that measurement is still open.
 - Lenis' smooth scroll on desktop changes how the page feels on trackpads; if buyers report lag, turning Lenis off does not affect GSAP effects.
