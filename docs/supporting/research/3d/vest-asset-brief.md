@@ -23,7 +23,7 @@ Brief chưa gửi được khi còn thiếu các mục này:
 ## Phạm vi bản dựng
 
 - **Người mẫu 3D:** một người mẫu nam dựng sẵn, giống nhau cho mọi người mua, đứng yên tự nhiên. Không cần rig hay animation. Sơ mi trắng và giày đen cố định. Người mẫu nữ và cà vạt để sau.
-- **Trang phục:** áo vest, quần âu và gile (gile chỉ hiện khi người mua chọn). Áo vest và quần âu cùng một vải; gile dùng cùng vải.
+- **Trang phục:** áo vest, quần âu và gile (gile chỉ hiện khi người mua chọn). Áo vest, quần âu và gile dùng cùng một vải.
 - **Kiểu vest:** một áo vest cho mỗi Kiểu vest trong [danh sách](../../../canonical/business/tailoring.md#kiểu-vest) (Cổ điển, Vest Ý, Hai hàng khuy, Cổ trụ, Vest dài), ở phom Vừa, chỉ các kiểu thợ đã xác nhận. Báo giá tách theo từng kiểu để cửa hàng có thể chỉ đặt kiểu cổ điển trước.
 - **Mặc định:** vest đen, Kiểu vest cổ điển. Đây là lần xem đầu của Trình thiết kế 3D.
 - **Ba đợt lựa chọn:** đợt 1 làm ngay; đợt 2 và 3 đặt sau, nhưng cấu trúc mesh của bản dựng đầu phải sẵn cho cả ba:

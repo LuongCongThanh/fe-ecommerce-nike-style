@@ -3,7 +3,7 @@
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
 - Ngày khảo sát: 2026-12-05
-- Trạng thái: Danh sách chốt 2026-12-05 ở [May đo](../../../canonical/business/tailoring.md#kiểu-vest); còn chờ thợ của cửa hàng xác nhận may được và xác nhận mức phổ biến ở khách Việt Nam
+- Trạng thái: Đã dùng cho danh sách [Kiểu vest](../../../canonical/business/tailoring.md#kiểu-vest); chờ thợ của cửa hàng xác nhận may được và mức phổ biến ở khách Việt Nam
 - Quyết định ở: [May đo](../../../canonical/business/tailoring.md), [Trình thiết kế 3D](../../../canonical/business/product-3d-viewer.md), [ADR 0008](../../../canonical/adr/0008-3d-is-the-main-storefront-experience.md)
 
 File này giữ nguồn để chọn danh sách **Kiểu vest** cho Trình thiết kế 3D. Chi tiết từng thông số (ve, nút, xẻ, vai, túi) đã có ở [nghiệp vụ may, mục 4](tailoring-domain.md#4-thông-số-kiểu-dáng); file này không lặp lại.
