@@ -2,7 +2,7 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
 
-Thư mục `docs/supporting/plan/` giữ hồ sơ ticket theo tình trạng và bản đồ Initiative. Trạng thái và dependency lấy từ frontmatter `spec.md`; README này chỉ điều hướng.
+Thư mục `docs/supporting/plan/` giữ hồ sơ ticket theo tình trạng và bản đồ Initiative. Trạng thái và dependency lấy từ frontmatter `spec.md`; README này chỉ điều hướng. `pnpm docs:check` báo lỗi khi một ticket không có link ở đây hoặc khi `status` không khớp thư mục (`done/` chỉ chứa `done`, `todo/` không chứa `done`).
 
 ## Cấu trúc thư mục
 

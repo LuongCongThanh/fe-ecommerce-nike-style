@@ -67,7 +67,7 @@ Sau khi PR merge, mở một PR docs nhỏ vào `dev` (branch `docs/close-<NN>-<
 3. Điền `Ngày merge` trong `report.md` theo ngày merge trên GitHub.
 4. Chuyển dòng của ticket từ bảng todo sang bảng done trong [chỉ mục plan](../supporting/plan/README.md).
 
-Ticket còn `review` dù PR đã merge thì không công cụ nào báo; kiểm bằng `gh pr view <pr> --json state` trước khi bắt đầu việc mới.
+`pnpm docs:check` báo lỗi khi `status` không khớp thư mục hoặc khi ticket không có link trong chỉ mục. Lỗi này không bắt được ticket còn `review` dù PR đã merge; kiểm bằng `gh pr view <pr> --json state` trước khi bắt đầu việc mới.
 
 ## Triage role mapping
 

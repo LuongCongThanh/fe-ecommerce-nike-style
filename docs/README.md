@@ -53,5 +53,5 @@ docs/
 - Storefront đóng ticket sau khi PR merge, không đóng trong PR của ticket như bước 9 của [ticket-flow](agents/ticket-flow.md): ticket ở `review` khi PR mở, rồi một PR docs nhỏ đặt `done` và dời sang `done/` ([tracker](agents/issue-tracker.md#vòng-đời-delivery)).
 - `canonical/business/` giữ capability hiện có (`overview.md`) và quyết định sản phẩm của Storefront (atelier, May đo, Trình thiết kế 3D). Luật nghiệp vụ đầy đủ thuộc Backend.
 - Ticket có thêm `manifest.md` (danh sách file trong phạm vi) và có thể có `handoff.md` do `agent-run` để lại. Hồ sơ Wayfinder 07 và 16–21 trong `tasks/done/` giữ artifact riêng (`commerce-context.md`, `design.md`, `inventory.md`, `boundaries.md`, `runtime.md`, `verification.md`, `delivery.md`); ticket UI có thể kèm ảnh chụp màn hình làm bằng chứng.
-- `pnpm docs:check` kiểm tra link, anchor, frontmatter ticket và các đường dẫn đã bỏ (`scripts/check-docs.ts`). Thư mục ticket do `scripts/agent-run/tasks.ts` quy định.
+- `pnpm docs:check` kiểm tra link, anchor, frontmatter ticket, `status` khớp thư mục, mọi ticket có link trong [chỉ mục plan](supporting/plan/README.md) và các đường dẫn đã bỏ (`scripts/check-docs.ts`). Thư mục ticket do `scripts/agent-run/tasks.ts` quy định.
 - Không có `supporting/archive/`: tài liệu hết hiệu lực được xóa và đưa đường dẫn vào danh sách đã bỏ của `docs:check`.
