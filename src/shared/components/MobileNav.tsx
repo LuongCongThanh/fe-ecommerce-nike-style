@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 
 import { Menu } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { useCategoryTree } from '@/app/[locale]/(shop)/products/_lib/queries/useCategoryTree';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/components/Accordion';
@@ -15,6 +16,7 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ locale }: MobileNavProps) {
+  const t = useTranslations('common');
   const [open, setOpen] = useState(false);
   const { data } = useCategoryTree();
 
@@ -34,15 +36,21 @@ export function MobileNav({ locale }: MobileNavProps) {
 
         <div className="flex-1 overflow-y-auto px-4 py-2">
           <div className="mb-4">
-            <Link
-              href={`/${locale}/products`}
-              onClick={() => {
-                setOpen(false);
-              }}
-              className="text-foreground hover:text-muted-foreground block rounded-lg px-2 py-3 text-sm font-semibold transition-colors"
-            >
-              Tất cả sản phẩm
-            </Link>
+            {[
+              { href: `/${locale}/home#tailoring-process`, label: t('tailoring') },
+              { href: `/${locale}/products`, label: t('allProducts') },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => {
+                  setOpen(false);
+                }}
+                className="text-foreground hover:text-muted-foreground block rounded-lg px-2 py-3 text-sm font-semibold transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
 
           <Accordion type="single" collapsible className="w-full">
