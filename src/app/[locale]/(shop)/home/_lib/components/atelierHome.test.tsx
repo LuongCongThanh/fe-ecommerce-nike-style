@@ -3,7 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { NextIntlClientProvider } from 'next-intl';
 import type { AbstractIntlMessages } from 'use-intl';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 import { SectionContact } from '@/app/[locale]/(shop)/home/_lib/components/SectionContact';
 import { SectionFabrics } from '@/app/[locale]/(shop)/home/_lib/components/SectionFabrics';
@@ -14,7 +14,7 @@ import { SectionTailoringProcess } from '@/app/[locale]/(shop)/home/_lib/compone
 import type { CategoryNode, ProductSummary } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
 import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
 import { HOME_NEW_ARRIVALS_QUERY, toCategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
-import { sceneSignals } from '@/app/[locale]/(shop)/home/_lib/motion/sceneSignals';
+import { resetSceneSignals, sceneSignals } from '@/app/[locale]/(shop)/home/_lib/motion/sceneSignals';
 import { ApiError } from '@/shared/api/errors/api-error';
 import common from '@/lang/en/common.json';
 import enHome from '@/lang/en/home.json';
@@ -82,6 +82,10 @@ function renderHome(
 }
 
 describe('atelier home page', () => {
+  afterEach(() => {
+    resetSceneSignals();
+  });
+
   it('renders the six sections in order, each with a stable anchor and its own image slot', () => {
     const { container } = renderHome();
 
@@ -112,20 +116,14 @@ describe('atelier home page', () => {
     expect(screen.getByRole('link', { name: 'Mua hàng có sẵn' })).toHaveAttribute('href', '/vi/products');
   });
 
-  it('slides through the five Kiểu vest, each leading to the tailoring process, not to a product filter', () => {
+  it('shows no Kiểu vest the tailor has not confirmed, and leads to the tailoring process instead', () => {
     renderHome();
 
-    const carousel = within(screen.getByRole('region', { name: 'Các kiểu vest' }));
-    expect(carousel.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual([
-      'Cổ điển',
-      'Vest Ý',
-      'Hai hàng khuy',
-      'Cổ trụ',
-      'Vest dài',
-    ]);
-    const styleLinks = carousel.getAllByRole('link', { name: /Xem quy trình may đo/ });
-    expect(styleLinks).toHaveLength(5);
-    for (const link of styleLinks) expect(link).toHaveAttribute('href', '#tailoring-process');
+    const styles = within(screen.getByRole('region', { name: 'Chọn kiểu cắt cùng thợ.' }));
+    expect(styles.queryByRole('region', { name: 'Các kiểu vest' })).not.toBeInTheDocument();
+    expect(styles.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+    expect(styles.getByText(/sau khi thợ của cửa hàng xác nhận/)).toBeInTheDocument();
+    expect(styles.getByRole('link', { name: /Xem quy trình may đo/ })).toHaveAttribute('href', '#tailoring-process');
   });
 
   it('lets the buyer pick one illustrative colour at a time and hands it to the 3D scene', async () => {
@@ -135,7 +133,7 @@ describe('atelier home page', () => {
     const navy = screen.getByRole('button', { name: 'Xanh navy' });
     await user.click(navy);
     expect(navy).toHaveAttribute('aria-pressed', 'true');
-    expect(sceneSignals.swatch).toBe('#243247');
+    expect(sceneSignals.swatch).toBe('navy');
 
     await user.click(navy);
     expect(navy).toHaveAttribute('aria-pressed', 'false');

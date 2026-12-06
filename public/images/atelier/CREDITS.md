@@ -17,7 +17,7 @@ Giới hạn khi dùng:
 | `style-modern.jpg`          | Phong cách: Hiện đại         | [A Man in Black Suit Sitting on a Chair](https://www.pexels.com/photo/a-man-in-black-suit-sitting-on-a-chair-6766363/)                                        | Tima Miroshnichenko |
 | `style-youthful.jpg`        | Phong cách: Trẻ trung        | [Portrait of Professional Man in Tan Suit](https://www.pexels.com/photo/portrait-of-professional-man-in-tan-suit-37469205/)                                   | Lyrics Photography  |
 | `process-consultation.jpg`  | Quy trình may đo: Tư vấn     | [A Person Holding Checkered Fabric Palette](https://www.pexels.com/photo/a-person-holding-checkered-fabric-palette-6766365/)                                   | Tima Miroshnichenko |
-| `process-cutting.jpg`       | Quy trình may đo: Cắt may    | [A Tailor Man Cutting Fabric](https://www.pexels.com/photo/a-tailor-man-cutting-fabric-6765056/)                                                              | Tima Miroshnichenko |
+| `process-cutting.jpg`       | Kiểu vest: chờ thợ xác nhận  | [A Tailor Man Cutting Fabric](https://www.pexels.com/photo/a-tailor-man-cutting-fabric-6765056/)                                                              | Tima Miroshnichenko |
 
 ## Bổ sung 2026-12-05 (bản thử trang chủ 3D)
 

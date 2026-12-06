@@ -127,8 +127,11 @@
   },
   "suitStyles": {
     "eyebrow": "Kiểu vest",
-    "title": "Năm kiểu vest được may nhiều ở Việt Nam.",
-    "subtitle": "Chọn kiểu cắt trước, rồi chọn vải, màu và phom cùng thợ. Ảnh chỉ minh họa, chờ ảnh thật của cửa hàng.",
+    "title": "Chọn kiểu cắt cùng thợ.",
+    "subtitle": "Chọn kiểu cắt trước, rồi chọn vải, màu và phom cùng thợ.",
+    "photoNote": "Ảnh chỉ minh họa, chờ ảnh thật của cửa hàng.",
+    "pendingDescription": "Các kiểu vest sẽ hiện ở đây sau khi thợ của cửa hàng xác nhận may được từng kiểu.",
+    "pendingImageAlt": "Thợ may đang cắt vải trên bàn",
     "cta": "Xem quy trình may đo",
     "previous": "Kiểu trước",
     "next": "Kiểu sau",
