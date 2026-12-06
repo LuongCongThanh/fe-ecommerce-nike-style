@@ -4,7 +4,7 @@
 
 - Ngày khảo sát: 2026-12-05
 - Trạng thái: Đang mở
-- Quyết định ở: [Trình xem 3D](../../../canonical/business/product-3d-viewer.md), [May đo](../../../canonical/business/tailoring.md)
+- Quyết định ở: [Trình thiết kế 3D](../../../canonical/business/product-3d-viewer.md), [May đo](../../../canonical/business/tailoring.md)
 
 File này chỉ giữ nguồn, quan sát và giới hạn xác minh của các website và demo tham khảo.
 
@@ -19,9 +19,9 @@ File này chỉ giữ nguồn, quan sát và giới hạn xác minh của các w
 Nguồn: [repository](https://github.com/Eslamraafat1/E-commerce-New-), [README đã đọc](https://github.com/Eslamraafat1/E-commerce-New-/blob/4285db423adb9b3a0f31bc5d2021ac33806d62f6/README.md), [Hero scene](https://github.com/Eslamraafat1/E-commerce-New-/blob/4285db423adb9b3a0f31bc5d2021ac33806d62f6/components/home/hero-scene.tsx), [Backend integration](https://github.com/Eslamraafat1/E-commerce-New-/blob/4285db423adb9b3a0f31bc5d2021ac33806d62f6/docs/BACKEND_INTEGRATION.md). [Live](https://e-commerce-new2-delta.vercel.app/en) không truy cập được bằng công cụ web trong lượt này.
 
 - README xác định concept/demo store; auth, đơn hàng, thanh toán không phải hệ thống bán thật. Tài liệu tích hợp nêu các phần phải thay trước production.
-- Source Hero dùng khối cầu biến dạng và vòng trang trí, không tải model sản phẩm. Không dùng nó làm bằng chứng Trình xem 3D.
+- Source Hero dùng khối cầu biến dạng và vòng trang trí, không tải model sản phẩm. Không dùng nó làm bằng chứng Trình thiết kế 3D.
 - Đáng học: cách tổ chức trải nghiệm nhiều trang và trạng thái catalog/form trong README; cần kiểm tra từng component khi chuyển sang thiết kế chi tiết.
-- Áp dụng có chọn lọc: giữ hệ thống atelier, scroll gốc và stack hiện có; không tự đưa Lenis/GSAP hoặc cấu trúc API của demo sang dự án.
+- Áp dụng có chọn lọc: giữ hệ thống atelier, scroll gốc và stack hiện có; không tự đưa cấu trúc API của demo sang dự án. (Ngày 2026-12-05 cửa hàng chọn GSAP và Lenis cho các trang có scene theo ADR 0009.)
 
 ### KicksLab
 

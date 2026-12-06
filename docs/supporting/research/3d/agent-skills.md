@@ -6,7 +6,7 @@
 - Trạng thái: Đang mở. Danh sách 1 gồm năm skill đang xem xét, chưa cài
 - Quyết định ở: chưa có; cài skill theo [ADR 0002](../../../canonical/adr/0002-external-skills-byte-identical-to-upstream.md)
 
-File này chỉ trả lời: skill nào hỗ trợ agent khi làm Trình xem 3D và giao diện atelier.
+File này chỉ trả lời: skill nào hỗ trợ agent khi làm Trình thiết kế 3D và giao diện atelier.
 
 ## Đánh giá 12 nguồn
 
@@ -22,7 +22,7 @@ Các đánh giá phù hợp dưới đây là nhận định từ README và sou
 | [React Bits](https://github.com/DavidHDev/react-bits)                                        | Thư viện component và registry/MCP; Agent Kit được giới thiệu riêng với Pro                                                                                                                        | Chọn component riêng khi có nhu cầu, không coi cả thư viện là skill Three.js                                                              |
 | [Emil Kowalski Skills](https://github.com/emilkowalski/skills)                               | Skill animate, review-animations, animation-performance và các skill khác                                                                                                                          | Ưu tiên chất lượng motion của UI, tránh animation cản thao tác mua; không phải chuyên khảo hiệu năng scene 3D                             |
 | [Hallmark](https://github.com/nutlope/hallmark)                                              | Skill theme/custom direction và browser lint; nhiều quy tắc bố cục và visual                                                                                                                       | Có ích cho prototype/định hướng mới; chồng lấn với các skill thiết kế khác và cần tôn trọng design contract hiện hữu                      |
-| [Google DESIGN.md](https://github.com/google-labs-code/design.md)                            | Đặc tả design system và công cụ lint/diff                                                                                                                                                          | Tham khảo cách lưu hệ thống thiết kế; không dựng model hoặc Trình xem 3D                                                                  |
+| [Google DESIGN.md](https://github.com/google-labs-code/design.md)                            | Đặc tả design system và công cụ lint/diff                                                                                                                                                          | Tham khảo cách lưu hệ thống thiết kế; không dựng model hoặc Trình thiết kế 3D                                                             |
 | [GSAP Skills](https://github.com/greensock/gsap-skills)                                      | 8 skill thật, gồm gsap-react, gsap-timeline, gsap-scrolltrigger, gsap-performance                                                                                                                  | Bổ sung khi cần timeline/scroll phức tạp; xoay model bằng controls chưa cần GSAP                                                          |
 | [Scroll World](https://github.com/oso95/scroll-world/blob/main/skills/scroll-world/SKILL.md) | Tạo ảnh/video dựng sẵn, tua video theo vị trí scroll; có dịch vụ render phát sinh chi phí                                                                                                          | Không phù hợp cho thao tác xoay model tự do. Chỉ cân nhắc riêng cho landing page điện ảnh                                                 |
 | [Canvas UI](https://github.com/DavidHDev/canvas-ui)                                          | Thư viện hiệu ứng WebGL/WebGPU; object renderer nhận GLB/glTF. Live HTML và Universal có đường render khác nhau                                                                                    | Thử nghiệm hiệu ứng chọn lọc; không mặc định dùng shader chrome/glass làm sai chất liệu sản phẩm. Live HTML có giới hạn trình duyệt riêng |
@@ -31,11 +31,11 @@ Các đánh giá phù hợp dưới đây là nhận định từ README và sou
 
 Phần này giải thích công dụng để tham khảo và không yêu cầu cài đặt. `web-design-guidelines` của Vercel đã được đưa vào [Danh sách 1](#danh-sách-1-skill-đang-xem-xét-chưa-cài); prototype và Uizze vẫn chỉ để tham khảo.
 
-| Skill                                                                                                                         | Công dụng                                                                                                                 | Ví dụ trong Storefront                                                                             |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| [web-design-guidelines — Vercel](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Review code UI theo Web Interface Guidelines về accessibility, tương tác và chất lượng web; trả findings theo `file:line` | Kiểm tra nút “Xem 3D”, focus bàn phím, form chọn size, loading và thông báo lỗi                    |
-| [prototype — Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md)               | Tạo bản thử dùng tạm để trả lời một câu hỏi về logic/state model hoặc thiết kế UI                                         | Thử trạng thái tải/lỗi của Trình xem 3D trước khi triển khai; vị trí trong gallery đã chốt ở brief |
-| [ui-taste — Uizze](https://uizze.sh/.well-known/skills/ui-taste/SKILL.md)                                                     | Hướng dẫn bố cục, hierarchy, hình ảnh, polish và kiểm tra giao diện đã render; có các playbook theo loại công việc        | Nghiên cứu cách trình bày trang sản phẩm, rồi áp dụng bằng component và visual system hiện có      |
+| Skill                                                                                                                         | Công dụng                                                                                                                 | Ví dụ trong Storefront                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [web-design-guidelines — Vercel](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Review code UI theo Web Interface Guidelines về accessibility, tương tác và chất lượng web; trả findings theo `file:line` | Kiểm tra nút “Xem 3D”, focus bàn phím, form chọn size, loading và thông báo lỗi                         |
+| [prototype — Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md)               | Tạo bản thử dùng tạm để trả lời một câu hỏi về logic/state model hoặc thiết kế UI                                         | Thử trạng thái tải/lỗi của Trình thiết kế 3D trước khi triển khai; vị trí trong gallery đã chốt ở brief |
+| [ui-taste — Uizze](https://uizze.sh/.well-known/skills/ui-taste/SKILL.md)                                                     | Hướng dẫn bố cục, hierarchy, hình ảnh, polish và kiểm tra giao diện đã render; có các playbook theo loại công việc        | Nghiên cứu cách trình bày trang sản phẩm, rồi áp dụng bằng component và visual system hiện có           |
 
 ### Phân biệt vai trò
 
@@ -43,7 +43,7 @@ Phần này giải thích công dụng để tham khảo và không yêu cầu c
 - **Prototype:** thử phương án để biết nên làm thế nào. Bản thử phục vụ một câu hỏi rõ ràng, không mặc định trở thành code production.
 - **Uizze:** hướng dẫn giao diện nên trông và hoạt động ra sao, từ reference đến triển khai và visual review. Skill miễn phí; MCP lấy reference/material là dịch vụ tùy chọn, tách khỏi việc cài skill. Xem [tài liệu Uizze](https://uizze.com/docs).
 
-Nhận định: Vercel bổ sung checklist review (đã đưa vào Danh sách 1); prototype hữu ích trước khi triển khai Trình xem 3D; Uizze chồng lấn đáng kể với UI/UX Pro Max và Impeccable nên dùng chọn lọc dưới director hiện có. Cả ba hỗ trợ quy trình UI, không phải bộ hướng dẫn chuyên về tải model, vật liệu hoặc tối ưu scene Three.js.
+Nhận định: Vercel bổ sung checklist review (đã đưa vào Danh sách 1); prototype hữu ích trước khi triển khai Trình thiết kế 3D; Uizze chồng lấn đáng kể với UI/UX Pro Max và Impeccable nên dùng chọn lọc dưới director hiện có. Cả ba hỗ trợ quy trình UI, không phải bộ hướng dẫn chuyên về tải model, vật liệu hoặc tối ưu scene Three.js.
 
 ### Lệnh tham khảo
 
@@ -61,15 +61,15 @@ Repo hiện có `prototype` từ Emil Kowalski; đó là nguồn khác với ski
 
 Danh sách này chỉ để xem xét: chưa cài, chưa pin và chưa phải bộ skill đã chốt. Cột "Hiện có" ghi kết quả kiểm kê ngày 2026-12-03. Cột "Commit tham chiếu" là commit mới nhất của nhánh mặc định upstream lúc ghi (2026-12-03), dùng để đối chiếu nếu sau này cài; khi cài, `skills-lock.json` mới là nguồn pin.
 
-| #   | Skill                          | Vai trò dự kiến                                                          | Hiện có                                                                                                           | Commit tham chiếu |
-| --- | ------------------------------ | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------- |
-| 1   | UI/UX Pro Max                  | Hướng dẫn UI commerce và checklist Three.js                              | Chỉ ở thư mục skill toàn cục                                                                                      | `eceaaca`         |
-| 2   | Impeccable                     | Critique, audit, optimize, polish trên visual hiện có                    | Chỉ ở thư mục skill toàn cục                                                                                      | `85d0df9`         |
-| 3   | Emil Kowalski Skills           | Motion UI: animate, review-animations, animation-performance             | Một phần đã pin (xem [kiểm kê](#áp-dụng-trong-repository-này)); `animate`, `animation-performance` chỉ ở toàn cục | `f2a50de`         |
-| 4   | GSAP Skills                    | Chỉ khi có yêu cầu timeline/scroll mà Framer Motion không đáp ứng hợp lý | Chỉ ở thư mục skill toàn cục                                                                                      | `aed9cfd`         |
-| 5   | web-design-guidelines (Vercel) | Checklist review code UI: accessibility, tương tác, chất lượng web       | Chưa có                                                                                                           | `53b6e3d`         |
+| #   | Skill                          | Vai trò dự kiến                                                    | Hiện có                                                                                                           | Commit tham chiếu |
+| --- | ------------------------------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------- |
+| 1   | UI/UX Pro Max                  | Hướng dẫn UI commerce và checklist Three.js                        | Chỉ ở thư mục skill toàn cục                                                                                      | `eceaaca`         |
+| 2   | Impeccable                     | Critique, audit, optimize, polish trên visual hiện có              | Chỉ ở thư mục skill toàn cục                                                                                      | `85d0df9`         |
+| 3   | Emil Kowalski Skills           | Motion UI: animate, review-animations, animation-performance       | Một phần đã pin (xem [kiểm kê](#áp-dụng-trong-repository-này)); `animate`, `animation-performance` chỉ ở toàn cục | `f2a50de`         |
+| 4   | GSAP Skills                    | Chuyển động theo cuộn ở các trang có scene (ADR 0009, 2026-12-05)  | Chỉ ở thư mục skill toàn cục                                                                                      | `aed9cfd`         |
+| 5   | web-design-guidelines (Vercel) | Checklist review code UI: accessibility, tương tác, chất lượng web | Chưa có                                                                                                           | `53b6e3d`         |
 
-Năm skill, trong đó GSAP có điều kiện; “shortlist” chỉ có nghĩa là danh sách đang xem xét. Chưa quyết định cài đặt hoặc thêm dependency. Stack/prototype theo brief, kỹ thuật model theo tài liệu tham chiếu; không định nghĩa lại ở đây.
+Năm skill; GSAP đã được chọn cho chuyển động theo cuộn theo ADR 0009; “shortlist” chỉ có nghĩa là danh sách đang xem xét. Chưa quyết định cài đặt hoặc thêm dependency. Stack/prototype theo brief, kỹ thuật model theo tài liệu tham chiếu; không định nghĩa lại ở đây.
 
 ## Áp dụng trong repository này
 
@@ -99,4 +99,4 @@ Nếu chốt cài project-local, tuân thủ [ADR về skill upstream](../../../
 
 - Có cài/pin skill nào trong Danh sách 1 vào repository không?
 
-Chưa cài skill, thêm dependency hay tạo ADR. Lựa chọn skill có thể thay đổi dễ dàng nên hiện chưa cần ADR. Câu hỏi về Trình xem 3D và prototype nằm ở [Brief Trình xem 3D](viewer-brief.md).
+Chưa cài skill, thêm dependency hay tạo ADR. Lựa chọn skill có thể thay đổi dễ dàng nên hiện chưa cần ADR. Câu hỏi về Trình thiết kế 3D và prototype nằm ở [Brief Trình thiết kế 3D](viewer-brief.md).
