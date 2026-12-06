@@ -3,7 +3,7 @@
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
 - Ngày khảo sát: 2026-12-04
-- Trạng thái: Đang mở. Đọc source GitHub và tài liệu chính thức; chưa chạy thử, chưa đo
+- Trạng thái: Đang mở. Đọc source GitHub và tài liệu chính thức; số đo thực tế nằm ở report ticket 73 và metric ticket 74
 - Quyết định ở: [Trình thiết kế 3D](../../../canonical/business/product-3d-viewer.md)
 
 File này giữ bằng chứng source của dự án và ví dụ chính thức trên GitHub làm mẫu cho Trình thiết kế 3D, kèm khuyến nghị kỹ thuật chưa kiểm chứng. Mục showcase bổ sung giữ ứng viên tham khảo trải nghiệm, chưa phải bằng chứng về mã nguồn hoặc hiệu năng.
@@ -47,11 +47,11 @@ Người dùng đề nghị tham khảo thêm [nhóm E-commerce](https://threejs
 | [Garden](https://threejsresources.com/showcase/garden)                                                              | Bài giới thiệu mô tả mini-world cho thương hiệu quần áo, kể chuyện qua môi trường 3D và âm thanh click/hover.                   | Tham khảo cách kể chuyện thương hiệu; chưa chọn mini-world hoặc âm thanh cho brief atelier/PDP.                 |
 | [Shopify Spring 2026](https://threejsresources.com/showcase/shopify-spring-2026)                                    | Showcase gắn nhãn 3D, animation và storytelling. Chưa khảo sát tương tác trang đích.                                            | Ứng viên đọc thêm về cách giới thiệu thương hiệu; nhãn E-commerce chưa chứng minh có Trình thiết kế 3D phù hợp. |
 
-Giới hạn kiểm tra: đã đọc HTML/nội dung giới thiệu và điều khiển được công bố, chưa thao tác WebGL, chưa đánh giá hình ảnh trực tiếp, chưa benchmark, chưa xác minh source hoặc license code/asset của các website. Không suy ra quyền sao chép từ việc được liệt kê trong showcase. Không đổi các quyết định đã chốt lúc đó: prototype riêng, R3F + drei, tải model sau khi bấm, không AR, giới hạn một ngày. Từ 2026-12-05, [ADR 0008](../../../canonical/adr/0008-3d-is-the-main-storefront-experience.md) cho desktop đủ mạnh tự tải model; "tải khi bấm" ở tài liệu này chỉ còn đúng cho các máy khác.
+Giới hạn kiểm tra: đã đọc HTML/nội dung giới thiệu và điều khiển được công bố, chưa thao tác WebGL, chưa đánh giá hình ảnh trực tiếp, chưa benchmark, chưa xác minh source hoặc license code/asset của các website. Không suy ra quyền sao chép từ việc được liệt kê trong showcase. Showcase không đổi quyết định nào ở [Trình thiết kế 3D](../../../canonical/business/product-3d-viewer.md).
 
 ## 1. Tải Trình thiết kế 3D, ảnh poster và tải trước code
 
-Từ 2026-12-05, tier `full` tự tải model khi rảnh ([Thời điểm tải](../../../canonical/business/product-3d-viewer.md#thời-điểm-tải)); mục này vẫn đúng cho nút "Xem 3D" ở máy khác.
+Tier `full` tự tải model khi rảnh ([Thời điểm tải](../../../canonical/business/product-3d-viewer.md#thời-điểm-tải)); mục này áp cho nút "Xem 3D" ở các máy khác.
 
 ### Source làm gì
 
@@ -108,10 +108,10 @@ Từ 2026-12-05, tier `full` tự tải model khi rảnh ([Thời điểm tải]
 
 ### Khuyến nghị cho Storefront
 
-- Làm thử một lệnh `gltf-transform inspect` trước, rồi `optimize` với `--compress meshopt` (mặc định) hoặc `draco`, `--texture-compress ktx2` hoặc `webp`; đo trên mạng chậm theo brief. Số ngân sách phải tự đặt sau khi đo model thật, không có số có thể mượn.
-- **Cảnh báo cho configurator**: `optimize` mặc định có `--palette`, `--join`, `--join-named`, `--prune-solid-textures`, `--flatten`. Các bước này gộp mesh, gộp material và biến texture đơn sắc thành hệ số, có thể làm mất tên mesh/material mà code đổi vải cần, hoặc làm mất slot texture định thay. Với model dùng đổi vải hoặc variants, nên tắt (`--palette false --join false`, `--prune-solid-textures false`) hoặc chạy từng lệnh riêng (`meshopt`, `etc1s`, `uastc`, `resize`) và kiểm tra tên material sau khi tối ưu. Đây là suy luận từ giá trị mặc định trong source, **chưa chạy thử**.
+- Ngân sách đặt từ số đo của dự án: tối đa 2 MB qua mạng cho lần xem đầu, chia theo phần ở [brief asset](vest-asset-brief.md#ngân-sách-dung-lượng). `pnpm measure:3d` đo một model qua Meshopt, WebP và KTX2.
+- **Cảnh báo cho configurator**: `optimize` mặc định có `--palette`, `--join`, `--join-named`, `--prune-solid-textures`, `--flatten`. Các bước này gộp mesh, gộp material và biến texture đơn sắc thành hệ số, có thể làm mất tên mesh/material mà code đổi vải cần, hoặc làm mất slot texture định thay. Vì vậy `pnpm measure:3d` (ticket 74) chạy từng lệnh riêng thay cho `optimize` và kiểm tên mesh, material sau mỗi bước; tên giữ nguyên qua Meshopt và WebP ([metric ticket 74](../../plan/tasks/done/74-vest-asset-brief/metric.md)).
 - Nếu dùng drei mặc định, decoder Draco đến từ `gstatic.com`: Storefront có service worker và trang offline (nêu trong comment của `ProductViewer3D`), nên tự host decoder (đặt ở `public/`) hoặc dùng Meshopt (đóng gói trong bundle, không gọi CDN). Cũng áp dụng cho KTX2 transcoder (chưa có trong drei). Hướng chọn mặc định hợp lý: Meshopt cho hình học, KTX2 hoặc WebP cho texture, tự host mọi decoder; đặt vào danh sách đo.
-- `gltfjsx` dùng được để sinh component có kiểu (`--types`) và giữ tên (`--keepnames`); không bắt buộc, vì Trình thiết kế 3D có thể dùng `useGLTF` trực tiếp và tìm material theo tên.
+- `gltfjsx` dùng được để sinh component có kiểu (`--types`) và giữ tên (`--keepnames`); không bắt buộc, vì Trình thiết kế 3D tải model bằng `GLTFLoader` và tìm material theo tên.
 
 ## 4. Chính xác màu và ánh sáng
 
@@ -125,7 +125,7 @@ Từ 2026-12-05, tier `full` tự tải model khi rảnh ([Thời điểm tải]
 
 ### Khuyến nghị cho Storefront
 
-- Dùng `THREE.NeutralToneMapping` (đã có trong three 0.187 theo constants) thay mặc định ACES của R3F: `gl={{ toneMapping: NeutralToneMapping }}` hoặc `onCreated`. Đây khớp tiêu chí "màu vải là lỗi sản phẩm" trong brief. Cần xác nhận trên bản three đã pin và xác nhận cách đặt trong R3F 9.8.2 khi triển khai.
+- Dùng `THREE.NeutralToneMapping` (đã có trong three 0.187 theo constants) thay mặc định ACES của R3F. Đây khớp tiêu chí "màu vải là lỗi sản phẩm" trong brief. Đặt trong `onCreated` của `Canvas`, vì luật React Compiler cấm sửa `gl.toneMapping` lấy từ hook ([report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md)).
 - Dùng một HDR trung tính **tự host** (hoặc đèn rig như placeholder hiện tại) thay cho `Environment preset`, cố định cho mọi vải. Khi so màu, chụp ảnh tham chiếu vải thật trong cùng điều kiện, và đối chiếu bằng mắt hoặc đo mẫu pixel của canvas với ảnh tham chiếu. Không có nguồn nào đưa ngưỡng chênh lệch chấp nhận được.
 - Texture vải tải riêng phải gán `colorSpace` đúng (map = sRGB, normal/roughness = không gian dữ liệu).
 - [Khronos sample `SheenChair`](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/e124e8d8d7/Models/SheenChair/README.md) ghi rõ vải được mô phỏng theo vải thật, dùng `KHR_materials_sheen` cho nhung, nhằm "calibrating material features and renderer handling... more accurately represent e-commerce products". Ví dụ [webgl_loader_gltf_sheen.html](https://github.com/mrdoob/three.js/blob/0e5031993f/examples/webgl_loader_gltf_sheen.html) cho đổi `sheen` bằng GUI. Hữu ích khi vải suit cần ánh mịn như len/lụa; chưa kiểm chứng khả năng của model suit thật.
@@ -163,11 +163,12 @@ Từ 2026-12-05, tier `full` tự tải model khi rảnh ([Thời điểm tải]
 
 ### Khuyến nghị cho Storefront
 
+- Bản thật tải model bằng `GLTFLoader` của three gọi trực tiếp (hoặc một loader riêng), không qua `useGLTF`: cache của drei giữ model sau khi đóng, và Draco mặc định tải decoder từ CDN ([report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md#kết-luận)). Prototype tự dispose geometry, mọi material biến thể, texture và environment khi đóng. Các ý dưới vẫn đúng cho texture vải tải riêng.
 - Phân biệt unmount scene, dispose tài nguyên GPU và xóa cache loader: đây là ba thao tác khác nhau. `useGLTF.clear`/`useTexture.clear` không thay thế việc dispose; dispose cũng không tự xóa tham chiếu trong cache.
 - `useTexture` dùng cache của `useLoader`; không suy ra texture sẽ tự dispose chỉ vì được truyền qua prop. R3F tự dọn đối tượng được quản lý trong cây khai báo, có ngoại lệ như `primitive` và `dispose={null}`. Xem [R3F disposal](https://r3f.docs.pmnd.rs/api/objects#disposal) và [cảnh báo cache useLoader](https://r3f.docs.pmnd.rs/api/hooks#useloader).
 - Khi viết prototype, xác định owner và vòng đời của từng geometry/material/texture. Chỉ dispose khi consumer cuối cùng đã ngừng dùng; nếu xóa tài nguyên đã cache, đồng thời xử lý cache tương ứng. Tránh dispose hai lần hoặc để lần mở sau dùng lại tham chiếu đã dispose.
 - Đóng Trình thiết kế 3D unmount Canvas; kiểm chứng việc giải phóng renderer/context theo phiên bản đang cài. Đo cả chuỗi A → B → A và mở/đóng nhiều lần. `renderer.info.memory` là bộ đếm tài nguyên của renderer, không phải số byte GPU hay bằng chứng độc lập rằng mọi cache đã được dọn; không so bộ đếm của renderer mới với cũ rồi kết luận hết rò rỉ.
-- Không đặt ngưỡng theo số vải khi chưa đo. Báo cáo riêng dung lượng truyền mạng, thời gian tải/giải mã/hiển thị và xu hướng bộ nhớ; số texture, độ phân giải và định dạng đều ảnh hưởng chi phí. Chưa chạy thử trong dự án này.
+- Không đặt ngưỡng theo số vải khi chưa đo. Báo cáo riêng dung lượng truyền mạng, thời gian tải/giải mã/hiển thị và xu hướng bộ nhớ; số texture, độ phân giải và định dạng đều ảnh hưởng chi phí. Ngưỡng đóng/mở và heap đầu tiên ở [report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md#kết-luận).
 
 ## 7. License: cái gì dùng được cho prototype kỹ thuật
 
@@ -211,19 +212,13 @@ Nguồn: [MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMater
 
 ### Texture thử và nén
 
-- **Ứng viên texture thứ hai:** [Khronos SheenCloth README](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenCloth/README.md) mô tả vải kỹ thuật với base-color, ORM, normal và sheen; texture 256 × 256 lặp 30 lần mỗi trục. Geometry cố ý nặng, không đưa nguyên mesh vào bản thử khi chưa đo. [License](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenCloth/LICENSE.md) ghi asset CC0, metadata CC-BY-4.0. Chỉ là ứng viên để thử thay texture trên SheenChair, chưa tải, chọn hoặc áp dụng; không đại diện wool vest thật.
+- **Ứng viên texture thứ hai:** [Khronos SheenCloth README](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenCloth/README.md) mô tả vải kỹ thuật với base-color, ORM, normal và sheen; texture 256 × 256 lặp 30 lần mỗi trục. Geometry cố ý nặng, không đưa nguyên mesh vào bản thử khi chưa đo. [License](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/SheenCloth/LICENSE.md) ghi asset CC0, metadata CC-BY-4.0. Đã đo dung lượng ở [metric ticket 74](../../plan/tasks/done/74-vest-asset-brief/metric.md), chưa áp lên model nào; không đại diện wool vest thật.
 - **Nén texture:** [Khronos KTX Developer Guide](https://github.com/KhronosGroup/3D-Formats-Guidelines/blob/main/KTXDeveloperGuide.md). So ETC1S cho bản đồ màu và UASTC cho normal/phi màu, kiểm tra lại hình sau nén; không chọn một codec cho tất cả chỉ vì dung lượng nhỏ. Cần cấu hình loader tương ứng.
 - [GLTFLoader](https://threejs.org/docs/pages/GLTFLoader.html) không tự tạo UI vải; variants cần logic/plugin phù hợp, KTX2 cần loader. Chọn đổi texture hay variants từ thử nghiệm và nhu cầu dữ liệu, không từ số sao của demo.
 
-### Checklist cho brief thuê dựng model sau prototype
+### Brief cho người dựng model
 
-1. Một hình dáng đã chốt, các vùng material có tên ổn định; chưa đặt làm mọi phom/ve.
-2. Kích thước và hướng UV được đối chiếu bằng texture caro kiểm tra, gồm thân, tay, ve, quần và gile nếu có.
-3. Mỗi bộ map có nguồn/quyền sử dụng, kích thước họa tiết tham chiếu và vai trò màu rõ.
-4. Kiểm tra hình trước/cạnh/sau, cận và xa, khi xoay, sau nén và sau đổi A → B → A.
-5. Với vải thật, đối chiếu ảnh/mẫu dưới ánh sáng cố định; báo rõ giới hạn màu màn hình. Chưa đặt ngân sách byte hoặc ngưỡng màu trước khi đo.
-
-Blender glTF manual không truy cập được trong lượt khảo sát bổ sung; không dùng phần chưa đọc để xác nhận pipeline exporter. Chưa có benchmark hay kết luận mô phỏng vải vật lý.
+Yêu cầu mesh, UV, vật liệu, dung lượng và nghiệm thu nằm ở [brief asset](vest-asset-brief.md). Chưa đọc được Blender glTF manual; không dùng phần chưa đọc để xác nhận pipeline exporter. Chưa có benchmark hay kết luận mô phỏng vải vật lý.
 
 ## Bảng so sánh model-viewer và R3F cho Trình thiết kế 3D
 
@@ -237,7 +232,7 @@ Blender glTF manual không truy cập được trong lượt khảo sát bổ su
 | Hòa vào stack hiện có (three 0.187, R3F) | Thêm custom element và bản three riêng; peer `three ^0.183`                 | Đã cài                                        |
 | Kiểm soát state thương mại ngoài canvas  | Qua thuộc tính và sự kiện                                                   | Qua prop                                      |
 
-Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng làm **phép đối chiếu** cho a11y, poster, tone mapping và AR, kể cả khi Trình thiết kế 3D cuối cùng dùng R3F vì đã có sẵn dependency và cần tự do về vải/ve áo.
+Kết luận của [report ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/report.md#kết-luận): giữ R3F + three, tải bằng `GLTFLoader` trực tiếp; chưa đối chiếu với model-viewer và không thấy lý do phải đổi. model-viewer vẫn là mẫu tham khảo cho a11y, poster, tone mapping và AR.
 
 ## Danh sách đọc trước (3 đến 5)
 
@@ -251,16 +246,14 @@ Nhận định (chưa kiểm chứng bằng thử nghiệm): model-viewer đáng
 
 ### Câu hỏi còn mở
 
-- ~~Đổi vải làm bằng texture swap hay `KHR_materials_variants`?~~ Chốt 2026-12-05: texture lấy từ dữ liệu vải, tải khi chọn; không nhúng biến thể vào model ([Trình thiết kế 3D](../../../canonical/business/product-3d-viewer.md#vải-và-màu-minh-họa)).
-- AR ngoài phạm vi prototype kỹ thuật đầu tiên (người dùng chốt 2026-12-04 trong [ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/spec.md)); nhu cầu AR cho các bản sau chưa chốt, không dùng nó làm yêu cầu bắt buộc khi chọn stack bản thử này.
-- Tự host Draco/Meshopt/KTX2 decoder ở đâu (`public/`) và service worker hiện tại có cache chúng không? Source owner là [src/pwa/sw.ts](../../../../src/pwa/sw.ts); đối chiếu cấu hình production trong [next.config.ts](../../../../next.config.ts), không kết luận offline từ dev server.
-- Ngân sách dung lượng model cho suit là bao nhiêu? Không nguồn nào cho con số; phải đo trên mạng chậm.
-- `NeutralToneMapping` trong R3F 9.8.2 + three 0.187.0 có đặt qua `gl` prop hay `onCreated`, và có thay đổi gì so với ACES trên màu vải mẫu?
+- AR ngoài phạm vi prototype kỹ thuật đầu tiên ([ticket 73](../../plan/tasks/done/73-pdp-3d-viewer-prototype/spec.md)); nhu cầu AR cho các bản sau chưa chốt, không dùng nó làm yêu cầu bắt buộc khi chọn stack.
+- File `.glb` và `.ktx2` đã có cache riêng `3d-assets` trong service worker ([src/pwa/asset-3d.ts](../../../../src/pwa/asset-3d.ts)). Decoder Draco và KTX2 tự host ở đâu và có cần cache không: chưa chốt.
+- Màu vải mẫu dưới `NeutralToneMapping` so với ACES chưa được so.
 - Cách dọn texture khi danh sách vải lớn (mục 6) và có cần kiểm tra rò rỉ GPU tự động trong E2E không.
 
 ### Chưa xác minh
 
-- Không chạy thử mã nào: mọi nhận định về hành vi (phím, dispose, tối ưu) dựa trên đọc source và tài liệu, không có benchmark hay kết quả chạy.
+- Tài liệu này không chạy mã: nhận định về phím và dispose dựa trên đọc source. Kết quả chạy thử nằm ở report ticket 73 và metric ticket 74.
 - Source R3F/drei/three đọc ở nhánh mặc định mới nhất, chưa đối chiếu từng API với bản Storefront pin (R3F 9.8.2, drei 10.7.9, three 0.187.0).
 - License và nguồn gốc `shoe-draco.glb`, `shirt_baked_*.glb` trong `pmndrs/examples`: không tìm thấy thông tin trong repo.
 - License chi tiết từng model Khronos ngoài các model đã mở; mới đếm sơ bộ từ `REUSE.toml`. Số mục "ít nhất 2 NC" lấy từ các giá trị `CC-BY-NC-SA-4.0` và `CC-BY-4.0 AND CC-BY-NC-4.0`, chưa đối chiếu từng thư mục.

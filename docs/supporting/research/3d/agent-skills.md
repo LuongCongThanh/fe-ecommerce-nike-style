@@ -27,39 +27,42 @@ Các đánh giá phù hợp dưới đây là nhận định từ README và sou
 | [Scroll World](https://github.com/oso95/scroll-world/blob/main/skills/scroll-world/SKILL.md) | Tạo ảnh/video dựng sẵn, tua video theo vị trí scroll; có dịch vụ render phát sinh chi phí                                                                                                          | Không phù hợp cho thao tác xoay model tự do. Chỉ cân nhắc riêng cho landing page điện ảnh                                                 |
 | [Canvas UI](https://github.com/DavidHDev/canvas-ui)                                          | Thư viện hiệu ứng WebGL/WebGPU; object renderer nhận GLB/glTF. Live HTML và Universal có đường render khác nhau                                                                                    | Thử nghiệm hiệu ứng chọn lọc; không mặc định dùng shader chrome/glass làm sai chất liệu sản phẩm. Live HTML có giới hạn trình duyệt riêng |
 
-## Ba skill bổ sung được khảo sát
+## Bốn skill bổ sung
 
-Phần này giải thích công dụng để tham khảo và không yêu cầu cài đặt. `web-design-guidelines` của Vercel đã được đưa vào [Danh sách 1](#danh-sách-1-skill-đang-xem-xét-chưa-cài); prototype và Uizze vẫn chỉ để tham khảo.
+`web-design-guidelines` của Vercel đã vào [Danh sách 1](#danh-sách-1-skill-đang-xem-xét-chưa-cài); ba skill còn lại chỉ để tham khảo.
 
 | Skill                                                                                                                         | Công dụng                                                                                                                 | Ví dụ trong Storefront                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | [web-design-guidelines — Vercel](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md) | Review code UI theo Web Interface Guidelines về accessibility, tương tác và chất lượng web; trả findings theo `file:line` | Kiểm tra nút “Xem 3D”, focus bàn phím, form chọn size, loading và thông báo lỗi                         |
 | [prototype — Matt Pocock](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md)               | Tạo bản thử dùng tạm để trả lời một câu hỏi về logic/state model hoặc thiết kế UI                                         | Thử trạng thái tải/lỗi của Trình thiết kế 3D trước khi triển khai; vị trí trong gallery đã chốt ở brief |
 | [ui-taste — Uizze](https://uizze.sh/.well-known/skills/ui-taste/SKILL.md)                                                     | Hướng dẫn bố cục, hierarchy, hình ảnh, polish và kiểm tra giao diện đã render; có các playbook theo loại công việc        | Nghiên cứu cách trình bày trang sản phẩm, rồi áp dụng bằng component và visual system hiện có           |
+| [frontend-design — Anthropic](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)                 | Hướng dẫn art direction, typography, bố cục, nội dung, motion có chủ đích và tự critique khi xây hoặc thiết kế lại UI     | Phương án visual mới cho một trang atelier, đặt dưới director và giữ DESIGN.md, token, font             |
 
 ### Phân biệt vai trò
 
 - **Vercel:** kiểm tra giao diện có vấn đề gì. Bộ quy tắc nằm trong `references/command.md` của skill, là snapshot pin theo commit `434b7f9` của `vercel-labs/web-interface-guidelines` kèm SHA-256; SKILL.md yêu cầu không lấy quy tắc từ mạng (đọc tại commit `53b6e3d` của `vercel-labs/agent-skills`, 2026-11-09).
 - **Prototype:** thử phương án để biết nên làm thế nào. Bản thử phục vụ một câu hỏi rõ ràng, không mặc định trở thành code production.
 - **Uizze:** hướng dẫn giao diện nên trông và hoạt động ra sao, từ reference đến triển khai và visual review. Skill miễn phí; MCP lấy reference/material là dịch vụ tùy chọn, tách khỏi việc cài skill. Xem [tài liệu Uizze](https://uizze.com/docs).
+- **frontend-design:** hướng dẫn cho agent, không phải UI component library hay skill chuyên Three.js.
 
-Nhận định: Vercel bổ sung checklist review (đã đưa vào Danh sách 1); prototype hữu ích trước khi triển khai Trình thiết kế 3D; Uizze chồng lấn đáng kể với UI/UX Pro Max và Impeccable nên dùng chọn lọc dưới director hiện có. Cả ba hỗ trợ quy trình UI, không phải bộ hướng dẫn chuyên về tải model, vật liệu hoặc tối ưu scene Three.js.
+Nhận định: prototype hữu ích trước khi triển khai Trình thiết kế 3D. Uizze và frontend-design chồng lấn đáng kể với UI/UX Pro Max và Impeccable, nên chỉ dùng chọn lọc dưới director hiện có. Cả bốn hỗ trợ quy trình UI, không hướng dẫn tải model, vật liệu hay tối ưu scene Three.js.
 
-### Lệnh tham khảo
+### Lệnh cài
 
-Các lệnh dưới đây chỉ minh họa nguồn cài, không phải bước triển khai đã được chốt:
+Chưa chốt cài skill nào ở đây; lệnh chỉ ghi nguồn cài.
 
 ```bash
 npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines
 npx skills add https://github.com/mattpocock/skills --skill prototype
 npx skills add https://uizze.sh/
+npx skills add https://github.com/anthropics/skills --skill frontend-design
 ```
 
-Repo hiện có `prototype` từ Emil Kowalski; đó là nguồn khác với skill cùng tên của Matt Pocock. Nếu sau này chốt cài bản Matt, cần xử lý trùng tên có chủ đích. Endpoint Uizze hiện cung cấp `ui-taste` và `ios-design`; với Storefront, mục được đánh giá ở đây là `ui-taste`.
+Repo đã có `prototype` từ Emil Kowalski, khác nguồn với skill cùng tên của Matt Pocock; cài bản Matt phải xử lý trùng tên. Endpoint Uizze cung cấp `ui-taste` và `ios-design`; với Storefront chỉ đánh giá `ui-taste`.
 
 ## Danh sách 1: skill đang xem xét, chưa cài
 
-Danh sách này chỉ để xem xét: chưa cài, chưa pin và chưa phải bộ skill đã chốt. Cột "Hiện có" ghi kết quả kiểm kê ngày 2026-12-03. Cột "Commit tham chiếu" là commit mới nhất của nhánh mặc định upstream lúc ghi (2026-12-03), dùng để đối chiếu nếu sau này cài; khi cài, `skills-lock.json` mới là nguồn pin.
+Cột "Hiện có" ghi kết quả kiểm kê ngày 2026-12-03. Cột "Commit tham chiếu" là commit mới nhất của nhánh mặc định upstream ngày đó; khi cài, `skills-lock.json` mới là nguồn pin.
 
 | #   | Skill                          | Vai trò dự kiến                                                    | Hiện có                                                                                                           | Commit tham chiếu |
 | --- | ------------------------------ | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------- |
@@ -69,34 +72,20 @@ Danh sách này chỉ để xem xét: chưa cài, chưa pin và chưa phải b�
 | 4   | GSAP Skills                    | Chuyển động theo cuộn ở các trang có scene (ADR 0009, 2026-12-05)  | Chỉ ở thư mục skill toàn cục                                                                                      | `aed9cfd`         |
 | 5   | web-design-guidelines (Vercel) | Checklist review code UI: accessibility, tương tác, chất lượng web | Chưa có                                                                                                           | `53b6e3d`         |
 
-Năm skill; GSAP đã được chọn cho chuyển động theo cuộn theo ADR 0009; “shortlist” chỉ có nghĩa là danh sách đang xem xét. Chưa quyết định cài đặt hoặc thêm dependency. Stack/prototype theo brief, kỹ thuật model theo tài liệu tham chiếu; không định nghĩa lại ở đây.
+GSAP Skills hỗ trợ chuyển động theo cuộn mà [ADR 0009](../../../canonical/adr/0009-scroll-motion-gsap-and-lenis.md) đã chọn.
 
 ## Áp dụng trong repository này
-
-### Nguồn bổ sung: Anthropic frontend-design
-
-[SKILL.md chính thức](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) hướng dẫn art direction, typography, bố cục, nội dung, motion có chủ đích và tự critique khi xây hoặc thiết kế lại UI. Đây là hướng dẫn cho agent; không phải UI component library hay skill chuyên Three.js.
-
-Nhận định cho Storefront: hữu ích khi cần một phương án visual mới, nhưng chồng lấn vai trò với UI/UX Pro Max và Impeccable. Chưa cần thêm vào bộ ưu tiên đã chốt. Nếu dùng sau này, đặt dưới director hiện có và giữ DESIGN.md, token, font và commerce behavior của dự án. Lệnh `npx skills add https://github.com/anthropics/skills --skill frontend-design` chọn skill này để cài qua Skills CLI; phiên này chỉ giải thích, chưa chạy lệnh cài.
 
 Kiểm kê ngày 2026-12-03:
 
 - Đã có trong `.agents/skills/` và pin trong `skills-lock.json`: `emil-design-eng`, `improve-animations`, `review-animations`, `find-animation-opportunities`, `animation-vocabulary`, `apple-design` (Emil), `prototype`, `hallmark`.
-- Chỉ có ở thư mục skill toàn cục trên máy, chưa pin: `animate`, `animation-performance`, `animate-expo`, toàn bộ `gsap-*`, `ui-ux-pro-max`, `impeccable`.
+- Chỉ có ở thư mục skill toàn cục trên máy, chưa pin: `animate`, `animation-performance`, `animate-expo`, toàn bộ `gsap-*`, `ui-ux-pro-max`, `impeccable`. Có file trên máy không đồng nghĩa mọi harness tự expose skill đó.
 - Chưa có ở đâu: `web-design-guidelines` (Vercel).
 
-Có file trên máy không đồng nghĩa mọi harness tự expose skill đó.
+[UI workflow](../../../agents/ui-workflow.md) và skill `fashion-storefront-ui-director` tại `.agents/skills/` đã định tuyến UI/UX Pro Max, Impeccable, Emil và GSAP theo từng loại công việc; với skill chưa pin, director đọc source nếu harness không expose và ghi giới hạn. Director là đầu mối, `DESIGN.md` giữ hợp đồng visual; skill bên ngoài được gọi cho một bước cụ thể.
 
-Nếu chốt cài project-local, tuân thủ [ADR về skill upstream](../../../canonical/adr/0002-external-skills-byte-identical-to-upstream.md): giữ skill ngoài byte-identical với upstream đã pin; hướng dẫn riêng của Storefront đặt trong wrapper của dự án.
-
-[UI workflow](../../../agents/ui-workflow.md) và skill `fashion-storefront-ui-director` tại `.agents/skills/` đã định tuyến UI/UX Pro Max, Impeccable, Emil và GSAP theo từng loại công việc; với skill chưa pin, director đọc source nếu harness không expose và ghi giới hạn. Không cần tạo một workflow cạnh tranh.
-
-Đề xuất: dùng director làm đầu mối, `DESIGN.md` giữ hợp đồng visual; các skill bên ngoài là công cụ được gọi cho một bước cụ thể. Nếu cần bổ sung skill vào repository, `.agents/skills/` là nguồn chuẩn và chỉ cập nhật các mirror được chọn theo `AGENTS.md`.
-
-Đây là đề xuất trong phiên phỏng vấn, chưa phải xác nhận cài skill hay thay đổi policy của repository.
+Cài skill project-local theo [ADR 0002](../../../canonical/adr/0002-external-skills-byte-identical-to-upstream.md): giữ skill ngoài byte-identical với upstream đã pin, hướng dẫn riêng của Storefront đặt trong wrapper. `.agents/skills/` là nguồn chuẩn; chỉ cập nhật các mirror được chọn theo `AGENTS.md`.
 
 ## Câu hỏi còn mở và chưa xác minh
 
-- Có cài/pin skill nào trong Danh sách 1 vào repository không?
-
-Chưa cài skill, thêm dependency hay tạo ADR. Lựa chọn skill có thể thay đổi dễ dàng nên hiện chưa cần ADR. Câu hỏi về Trình thiết kế 3D và prototype nằm ở [Brief Trình thiết kế 3D](viewer-brief.md).
+- Có cài và pin skill nào trong Danh sách 1 vào repository không? Lựa chọn skill dễ đổi nên chưa cần ADR. Câu hỏi về Trình thiết kế 3D nằm ở [Brief Trình thiết kế 3D](viewer-brief.md).
