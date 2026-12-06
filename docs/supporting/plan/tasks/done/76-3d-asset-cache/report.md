@@ -1,13 +1,14 @@
 # Report 76
 
 - **PR:** #236
-- **Ngày merge:**
+- **Ngày merge:** 2026-12-05 (PR #236); sửa sau review ở PR tiếp theo
 
 ## Đã làm
 
-- `src/pwa/runtime-caching.ts`: rule cho file `.glb`/`.ktx2` cùng domain (so đuôi trên `pathname`, không phân biệt hoa thường, bỏ qua query) vào cache `3d-assets`: `CacheFirst`, `CacheableResponsePlugin` chỉ lưu 200, `ExpirationPlugin` 10 mục và 30 ngày. Rule đứng trước `defaultCache`; `src/pwa/sw.ts` dùng danh sách này.
+- `src/pwa/runtime-caching.ts`: rule cho file `.glb`/`.ktx2` cùng domain (so đuôi trên `pathname`, không phân biệt hoa thường, bỏ qua query) vào cache `3d-assets`: `CacheFirst`, `CacheableResponsePlugin` chỉ lưu 200, `ExpirationPlugin` 10 mục và 30 ngày, tính từ lần dùng cuối (`maxAgeFrom: 'last-used'`, như `defaultCache`; mặc định của Serwist là tính từ lúc tải). Rule đứng trước `defaultCache`; `src/pwa/sw.ts` dùng danh sách này.
+- `src/pwa/asset-3d.ts`: một nơi giữ mẫu đuôi file 3D và tên cache; rule, `next.config.ts` và hai test cùng import.
 - `next.config.ts`: `exclude` của Serwist bỏ `.glb`/`.ktx2` khỏi precache cả khi file được bundle từ `src/` (`/_next/static/media/`); giữ lại hai mục mặc định (`.map`, `manifest*.js`) vì đặt `exclude` sẽ thay mặc định.
-- E2E production `e2e/production/pwa.spec.ts`: `context.route` trả model giả, `fetch` hai lần, chỉ một request ra mạng và cache `3d-assets` có đúng file đó. Traceability thêm `SF-3D-02`.
+- E2E production `e2e/production/pwa.spec.ts`: `context.route` trả model giả, `fetch` lần một, chờ file vào cache (Serwist ghi cache sau khi đã trả response), `fetch` lần hai: chỉ một request ra mạng và cache `3d-assets` có đúng file đó. Traceability thêm `SF-3D-02`.
 - Architecture "3D trong storefront": quy ước tên `<tên>-<hash>.<đuôi>` (8 ký tự hex đầu SHA-256 nội dung), cache và lưu ý Playwright; bỏ dòng "Hiện chưa làm".
 
 ## Lệch so với spec và rủi ro còn lại
@@ -30,6 +31,8 @@ Không.
 - `pnpm test`: 99 file, 682 test xanh.
 - Build production với env của CI (`API_ORIGIN=http://127.0.0.1:4011`, `NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3101`), `pnpm check:no-msw`, `pnpm test:e2e:production`: 12 test xanh, gồm test cache 3D mới.
 - Manifest precache trước và sau khi thêm `exclude`: cùng 100 mục, không có `.map`.
+- `exclude` với file bundle thật: thêm tạm `new URL('./probe-bundle.glb', import.meta.url)` vào `ProductViewer3D.tsx`, build: file ra `/_next/static/media/probe-bundle.<hash>.glb` và không có trong `public/sw.js`. Đối chứng bỏ `ASSET_3D_FILE_PATTERN` khỏi `exclude`: file vào manifest. Đã hoàn tác.
+- Sau review PR: `playwright test e2e/production/pwa.spec.ts --repeat-each=10`: 20/20 xanh; `public/sw.js` có `maxEntries:10,maxAgeSeconds:2592e3,maxAgeFrom:"last-used"` cho `3d-assets`.
 
 ## Acceptance criteria: chạy tay
 

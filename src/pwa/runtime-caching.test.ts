@@ -4,6 +4,7 @@ import type { RuntimeCaching } from 'serwist';
 import { Strategy } from 'serwist';
 import { describe, expect, it } from 'vitest';
 
+import { ASSET_3D_CACHE_NAME } from '@/pwa/asset-3d';
 import { runtimeCaching } from '@/pwa/runtime-caching';
 
 const ORIGIN = 'https://shop.example';
@@ -38,10 +39,15 @@ function cacheFor(href: string): string | undefined {
 }
 
 describe('runtimeCaching', () => {
+  // Written out on purpose: renaming the cache strands every file customers already have in the old one.
+  it('keeps the 3D cache name stable', () => {
+    expect(ASSET_3D_CACHE_NAME).toBe('3d-assets');
+  });
+
   it('puts same-origin .glb and .ktx2 files in the 3D cache', () => {
-    expect(cacheFor(`${ORIGIN}/models/vest-a1b2c3d4.glb`)).toBe('3d-assets');
-    expect(cacheFor(`${ORIGIN}/models/textures/wool-a1b2c3d4.ktx2`)).toBe('3d-assets');
-    expect(cacheFor(`${ORIGIN}/models/VEST-A1B2C3D4.GLB?v=2`)).toBe('3d-assets');
+    expect(cacheFor(`${ORIGIN}/models/vest-a1b2c3d4.glb`)).toBe(ASSET_3D_CACHE_NAME);
+    expect(cacheFor(`${ORIGIN}/models/textures/wool-a1b2c3d4.ktx2`)).toBe(ASSET_3D_CACHE_NAME);
+    expect(cacheFor(`${ORIGIN}/models/VEST-A1B2C3D4.GLB?v=2`)).toBe(ASSET_3D_CACHE_NAME);
   });
 
   // `defaultCache` differs between production and other builds, so compare against it directly.
@@ -52,7 +58,7 @@ describe('runtimeCaching', () => {
     `${ORIGIN}/vi/products/vest-glb`,
     `${ORIGIN}/api/v1/products`,
   ])('leaves %s to the default rules', (href) => {
-    expect(cacheFor(href)).not.toBe('3d-assets');
+    expect(cacheFor(href)).not.toBe(ASSET_3D_CACHE_NAME);
     expect(ruleFor(runtimeCaching, href)).toBe(ruleFor(defaultCache, href));
   });
 });
