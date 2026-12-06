@@ -185,7 +185,7 @@ Trước khi đưa 3D vào Storefront, kiểm theo [Commerce interaction checks]
 
 ## 8. Từ Trình thiết kế 3D đến scene trang chủ (ticket 68, 69)
 
-Scene trang chủ là một tấm vải trừu tượng nằm phía sau trang, đổi góc theo scroll qua phần 1–4. Kế hoạch ở [Trang chủ atelier 3D](../../plan/atelier-home-3d.md), quyết định ở [ADR 0006](../../../canonical/adr/0006-home-scroll-driven-3d-page.md), hiện trạng và quy tắc ở [Architecture — 3D trong storefront](../../../canonical/architecture/README.md#3d-trong-storefront). Bảng dưới nối từng phần đã học với code trong `src/app/[locale]/(shop)/home/_lib/components/scene/`.
+Scene trang chủ là một tấm vải trừu tượng nằm phía sau trang, đổi góc theo scroll qua phần 1–4. Kế hoạch ở [Trang chủ atelier 3D](../../plan/initiatives/atelier-home-3d/map.md), quyết định ở [ADR 0006](../../../canonical/adr/0006-home-scroll-driven-3d-page.md), hiện trạng và quy tắc ở [Architecture — 3D trong storefront](../../../canonical/architecture/README.md#3d-trong-storefront). Bảng dưới nối từng phần đã học với code trong `src/app/[locale]/(shop)/home/_lib/components/scene/`.
 
 | Đã học ở                       | Trang chủ làm gì                                                                                                                                                                                                                                       | Đọc ở                                           |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
@@ -205,4 +205,4 @@ Hai lỗi đã gặp khi làm ticket 68, 69: wrapper của R3F mặc định nh�
 - Asset 3D cho web và validator. [Khronos glTF](https://www.khronos.org/gltf/) · [glTF Validator](https://github.khronos.org/glTF-Validator/)
 - Chuyển từ API Three.js sang JSX và render theo yêu cầu. [R3F Introduction](https://r3f.docs.pmnd.rs/getting-started/introduction) · [Scaling performance](https://r3f.docs.pmnd.rs/advanced/scaling-performance)
 - Quy định và hiện trạng 3D trong repo. [Architecture — 3D](../../../canonical/architecture/README.md#3d-trong-storefront) · [ADR 0006](../../../canonical/adr/0006-home-scroll-driven-3d-page.md) · [DESIGN.md](../../../../DESIGN.md)
-- Hướng trải nghiệm và tham chiếu. [Brief Trình thiết kế 3D](viewer-brief.md) · [Tham chiếu Storefront 3D](references.md) · [Khảo sát skill](agent-skills.md) · [Trang chủ atelier 3D](../../plan/atelier-home-3d.md)
+- Hướng trải nghiệm và tham chiếu. [Brief Trình thiết kế 3D](viewer-brief.md) · [Tham chiếu Storefront 3D](references.md) · [Khảo sát skill](agent-skills.md) · [Trang chủ atelier 3D](../../plan/initiatives/atelier-home-3d/map.md)

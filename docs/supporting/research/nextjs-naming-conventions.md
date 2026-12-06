@@ -3,8 +3,8 @@
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật.
 
 - Ngày khảo sát: 2026-11-24
-- Trạng thái: Đang mở. Khuyến nghị để thảo luận
-- Quyết định ở: [rule map](../../canonical/conventions/code-conventions.md)
+- Trạng thái: Đã dùng cho [ADR 0001](../../canonical/adr/0001-domain-modules-and-readable-names.md) (24/11/2026). Hậu tố `.service.ts`, `.schema.ts`, `.store.ts`, `.types.ts` vẫn được dùng; các đường dẫn `src/modules` và public entry trong file này đã bị [ADR 0003](../../canonical/adr/0003-route-local-screen-code.md) thay
+- Quyết định ở: [rule map](../../canonical/conventions/code-conventions.md), ADR 0001, ADR 0003
 
 Phạm vi: tên file, folder, symbol và import; chưa đổi source hoặc rule owner.
 Đây là ghi chú nghiên cứu và khuyến nghị, không tự ban hành convention mới.

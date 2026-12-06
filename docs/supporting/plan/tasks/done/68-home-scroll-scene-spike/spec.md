@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `docs/68-home-scroll-scene-spike`
 
-Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md), trước giai đoạn 1.
+Part of: [Kế hoạch trang chủ 3D atelier](../../../initiatives/atelier-home-3d/map.md), trước giai đoạn 1.
 
 ## Problem Statement
 

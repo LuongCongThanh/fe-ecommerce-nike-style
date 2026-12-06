@@ -14,20 +14,20 @@ Bắt đầu với [quickstart](../README.md). [CONTRIBUTING](../CONTRIBUTING.md
 
 ## Tài liệu chính thống
 
-| Thư mục                                                             | Nội dung                                                                                                                                                                                              |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [canonical/business/](canonical/business/overview.md)               | Tính năng hiện có, API thật và mock; [trang chủ atelier](canonical/business/atelier-home.md), [May đo](canonical/business/tailoring.md), [Trình thiết kế 3D](canonical/business/product-3d-viewer.md) |
-| [canonical/architecture/](canonical/architecture/README.md)         | Cấu trúc code, state, runtime; [tích hợp API](canonical/architecture/api-integration.md): proxy, contract, SSR reader, cutover                                                                        |
-| [canonical/conventions/](canonical/conventions/code-conventions.md) | Bản đồ convention và checklist trước/sau khi tạo file                                                                                                                                                 |
-| [canonical/testing/](canonical/testing/strategy.md)                 | Test gì, ở tầng nào; [traceability](canonical/testing/traceability.md)                                                                                                                                |
-| [canonical/adr/](canonical/adr/)                                    | Quyết định kiến trúc và lý do lựa chọn. ADR mới tạo ở đây, đánh số tiếp theo số lớn nhất                                                                                                              |
+| Thư mục                                                             | Nội dung                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [canonical/business/](canonical/business/overview.md)               | Tính năng hiện có, API thật và mock; [trang chủ atelier](canonical/business/atelier-home.md), [May đo](canonical/business/tailoring.md), [Trình thiết kế 3D](canonical/business/product-3d-viewer.md)                                                                                                                                           |
+| [canonical/architecture/](canonical/architecture/README.md)         | Cấu trúc code, state, runtime; [tích hợp API](canonical/architecture/api-integration.md): proxy, contract, SSR reader, cutover                                                                                                                                                                                                                  |
+| [canonical/conventions/](canonical/conventions/code-conventions.md) | Bản đồ convention và checklist trước/sau khi tạo file                                                                                                                                                                                                                                                                                           |
+| [canonical/testing/](canonical/testing/strategy.md)                 | Test gì, ở tầng nào; [traceability](canonical/testing/traceability.md)                                                                                                                                                                                                                                                                          |
+| [canonical/adr/](canonical/adr/)                                    | Quyết định kiến trúc và lý do lựa chọn. ADR mới tạo ở đây, đánh số tiếp theo số lớn nhất, viết tiếng Việt theo [chuẩn ngôn ngữ](agents/docs-structure.md#ngôn-ngữ): frontmatter `status`, đoạn bối cảnh, rồi `## Quyết định`, `## Các phương án đã cân nhắc`, `## Hệ quả`. ADR 0003–0009 giữ nguyên tiếng Anh như lúc viết (workspace ADR 0004) |
 
 ## Tài liệu bổ trợ
 
-| Thư mục                                               | Nội dung                                                                                                                                                                                                 |
-| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [supporting/plan/](supporting/plan/README.md)         | Ticket theo `todo`, `done`, `wontfix`; mục "Thứ tự thực hiện" giữ việc chưa làm. Thiết kế migration đã triển khai: [ticket 16 — design](supporting/plan/tasks/done/16-storefront-refactor-map/design.md) |
-| [supporting/research/](supporting/research/README.md) | Nghiên cứu, không tự trở thành yêu cầu triển khai                                                                                                                                                        |
+| Thư mục                                               | Nội dung                                                                                                                                                                                                                                                                                      |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [supporting/plan/](supporting/plan/README.md)         | Ticket theo `todo`, `done`, `wontfix`; mục "Thứ tự thực hiện" giữ việc chưa làm. Bản đồ Initiative: [3D atelier](supporting/plan/initiatives/atelier-home-3d/map.md). Thiết kế migration đã triển khai: [ticket 16 — design](supporting/plan/tasks/done/16-storefront-refactor-map/design.md) |
+| [supporting/research/](supporting/research/README.md) | Nghiên cứu, không tự trở thành yêu cầu triển khai                                                                                                                                                                                                                                             |
 
 Khi thay đổi code, cập nhật đúng tài liệu sở hữu nội dung đó. `spec.md` giữ trạng thái ticket; không dùng roadmap hoặc báo cáo làm bằng chứng một tính năng đã chạy với API thật.
 
@@ -44,13 +44,14 @@ docs/
 │   ├── conventions/    # code-conventions
 │   └── testing/        # strategy, traceability
 └── supporting/         # TÀI LIỆU BỔ TRỢ
-    ├── plan/           # README, tasks/{todo,done,wontfix}
+    ├── plan/           # README, initiatives/, tasks/{todo,done,wontfix}
     └── research/       # README; Next.js, 3d/, atelier/
 ```
 
 ## Khác biệt của repo này
 
+- Storefront đóng ticket sau khi PR merge, không đóng trong PR của ticket như bước 9 của [ticket-flow](agents/ticket-flow.md): ticket ở `review` khi PR mở, rồi một PR docs nhỏ đặt `done` và dời sang `done/` ([tracker](agents/issue-tracker.md#vòng-đời-delivery)).
 - `canonical/business/` giữ capability hiện có (`overview.md`) và quyết định sản phẩm của Storefront (atelier, May đo, Trình thiết kế 3D). Luật nghiệp vụ đầy đủ thuộc Backend.
-- Ticket có thêm `manifest.md` (danh sách file trong phạm vi) và có thể có `handoff.md` do `agent-run` để lại.
+- Ticket có thêm `manifest.md` (danh sách file trong phạm vi) và có thể có `handoff.md` do `agent-run` để lại. Hồ sơ Wayfinder 07 và 16–21 trong `tasks/done/` giữ artifact riêng (`commerce-context.md`, `design.md`, `inventory.md`, `boundaries.md`, `runtime.md`, `verification.md`, `delivery.md`); ticket UI có thể kèm ảnh chụp màn hình làm bằng chứng.
 - `pnpm docs:check` kiểm tra link, anchor, frontmatter ticket và các đường dẫn đã bỏ (`scripts/check-docs.ts`). Thư mục ticket do `scripts/agent-run/tasks.ts` quy định.
 - Không có `supporting/archive/`: tài liệu hết hiệu lực được xóa và đưa đường dẫn vào danh sách đã bỏ của `docs:check`.

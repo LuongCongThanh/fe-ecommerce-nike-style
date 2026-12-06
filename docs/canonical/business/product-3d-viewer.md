@@ -25,7 +25,7 @@ Quyết định sản phẩm cho Trình thiết kế 3D, chốt với người d
   | 2   | Kiểu ve               | Đổi riêng mesh phần ve, chỉ ở Kiểu vest có ve                                                          |
   | 3   | Phom                  | Một model cho mỗi Kiểu vest × Phom                                                                     |
 
-- Nếu báo giá dựng đủ các Kiểu vest quá cao, đợt 1 chỉ dựng kiểu cổ điển (mặc định); kiểu khác hiện bằng ảnh rồi lên 3D dần. Danh sách Kiểu vest theo [May đo](tailoring.md#tuỳ-chọn-giá-và-thanh-toán).
+- Nếu báo giá dựng đủ các Kiểu vest quá cao, đợt 1 chỉ dựng kiểu cổ điển (mặc định); kiểu khác hiện bằng ảnh rồi lên 3D dần. Danh sách Kiểu vest theo [May đo](tailoring.md#kiểu-vest).
 
 - Nhóm tuỳ chọn theo [May đo](tailoring.md#tuỳ-chọn-giá-và-thanh-toán).
 - Trình thiết kế 3D nằm ngay trong gallery, không mở modal. Có nút "Quay về ảnh".

@@ -1,10 +1,10 @@
 # Tracker: task Markdown cục bộ
 
-Owner: maintainer. Canonical schema/lifecycle của task; GitHub dùng cho PR/review, không dùng Issues. `spec.md` giữ trạng thái; [index](../supporting/plan/README.md) chỉ điều hướng.
+Owner: maintainer. File này là nguồn chuẩn cho schema và vòng đời task. GitHub chỉ dùng cho PR và review, không dùng Issues. `spec.md` giữ trạng thái; [chỉ mục plan](../supporting/plan/README.md) chỉ điều hướng.
 
 ## Schema và artifact
 
-Đường dẫn task chưa hoàn tất: `docs/supporting/plan/tasks/todo/<NN>-<kebab-name>/spec.md`; task hoàn tất ở `docs/supporting/plan/tasks/done/`, ticket có quyết định hủy/bỏ ở `docs/supporting/plan/tasks/wontfix/`. Nhóm thư mục không thay thế trạng thái chi tiết trong spec. Blocker là tên thư mục chính xác. Không đổi identity hay basename để dọn docs.
+Task chưa hoàn tất nằm ở `docs/supporting/plan/tasks/todo/<NN>-<kebab-name>/spec.md`, task hoàn tất ở `docs/supporting/plan/tasks/done/`, ticket đã quyết định bỏ ở `docs/supporting/plan/tasks/wontfix/`. Thư mục nhóm không thay cho trạng thái chi tiết trong spec. Blocker ghi bằng đúng tên thư mục. Không đổi số hay tên thư mục chỉ để dọn tài liệu.
 
 ```yaml
 ---
@@ -20,44 +20,70 @@ allow-test-changes: false
 ---
 ```
 
-Parser là subset frontmatter, không phải YAML tổng quát: flat key:value, blocker inline/dash list và nested approved.files/commands. `approved` là danh sách quyền file/lệnh do người cấp, không phải bool sign-off spec. Bỏ trống/false không cấp quyền. Runner đọc lúc startup và chuyển sang AGENT_APPROVED; không mở khóa secret/stop file. `retro-turns` là số lượt bổ sung người cấp khi retro hết hạn, không phải token/lượt agent đã dùng. `allow-test-changes: true` cho phép refactor sửa test cũ theo gate hiện hành.
+Parser chỉ đọc một tập con của frontmatter, không phải YAML đầy đủ: cặp `key: value` phẳng, `blocked-by` dạng inline hoặc danh sách gạch đầu dòng, và `approved.files` / `approved.commands` lồng một cấp.
 
-Body delivery: `# Spec NN: title`, `Branch:`, Problem Statement, Solution, Acceptance criteria. Tạo mới ở todo, thêm index; giữ status khi chỉ sửa nội dung. Đọc spec rồi plan/report/handoff và diff trước khi tiếp tục. Đọc GLOSSARY root nếu có và tài liệu owner theo chủ đề; dùng từ vựng chuẩn, báo xung đột thay vì tự đổi domain.
+- `approved` là danh sách file và lệnh người cấp thêm cho task, không phải dấu duyệt spec. Để trống hoặc `false` thì không cấp gì. Runner đọc lúc khởi động và chuyển vào biến `AGENT_APPROVED`; quyền này không mở khoá file secret hay stop file.
+- `retro-turns` là số lượt người cấp thêm khi bước retro hết lượt, không phải số token hay số lượt agent đã dùng.
+- `allow-test-changes: true` cho phép task refactor sửa test cũ, trong giới hạn của gate hiện hành.
 
-Artifact: plan.md trước code (steps/seams/risks), report.md trước implementer trả ok, metric.md cho trước/sau và bảng token, handoff.md cho việc dang dở. Không xóa artifact khi còn resume/PR/blocker hoặc evidence độc nhất. Comment append dưới `## Comments` có ngày, không viết lại lịch sử. Bare `#42` trên GitHub là PR, task dùng folder name.
+Body của task delivery gồm `# Spec NN: <tiêu đề>`, dòng `Branch:`, rồi các mục Problem Statement, Solution và Acceptance criteria. Task mới tạo trong `todo/` và thêm vào chỉ mục. Khi chỉ sửa nội dung, giữ nguyên `status`.
+
+Trước khi tiếp tục một task: đọc spec, rồi `plan.md`, `report.md`, `handoff.md` nếu có, và diff hiện tại. Đọc `GLOSSARY.md` ở gốc repo và tài liệu owner theo chủ đề; dùng đúng thuật ngữ, báo xung đột thay vì tự đổi nghĩa domain.
+
+| Artifact     | Khi nào                                             |
+| ------------ | --------------------------------------------------- |
+| `plan.md`    | Trước khi viết code: các bước, seam, rủi ro         |
+| `report.md`  | Trước khi implementer báo `ok`; cấu trúc ở mục dưới |
+| `metric.md`  | Số đo trước/sau và bảng token                       |
+| `handoff.md` | Việc còn dang dở khi lần chạy dừng                  |
+
+Không xoá artifact khi task còn có thể resume, còn PR mở, còn là blocker, hoặc artifact là bằng chứng duy nhất. Comment thêm vào cuối mục `## Comments`, có ngày; không viết lại comment cũ. Trên GitHub, `#42` là số PR; task gọi bằng tên thư mục.
 
 ## Vòng đời delivery
 
-`todo → ready-for-agent → in-progress → review → done`; khi dừng có needs-info/blocked/ready-for-human.
+`todo → ready-for-agent → in-progress → review → done`. Khi dừng giữa chừng, task có thể ở `needs-info`, `blocked` hoặc `ready-for-human`.
 
-| Status          | Ai đặt | Nghĩa                                |
-| --------------- | ------ | ------------------------------------ |
-| todo            | Người  | Cần làm rõ/triage                    |
-| ready-for-agent | Người  | Spec đủ rõ, blocker đã done          |
-| in-progress     | Agent  | Agent hoặc runner đang thực thi      |
-| needs-info      | Script | Chờ câu trả lời/quyền/quyết định     |
-| blocked         | Script | Dependency hoặc lỗi cần xử lý        |
-| ready-for-human | Script | Dừng sau hai lần resume theo runtime |
-| review          | Agent  | PR mở vào dev                        |
-| done            | Agent  | PR đã merge                          |
+| Status          | Ai đặt | Nghĩa                                  |
+| --------------- | ------ | -------------------------------------- |
+| todo            | Người  | Cần làm rõ hoặc triage                 |
+| ready-for-agent | Người  | Spec đủ rõ, mọi blocker đã done        |
+| in-progress     | Agent  | Agent hoặc runner đang làm             |
+| needs-info      | Script | Chờ câu trả lời, quyền hoặc quyết định |
+| blocked         | Script | Phụ thuộc hoặc lỗi cần xử lý           |
+| ready-for-human | Script | Dừng sau hai lần resume theo runtime   |
+| review          | Agent  | PR đã mở vào `dev`, chưa merge         |
+| done            | Agent  | PR đã merge                            |
 
-Agent nhận task tự đặt in-progress, review và done (sau khi PR merge); chỉ người chuyển todo sang ready-for-agent. Cập nhật index cùng lượt; script hiện chỉ sửa spec và marker nên bảng có thể chậm. Done chỉ đặt khi PR đã merge. Runner chọn ready-for-agent theo thứ tự folder, mọi blocked-by phải done; PR marker có thể coi ready-for-agent thành review để tránh chạy trùng.
+Chỉ người chuyển `todo` sang `ready-for-agent`. Agent nhận task tự đặt `in-progress`, rồi `review` khi mở PR, rồi `done` sau khi PR đã merge, và cập nhật chỉ mục cùng lượt. Script hiện chỉ sửa spec và marker, nên chỉ mục có thể chậm hơn spec. Runner chọn task `ready-for-agent` theo thứ tự thư mục, khi mọi `blocked-by` đã `done`; marker PR có thể khiến runner coi một task `ready-for-agent` là `review` để không chạy trùng.
+
+### Đóng ticket sau khi merge
+
+Storefront đặt `done` sau khi PR đã merge, không đóng ticket trong chính PR như bước 9 của [ticket-flow](ticket-flow.md) (người dùng chốt ngày 2026-12-06). Trong lúc PR mở, ticket ở `review`.
+
+Sau khi PR merge, mở một PR docs nhỏ vào `dev` (branch `docs/close-<NN>-<slug>`, có thể gộp nhiều ticket):
+
+1. Đặt `status: done` trong `spec.md`; `pr:` đã có số PR từ lúc mở.
+2. `git mv` thư mục từ `tasks/todo/` sang `tasks/done/` và sửa link tương đối tới nó.
+3. Điền `Ngày merge` trong `report.md` theo ngày merge trên GitHub.
+4. Chuyển dòng của ticket từ bảng todo sang bảng done trong [chỉ mục plan](../supporting/plan/README.md).
+
+Ticket còn `review` dù PR đã merge thì không công cụ nào báo; kiểm bằng `gh pr view <pr> --json state` trước khi bắt đầu việc mới.
 
 ## Triage role mapping
 
-| Role của skill  | Status storefront                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------------------------- |
-| needs-triage    | todo                                                                                                  |
-| needs-info      | needs-info                                                                                            |
-| ready-for-agent | ready-for-agent                                                                                       |
-| ready-for-human | ready-for-human                                                                                       |
-| wontfix         | Không có status; ghi quyết định với người và chuyển cả hồ sơ sang `wontfix/`, giữ artifact và blocker |
+| Role của skill  | Status storefront                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| needs-triage    | todo                                                                                                       |
+| needs-info      | needs-info                                                                                                 |
+| ready-for-agent | ready-for-agent                                                                                            |
+| ready-for-human | ready-for-human                                                                                            |
+| wontfix         | Không có status riêng; ghi quyết định với người và dời cả thư mục sang `wontfix/`, giữ artifact và blocker |
 
-Labels không thay status delivery. Metadata Wayfinder có labels riêng như bên dưới. Khi skill nói publish/fetch ticket, dùng folder/spec cục bộ và quyền trạng thái repo, không gh issue.
+Label không thay cho status delivery. Wayfinder có label riêng (mục dưới). Khi một skill nói publish hoặc fetch ticket, dùng thư mục và spec cục bộ cùng quyền trạng thái ở trên, không dùng `gh issue`.
 
 ## Report và metric
 
-Implementer dùng cấu trúc sau (không tự điền ngày merge chưa xác minh):
+Implementer dùng cấu trúc sau và không tự điền ngày merge chưa xác minh:
 
 ```markdown
 # Report NN
@@ -78,12 +104,14 @@ Implementer dùng cấu trúc sau (không tự điền ngày merge chưa xác mi
 ## Đề xuất cho môi trường
 ```
 
-Retro nối mục cuối; implementer không tự viết đề xuất thay retro. Ghi lệnh/kết quả/giới hạn thật, không coi chưa chạy là pass. metric.md có bảng `Chỉ số | Trước | Sau`; `pnpm tokens` điền `## Token (đo thật)` với các cột Loại/Messages/Input/Cache write/Cache read/Output và hàng code/test/docs/other/explore-chat/TOTAL. Script đo token trước commit; không ước lượng như số đo thật.
+Bước retro viết mục cuối; implementer không tự viết đề xuất thay retro. Ghi lệnh, kết quả và giới hạn thật; lệnh chưa chạy không được ghi là pass.
+
+`metric.md` có bảng `Chỉ số | Trước | Sau`. `pnpm tokens` điền mục `## Token (đo thật)` với các cột Loại, Messages, Input, Cache write, Cache read, Output và các hàng code, test, docs, other, explore-chat, TOTAL. Script đo token trước khi commit; không ghi số ước lượng như số đo thật.
 
 ## Wayfinding operations
 
-Wayfinder là decision workflow riêng, không phải hàng đợi delivery. Map ở một spec kind: docs với Notes/Decisions-so-far/Fog, labels `[wayfinder:map]`. Child có `Part of <map>`, `Type: research|prototype|grilling|task` và labels Wayfinder; blocker vẫn dùng folder name.
+Wayfinder là workflow ra quyết định, không phải hàng đợi delivery. Map là một spec `kind: docs` có các mục Notes, Decisions-so-far và Fog, kèm label `[wayfinder:map]`. Mỗi child có dòng `Part of <map>`, dòng `Type: research|prototype|grilling|task` và label Wayfinder; blocker vẫn ghi bằng tên thư mục.
 
-Frontier là child todo/ready-for-agent không còn blocker, theo thứ tự map. Phiên Wayfinder được claim in-progress/assignee ở lần ghi đầu; resolve bằng comment câu trả lời, done và pointer trong Decisions-so-far. Done ở đây nghĩa resolution đã ghi, không phải PR merge; ghi authorized execution trong Notes khi có.
+Frontier là các child `todo` hoặc `ready-for-agent` không còn blocker, theo thứ tự trong map. Phiên Wayfinder claim child (đặt `in-progress` và assignee) ở lần ghi đầu tiên. Child được resolve bằng một comment trả lời, status `done` và một dòng trỏ tới nó trong Decisions-so-far. Ở đây `done` nghĩa là quyết định đã được ghi, không phải PR đã merge; nếu quyết định cho phép triển khai, ghi điều đó trong Notes.
 
-Runtime loại các spec có labels Wayfinder (inline hoặc dash list) hoặc body `Type: research|prototype|grilling|task` khỏi delivery selection, kể cả `--task`. Record vẫn được đọc để kiểm tra blocker đã done. Bằng chứng và giới hạn: [task11 report](../supporting/plan/tasks/done/11-runner-workflow/report.md).
+Runtime loại khỏi việc chọn task delivery mọi spec có label Wayfinder (inline hoặc danh sách) hoặc có dòng `Type: research|prototype|grilling|task` trong body, kể cả khi gọi `--task`. Runtime vẫn đọc các spec này để biết blocker đã `done` chưa. Bằng chứng và giới hạn: [report ticket 11](../supporting/plan/tasks/done/11-runner-workflow/report.md).

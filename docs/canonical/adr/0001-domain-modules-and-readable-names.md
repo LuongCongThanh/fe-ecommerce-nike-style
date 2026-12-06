@@ -1,5 +1,5 @@
 ---
-status: superseded by ADR-0003
+status: superseded by ADR-0003 for where screen and domain code lives; its dependency direction still holds
 ---
 
 # Storefront theo module nghiệp vụ và tên diễn đạt trách nhiệm

@@ -6,7 +6,7 @@
 - Trạng thái: Đang mở
 - Quyết định ở: [Trình thiết kế 3D](../../../canonical/business/product-3d-viewer.md), [May đo](../../../canonical/business/tailoring.md), [Trang chủ atelier](../../../canonical/business/atelier-home.md)
 
-File này giữ lý do sau các quyết định Trình thiết kế 3D và ước lượng chi phí dựng model. Thứ tự làm ở [kế hoạch atelier](../../plan/atelier-home-3d.md).
+File này giữ lý do sau các quyết định Trình thiết kế 3D và ước lượng chi phí dựng model. Thứ tự làm ở [kế hoạch atelier](../../plan/initiatives/atelier-home-3d/map.md).
 
 ## Bối cảnh
 

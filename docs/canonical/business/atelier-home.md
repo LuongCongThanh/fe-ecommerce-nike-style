@@ -38,7 +38,7 @@ Ngày 2026-12-05 cửa hàng chốt phần 3 đổi từ Phong cách sang Kiểu
 
 ## Trang chủ mới (chốt 2026-12-05, chưa triển khai)
 
-Chốt trong [kế hoạch 3D](../../supporting/plan/atelier-home-3d.md#trang-chủ-mới-b25b37) (B25–B37). Theo B31, trang mới được thử trên branch riêng trước, rồi mới viết ticket; khi ticket đó merge, mục này thay bảng ở trên.
+Chốt trong [kế hoạch 3D](../../supporting/plan/initiatives/atelier-home-3d/map.md#trang-chủ-mới-b25b37) (B25–B37). Theo B31, trang mới được thử trên branch riêng trước, rồi mới viết ticket; khi ticket đó merge, mục này thay bảng ở trên.
 
 - Phần 3 là 5 Kiểu vest ([danh sách](tailoring.md#kiểu-vest)) dạng slide do khách điều khiển, không tự chạy; thay cho Phong cách. Phong cách thành trang nội dung riêng, để sau ([Tổng quan](overview.md#trải-nghiệm-và-phạm-vi)).
 - Phần 5 (Hàng có sẵn) cũng là slide do khách điều khiển. Mở màn vẫn một ảnh, không carousel.

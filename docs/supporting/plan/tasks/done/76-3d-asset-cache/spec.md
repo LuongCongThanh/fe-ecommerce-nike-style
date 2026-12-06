@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/76-3d-asset-cache`
 
-Part of: [Kế hoạch 3D atelier](../../../atelier-home-3d.md).
+Part of: [Kế hoạch 3D atelier](../../../initiatives/atelier-home-3d/map.md).
 
 ## Problem Statement
 

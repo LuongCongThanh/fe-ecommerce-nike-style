@@ -27,12 +27,12 @@ Quyết định nghiệp vụ May đo, chốt với người dùng ngày 2026-12
 
 ## Tuỳ chọn, giá và thanh toán
 
-| Chủ đề              | Quyết định                                                                                                                                                                                                                               |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Tuỳ chọn trên web   | Bốn nhóm: Vải & màu, Kiểu vest, Phom, Kiểu ve (Kiểu ve không áp dụng cho Kiểu vest không có ve, như cổ trụ). Kiểu vest: xem bảng [Kiểu vest](#kiểu-vest) Số nút, hàng khuy, xẻ lưng, túi, lót, canvas, ly quần, gấu quần chốt khi tư vấn |
-| Kết hợp tuỳ chọn    | Bản đầu không có luật chặn trên web; thợ loại kết hợp không may được khi tư vấn                                                                                                                                                          |
-| Giá                 | Web hiện "Giá từ …" cho mỗi mẫu; không hiện phụ phí từng tuỳ chọn; giá chính xác báo khi tư vấn                                                                                                                                          |
-| Đặt cọc, thanh toán | 50% tại cửa hàng sau buổi đo, khi đã chốt vải và kiểu dáng; thanh toán May đo tại cửa hàng, web không nhận tiền trong bản đầu                                                                                                            |
+| Chủ đề              | Quyết định                                                                                                                                                                                                                                |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tuỳ chọn trên web   | Bốn nhóm: Vải & màu, Kiểu vest, Phom, Kiểu ve (Kiểu ve không áp dụng cho Kiểu vest không có ve, như cổ trụ). Kiểu vest: xem bảng [Kiểu vest](#kiểu-vest). Số nút, hàng khuy, xẻ lưng, túi, lót, canvas, ly quần, gấu quần chốt khi tư vấn |
+| Kết hợp tuỳ chọn    | Bản đầu không có luật chặn trên web; thợ loại kết hợp không may được khi tư vấn                                                                                                                                                           |
+| Giá                 | Web hiện "Giá từ …" cho mỗi mẫu; không hiện phụ phí từng tuỳ chọn; giá chính xác báo khi tư vấn                                                                                                                                           |
+| Đặt cọc, thanh toán | 50% tại cửa hàng sau buổi đo, khi đã chốt vải và kiểu dáng; thanh toán May đo tại cửa hàng, web không nhận tiền trong bản đầu                                                                                                             |
 
 ## Kiểu vest
 

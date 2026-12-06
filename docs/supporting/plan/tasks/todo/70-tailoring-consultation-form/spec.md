@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/70-tailoring-consultation-form`
 
-Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md).
+Part of: [Kế hoạch trang chủ 3D atelier](../../../initiatives/atelier-home-3d/map.md).
 
 Chờ ngoài repo: endpoint nhận yêu cầu tư vấn ở `be-demo`, phát hành theo API Contract flow (`docs/agents/workspace.md`). Người dùng chỉ chuyển ticket sang `ready-for-agent` khi Contract Version có endpoint này đã phát hành. Quyết định cho endpoint đang chốt ở map [Yêu cầu tư vấn May đo sẵn để làm](https://github.com/LuongCongThanh/fashion-store/blob/main/docs/plan/initiatives/consultation-request/map.md) của workspace; ticket cuối của map sửa spec này cho khớp.
 
