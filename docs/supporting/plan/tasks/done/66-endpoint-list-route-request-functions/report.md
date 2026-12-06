@@ -1,6 +1,7 @@
 # Report 66: Một danh sách Endpoint, hàm gọi API về route sở hữu
 
 - **PR:** #204 (gộp cả việc dọn type `models/` và `schemas/catalog`)
+- **Ngày merge:** 2026-12-03
 
 ## Quyết định đã chốt (không bàn lại)
 

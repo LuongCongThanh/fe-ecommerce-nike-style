@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử Storefront
 
-**Trạng thái:** thiết kế đã duyệt, chưa triển khai (2026-11-28). Luật chung cho ba ứng dụng (mức rủi ro, ma trận trách nhiệm Backend – CMS – Storefront, hành trình E2E full-stack, gate, audit) nằm ở `docs/testing/` của repo workspace [fashion-store](https://github.com/LuongCongThanh/fashion-store/tree/main/docs/testing). File này nói phần của Storefront. Danh sách kịch bản: [traceability.md](traceability.md).
+**Trạng thái:** thiết kế duyệt 2026-11-28; đối chiếu `ci.yml` ngày 06/12/2026. Gate PR ở mục [CI](#ci) đã chạy. Chưa có: job nightly, công cụ phi chức năng (mục [Phi chức năng](#phi-chức-năng)), và phần lớn kịch bản trong traceability chưa được audit. Luật chung cho ba ứng dụng (mức rủi ro, ma trận trách nhiệm Backend – CMS – Storefront, hành trình E2E full-stack, gate, audit) nằm ở `docs/testing/` của repo workspace [fashion-store](https://github.com/LuongCongThanh/fashion-store/tree/main/docs/testing). File này nói phần của Storefront. Danh sách kịch bản: [traceability.md](traceability.md).
 
 ## Storefront bảo vệ gì
 
@@ -33,7 +33,7 @@ Cách viết test (đặt file, đặt tên, AAA, mock, chống flaky) theo [tes
 - Kiểu dữ liệu test lấy từ contract/schema của đúng owner (generated hoặc route-local); mock fixtures dùng kiểu shared khi có nhiều consumer, không định nghĩa lại payload types.
 - Không tính lại tiền trong test của Storefront: expected là số lấy từ payload Backend giả, test chỉ kiểm hiển thị và định dạng.
 - Mã kịch bản (quy ước chung ở README `docs/testing/` của repo workspace) là tiền tố đặt trước mô tả hành vi theo testing rule, ví dụ `it('SF-CHK-03: sends one request when Place order is clicked twice')`.
-- Test khác module chỉ dùng public hoặc test entry được cho phép (theo [kiến trúc](../architecture/README.md)).
+- Test theo cùng chiều phụ thuộc với source (theo [kiến trúc](../architecture/README.md#cấu-trúc-và-dependency)): test trong `src/shared` không import `src/app`, trừ test của shop chrome (ADR 0003).
 
 ## Phi chức năng
 

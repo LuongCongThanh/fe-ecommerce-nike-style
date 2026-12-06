@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: accepted; Endpoint and request-function placement replaced by ADR-0005
 ---
 
 # Backend code follows the same shared-or-module rule as screen code

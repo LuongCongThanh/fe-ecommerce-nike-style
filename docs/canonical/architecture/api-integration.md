@@ -1,6 +1,6 @@
 # Tích hợp API
 
-Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữu back-office. Đối chiếu source ngày 27/11/2026; client, generated contract và danh sách Endpoint ở `src/shared/api`; request functions cùng schema route-owned nằm trong `_lib/` của route sở hữu.
+Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữu back-office. Đối chiếu source ngày 27/11/2026, đường dẫn client đối chiếu lại ngày 06/12/2026; client, generated contract và danh sách Endpoint ở `src/shared/api`; request functions cùng schema route-owned nằm trong `_lib/` của route sở hữu.
 
 ## Proxy và môi trường
 
@@ -16,7 +16,7 @@ Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữ
 
 ## Contract pin và mapper
 
-`scripts/gen-api.mjs` pin `be-demo/openapi-v0.9.0/openapi.json` (Contract Version mới nhất lúc bắt đầu Ticket; không ghi cứng số ở chỗ khác). `pnpm gen:api` sinh `src/shared/api/generated/openapi.ts`; `OPENAPI_URL` cho phép thử URL/local path khác. Không sửa generated file bằng tay. CI regenerate và kiểm diff.
+`scripts/gen-api.mjs` pin file `openapi.json` của một release `openapi-v<version>` của `be-demo` (Contract Version mới nhất lúc bắt đầu Ticket); số phiên bản chỉ ghi trong script này. `pnpm gen:api` sinh `src/shared/api/generated/openapi.ts`; `OPENAPI_URL` cho phép thử URL/local path khác. Không sửa generated file bằng tay. CI regenerate và kiểm diff.
 
 Endpoint catalog dùng generated schemas qua `openapi-fetch` (path, query, body, response có kiểu theo `paths`); path lấy từ `ENDPOINTS.contract` trong `src/shared/api/endpoints.ts`; mapper thuần ở `products/_lib/api/catalog.mapper.ts`, model nằm cùng `CatalogApi` trong `products/_lib/api/catalog.api.ts`. Một cài đặt `createCatalogApi(client)` dùng cho cả browser (`products/_lib/api/catalog.ts`) và server (`products/_lib/server/catalog.ts`). Component dùng model, không đoán DTO từ contract mới hơn. Pin catalog không chứng minh checkout/auth đã cutover.
 
@@ -28,9 +28,9 @@ Khi bump: xác minh release → cập nhật pin → gen:api → typecheck/focus
 
 ## Client `/api/v1`
 
-`client/backend-client.ts` tạo client chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau `SessionStore` (`client/session-store.ts`) được inject; access token chỉ ở memory, không vào Web Storage hay URL.
+`src/shared/api/backend-client.ts` tạo client chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau `SessionStore` (`src/shared/api/session-store.ts`) được inject; access token chỉ ở memory, không vào Web Storage hay URL.
 
-|                    | Browser (`client/browser-client.ts`)          | Server (`server/backend-client.ts`)                                                                                                          |
+|                    | Browser (`src/shared/api/browser-client.ts`)  | Server (`src/shared/api/server-backend-client.ts`)                                                                                           |
 | ------------------ | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Instance           | Một instance lazy cho mỗi tab (`client-only`) | Instance mới mỗi lần gọi `createServerBackendClient()` (`server-only`)                                                                       |
 | Base URL           | Origin của trang, qua rewrite `/api/v1`       | `API_ORIGIN` (`readServerApiOrigin()`)                                                                                                       |

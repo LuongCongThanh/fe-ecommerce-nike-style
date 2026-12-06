@@ -46,10 +46,10 @@ pnpm build
 
 ## Ranh giới triển khai
 
-- Giữ đúng chiều phụ thuộc: route/layout của app -> feature -> UI hoặc utility dùng chung -> API SDK và schema.
+- Giữ đúng chiều phụ thuộc: `src/app` và `src/providers` → `src/shared`; `src/shared` không import `src/app` (ngoại lệ shop chrome ở ADR 0003).
 - Dùng `@/*` cho import nội bộ app, ví dụ `@/shared/components/Button`.
 - Không dùng parent-relative import xuyên module, deep import vào file private của module khác hoặc tạo barrel `index.ts` mới.
-- Import liên module chỉ qua ma trận public entry (consumer + file + named symbol). `pnpm lint` chạy thêm `pnpm lint:boundaries` (`scripts/check-module-boundaries.ts`); zone layer ở `eslint.boundaries.mjs`. Khi chuyển file, cập nhật entry/snapshot/coverage manifest cùng lượt; ngoại lệ là cạnh chính xác có lý do và đợt xóa.
+- Route khác import thẳng file trong `_lib` của route sở hữu domain (ADR 0003); không có danh sách public entry. `pnpm lint` chạy thêm `pnpm lint:boundaries` (`scripts/check-module-boundaries.ts`); zone giữa route group và giữa `src/shared` với `src/app` ở `eslint.boundaries.mjs`. Chi tiết ở [kiến trúc](docs/canonical/architecture/README.md#cấu-trúc-và-dependency).
 - Dùng TanStack Query cho server state, Zustand cho shared client state, React Hook Form cho form và URL cho filter/sort/pagination có thể chia sẻ.
 - Guard xác thực phía frontend chỉ phục vụ UX; backend phải chịu trách nhiệm enforce authorization.
 - Storefront hỗ trợ hai ngôn ngữ.
@@ -65,7 +65,7 @@ pnpm build
 - Chọn một công cụ cho từng bước. Khi đổi công cụ, tiếp tục từ `spec.md`, `plan.md`, diff hiện tại và `report.md` nếu đã có. Dùng `handoff.md` nếu lần chạy trước để lại. Kiểm tra lại bước nào đã hoàn thành trước khi làm tiếp.
 
 - Task chưa hoàn tất nằm trong file Markdown cục bộ `docs/supporting/plan/tasks/todo/<NN>-<tên>/spec.md`, không dùng GitHub Issues. Task hoàn tất ở `docs/supporting/plan/tasks/done/`, ticket đã quyết định bỏ ở `docs/supporting/plan/tasks/wontfix/`. Schema, vòng đời, quyền status và ngoại lệ Wayfinder: `docs/agents/issue-tracker.md`; index điều hướng: `docs/supporting/plan/README.md`; vận hành: `docs/agents/runner.md`.
-- Chỉ nhận task có `status: ready-for-agent` và mọi `blocked-by` đã `done`. Agent nhận task tự chuyển status của task đó `in-progress` → `review` khi mở PR → `done` sau khi PR đã merge, và cập nhật index cùng lượt. Không tự chuyển task `todo` sang `ready-for-agent`.
+- Chỉ nhận task có `status: ready-for-agent` và mọi `blocked-by` đã `done`. Agent nhận task tự chuyển status của task đó `in-progress` → `review` khi mở PR → `done` sau khi PR đã merge (bằng một PR docs nhỏ, theo [tracker](docs/agents/issue-tracker.md#đóng-ticket-sau-khi-merge)), và cập nhật index cùng lượt. Không tự chuyển task `todo` sang `ready-for-agent`.
 - Tạo branch từ `dev` theo `<type>/<NN>-<slug>` (hoặc `<type>/<slug>`; slug nói rõ tính năng); dùng Conventional Commits.
 - Feature/fix target `dev`; `main` chỉ nhận release PR từ `dev`.
 - Không ghi tên AI tool/model/agent/assistant hoặc AI attribution trong commit, PR, review hay comment; hook và CI enforce các tên phổ biến.

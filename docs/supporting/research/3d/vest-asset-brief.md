@@ -23,7 +23,7 @@ Brief chưa gửi được khi còn thiếu các mục này:
 ## Phạm vi bản dựng
 
 - **Người mẫu 3D:** một người mẫu nam dựng sẵn, giống nhau cho mọi người mua, đứng yên tự nhiên. Không cần rig hay animation. Sơ mi trắng và giày đen cố định. Người mẫu nữ và cà vạt để sau.
-- **Trang phục:** áo vest, quần âu và gile (gile chỉ hiện khi người mua chọn). Áo vest và quần âu cùng một vải; gile dùng cùng vải.
+- **Trang phục:** áo vest, quần âu và gile (gile chỉ hiện khi người mua chọn). Áo vest, quần âu và gile dùng cùng một vải.
 - **Kiểu vest:** một áo vest cho mỗi Kiểu vest trong [danh sách](../../../canonical/business/tailoring.md#kiểu-vest) (Cổ điển, Vest Ý, Hai hàng khuy, Cổ trụ, Vest dài), ở phom Vừa, chỉ các kiểu thợ đã xác nhận. Báo giá tách theo từng kiểu để cửa hàng có thể chỉ đặt kiểu cổ điển trước.
 - **Mặc định:** vest đen, Kiểu vest cổ điển. Đây là lần xem đầu của Trình thiết kế 3D.
 - **Ba đợt lựa chọn:** đợt 1 làm ngay; đợt 2 và 3 đặt sau, nhưng cấu trúc mesh của bản dựng đầu phải sẵn cho cả ba:
@@ -40,44 +40,53 @@ Brief chưa gửi được khi còn thiếu các mục này:
 
 Đề xuất kỹ thuật: tách file để đổi Kiểu vest chỉ tải lại áo vest, không tải lại người mẫu.
 
-| File GLB                 | Gồm                             | Ghi chú                                         |
-| ------------------------ | ------------------------------- | ----------------------------------------------- |
-| `nguoi-mau.glb`          | Người mẫu 3D, sơ mi, giày       | Một file dùng chung cho mọi lựa chọn            |
-| `quan-au-vua.glb`        | Quần âu phom Vừa                | Đợt 3 thêm `quan-au-om.glb`, `quan-au-rong.glb` |
-| `gile-vua.glb`           | Gile phom Vừa                   |                                                 |
-| `ao-vest-<kieu>-vua.glb` | Áo vest một Kiểu vest, phom Vừa | Ví dụ `ao-vest-co-dien-vua.glb`                 |
+| File GLB                     | Gồm                             | Ghi chú                                             |
+| ---------------------------- | ------------------------------- | --------------------------------------------------- |
+| `mannequin.glb`              | Người mẫu 3D, sơ mi, giày       | Một file dùng chung cho mọi lựa chọn                |
+| `trousers-regular.glb`       | Quần âu phom Vừa                | Đợt 3 thêm `trousers-slim.glb`, `trousers-wide.glb` |
+| `waistcoat-regular.glb`      | Gile phom Vừa                   |                                                     |
+| `jacket-<style>-regular.glb` | Áo vest một Kiểu vest, phom Vừa | Ví dụ `jacket-classic-regular.glb`                  |
 
-Mọi file dùng chung một gốc tọa độ, nên ghép lại là khớp người mẫu. Tên mesh và material là chữ thường không dấu, ổn định qua mọi bản sửa, vì code đổi vải tìm theo tên:
+Tên file, mesh và material là tiếng Anh, chữ thường, theo [chuẩn ngôn ngữ](../../../agents/docs-structure.md#ngôn-ngữ) (identifier tiếng Anh). Mã dùng trong tên:
 
-| Mesh        | Material    | Ghi chú                                 |
-| ----------- | ----------- | --------------------------------------- |
-| `vest_than` | `vai_vest`  | Thân áo vest                            |
-| `vest_tay`  | `vai_vest`  | Hai tay áo                              |
-| `vest_ve`   | `vai_vest`  | Ve và cổ áo; không có ở Cổ trụ          |
-| `vest_lot`  | `lot`       | Lót, chỉ phần nhìn thấy                 |
-| `vest_khuy` | `khuy`      | Khuy áo                                 |
-| `quan`      | `vai_vest`  | Quần âu                                 |
-| `gile`      | `vai_vest`  | Gile                                    |
-| `gile_khuy` | `khuy`      |                                         |
-| `so_mi`     | `so_mi`     | Phần sơ mi nhìn thấy (cổ, cổ tay, ngực) |
-| `giay`      | `giay`      |                                         |
-| `nguoi_mau` | `da`, `toc` | Đầu, cổ, bàn tay                        |
+| Thuật ngữ (GLOSSARY)   | Mã trong tên                                                                                             |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| Phom                   | Ôm `slim`, Vừa `regular`, Rộng `wide`                                                                    |
+| Kiểu vest              | Cổ điển `classic`, Vest Ý `italian`, Hai hàng khuy `double-breasted`, Cổ trụ `mandarin`, Vest dài `long` |
+| Người mẫu 3D           | `mannequin`                                                                                              |
+| Áo vest, Quần âu, Gile | `jacket`, `trousers`, `waistcoat`                                                                        |
+
+Mọi file dùng chung một gốc tọa độ, nên ghép lại là khớp người mẫu. Tên mesh và material ổn định qua mọi bản sửa, vì code đổi vải tìm theo tên:
+
+| Mesh                | Material       | Ghi chú                                 |
+| ------------------- | -------------- | --------------------------------------- |
+| `jacket_body`       | `suit_fabric`  | Thân áo vest                            |
+| `jacket_sleeves`    | `suit_fabric`  | Hai tay áo                              |
+| `jacket_lapel`      | `suit_fabric`  | Ve và cổ áo; không có ở Cổ trụ          |
+| `jacket_lining`     | `lining`       | Lót, chỉ phần nhìn thấy                 |
+| `jacket_buttons`    | `buttons`      | Khuy áo                                 |
+| `trousers`          | `suit_fabric`  | Quần âu                                 |
+| `waistcoat`         | `suit_fabric`  | Gile                                    |
+| `waistcoat_buttons` | `buttons`      |                                         |
+| `shirt`             | `shirt`        | Phần sơ mi nhìn thấy (cổ, cổ tay, ngực) |
+| `shoes`             | `shoes`        |                                         |
+| `mannequin`         | `skin`, `hair` | Đầu, cổ, bàn tay                        |
 
 Mỗi lựa chọn đổi những mesh nào (ticket 73 cho thấy một biến thể đổi cả mesh không mong muốn khi không ghi rõ):
 
-| Lựa chọn        | Đổi gì                                                                                                                                     |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Vải và màu      | Texture và màu của material `vai_vest` (trên `vest_than`, `vest_tay`, `vest_ve`, `quan`, `gile`). Không đổi `lot`, `khuy`, `so_mi`, `giay` |
-| Kiểu vest       | Thay cả file `ao-vest-<kieu>-vua.glb`                                                                                                      |
-| Gile            | Hiện hoặc ẩn file gile                                                                                                                     |
-| Kiểu ve (đợt 2) | Thay riêng mesh `vest_ve`; đường nối ve với thân giữ nguyên giữa các kiểu ve                                                               |
-| Phom (đợt 3)    | Thay file áo vest, quần âu và gile của phom đó                                                                                             |
+| Lựa chọn        | Đổi gì                                                                                                                                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vải và màu      | Texture và màu của material `suit_fabric` (trên `jacket_body`, `jacket_sleeves`, `jacket_lapel`, `trousers`, `waistcoat`). Không đổi `lining`, `buttons`, `shirt`, `shoes` |
+| Kiểu vest       | Thay cả file `jacket-<style>-regular.glb`                                                                                                                                  |
+| Gile            | Hiện hoặc ẩn file gile                                                                                                                                                     |
+| Kiểu ve (đợt 2) | Thay riêng mesh `jacket_lapel`; đường nối ve với thân giữ nguyên giữa các kiểu ve                                                                                          |
+| Phom (đợt 3)    | Thay file áo vest, quần âu và gile của phom đó                                                                                                                             |
 
 Không nhúng biến thể vải vào model (`KHR_materials_variants`): mỗi vải là một bộ texture riêng trong dữ liệu vải, tải khi người mua chọn.
 
 ## UV, hướng sọc và kích thước họa tiết
 
-- **Hai bộ UV (đề xuất kỹ thuật).** `TEXCOORD_0` cho texture vải lặp lại, theo tỉ lệ thật: cùng một mật độ UV trên `vest_than`, `vest_tay`, `vest_ve`, `quan`, `gile`, để một ô caro có cùng kích thước ở mọi mảnh. Ghi rõ một đơn vị UV bằng bao nhiêu cm vải. `TEXCOORD_1` không chồng lấn, cho map riêng của model (AO, chi tiết nếp gấp và đường may).
+- **Hai bộ UV (đề xuất kỹ thuật).** `TEXCOORD_0` cho texture vải lặp lại, theo tỉ lệ thật: cùng một mật độ UV trên `jacket_body`, `jacket_sleeves`, `jacket_lapel`, `trousers`, `waistcoat`, để một ô caro có cùng kích thước ở mọi mảnh. Ghi rõ một đơn vị UV bằng bao nhiêu cm vải. `TEXCOORD_1` không chồng lấn, cho map riêng của model (AO, chi tiết nếp gấp và đường may).
 - **Hướng sọc:** canh sợi dọc theo chiều dài thân áo, tay áo và ống quần. Người dựng gửi ảnh chụp model với texture caro kiểm tra ở trước, cạnh và sau để duyệt hướng và độ méo.
 - **Khớp sọc qua đường may** không tự có khi tách mesh; nếu cửa hàng cần, ghi riêng trong báo giá.
 - Nguồn: [tham chiếu 3D, mục 8](references.md#8-texture-vải-uv-và-brief-asset).
@@ -86,7 +95,7 @@ Không nhúng biến thể vải vào model (`KHR_materials_variants`): mỗi v�
 
 - Material PBR metal/rough của glTF 2.0; vải phi kim (metalness 0). Có thể dùng `KHR_materials_sheen` cho vải len, nhưng phải so với ảnh mẫu thật.
 - Map riêng của model (trên `TEXCOORD_1`): AO và normal cho nếp gấp, đường may. Tối đa 2048², giao ảnh gốc PNG, không tự nén.
-- Màu vải không nằm trong map của model: material `vai_vest` nhận màu và texture vải từ code.
+- Màu vải không nằm trong map của model: material `suit_fabric` nhận màu và texture vải từ code.
 
 ## Ngân sách dung lượng
 
@@ -127,7 +136,7 @@ Số texture trên đo bằng WebP. Trình thiết kế 3D dùng KTX2 (ít bộ 
 ## Đo và nghiệm thu dung lượng
 
 ```bash
-pnpm measure:3d ao-vest-co-dien-vua.glb nguoi-mau.glb --out metric.md
+pnpm measure:3d jacket-classic-regular.glb mannequin.glb --out metric.md
 ```
 
 Không đưa file thì script đo hai model mẫu của Khronos. Với mỗi file, script ghi dung lượng gốc, sau Meshopt, sau Meshopt + WebP, và sau Meshopt + KTX2 (UASTC cho normal, AO, metallic/roughness; ETC1S cho map màu) khi có `ktx` (KTX-Software ≥ 4.3) trên PATH. Script không dùng lệnh `optimize` của CLI vì nó gộp mesh và material, làm mất tên mà code cần.
@@ -135,6 +144,6 @@ Không đưa file thì script đo hai model mẫu của Khronos. Với mỗi fil
 ## Câu hỏi còn mở và chưa xác minh
 
 - Dung lượng KTX2 chưa đo (mục ngân sách, [ticket 78](../../plan/tasks/todo/78-ktx2-size-budget/spec.md)).
-- Mức chân thật của người mẫu (mặt, tóc) chưa chốt; ảnh hưởng giá dựng và số đỉnh của `nguoi_mau`.
+- Mức chân thật của người mẫu (mặt, tóc) chưa chốt; ảnh hưởng giá dựng và số đỉnh của `mannequin`.
 - Hai bộ UV và tách file là đề xuất kỹ thuật, chưa thử với model thật; người dựng có thể đề xuất cách khác nếu giữ được bảng "Đổi gì".
 - Model mẫu đo là ghế và tấm vải, không phải Bộ vest; ngân sách đặt lại sau khi đo model thật.

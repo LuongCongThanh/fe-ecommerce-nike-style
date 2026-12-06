@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `docs/78-ktx2-size-budget`
 
-Part of: [Kế hoạch 3D atelier](../../../atelier-home-3d.md). Tách từ [ticket 74](../../done/74-vest-asset-brief/spec.md) ngày 2026-12-06. Cần người: cài KTX-Software ≥ 4.3 (lệnh `ktx` trên PATH) hoặc cho agent chạy `ktx`.
+Part of: [Kế hoạch 3D atelier](../../../initiatives/atelier-home-3d/map.md). Tách từ [ticket 74](../../done/74-vest-asset-brief/spec.md) ngày 2026-12-06. Cần người: cài KTX-Software ≥ 4.3 (lệnh `ktx` trên PATH) hoặc cho agent chạy `ktx`.
 
 ## Problem Statement
 

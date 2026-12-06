@@ -38,9 +38,10 @@ Dùng chung khung gallery và thông tin sản phẩm. May đo kết thúc bằn
 ```text
 Tên mẫu Bộ vest                                  Giá từ …
 ┌─────────────────────────────┬───────────────────────────┐
-│ Ảnh / Người mẫu mặc Bộ vest  │ Vải & màu                 │
+│ Ảnh / Người mẫu mặc Bộ vest │ Vải & màu                 │
 │                             │ [mẫu vải] [mẫu vải]       │
-│ [Xem 3D] / [Quay về ảnh]    │ Phom: Ôm / Vừa / Rộng    │
+│ [Xem 3D] / [Quay về ảnh]    │ Kiểu vest: Cổ điển / …    │
+│                             │ Phom: Ôm / Vừa / Rộng     │
 │                             │ Kiểu ve: ảnh minh họa     │
 │                             │ Tóm tắt lựa chọn          │
 │                             │ [Yêu cầu tư vấn may đo]   │
@@ -59,9 +60,9 @@ Thông tin vải · Chi tiết tay nghề · Quy trình đo/thử · Chỉnh sau
 
 ## Câu hỏi còn mở và chưa xác minh
 
-UX mobile và nút góc nhìn, đề xuất chưa được người dùng chốt:
+UX mobile và nút góc nhìn, đề xuất cửa hàng chưa chốt:
 
-- Gallery ảnh ở trên; ba nhóm **Vải & màu / Phom / Kiểu ve** mở/đóng bên dưới. Header hiện lựa chọn hiện tại, có thể sửa bất kỳ nhóm nào thay vì buộc đi tuần tự.
-- Vải dùng thẻ mẫu với ảnh cận, tên/mã khi có dữ liệu thật. Phom/ve dùng hình minh họa và nói rõ model chưa đổi hình theo lựa chọn.
+- Gallery ảnh ở trên; bốn nhóm **Vải & màu / Kiểu vest / Phom / Kiểu ve** mở/đóng bên dưới. Header hiện lựa chọn hiện tại, có thể sửa bất kỳ nhóm nào thay vì buộc đi tuần tự.
+- Vải dùng thẻ mẫu với ảnh cận, tên/mã khi có dữ liệu thật. Phom và Kiểu ve dùng hình minh họa và nói rõ model chưa đổi hình theo lựa chọn.
 - Có tóm tắt lựa chọn trước CTA tư vấn; cân nhắc CTA bám đáy, chừa khoảng cuộn và vùng bàn phím.
 - Trình thiết kế 3D desktop có thêm nút **Trước / Cạnh / Sau / Đặt lại** bên cạnh kéo xoay.

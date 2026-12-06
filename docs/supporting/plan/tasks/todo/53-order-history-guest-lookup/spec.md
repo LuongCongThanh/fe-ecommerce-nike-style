@@ -33,7 +33,7 @@ Sau khi be-demo task 30 merge và có Contract Version chứa nó, pin version �
 - [ ] Tra cứu bằng Mã đơn + số điện thoại; sai tổ hợp hiện một thông báo chung không cho biết trường nào sai; bị giới hạn tần suất thì hiện thông báo chờ.
 - [ ] Người mua B mở đơn của A nhận 404, không lộ dữ liệu (J7).
 - [ ] Hết phiên tra cứu thì yêu cầu tra cứu lại.
-- [ ] Nhãn trạng thái đơn theo locale (dùng kết quả của [04](../04-order-status-badge-i18n/spec.md) nếu đã có).
+- [ ] Nhãn trạng thái đơn theo locale (dùng kết quả của [04](../../done/04-order-status-badge-i18n/spec.md) nếu đã có).
 - [ ] Huỷ đơn chưa bật (chờ be-demo task 31 ở Phase 3).
 - [ ] Không còn MSW trong luồng đơn hàng khi chạy build production.
 - [ ] Path của Endpoint mới thêm vào `ENDPOINTS.contract` trong `src/shared/api/endpoints.ts`; hàm gọi API, mapper và schema response thuộc orders nằm trong `orders/_lib/`; schema dùng chung nhiều route ở `src/shared/api/schemas/`. Form schema và helper chỉ giao diện dùng nằm trong `_lib` của route hoặc `src/shared` ([ADR 0004](../../../../../canonical/adr/0004-backend-code-shared-or-module.md), [ADR 0005](../../../../../canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md)). Nhóm path cũ của luồng trong `ENDPOINTS` và handler MSW của nó bị xoá khi không còn caller. Xoá endpoint và zod schema cũ của luồng khi không còn caller; luồng cuối cùng bỏ axios xoá luôn `src/shared/api/legacy/http.ts`.

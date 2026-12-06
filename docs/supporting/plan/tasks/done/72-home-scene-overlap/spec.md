@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `fix/72-home-scene-overlap`
 
-Part of: [Kế hoạch trang chủ 3D atelier](../../../atelier-home-3d.md), sửa sau ticket 69.
+Part of: [Kế hoạch trang chủ 3D atelier](../../../initiatives/atelier-home-3d/map.md), sửa sau ticket 69.
 
 ## Problem Statement
 
