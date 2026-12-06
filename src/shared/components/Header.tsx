@@ -29,7 +29,8 @@ import { cn } from '@/shared/styles/cn';
 const ICON_BUTTON_3D =
   'transition-[color,background-color,border-color,box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] active:duration-100';
 
-/** Small pointer-tilt badge next to the wordmark — the header's one deliberate 3D moment. Tilts
+/** Small ink pointer-tilt badge next to the wordmark — the header's one deliberate 3D moment. Ink, not
+ * brand red: DESIGN.md keeps brand red for price, sale and promotion. Tilts
  * toward the cursor via framer-motion springs on rotateX/rotateY; stays flat when the user prefers
  * reduced motion. */
 function LogoMark() {
@@ -56,7 +57,7 @@ function LogoMark() {
     <motion.div onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave} style={{ perspective: 500 }} className="shrink-0">
       <motion.div
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="from-brand-500 to-brand-700 flex size-9 items-center justify-center rounded-xl bg-gradient-to-br text-sm font-black text-white shadow-md ring-1 ring-white/25 ring-inset"
+        className="bg-foreground text-background flex size-9 items-center justify-center rounded-md text-sm font-black shadow-sm"
         aria-hidden="true"
       >
         A
@@ -114,12 +115,18 @@ export function Header() {
 
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-1 md:flex">
-            <Link
-              href={`/${locale}/products`}
-              className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
-            >
-              {t('allProducts')}
-            </Link>
+            {[
+              { href: `/${locale}/home#tailoring-process`, label: t('tailoring') },
+              { href: `/${locale}/products`, label: t('allProducts') },
+            ].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
 
             <DesktopMegaMenu locale={locale} />
             {/* Flash Sale link returns with SalePrice (slice B2). */}

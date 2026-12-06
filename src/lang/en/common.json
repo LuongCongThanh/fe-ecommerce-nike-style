@@ -21,5 +21,18 @@
   "errorTitle": "Something went wrong",
   "errorDescription": "We couldn't load the data right now. Please try again later.",
   "emptyTitle": "No data found",
-  "emptyDescription": "There are no items to display at the moment."
+  "emptyDescription": "There are no items to display at the moment.",
+  "tailoring": "Tailoring",
+  "footer": {
+    "statement": "A tailoring atelier for suits cut to your measurements, with ready-to-wear trousers and shirts.",
+    "navLabel": "Footer links",
+    "tailoringHeading": "Tailoring",
+    "tailoringProcess": "Tailoring process",
+    "contact": "Contact",
+    "shopHeading": "Shop",
+    "accountHeading": "Account",
+    "register": "Sign up",
+    "orders": "My orders",
+    "copyright": "© {year} Antigravity.Store. All rights reserved."
+  }
 }

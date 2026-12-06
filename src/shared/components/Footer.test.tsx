@@ -1,22 +1,25 @@
-import { render, screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { Footer } from '@/shared/components/Footer';
+import { renderWithProviders } from '@/testing/render';
 
 describe('Footer', () => {
-  it('renders the brand statement and the footer navigation links', () => {
-    render(<Footer />);
+  it('links the tailoring sections of the home page, the catalog and the account pages under the locale', () => {
+    renderWithProviders(<Footer />);
 
-    expect(screen.getByRole('navigation', { name: 'Liên kết footer' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Tất cả sản phẩm' })).toHaveAttribute('href', '/products');
-    expect(screen.getByRole('link', { name: 'Đăng nhập' })).toHaveAttribute('href', '/login');
-    expect(screen.getByRole('link', { name: 'Đơn hàng của tôi' })).toHaveAttribute('href', '/orders');
+    const nav = within(screen.getByRole('navigation', { name: 'Liên kết footer' }));
+    expect(nav.getByRole('link', { name: 'Quy trình may đo' })).toHaveAttribute('href', '/vi/home#tailoring-process');
+    expect(nav.getByRole('link', { name: 'Liên hệ' })).toHaveAttribute('href', '/vi/home#contact');
+    expect(nav.getByRole('link', { name: 'Tất cả sản phẩm' })).toHaveAttribute('href', '/vi/products');
+    expect(nav.getByRole('link', { name: 'Đăng nhập' })).toHaveAttribute('href', '/vi/login');
+    expect(nav.getByRole('link', { name: 'Đơn hàng của tôi' })).toHaveAttribute('href', '/vi/orders');
   });
 
-  it('shows support contact info and the current year', () => {
-    render(<Footer />);
+  it('makes no unsourced claim, offers no booking and shows no placeholder contact details', () => {
+    const { container } = renderWithProviders(<Footer />);
 
-    expect(screen.getByText('support@antigravity.store')).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(`© ${new Date().getFullYear()}`))).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/chính hãng|giao hàng nhanh|đặt lịch|1800|support@/i);
+    expect(screen.getByText(new RegExp(`© ${new Date().getFullYear().toString()}`))).toBeInTheDocument();
   });
 });

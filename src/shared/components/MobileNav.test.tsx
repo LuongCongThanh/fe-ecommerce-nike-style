@@ -14,12 +14,13 @@ beforeEach(() => {
 });
 
 describe('MobileNav', () => {
-  it('opens the sheet with the all-products link and closes it on navigation', async () => {
+  it('opens the sheet with the tailoring and all-products links and closes it on navigation', async () => {
     const user = userEvent.setup();
     renderWithProviders(<MobileNav locale="vi" />);
 
     expect(screen.queryByText('Tất cả sản phẩm')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Menu' }));
+    expect(screen.getByRole('link', { name: 'May đo' })).toHaveAttribute('href', '/vi/home#tailoring-process');
     const link = screen.getByRole('link', { name: 'Tất cả sản phẩm' });
     expect(link).toHaveAttribute('href', '/vi/products');
 

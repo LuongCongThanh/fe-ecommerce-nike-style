@@ -68,6 +68,12 @@ describe('Header', () => {
     expect(screen.getByRole('button', { name: 'Menu' })).toBeInTheDocument();
   });
 
+  it('leads the desktop navigation with the tailoring process of the home page', () => {
+    renderWithProviders(<Header />);
+
+    expect(screen.getByRole('link', { name: 'May đo' })).toHaveAttribute('href', '/vi/home#tailoring-process');
+  });
+
   it('replaces the login link with the account menu once the session is authenticated', async () => {
     const user = userEvent.setup();
     renderWithProviders(

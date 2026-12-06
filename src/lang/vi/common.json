@@ -21,5 +21,18 @@
   "errorTitle": "Đã có lỗi xảy ra",
   "errorDescription": "Chúng tôi không thể tải dữ liệu lúc này. Vui lòng thử lại sau.",
   "emptyTitle": "Không có dữ liệu",
-  "emptyDescription": "Hiện tại chưa có mục nào để hiển thị."
+  "emptyDescription": "Hiện tại chưa có mục nào để hiển thị.",
+  "tailoring": "May đo",
+  "footer": {
+    "statement": "Atelier may đo vest theo số đo của bạn, cùng quần âu và áo sơ mi có sẵn.",
+    "navLabel": "Liên kết footer",
+    "tailoringHeading": "May đo",
+    "tailoringProcess": "Quy trình may đo",
+    "contact": "Liên hệ",
+    "shopHeading": "Mua sắm",
+    "accountHeading": "Tài khoản",
+    "register": "Đăng ký",
+    "orders": "Đơn hàng của tôi",
+    "copyright": "© {year} Antigravity.Store. Bảo lưu mọi quyền."
+  }
 }
