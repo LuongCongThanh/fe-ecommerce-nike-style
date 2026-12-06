@@ -29,8 +29,7 @@ import { cn } from '@/shared/styles/cn';
 const ICON_BUTTON_3D =
   'transition-[color,background-color,border-color,box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] active:duration-100';
 
-/** Small ink pointer-tilt badge next to the wordmark — the header's one deliberate 3D moment. Ink, not
- * brand red: DESIGN.md keeps brand red for price, sale and promotion. Tilts
+/** Small pointer-tilt badge next to the wordmark — the header's one deliberate 3D moment. Tilts
  * toward the cursor via framer-motion springs on rotateX/rotateY; stays flat when the user prefers
  * reduced motion. */
 function LogoMark() {
@@ -57,7 +56,7 @@ function LogoMark() {
     <motion.div onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave} style={{ perspective: 500 }} className="shrink-0">
       <motion.div
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="bg-foreground text-background flex size-9 items-center justify-center rounded-md text-sm font-black shadow-sm"
+        className="from-brand-500 to-brand-700 flex size-9 items-center justify-center rounded-xl bg-gradient-to-br text-sm font-black text-white shadow-md ring-1 ring-white/25 ring-inset"
         aria-hidden="true"
       >
         A
@@ -115,12 +114,6 @@ export function Header() {
 
           {/* Desktop Nav */}
           <nav className="hidden items-center gap-1 md:flex">
-            <Link
-              href={`/${locale}/home#tailoring-process`}
-              className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
-            >
-              {t('tailoring')}
-            </Link>
             <Link
               href={`/${locale}/products`}
               className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
